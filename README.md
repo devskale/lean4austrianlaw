@@ -60,6 +60,10 @@ Markdown-Verweise der Website öffnen auf GitHub, damit sie gerendert werden; Da
 - `sources/manifest.json`, `sources/sections/`: Quellen, Aussagen und ihre Regelbindung
 - [Quellen](docs/quellen.md) · [Modell und Grenzen](docs/modell.md) · [Lean-Nachweise im Vergleich](docs/lean-nachweise.md) · [Arbeitsstand](STATUS.md) · [Beobachten](NOTES.md)
 
+## Quellenarchiv aktualisieren
+
+Das Archiv wird nicht mit der Website ausgeliefert; es liegt im Repository und lässt sich gegen das RIS abgleichen. `bash scripts/update_sources.sh` ruft die Fassung am heutigen Stichtag aller Gesetze erneut ab, vergleicht sie mit dem Archiv und archiviert eine neuere Fassung als eigenen Abruf, ohne den Normenstand des Modells zu ändern. Siehe [Quellen, Aktualisieren](docs/quellen.md).
+
 ## Weitere Vorschriften erfassen
 
 Jedes im RIS konsolidierte Bundesrecht lässt sich über seine Gesetzesnummer archivieren; danach kann es inventarisiert und mit Aussagen gebunden werden:

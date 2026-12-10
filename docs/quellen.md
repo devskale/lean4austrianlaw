@@ -30,6 +30,20 @@ Je Abruf liegen gespeichert:
 3. dass die Dokumentliste der Fassung genau die Dokumente enthält, deren Zeitgrenzen den Stichtag einschließen,
 4. Dokumentnummer, Gesetzesnummer und Paragrafenbezeichnung im XML gegen die Liste (bei den 2015 konvertierten Dokumenten fehlen Dokument- und Gesetzesnummer im Kopf; sie werden geprüft, wo vorhanden).
 
+## Aktualisieren
+
+Das Quellenarchiv ist nicht Teil der Website, sondern im Repository. Es lässt sich jederzeit gegen das RIS abgleichen und um neuere Fassungen ergänzen:
+
+```bash
+bash scripts/update_sources.sh                        # alle Gesetze am heutigen Stichtag
+bash scripts/update_sources.sh --stichtag 2027-01-01 # Fassung zu einem späteren Stichtag
+bash scripts/update_sources.sh --only "BVergG 2018"  # nur ein Gesetz
+```
+
+`fetch_sources.py refresh` ruft die Fassung am Stichtag erneut ab. Trägt die gespeicherte Fassung bereits diesen Stichtag, werden alle Dokumente der Fassung neu geladen und mit dem Archiv verglichen; das Ergebnis ist eine Angabe, wie viele Dokumente bytegleich sind. Liegt der Stichtag später, wird die neue Fassung als eigener Abruf mit eigener Kennung archiviert und im Manifest verzeichnet, mit einem Vergleich je Paragraph (abweichend, neu, entfernt, neue Fassungen im Verlauf). Der Normenstand des Modells bleibt dabei unverändert; der neue Abruf ist ein Prüfkandidat. Der Bericht steht in `reports/quellenabgleich.md`. Ein Lauf über alle vier Gesetze dauert wegen der etwa 3.600 Einzelabrufe einige Minuten.
+
+Am 10.12.2026 wurde der Abgleich für BVergGKonz 2018 ausgeführt: 134 Dokumente der Fassung bytegleich, keine neuen Fassungen im Verlauf. Ein Abruf zum Stichtag 11.12.2026 war ebenfalls bytegleich und wurde nach der Probe wieder entfernt.
+
 ## Vom XML zum Quellausschnitt
 
 `scripts/ris_xml.py` liest ein RIS-Dokument: nur Elemente mit `ct="text"` sind Normtext; Kopfdaten, Schlagworte und redaktionelle Anmerkungen sind getrennt. Aufzählungen tragen ihre Ebene im Attribut `ebene`, Fußnoten stehen als Erläuterungstexte nach den Absätzen. Die unterstützte Auszeichnung ist abschließend aufgezählt; eine unbekannte Form führt zu einem Fehler. Alle 3.623 archivierten Dokumente werden gelesen.

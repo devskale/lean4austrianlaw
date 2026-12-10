@@ -105,7 +105,7 @@ def capture_list(gesetzesnummer, fassung_vom, target):
         result = json.loads(data)["OgdSearchResult"]["OgdDocumentResults"]
         hits = int(result["Hits"]["#text"])
         references = result["OgdDocumentReference"]
-        pages.append({"path": path.relative_to(ROOT).as_posix(), "url": url, "sha256": sha256(data),
+        pages.append({"path": relative(path), "url": url, "sha256": sha256(data),
                       "bytes": len(data), "retrievedAt": now(), "httpDate": headers["date"],
                       "documents": len(references), "hits": hits})
         documents.extend(document_metadata(reference) for reference in references)
@@ -172,7 +172,7 @@ def capture_documents(documents, target):
             path.write_bytes(data)
             records[metadata["id"]] = {
                 **metadata,
-                "path": path.relative_to(ROOT).as_posix(),
+                "path": relative(path),
                 "sha256": sha256(data),
                 "bytes": len(data),
                 "retrievedAt": now(),
@@ -298,17 +298,17 @@ def write_manifest_entry(capture_record):
         "fassungDocuments": capture_record["fassungDocuments"],
         "aggregateSha256": capture_record["aggregateSha256"],
         "fassungAggregateSha256": capture_record["fassungAggregateSha256"],
-        "path": capture_path.relative_to(ROOT).as_posix(),
+        "path": relative(capture_path),
         "sha256": sha256(capture_path.read_bytes()),
         "retrievedAt": records[0]["retrievedAt"],
-        "directory": destination.relative_to(ROOT).as_posix(),
+        "directory": relative(destination),
         "temporalApplicability": f"Dokumente mit Inkrafttreten bis {capture_record['fassungVom']} "
                                  "und ohne Außerkrafttreten bis dahin; Übergangsrecht bleibt Einzelfallfrage",
         "documentationSourceId": "ogd-ris-api-handbuch-v2_6",
     }
     manifest["sources"].append(entry)
     if not manifest["normSet"]:
-        manifest["normSet"] = source_id
+        manifest["normSet"] = source_id  # Der Normenstand des Modells wird ausdrücklich gesetzt; der erste Abruf ist nicht maßgeblich.
     MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return entry
 
@@ -484,7 +484,8 @@ def refresh(manifest, stichtag, only, report_path):
         MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         result = compare_snapshots(load_capture(source)["records"], record["records"])
         lines += [f"Neuer Abruf {new_id} archiviert und im Manifest verzeichnet; der Normenstand des Modells bleibt "
-                  f"{manifest['normSet']}.", "",
+                  f"{manifest['normSet']}. Der neue Abruf ist ein Prüfkandidat; der Wechsel erfolgt erst nach Durchsicht "
+                  "(normSet im Manifest und die Bindung im Report).", "",
                   f"- Dokumente der Fassung: {result['oldTotal']} (alt) gegenüber {result['newTotal']} (neu), "
                   f"{result['same']} bytegleich.",
                   f"- Abweichend: {render_labels(result['changed']) if result['changed'] else 'keine'}",
@@ -518,7 +519,7 @@ def register_evidence(args):
         "role": args.role,
         "title": args.title,
         "url": args.url,
-        "path": path.relative_to(ROOT).as_posix(),
+        "path": relative(path),
         "retrievedAt": args.retrieved_at or now(),
         "sha256": sha256(data),
         "bytes": len(data),
