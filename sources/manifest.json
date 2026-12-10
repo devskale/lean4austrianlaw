@@ -64,6 +64,84 @@
       "bytes": 842229,
       "mediaType": "application/pdf",
       "purpose": "Dokumentation der OGD-RIS API (Bundesrecht konsolidiert, Applikation BrKons), auf der der Quellenabruf beruht."
+    },
+    {
+      "id": "ris-brkons-bvergg2018-20261210",
+      "role": "normative_source",
+      "provider": "RIS – Rechtsinformationssystem des Bundes, OGD-RIS API",
+      "application": "Bundesrecht konsolidiert (BrKons)",
+      "apiVersion": "2.6",
+      "law": "Bundesvergabegesetz 2018",
+      "abbreviation": "BVergG 2018",
+      "gesetzesnummer": "20010295",
+      "stammfassung": "BGBl. I Nr. 65/2018",
+      "kundmachungsorganeDerFassung": {
+        "BGBl. I Nr. 65/2018": 400
+      },
+      "fassungVom": "2026-12-10",
+      "consolidation": "rechtlich unverbindliche konsolidierte Fassung; Information, nicht rechtlich verbindlich",
+      "documents": 563,
+      "fassungDocuments": 400,
+      "aggregateSha256": "792037e7b62e4910564c573f175a50850436591afd284c1a5d84ed8c8c9f7fd3",
+      "fassungAggregateSha256": "760c6bf9b93559b172119ae06d4596765c8ebd0bf15a7cd05ff61c340fffac29",
+      "path": "sources/originals/ris-brkons-bvergg2018-20261210/capture.json",
+      "sha256": "3f8cf2a6bd1335a2b63dea9e568cf50dcd235f5b85024189881d32fc7e7cebcf",
+      "retrievedAt": "2026-12-10T12:26:33+00:00",
+      "directory": "sources/originals/ris-brkons-bvergg2018-20261210",
+      "temporalApplicability": "Dokumente mit Inkrafttreten bis 2026-12-10 und ohne Außerkrafttreten bis dahin; Übergangsrecht bleibt Einzelfallfrage",
+      "documentationSourceId": "ogd-ris-api-handbuch-v2_6"
+    },
+    {
+      "id": "ris-brkons-bverggkonz2018-20261210",
+      "role": "normative_source",
+      "provider": "RIS – Rechtsinformationssystem des Bundes, OGD-RIS API",
+      "application": "Bundesrecht konsolidiert (BrKons)",
+      "apiVersion": "2.6",
+      "law": "Bundesvergabegesetz Konzessionen 2018",
+      "abbreviation": "BVergGKonz 2018",
+      "gesetzesnummer": "20010294",
+      "stammfassung": "BGBl. I Nr. 65/2018",
+      "kundmachungsorganeDerFassung": {
+        "BGBl. I Nr. 65/2018": 134
+      },
+      "fassungVom": "2026-12-10",
+      "consolidation": "rechtlich unverbindliche konsolidierte Fassung; Information, nicht rechtlich verbindlich",
+      "documents": 207,
+      "fassungDocuments": 134,
+      "aggregateSha256": "bd4b8f42032191904fe35c64ed0abf0bad90ba9bbcd9b2f4606cdeb639d2766b",
+      "fassungAggregateSha256": "33e4d7e69d19c08ff9a868a3c24583cc10066df53fd539b649a18cc3d34ab54b",
+      "path": "sources/originals/ris-brkons-bverggkonz2018-20261210/capture.json",
+      "sha256": "ce5341a6600ee2b5d4340e67a5bf504228d0b0467b1e01df6c3541b1007bda8e",
+      "retrievedAt": "2026-12-10T12:26:57+00:00",
+      "directory": "sources/originals/ris-brkons-bverggkonz2018-20261210",
+      "temporalApplicability": "Dokumente mit Inkrafttreten bis 2026-12-10 und ohne Außerkrafttreten bis dahin; Übergangsrecht bleibt Einzelfallfrage",
+      "documentationSourceId": "ogd-ris-api-handbuch-v2_6"
+    },
+    {
+      "id": "ris-brkons-bverggvs2012-20261210",
+      "role": "normative_source",
+      "provider": "RIS – Rechtsinformationssystem des Bundes, OGD-RIS API",
+      "application": "Bundesrecht konsolidiert (BrKons)",
+      "apiVersion": "2.6",
+      "law": "Bundesvergabegesetz Verteidigung und Sicherheit 2012",
+      "abbreviation": "BVergGVS 2012",
+      "gesetzesnummer": "20007693",
+      "stammfassung": "BGBl. I Nr. 10/2012",
+      "kundmachungsorganeDerFassung": {
+        "BGBl. I Nr. 10/2012": 166
+      },
+      "fassungVom": "2026-12-10",
+      "consolidation": "rechtlich unverbindliche konsolidierte Fassung; Information, nicht rechtlich verbindlich",
+      "documents": 287,
+      "fassungDocuments": 166,
+      "aggregateSha256": "a9f2d7a60a3982b8d0638d85350e6395221238a68574a8f5048f66da7464a746",
+      "fassungAggregateSha256": "0d06288f5653a3302f8622882ea6d266ddb558f807fc72d1984116cafc8fa7d5",
+      "path": "sources/originals/ris-brkons-bverggvs2012-20261210/capture.json",
+      "sha256": "14015d6d222558771ea4d54a797b5a608c024a73daf8df5cb5604c58d78c0b7c",
+      "retrievedAt": "2026-12-10T12:27:07+00:00",
+      "directory": "sources/originals/ris-brkons-bverggvs2012-20261210",
+      "temporalApplicability": "Dokumente mit Inkrafttreten bis 2026-12-10 und ohne Außerkrafttreten bis dahin; Übergangsrecht bleibt Einzelfallfrage",
+      "documentationSourceId": "ogd-ris-api-handbuch-v2_6"
     }
   ]
 }

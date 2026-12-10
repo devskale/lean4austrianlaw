@@ -190,6 +190,14 @@ def aggregate_digest(records):
     return sha256(payload.encode("utf-8"))
 
 
+def capture_id(abkuerzung, fassung_vom):
+    """Kennung eines Abrufs: Quelle, Abkürzung ohne Leerzeichen und Stichtag."""
+    compact = re.sub(r"[^a-z0-9]", "", abkuerzung.lower())
+    if not compact:
+        raise ValueError("Die Abkürzung darf nicht leer sein.")
+    return f"ris-brkons-{compact}-{fassung_vom.replace('-', '')}"
+
+
 def capture(gesetzesnummer, abkuerzung, fassung_vom, destination, kundmachungsorgan):
     """Gesamten Fassungsverlauf sowie die Dokumentliste der Fassung vom Stichtag abrufen."""
     version_data, _ = fetch(f"{API}/version")
@@ -253,7 +261,7 @@ def write_manifest_entry(capture_record):
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else {
         "schemaVersion": 1, "normSet": "", "sources": []}
     destination = (ROOT / capture_record["records"][0]["path"]).parent
-    source_id = f"ris-brkons-{capture_record['abkuerzung'].lower()}-{capture_record['fassungVom'].replace('-', '')}"
+    source_id = capture_id(capture_record['abkuerzung'], capture_record['fassungVom'])
     if any(source["id"] == source_id for source in manifest["sources"]):
         raise ValueError(f"Der Abruf {source_id} ist bereits im Manifest verzeichnet.")
     capture_path = destination / "capture.json"
@@ -311,7 +319,10 @@ def verify(manifest):
         if sha256(data) != source["sha256"]:
             raise ValueError(f'Abweichende SHA-256-Prüfsumme für {source["id"]}.')
         checked += 1
-    for source_id in manifest.get("normSets", [manifest["normSet"]]):
+    norm_sets = [item["id"] for item in manifest["sources"] if item["role"] == "normative_source"]
+    if manifest["normSet"] not in norm_sets:
+        raise ValueError("Der Normenstand des Manifests ist keine verzeichnete normative Quelle.")
+    for source_id in norm_sets:
         source = sources[source_id]
         capture_record = load_capture(source)
         records = capture_record["records"]
@@ -439,7 +450,7 @@ def main():
         if args.command == "capture":
             if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", args.fassung_vom):
                 raise ValueError("Der Fassungsstichtag hat die Form JJJJ-MM-TT.")
-            name = f"ris-brkons-{args.abkuerzung.lower()}-{args.fassung_vom.replace('-', '')}"
+            name = capture_id(args.abkuerzung, args.fassung_vom)
             destination = args.destination / name
             destination.mkdir(parents=True, exist_ok=False)
             log(f"Abruf {name}")
