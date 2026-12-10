@@ -7,6 +7,9 @@
  "fassungVom": "2026-12-10",
  "fassungAggregateSha256": "7924ecd01f030738ea8a3dde884472f0cb232cfccfba0b074fe147ac9ce600f0",
  "documents": 1380,
+ "inventoryStatus": "checked",
+ "inventoryMessage": "",
+ "inventoryNote": "",
  "checked": {
   "document": {
    "records": 1,

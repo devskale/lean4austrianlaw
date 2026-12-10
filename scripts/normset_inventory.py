@@ -237,15 +237,16 @@ def prepare(source_id, destination):
     return rows
 
 
-def report(source_id, checked_path, rows_json, rows_markdown):
+def report(source_id, checked_path, rows_json, rows_markdown, rejected=None):
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     source = next(item for item in manifest["sources"] if item["id"] == source_id)
     lines = Path(checked_path).read_text(encoding="utf-8").splitlines()
-    header = lines[0].split("\t")
-    if len(header) != 5 or header[0] != CHECKED_SCHEMA or header[1] != source_id:
-        raise ValueError("Das Prüfergebnis gehört nicht zum angegebenen Normenstand.")
     summary = OrderedDict()
-    for line in lines[1:]:
+    if rejected is None:
+        header = lines[0].split("\t")
+        if len(header) != 5 or header[0] != CHECKED_SCHEMA or header[1] != source_id:
+            raise ValueError("Das Prüfergebnis gehört nicht zum angegebenen Normenstand.")
+    for line in ([] if rejected is not None else lines[1:]):
         fields = line.split("\t")
         summary[fields[0]] = {"records": int(fields[1]), "text": int(fields[2]), "empty": int(fields[3]),
                               "repealed": int(fields[4]), "historic": int(fields[5]), "maxStem": int(fields[6]),
@@ -257,7 +258,10 @@ def report(source_id, checked_path, rows_json, rows_markdown):
         ("schemaVersion", 1), ("sourceId", source_id), ("law", source["law"]),
         ("abbreviation", source["abbreviation"]), ("gesetzesnummer", source["gesetzesnummer"]),
         ("fassungVom", source["fassungVom"]), ("fassungAggregateSha256", source["fassungAggregateSha256"]),
-        ("documents", source["fassungDocuments"]), ("checked", summary),
+        ("documents", source["fassungDocuments"]),
+        ("inventoryStatus", "rejected" if rejected is not None else "checked"),
+        ("inventoryMessage", rejected or ""),
+        ("inventoryNote", source.get("inventoryNote", "")), ("checked", summary),
         ("statementCount", sum(len(section["statements"]) for section in bound)),
         ("boundSections", [OrderedDict([
             ("paragraph", section["paragraph"]), ("documentId", section["documentId"]),
@@ -278,6 +282,9 @@ def report(source_id, checked_path, rows_json, rows_markdown):
         out.append(f"| {kind} | {item['records']} | {item['text']} | {item['empty']} | {item['repealed']} | "
                    f"{item['historic']} | {item['maxStem']} | {c['source']} | {c['mvp']} | {c['dependency']} | "
                    f"{c['interface']} | {c['structure']} |")
+    if rejected is not None:
+        out += ["", f"**Befund:** Die Inventarprüfung lehnt den Normenstand erwartungsgemäß ab: {rejected}", "",
+                source.get("inventoryNote", "")]
     out += ["", "Gebundene Paragraphen mit Quellausschnitten im Manifest:", ""]
     out += [f"- § {section['paragraph']} (`{section['documentId']}`, {section['role']}, "
             f"{len(section['statements'])} Aussagen)" for section in bound] or ["– keine –"]
@@ -295,13 +302,14 @@ def main():
     report_command.add_argument("checked", type=Path, help="geprüfte Inventardatei aus Lean")
     report_command.add_argument("json", type=Path)
     report_command.add_argument("markdown", type=Path)
+    report_command.add_argument("--rejected", help="Ablehnung des Inventars als erwarteter Befund")
     args = parser.parse_args()
     try:
         if args.command == "prepare":
             rows = prepare(args.source, args.destination)
             print(f"{args.source}: {len(rows)} Datensätze nach {args.destination}")
         else:
-            report(args.source, args.checked, args.json, args.markdown)
+            report(args.source, args.checked, args.json, args.markdown, args.rejected)
     except (OSError, ValueError, KeyError, StopIteration) as error:
         print(str(error), file=sys.stderr)
         return 1

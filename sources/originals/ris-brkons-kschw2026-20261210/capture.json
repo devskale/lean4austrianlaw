@@ -1,0 +1,143 @@
+{
+ "schemaVersion": 2,
+ "provider": "RIS – Rechtsinformationssystem des Bundes, OGD-RIS API",
+ "application": "BrKons",
+ "apiVersion": "2.6",
+ "gesetzesnummer": "20013245",
+ "abkuerzung": "KSchw 2026",
+ "fassungVom": "2026-12-10",
+ "kundmachungsorgan": "BGBl. II Nr. 214/2026",
+ "kundmachungsorgane": {
+  "BGBl. II Nr. 214/2026": 3
+ },
+ "kurztitel": "Kundmachung betreffend die von der Europäischen Kommission festgesetzten Schwellenwerte für Auftragsvergabeverfahren ab 1. Jänner 2026",
+ "documents": 3,
+ "fassungDocuments": 3,
+ "fassungAggregateSha256": "25be75c499667f2a9efcc33fb5f37fb13a62eb758d2bd9f398e351c027fc6179",
+ "aggregateSha256": "25be75c499667f2a9efcc33fb5f37fb13a62eb758d2bd9f398e351c027fc6179",
+ "fassungPages": [
+  {
+   "path": "sources/originals/ris-brkons-kschw2026-20261210/fassung/list-01.json",
+   "url": "https://data.bka.gv.at/ris/api/v2.6/Bundesrecht?Seitennummer=1&Applikation=BrKons&Gesetzesnummer=20013245&DokumenteProSeite=OneHundred&Fassung.FassungVom=2026-12-10",
+   "sha256": "62d91c26c0ffb331e22143cef2259fc29db94c4064a7cab7872ff39f6e32db63",
+   "bytes": 5182,
+   "retrievedAt": "2026-12-10T15:34:46+00:00",
+   "httpDate": "Thu, 10 Dec 2026 15:34:46 GMT",
+   "documents": 3,
+   "hits": 3
+  }
+ ],
+ "historyPages": [
+  {
+   "path": "sources/originals/ris-brkons-kschw2026-20261210/historie/list-01.json",
+   "url": "https://data.bka.gv.at/ris/api/v2.6/Bundesrecht?Seitennummer=1&Applikation=BrKons&Gesetzesnummer=20013245&DokumenteProSeite=OneHundred",
+   "sha256": "62d91c26c0ffb331e22143cef2259fc29db94c4064a7cab7872ff39f6e32db63",
+   "bytes": 5182,
+   "retrievedAt": "2026-12-10T15:34:46+00:00",
+   "httpDate": "Thu, 10 Dec 2026 15:34:46 GMT",
+   "documents": 3,
+   "hits": 3
+  }
+ ],
+ "version": {
+  "path": "sources/originals/ris-brkons-kschw2026-20261210/api/version.json",
+  "url": "https://data.bka.gv.at/ris/api/v2.6/version",
+  "sha256": "8528683226b9e0238ce92b4cffbf1ef099172a1300e9cc3cb082eb67dcabfa68",
+  "bytes": 37
+ },
+ "records": [
+  {
+   "id": "NOR40279935",
+   "xmlUrl": "https://ogd.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279935/NOR40279935.xml",
+   "eli": "https://ris.bka.gv.at/eli/bgbl/ii/2026/214/P0/NOR40279935",
+   "dokumentUrl": "https://ogd.ris.bka.gv.at/eli/bgbl/ii/2026/214/P0/NOR40279935",
+   "geaendert": "2026-07-21",
+   "kurztitel": "Kundmachung betreffend die von der Europäischen Kommission festgesetzten Schwellenwerte für Auftragsvergabeverfahren ab 1. Jänner 2026",
+   "abkuerzung": "",
+   "gesetzesnummer": "20013245",
+   "dokumenttyp": "Norm",
+   "paragraph": "§ 0",
+   "paragraphnummer": "0",
+   "paragraphbuchstabe": "",
+   "inKraftVon": "2026-07-21",
+   "inKraftBis": "",
+   "kundmachungsorgan": "BGBl. II Nr. 214/2026",
+   "novelle": {
+    "organ": "",
+    "nummer": "",
+    "beziehung": ""
+   },
+   "inFassung": true,
+   "path": "sources/originals/ris-brkons-kschw2026-20261210/NOR40279935.xml",
+   "sha256": "012e15f391a08d8d6f8cf4026b1da1640f2482fbbbeff45ad1e4b3e5e100b04b",
+   "bytes": 3699,
+   "retrievedAt": "2026-12-10T15:34:46+00:00",
+   "httpDate": "Thu, 10 Dec 2026 15:34:46 GMT",
+   "lastModified": "",
+   "etag": "",
+   "contentType": "application/xml; charset=utf-8"
+  },
+  {
+   "id": "NOR40279933",
+   "xmlUrl": "https://ogd.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279933/NOR40279933.xml",
+   "eli": "https://ris.bka.gv.at/eli/bgbl/ii/2026/214/P1/NOR40279933",
+   "dokumentUrl": "https://ogd.ris.bka.gv.at/eli/bgbl/ii/2026/214/P1/NOR40279933",
+   "geaendert": "2026-07-21",
+   "kurztitel": "Kundmachung betreffend die von der Europäischen Kommission festgesetzten Schwellenwerte für Auftragsvergabeverfahren ab 1. Jänner 2026",
+   "abkuerzung": "",
+   "gesetzesnummer": "20013245",
+   "dokumenttyp": "Paragraph",
+   "paragraph": "§ 1",
+   "paragraphnummer": "1",
+   "paragraphbuchstabe": "",
+   "inKraftVon": "2026-07-21",
+   "inKraftBis": "",
+   "kundmachungsorgan": "BGBl. II Nr. 214/2026",
+   "novelle": {
+    "organ": "",
+    "nummer": "",
+    "beziehung": ""
+   },
+   "inFassung": true,
+   "path": "sources/originals/ris-brkons-kschw2026-20261210/NOR40279933.xml",
+   "sha256": "549e35b3659a73071d36e05fb52104ea10247e73eb6169efb409eccf4b2a722e",
+   "bytes": 6064,
+   "retrievedAt": "2026-12-10T15:34:46+00:00",
+   "httpDate": "Thu, 10 Dec 2026 15:34:46 GMT",
+   "lastModified": "",
+   "etag": "",
+   "contentType": "application/xml; charset=utf-8"
+  },
+  {
+   "id": "NOR40279934",
+   "xmlUrl": "https://ogd.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279934/NOR40279934.xml",
+   "eli": "https://ris.bka.gv.at/eli/bgbl/ii/2026/214/P2/NOR40279934",
+   "dokumentUrl": "https://ogd.ris.bka.gv.at/eli/bgbl/ii/2026/214/P2/NOR40279934",
+   "geaendert": "2026-07-21",
+   "kurztitel": "Kundmachung betreffend die von der Europäischen Kommission festgesetzten Schwellenwerte für Auftragsvergabeverfahren ab 1. Jänner 2026",
+   "abkuerzung": "",
+   "gesetzesnummer": "20013245",
+   "dokumenttyp": "Paragraph",
+   "paragraph": "§ 2",
+   "paragraphnummer": "2",
+   "paragraphbuchstabe": "",
+   "inKraftVon": "2026-07-21",
+   "inKraftBis": "",
+   "kundmachungsorgan": "BGBl. II Nr. 214/2026",
+   "novelle": {
+    "organ": "",
+    "nummer": "",
+    "beziehung": ""
+   },
+   "inFassung": true,
+   "path": "sources/originals/ris-brkons-kschw2026-20261210/NOR40279934.xml",
+   "sha256": "8bb9bc6b98bc9ed58ab7b8e80286f7d11abce341b4c0cac424bef78cd658055d",
+   "bytes": 4227,
+   "retrievedAt": "2026-12-10T15:34:46+00:00",
+   "httpDate": "Thu, 10 Dec 2026 15:34:46 GMT",
+   "lastModified": "",
+   "etag": "",
+   "contentType": "application/xml; charset=utf-8"
+  }
+ ]
+}

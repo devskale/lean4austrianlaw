@@ -51,7 +51,9 @@
       "retrievedAt": "2026-12-10T12:13:25+00:00",
       "directory": "sources/originals/ris-brkons-abgb-20261210",
       "temporalApplicability": "Dokumente mit Inkrafttreten bis 2026-12-10 und ohne Außerkrafttreten bis dahin; Übergangsrecht bleibt Einzelfallfrage",
-      "documentationSourceId": "ogd-ris-api-handbuch-v2_6"
+      "documentationSourceId": "ogd-ris-api-handbuch-v2_6",
+      "lawType": "BG",
+      "lawTypeText": "Bundesgesetz"
     },
     {
       "id": "ogd-ris-api-handbuch-v2_6",
@@ -89,7 +91,9 @@
       "retrievedAt": "2026-12-10T12:26:33+00:00",
       "directory": "sources/originals/ris-brkons-bvergg2018-20261210",
       "temporalApplicability": "Dokumente mit Inkrafttreten bis 2026-12-10 und ohne Außerkrafttreten bis dahin; Übergangsrecht bleibt Einzelfallfrage",
-      "documentationSourceId": "ogd-ris-api-handbuch-v2_6"
+      "documentationSourceId": "ogd-ris-api-handbuch-v2_6",
+      "lawType": "BG",
+      "lawTypeText": "Bundesgesetz"
     },
     {
       "id": "ris-brkons-bverggkonz2018-20261210",
@@ -115,7 +119,9 @@
       "retrievedAt": "2026-12-10T12:26:57+00:00",
       "directory": "sources/originals/ris-brkons-bverggkonz2018-20261210",
       "temporalApplicability": "Dokumente mit Inkrafttreten bis 2026-12-10 und ohne Außerkrafttreten bis dahin; Übergangsrecht bleibt Einzelfallfrage",
-      "documentationSourceId": "ogd-ris-api-handbuch-v2_6"
+      "documentationSourceId": "ogd-ris-api-handbuch-v2_6",
+      "lawType": "BG",
+      "lawTypeText": "Bundesgesetz"
     },
     {
       "id": "ris-brkons-bverggvs2012-20261210",
@@ -141,10 +147,924 @@
       "retrievedAt": "2026-12-10T12:27:07+00:00",
       "directory": "sources/originals/ris-brkons-bverggvs2012-20261210",
       "temporalApplicability": "Dokumente mit Inkrafttreten bis 2026-12-10 und ohne Außerkrafttreten bis dahin; Übergangsrecht bleibt Einzelfallfrage",
-      "documentationSourceId": "ogd-ris-api-handbuch-v2_6"
+      "documentationSourceId": "ogd-ris-api-handbuch-v2_6",
+      "lawType": "BG",
+      "lawTypeText": "Bundesgesetz"
+    },
+    {
+      "id": "ris-brkons-kschw2019-20261210",
+      "role": "normative_source",
+      "provider": "RIS – Rechtsinformationssystem des Bundes, OGD-RIS API",
+      "application": "Bundesrecht konsolidiert (BrKons)",
+      "apiVersion": "2.6",
+      "law": "Kundmachung betreffend die von der Europäischen Kommission festgesetzten Schwellenwerte für Auftragsvergabeverfahren ab 1. Jänner 2020",
+      "abbreviation": "KSchw 2019",
+      "gesetzesnummer": "20010829",
+      "stammfassung": "BGBl. II Nr. 358/2019",
+      "kundmachungsorganeDerFassung": {
+        "BGBl. II Nr. 358/2019": 4
+      },
+      "fassungVom": "2026-12-10",
+      "consolidation": "rechtlich unverbindliche konsolidierte Fassung; Information, nicht rechtlich verbindlich",
+      "documents": 4,
+      "fassungDocuments": 4,
+      "aggregateSha256": "5218b8792c4fbb4d3ed92673e1e48a97bc4953687b858948ec49b3a1846ee88d",
+      "fassungAggregateSha256": "5218b8792c4fbb4d3ed92673e1e48a97bc4953687b858948ec49b3a1846ee88d",
+      "path": "sources/originals/ris-brkons-kschw2019-20261210/capture.json",
+      "sha256": "3425ccfe08059379f3e91cbe515e04f4e609c5b031f5da9c1cf3718dc88ef72d",
+      "retrievedAt": "2026-12-10T15:34:43+00:00",
+      "directory": "sources/originals/ris-brkons-kschw2019-20261210",
+      "temporalApplicability": "Dokumente mit Inkrafttreten bis 2026-12-10 und ohne Außerkrafttreten bis dahin; Übergangsrecht bleibt Einzelfallfrage",
+      "documentationSourceId": "ogd-ris-api-handbuch-v2_6",
+      "lawType": "K",
+      "lawTypeText": "Kundmachung"
+    },
+    {
+      "id": "ris-brkons-kschw2021-20261210",
+      "role": "normative_source",
+      "provider": "RIS – Rechtsinformationssystem des Bundes, OGD-RIS API",
+      "application": "Bundesrecht konsolidiert (BrKons)",
+      "apiVersion": "2.6",
+      "law": "Kundmachung betreffend die von der Europäischen Kommission festgesetzten Schwellenwerte für Auftragsvergabeverfahren ab 1. Jänner 2022",
+      "abbreviation": "KSchw 2021",
+      "gesetzesnummer": "20011760",
+      "stammfassung": "BGBl. II Nr. 560/2021",
+      "kundmachungsorganeDerFassung": {
+        "BGBl. II Nr. 560/2021": 4
+      },
+      "fassungVom": "2026-12-10",
+      "consolidation": "rechtlich unverbindliche konsolidierte Fassung; Information, nicht rechtlich verbindlich",
+      "documents": 4,
+      "fassungDocuments": 4,
+      "aggregateSha256": "14356c8f1cd704450ff259417724abc77d42744a42d8b0727a4a58c07f7bd774",
+      "fassungAggregateSha256": "14356c8f1cd704450ff259417724abc77d42744a42d8b0727a4a58c07f7bd774",
+      "path": "sources/originals/ris-brkons-kschw2021-20261210/capture.json",
+      "sha256": "68ffa7dd8cae5d6b9ec7299d46436b599cc4c3a46f44b5a01deeda43207b6abe",
+      "retrievedAt": "2026-12-10T15:34:44+00:00",
+      "directory": "sources/originals/ris-brkons-kschw2021-20261210",
+      "temporalApplicability": "Dokumente mit Inkrafttreten bis 2026-12-10 und ohne Außerkrafttreten bis dahin; Übergangsrecht bleibt Einzelfallfrage",
+      "documentationSourceId": "ogd-ris-api-handbuch-v2_6",
+      "lawType": "K",
+      "lawTypeText": "Kundmachung"
+    },
+    {
+      "id": "ris-brkons-kschw2023-20261210",
+      "role": "normative_source",
+      "provider": "RIS – Rechtsinformationssystem des Bundes, OGD-RIS API",
+      "application": "Bundesrecht konsolidiert (BrKons)",
+      "apiVersion": "2.6",
+      "law": "Kundmachung betreffend die von der Europäischen Kommission festgesetzten Schwellenwerte für Auftragsvergabeverfahren ab 1. Jänner 2024",
+      "abbreviation": "KSchw 2023",
+      "gesetzesnummer": "20012435",
+      "stammfassung": "BGBl. II Nr. 374/2023",
+      "kundmachungsorganeDerFassung": {
+        "BGBl. II Nr. 374/2023": 4
+      },
+      "fassungVom": "2026-12-10",
+      "consolidation": "rechtlich unverbindliche konsolidierte Fassung; Information, nicht rechtlich verbindlich",
+      "documents": 4,
+      "fassungDocuments": 4,
+      "aggregateSha256": "8309731fa9162e6ec759c8ad2d67e1b09324e7660b51b4452b15f6a74e2effd0",
+      "fassungAggregateSha256": "8309731fa9162e6ec759c8ad2d67e1b09324e7660b51b4452b15f6a74e2effd0",
+      "path": "sources/originals/ris-brkons-kschw2023-20261210/capture.json",
+      "sha256": "bc8fdc9e40c253f157c27040c8b874d5b2124d7c50821b569856b33c5b8e971a",
+      "retrievedAt": "2026-12-10T15:34:45+00:00",
+      "directory": "sources/originals/ris-brkons-kschw2023-20261210",
+      "temporalApplicability": "Dokumente mit Inkrafttreten bis 2026-12-10 und ohne Außerkrafttreten bis dahin; Übergangsrecht bleibt Einzelfallfrage",
+      "documentationSourceId": "ogd-ris-api-handbuch-v2_6",
+      "lawType": "K",
+      "lawTypeText": "Kundmachung"
+    },
+    {
+      "id": "ris-brkons-kschw2026-20261210",
+      "role": "normative_source",
+      "provider": "RIS – Rechtsinformationssystem des Bundes, OGD-RIS API",
+      "application": "Bundesrecht konsolidiert (BrKons)",
+      "apiVersion": "2.6",
+      "law": "Kundmachung betreffend die von der Europäischen Kommission festgesetzten Schwellenwerte für Auftragsvergabeverfahren ab 1. Jänner 2026",
+      "abbreviation": "KSchw 2026",
+      "gesetzesnummer": "20013245",
+      "stammfassung": "BGBl. II Nr. 214/2026",
+      "kundmachungsorganeDerFassung": {
+        "BGBl. II Nr. 214/2026": 3
+      },
+      "fassungVom": "2026-12-10",
+      "consolidation": "rechtlich unverbindliche konsolidierte Fassung; Information, nicht rechtlich verbindlich",
+      "documents": 3,
+      "fassungDocuments": 3,
+      "aggregateSha256": "25be75c499667f2a9efcc33fb5f37fb13a62eb758d2bd9f398e351c027fc6179",
+      "fassungAggregateSha256": "25be75c499667f2a9efcc33fb5f37fb13a62eb758d2bd9f398e351c027fc6179",
+      "path": "sources/originals/ris-brkons-kschw2026-20261210/capture.json",
+      "sha256": "59817e08d2d3085c65cbc2d470b807361863e237b62eead2baf66aecf1809d39",
+      "retrievedAt": "2026-12-10T15:34:46+00:00",
+      "directory": "sources/originals/ris-brkons-kschw2026-20261210",
+      "temporalApplicability": "Dokumente mit Inkrafttreten bis 2026-12-10 und ohne Außerkrafttreten bis dahin; Übergangsrecht bleibt Einzelfallfrage",
+      "documentationSourceId": "ogd-ris-api-handbuch-v2_6",
+      "lawType": "K",
+      "lawTypeText": "Kundmachung"
+    },
+    {
+      "id": "ris-brkons-kschw2026b-20261210",
+      "role": "normative_source",
+      "provider": "RIS – Rechtsinformationssystem des Bundes, OGD-RIS API",
+      "application": "Bundesrecht konsolidiert (BrKons)",
+      "apiVersion": "2.6",
+      "law": "Kundmachung betreffend die von der Europäischen Kommission festgesetzten Schwellenwerte für Auftragsvergabeverfahren ab 1. Jänner 2026",
+      "abbreviation": "KSchw 2026b",
+      "gesetzesnummer": "20013246",
+      "stammfassung": "BGBl. II Nr. 215/2026",
+      "kundmachungsorganeDerFassung": {
+        "BGBl. II Nr. 215/2026": 2
+      },
+      "fassungVom": "2026-12-10",
+      "consolidation": "rechtlich unverbindliche konsolidierte Fassung; Information, nicht rechtlich verbindlich",
+      "documents": 2,
+      "fassungDocuments": 2,
+      "aggregateSha256": "753e61916a3fa8d30326faa0bfa3e164248b292f1a20b8098e99718668b15605",
+      "fassungAggregateSha256": "753e61916a3fa8d30326faa0bfa3e164248b292f1a20b8098e99718668b15605",
+      "path": "sources/originals/ris-brkons-kschw2026b-20261210/capture.json",
+      "sha256": "0fa09992f9cf3ee137b9ee2c80136fcf108ffae55257b81bdfb11c7a51111514",
+      "retrievedAt": "2026-12-10T15:34:47+00:00",
+      "directory": "sources/originals/ris-brkons-kschw2026b-20261210",
+      "temporalApplicability": "Dokumente mit Inkrafttreten bis 2026-12-10 und ohne Außerkrafttreten bis dahin; Übergangsrecht bleibt Einzelfallfrage",
+      "documentationSourceId": "ogd-ris-api-handbuch-v2_6",
+      "lawType": "K",
+      "lawTypeText": "Kundmachung",
+      "inventoryExpectation": "incomplete",
+      "inventoryNote": "Die Kundmachung BGBl. II Nr. 215/2026 führt im RIS nur § 3 (Schwellenwerte für das Bundesvergabegesetz Verteidigung und Sicherheit 2012). Die §§ 1 und 2 fehlen; die Schwellenwerte für öffentliche Auftraggeber und Konzessionen stehen in BGBl. II Nr. 214/2026. Die Inventarprüfung muss die Nummerierung deshalb ablehnen."
     }
   ],
   "sections": [
+    {
+      "sourceId": "ris-brkons-kschw2019-20261210",
+      "paragraph": "1",
+      "documentId": "NOR40219489",
+      "fileSha256": "6b72417f48b8550d3499526ef9176155a07e2771905964605c11cfc1fe5ac60a",
+      "role": "dependency",
+      "statements": [
+        {
+          "id": "kschw2019.1.1.z1-amount",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "139 000 Euro",
+          "status": "modeled",
+          "premises": [
+            "Der Betrag steht in der Tabelle der Kundmachung neben der Bezeichnung der Stelle im Bundesvergabegesetz 2018 (Z 1, Z 3 oder Z 4). Die Zuordnung ergibt sich aus der Tabelle, nicht aus diesem Zitat."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "thresholds"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.central_2019",
+              "AustrianLegalLean.BVergG2018.central_2020",
+              "AustrianLegalLean.BVergG2018.central_2025",
+              "AustrianLegalLean.BVergG2018.central_2026",
+              "AustrianLegalLean.BVergG2018.central_le_other",
+              "AustrianLegalLean.BVergG2018.kundmachungen_ascending",
+              "AustrianLegalLean.BVergG2018.lookup_all_eligible",
+              "AustrianLegalLean.BVergG2018.lookup_ineligible",
+              "AustrianLegalLean.BVergG2018.lookup_later_entry",
+              "AustrianLegalLean.BVergG2018.lookup_later_not_yet",
+              "AustrianLegalLean.BVergG2018.other_2024",
+              "AustrianLegalLean.BVergG2018.other_2026",
+              "AustrianLegalLean.BVergG2018.works_2024",
+              "AustrianLegalLean.BVergG2018.works_2026"
+            ],
+            "caseIds": [
+              "Z1-2020-139k",
+              "Z1-2021-139500"
+            ]
+          }
+        },
+        {
+          "id": "kschw2019.1.1.z3-amount",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "214 000 Euro",
+          "status": "modeled",
+          "premises": [
+            "Der Betrag steht in der Tabelle der Kundmachung neben der Bezeichnung der Stelle im Bundesvergabegesetz 2018 (Z 1, Z 3 oder Z 4). Die Zuordnung ergibt sich aus der Tabelle, nicht aus diesem Zitat."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "thresholds"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.central_2019",
+              "AustrianLegalLean.BVergG2018.central_2020",
+              "AustrianLegalLean.BVergG2018.central_2025",
+              "AustrianLegalLean.BVergG2018.central_2026",
+              "AustrianLegalLean.BVergG2018.central_le_other",
+              "AustrianLegalLean.BVergG2018.kundmachungen_ascending",
+              "AustrianLegalLean.BVergG2018.lookup_all_eligible",
+              "AustrianLegalLean.BVergG2018.lookup_ineligible",
+              "AustrianLegalLean.BVergG2018.lookup_later_entry",
+              "AustrianLegalLean.BVergG2018.lookup_later_not_yet",
+              "AustrianLegalLean.BVergG2018.other_2024",
+              "AustrianLegalLean.BVergG2018.other_2026",
+              "AustrianLegalLean.BVergG2018.works_2024",
+              "AustrianLegalLean.BVergG2018.works_2026"
+            ],
+            "caseIds": [
+              "Z3-2020-214k"
+            ]
+          }
+        },
+        {
+          "id": "kschw2019.1.1.z4-amount",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "5 350 000 Euro",
+          "status": "modeled",
+          "premises": [
+            "Der Betrag steht in der Tabelle der Kundmachung neben der Bezeichnung der Stelle im Bundesvergabegesetz 2018 (Z 1, Z 3 oder Z 4). Die Zuordnung ergibt sich aus der Tabelle, nicht aus diesem Zitat."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "thresholds"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.central_2019",
+              "AustrianLegalLean.BVergG2018.central_2020",
+              "AustrianLegalLean.BVergG2018.central_2025",
+              "AustrianLegalLean.BVergG2018.central_2026",
+              "AustrianLegalLean.BVergG2018.central_le_other",
+              "AustrianLegalLean.BVergG2018.kundmachungen_ascending",
+              "AustrianLegalLean.BVergG2018.lookup_all_eligible",
+              "AustrianLegalLean.BVergG2018.lookup_ineligible",
+              "AustrianLegalLean.BVergG2018.lookup_later_entry",
+              "AustrianLegalLean.BVergG2018.lookup_later_not_yet",
+              "AustrianLegalLean.BVergG2018.other_2024",
+              "AustrianLegalLean.BVergG2018.other_2026",
+              "AustrianLegalLean.BVergG2018.works_2024",
+              "AustrianLegalLean.BVergG2018.works_2026"
+            ],
+            "caseIds": [
+              "B-2020-5350k"
+            ]
+          }
+        },
+        {
+          "id": "kschw2019.1.2.applicable-from",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ab 1. Jänner 2020 anzuwenden",
+          "status": "modeled",
+          "premises": [
+            "Die Kundmachung nennt den Tag der Anwendung ausdrücklich; er ist nicht mit dem Inkrafttreten der Kundmachung im RIS gleich."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "thresholds"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.central_2019",
+              "AustrianLegalLean.BVergG2018.central_2020",
+              "AustrianLegalLean.BVergG2018.central_2025",
+              "AustrianLegalLean.BVergG2018.central_2026",
+              "AustrianLegalLean.BVergG2018.central_le_other",
+              "AustrianLegalLean.BVergG2018.kundmachungen_ascending",
+              "AustrianLegalLean.BVergG2018.lookup_all_eligible",
+              "AustrianLegalLean.BVergG2018.lookup_ineligible",
+              "AustrianLegalLean.BVergG2018.lookup_later_entry",
+              "AustrianLegalLean.BVergG2018.lookup_later_not_yet",
+              "AustrianLegalLean.BVergG2018.other_2024",
+              "AustrianLegalLean.BVergG2018.other_2026",
+              "AustrianLegalLean.BVergG2018.works_2024",
+              "AustrianLegalLean.BVergG2018.works_2026"
+            ],
+            "caseIds": [
+              "B-2020-5350k",
+              "Z1-2020-139k",
+              "Z1-2021-139500",
+              "Z3-2020-214k"
+            ]
+          }
+        },
+        {
+          "id": "kschw2019.1.2.legal-basis",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Delegierten Verordnung (EU)",
+          "status": "documented",
+          "premises": [
+            "Die Delegierten Verordtionen der Kommission sind nicht archiviert."
+          ],
+          "formalizationLinks": {
+            "leanRules": [],
+            "leanTheorems": [],
+            "caseIds": []
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "ris-brkons-kschw2021-20261210",
+      "paragraph": "1",
+      "documentId": "NOR40240115",
+      "fileSha256": "a2ed7cb9d84e1434dddd8e43b9560e03954fc93b5636fefc4e4444dbb2dc6372",
+      "role": "dependency",
+      "statements": [
+        {
+          "id": "kschw2021.1.1.z1-amount",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "140 000 Euro",
+          "status": "modeled",
+          "premises": [
+            "Der Betrag steht in der Tabelle der Kundmachung neben der Bezeichnung der Stelle im Bundesvergabegesetz 2018 (Z 1, Z 3 oder Z 4). Die Zuordnung ergibt sich aus der Tabelle, nicht aus diesem Zitat."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "thresholds"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.central_2019",
+              "AustrianLegalLean.BVergG2018.central_2020",
+              "AustrianLegalLean.BVergG2018.central_2025",
+              "AustrianLegalLean.BVergG2018.central_2026",
+              "AustrianLegalLean.BVergG2018.central_le_other",
+              "AustrianLegalLean.BVergG2018.kundmachungen_ascending",
+              "AustrianLegalLean.BVergG2018.lookup_all_eligible",
+              "AustrianLegalLean.BVergG2018.lookup_ineligible",
+              "AustrianLegalLean.BVergG2018.lookup_later_entry",
+              "AustrianLegalLean.BVergG2018.lookup_later_not_yet",
+              "AustrianLegalLean.BVergG2018.other_2024",
+              "AustrianLegalLean.BVergG2018.other_2026",
+              "AustrianLegalLean.BVergG2018.works_2024",
+              "AustrianLegalLean.BVergG2018.works_2026"
+            ],
+            "caseIds": [
+              "Z1-2022-139500",
+              "Z1-2022-140k"
+            ]
+          }
+        },
+        {
+          "id": "kschw2021.1.1.z3-amount",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "215 000 Euro",
+          "status": "modeled",
+          "premises": [
+            "Der Betrag steht in der Tabelle der Kundmachung neben der Bezeichnung der Stelle im Bundesvergabegesetz 2018 (Z 1, Z 3 oder Z 4). Die Zuordnung ergibt sich aus der Tabelle, nicht aus diesem Zitat."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "thresholds"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.central_2019",
+              "AustrianLegalLean.BVergG2018.central_2020",
+              "AustrianLegalLean.BVergG2018.central_2025",
+              "AustrianLegalLean.BVergG2018.central_2026",
+              "AustrianLegalLean.BVergG2018.central_le_other",
+              "AustrianLegalLean.BVergG2018.kundmachungen_ascending",
+              "AustrianLegalLean.BVergG2018.lookup_all_eligible",
+              "AustrianLegalLean.BVergG2018.lookup_ineligible",
+              "AustrianLegalLean.BVergG2018.lookup_later_entry",
+              "AustrianLegalLean.BVergG2018.lookup_later_not_yet",
+              "AustrianLegalLean.BVergG2018.other_2024",
+              "AustrianLegalLean.BVergG2018.other_2026",
+              "AustrianLegalLean.BVergG2018.works_2024",
+              "AustrianLegalLean.BVergG2018.works_2026"
+            ],
+            "caseIds": [
+              "Z3-2022-215k"
+            ]
+          }
+        },
+        {
+          "id": "kschw2021.1.1.z4-amount",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "5 382 000 Euro",
+          "status": "modeled",
+          "premises": [
+            "Der Betrag steht in der Tabelle der Kundmachung neben der Bezeichnung der Stelle im Bundesvergabegesetz 2018 (Z 1, Z 3 oder Z 4). Die Zuordnung ergibt sich aus der Tabelle, nicht aus diesem Zitat."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "thresholds"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.central_2019",
+              "AustrianLegalLean.BVergG2018.central_2020",
+              "AustrianLegalLean.BVergG2018.central_2025",
+              "AustrianLegalLean.BVergG2018.central_2026",
+              "AustrianLegalLean.BVergG2018.central_le_other",
+              "AustrianLegalLean.BVergG2018.kundmachungen_ascending",
+              "AustrianLegalLean.BVergG2018.lookup_all_eligible",
+              "AustrianLegalLean.BVergG2018.lookup_ineligible",
+              "AustrianLegalLean.BVergG2018.lookup_later_entry",
+              "AustrianLegalLean.BVergG2018.lookup_later_not_yet",
+              "AustrianLegalLean.BVergG2018.other_2024",
+              "AustrianLegalLean.BVergG2018.other_2026",
+              "AustrianLegalLean.BVergG2018.works_2024",
+              "AustrianLegalLean.BVergG2018.works_2026"
+            ],
+            "caseIds": [
+              "B-2022-5382k"
+            ]
+          }
+        },
+        {
+          "id": "kschw2021.1.2.applicable-from",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ab 1. Jänner 2022 anzuwenden",
+          "status": "modeled",
+          "premises": [
+            "Die Kundmachung nennt den Tag der Anwendung ausdrücklich; er ist nicht mit dem Inkrafttreten der Kundmachung im RIS gleich."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "thresholds"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.central_2019",
+              "AustrianLegalLean.BVergG2018.central_2020",
+              "AustrianLegalLean.BVergG2018.central_2025",
+              "AustrianLegalLean.BVergG2018.central_2026",
+              "AustrianLegalLean.BVergG2018.central_le_other",
+              "AustrianLegalLean.BVergG2018.kundmachungen_ascending",
+              "AustrianLegalLean.BVergG2018.lookup_all_eligible",
+              "AustrianLegalLean.BVergG2018.lookup_ineligible",
+              "AustrianLegalLean.BVergG2018.lookup_later_entry",
+              "AustrianLegalLean.BVergG2018.lookup_later_not_yet",
+              "AustrianLegalLean.BVergG2018.other_2024",
+              "AustrianLegalLean.BVergG2018.other_2026",
+              "AustrianLegalLean.BVergG2018.works_2024",
+              "AustrianLegalLean.BVergG2018.works_2026"
+            ],
+            "caseIds": [
+              "B-2022-5382k",
+              "Z1-2022-139500",
+              "Z1-2022-140k",
+              "Z3-2022-215k"
+            ]
+          }
+        },
+        {
+          "id": "kschw2021.1.2.legal-basis",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Delegierten Verordnung (EU)",
+          "status": "documented",
+          "premises": [
+            "Die Delegierten Verordtionen der Kommission sind nicht archiviert."
+          ],
+          "formalizationLinks": {
+            "leanRules": [],
+            "leanTheorems": [],
+            "caseIds": []
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "ris-brkons-kschw2023-20261210",
+      "paragraph": "1",
+      "documentId": "NOR40257662",
+      "fileSha256": "5496318c0bb1195492108f68e3d119b471b2e0c4aaf47e6514b7ac8d93dd139d",
+      "role": "dependency",
+      "statements": [
+        {
+          "id": "kschw2023.1.1.z1-amount",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "143 000 Euro",
+          "status": "modeled",
+          "premises": [
+            "Der Betrag steht in der Tabelle der Kundmachung neben der Bezeichnung der Stelle im Bundesvergabegesetz 2018 (Z 1, Z 3 oder Z 4). Die Zuordnung ergibt sich aus der Tabelle, nicht aus diesem Zitat."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "thresholds"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.central_2019",
+              "AustrianLegalLean.BVergG2018.central_2020",
+              "AustrianLegalLean.BVergG2018.central_2025",
+              "AustrianLegalLean.BVergG2018.central_2026",
+              "AustrianLegalLean.BVergG2018.central_le_other",
+              "AustrianLegalLean.BVergG2018.kundmachungen_ascending",
+              "AustrianLegalLean.BVergG2018.lookup_all_eligible",
+              "AustrianLegalLean.BVergG2018.lookup_ineligible",
+              "AustrianLegalLean.BVergG2018.lookup_later_entry",
+              "AustrianLegalLean.BVergG2018.lookup_later_not_yet",
+              "AustrianLegalLean.BVergG2018.other_2024",
+              "AustrianLegalLean.BVergG2018.other_2026",
+              "AustrianLegalLean.BVergG2018.works_2024",
+              "AustrianLegalLean.BVergG2018.works_2026"
+            ],
+            "caseIds": [
+              "Z1-2024-141k",
+              "Z1-2025-143k"
+            ]
+          }
+        },
+        {
+          "id": "kschw2023.1.1.z3-amount",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "221 000 Euro",
+          "status": "modeled",
+          "premises": [
+            "Der Betrag steht in der Tabelle der Kundmachung neben der Bezeichnung der Stelle im Bundesvergabegesetz 2018 (Z 1, Z 3 oder Z 4). Die Zuordnung ergibt sich aus der Tabelle, nicht aus diesem Zitat."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "thresholds"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.central_2019",
+              "AustrianLegalLean.BVergG2018.central_2020",
+              "AustrianLegalLean.BVergG2018.central_2025",
+              "AustrianLegalLean.BVergG2018.central_2026",
+              "AustrianLegalLean.BVergG2018.central_le_other",
+              "AustrianLegalLean.BVergG2018.kundmachungen_ascending",
+              "AustrianLegalLean.BVergG2018.lookup_all_eligible",
+              "AustrianLegalLean.BVergG2018.lookup_ineligible",
+              "AustrianLegalLean.BVergG2018.lookup_later_entry",
+              "AustrianLegalLean.BVergG2018.lookup_later_not_yet",
+              "AustrianLegalLean.BVergG2018.other_2024",
+              "AustrianLegalLean.BVergG2018.other_2026",
+              "AustrianLegalLean.BVergG2018.works_2024",
+              "AustrianLegalLean.BVergG2018.works_2026"
+            ],
+            "caseIds": [
+              "Z3-2024-217k"
+            ]
+          }
+        },
+        {
+          "id": "kschw2023.1.1.z4-amount",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "5 538 000 Euro",
+          "status": "modeled",
+          "premises": [
+            "Der Betrag steht in der Tabelle der Kundmachung neben der Bezeichnung der Stelle im Bundesvergabegesetz 2018 (Z 1, Z 3 oder Z 4). Die Zuordnung ergibt sich aus der Tabelle, nicht aus diesem Zitat."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "thresholds"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.central_2019",
+              "AustrianLegalLean.BVergG2018.central_2020",
+              "AustrianLegalLean.BVergG2018.central_2025",
+              "AustrianLegalLean.BVergG2018.central_2026",
+              "AustrianLegalLean.BVergG2018.central_le_other",
+              "AustrianLegalLean.BVergG2018.kundmachungen_ascending",
+              "AustrianLegalLean.BVergG2018.lookup_all_eligible",
+              "AustrianLegalLean.BVergG2018.lookup_ineligible",
+              "AustrianLegalLean.BVergG2018.lookup_later_entry",
+              "AustrianLegalLean.BVergG2018.lookup_later_not_yet",
+              "AustrianLegalLean.BVergG2018.other_2024",
+              "AustrianLegalLean.BVergG2018.other_2026",
+              "AustrianLegalLean.BVergG2018.works_2024",
+              "AustrianLegalLean.BVergG2018.works_2026"
+            ],
+            "caseIds": [
+              "B-2024-5538k"
+            ]
+          }
+        },
+        {
+          "id": "kschw2023.1.2.applicable-from",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ab 1. Jänner 2024 anzuwenden",
+          "status": "modeled",
+          "premises": [
+            "Die Kundmachung nennt den Tag der Anwendung ausdrücklich; er ist nicht mit dem Inkrafttreten der Kundmachung im RIS gleich."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "thresholds"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.central_2019",
+              "AustrianLegalLean.BVergG2018.central_2020",
+              "AustrianLegalLean.BVergG2018.central_2025",
+              "AustrianLegalLean.BVergG2018.central_2026",
+              "AustrianLegalLean.BVergG2018.central_le_other",
+              "AustrianLegalLean.BVergG2018.kundmachungen_ascending",
+              "AustrianLegalLean.BVergG2018.lookup_all_eligible",
+              "AustrianLegalLean.BVergG2018.lookup_ineligible",
+              "AustrianLegalLean.BVergG2018.lookup_later_entry",
+              "AustrianLegalLean.BVergG2018.lookup_later_not_yet",
+              "AustrianLegalLean.BVergG2018.other_2024",
+              "AustrianLegalLean.BVergG2018.other_2026",
+              "AustrianLegalLean.BVergG2018.works_2024",
+              "AustrianLegalLean.BVergG2018.works_2026"
+            ],
+            "caseIds": [
+              "B-2024-5538k",
+              "Z1-2024-141k",
+              "Z1-2025-143k",
+              "Z3-2024-217k"
+            ]
+          }
+        },
+        {
+          "id": "kschw2023.1.2.legal-basis",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Delegierten Verordnung (EU)",
+          "status": "documented",
+          "premises": [
+            "Die Delegierten Verordtionen der Kommission sind nicht archiviert."
+          ],
+          "formalizationLinks": {
+            "leanRules": [],
+            "leanTheorems": [],
+            "caseIds": []
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "ris-brkons-kschw2026-20261210",
+      "paragraph": "1",
+      "documentId": "NOR40279933",
+      "fileSha256": "549e35b3659a73071d36e05fb52104ea10247e73eb6169efb409eccf4b2a722e",
+      "role": "dependency",
+      "statements": [
+        {
+          "id": "kschw2026.1.1.z1-amount",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "140 000 Euro",
+          "status": "modeled",
+          "premises": [
+            "Der Betrag steht in der Tabelle der Kundmachung neben der Bezeichnung der Stelle im Bundesvergabegesetz 2018 (Z 1, Z 3 oder Z 4). Die Zuordnung ergibt sich aus der Tabelle, nicht aus diesem Zitat."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "thresholds"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.central_2019",
+              "AustrianLegalLean.BVergG2018.central_2020",
+              "AustrianLegalLean.BVergG2018.central_2025",
+              "AustrianLegalLean.BVergG2018.central_2026",
+              "AustrianLegalLean.BVergG2018.central_le_other",
+              "AustrianLegalLean.BVergG2018.kundmachungen_ascending",
+              "AustrianLegalLean.BVergG2018.lookup_all_eligible",
+              "AustrianLegalLean.BVergG2018.lookup_ineligible",
+              "AustrianLegalLean.BVergG2018.lookup_later_entry",
+              "AustrianLegalLean.BVergG2018.lookup_later_not_yet",
+              "AustrianLegalLean.BVergG2018.other_2024",
+              "AustrianLegalLean.BVergG2018.other_2026",
+              "AustrianLegalLean.BVergG2018.works_2024",
+              "AustrianLegalLean.BVergG2018.works_2026"
+            ],
+            "caseIds": [
+              "D?-2026-150k",
+              "L-L?-2026",
+              "L-L?-2026-mid",
+              "Z!-2026-150k",
+              "Z1-2026-135-145k",
+              "Z1-2026-139999",
+              "Z1-2026-140k",
+              "Z1-2026-141k",
+              "Z1-2026-143k",
+              "Z1-2026-150-160k",
+              "Z1-2026-150k",
+              "Z?-2026-100k",
+              "Z?-2026-150k",
+              "Z?-2026-220k"
+            ]
+          }
+        },
+        {
+          "id": "kschw2026.1.1.z3-amount",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "216 000 Euro",
+          "status": "modeled",
+          "premises": [
+            "Der Betrag steht in der Tabelle der Kundmachung neben der Bezeichnung der Stelle im Bundesvergabegesetz 2018 (Z 1, Z 3 oder Z 4). Die Zuordnung ergibt sich aus der Tabelle, nicht aus diesem Zitat."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "thresholds"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.central_2019",
+              "AustrianLegalLean.BVergG2018.central_2020",
+              "AustrianLegalLean.BVergG2018.central_2025",
+              "AustrianLegalLean.BVergG2018.central_2026",
+              "AustrianLegalLean.BVergG2018.central_le_other",
+              "AustrianLegalLean.BVergG2018.kundmachungen_ascending",
+              "AustrianLegalLean.BVergG2018.lookup_all_eligible",
+              "AustrianLegalLean.BVergG2018.lookup_ineligible",
+              "AustrianLegalLean.BVergG2018.lookup_later_entry",
+              "AustrianLegalLean.BVergG2018.lookup_later_not_yet",
+              "AustrianLegalLean.BVergG2018.other_2024",
+              "AustrianLegalLean.BVergG2018.other_2026",
+              "AustrianLegalLean.BVergG2018.works_2024",
+              "AustrianLegalLean.BVergG2018.works_2026"
+            ],
+            "caseIds": [
+              "D?-2026-150k",
+              "L-L-2026",
+              "L-L-2026-below",
+              "L-L-2026-toomuch",
+              "L-L?-2026",
+              "L-L?-2026-mid",
+              "Z!-2026-150k",
+              "Z3-2026-215999",
+              "Z3-2026-216k",
+              "Z3-2026-217k",
+              "Z?-2026-100k",
+              "Z?-2026-150k",
+              "Z?-2026-220k"
+            ]
+          }
+        },
+        {
+          "id": "kschw2026.1.1.z4-amount",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "5 404 000 Euro",
+          "status": "modeled",
+          "premises": [
+            "Der Betrag steht in der Tabelle der Kundmachung neben der Bezeichnung der Stelle im Bundesvergabegesetz 2018 (Z 1, Z 3 oder Z 4). Die Zuordnung ergibt sich aus der Tabelle, nicht aus diesem Zitat."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "thresholds"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.central_2019",
+              "AustrianLegalLean.BVergG2018.central_2020",
+              "AustrianLegalLean.BVergG2018.central_2025",
+              "AustrianLegalLean.BVergG2018.central_2026",
+              "AustrianLegalLean.BVergG2018.central_le_other",
+              "AustrianLegalLean.BVergG2018.kundmachungen_ascending",
+              "AustrianLegalLean.BVergG2018.lookup_all_eligible",
+              "AustrianLegalLean.BVergG2018.lookup_ineligible",
+              "AustrianLegalLean.BVergG2018.lookup_later_entry",
+              "AustrianLegalLean.BVergG2018.lookup_later_not_yet",
+              "AustrianLegalLean.BVergG2018.other_2024",
+              "AustrianLegalLean.BVergG2018.other_2026",
+              "AustrianLegalLean.BVergG2018.works_2024",
+              "AustrianLegalLean.BVergG2018.works_2026"
+            ],
+            "caseIds": [
+              "B-2026-5300-5400k",
+              "B-2026-5403999",
+              "B-2026-5404k",
+              "L-B-2026",
+              "L-B-2026-below",
+              "L-B-2026-limit",
+              "L-B-2026-toomuch"
+            ]
+          }
+        },
+        {
+          "id": "kschw2026.1.2.applicable-from",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ab 1. Jänner 2026 anzuwenden",
+          "status": "modeled",
+          "premises": [
+            "Die Kundmachung nennt den Tag der Anwendung ausdrücklich; er ist nicht mit dem Inkrafttreten der Kundmachung im RIS gleich."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "thresholds"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.central_2019",
+              "AustrianLegalLean.BVergG2018.central_2020",
+              "AustrianLegalLean.BVergG2018.central_2025",
+              "AustrianLegalLean.BVergG2018.central_2026",
+              "AustrianLegalLean.BVergG2018.central_le_other",
+              "AustrianLegalLean.BVergG2018.kundmachungen_ascending",
+              "AustrianLegalLean.BVergG2018.lookup_all_eligible",
+              "AustrianLegalLean.BVergG2018.lookup_ineligible",
+              "AustrianLegalLean.BVergG2018.lookup_later_entry",
+              "AustrianLegalLean.BVergG2018.lookup_later_not_yet",
+              "AustrianLegalLean.BVergG2018.other_2024",
+              "AustrianLegalLean.BVergG2018.other_2026",
+              "AustrianLegalLean.BVergG2018.works_2024",
+              "AustrianLegalLean.BVergG2018.works_2026"
+            ],
+            "caseIds": [
+              "B-2026-5300-5400k",
+              "B-2026-5403999",
+              "B-2026-5404k",
+              "D?-2026-150k",
+              "L-B-2026",
+              "L-B-2026-below",
+              "L-B-2026-limit",
+              "L-B-2026-toomuch",
+              "L-L-2026",
+              "L-L-2026-below",
+              "L-L-2026-toomuch",
+              "L-L?-2026",
+              "L-L?-2026-mid",
+              "Z!-2026-150k",
+              "Z1-2026-135-145k",
+              "Z1-2026-139999",
+              "Z1-2026-140k",
+              "Z1-2026-141k",
+              "Z1-2026-143k",
+              "Z1-2026-150-160k",
+              "Z1-2026-150k",
+              "Z3-2026-215999",
+              "Z3-2026-216k",
+              "Z3-2026-217k",
+              "Z?-2026-100k",
+              "Z?-2026-150k",
+              "Z?-2026-220k"
+            ]
+          }
+        },
+        {
+          "id": "kschw2026.1.2.legal-basis",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Delegierten Verordnung (EU)",
+          "status": "documented",
+          "premises": [
+            "Die Delegierten Verordtionen der Kommission sind nicht archiviert."
+          ],
+          "formalizationLinks": {
+            "leanRules": [],
+            "leanTheorems": [],
+            "caseIds": []
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "ris-brkons-kschw2026b-20261210",
+      "paragraph": "3",
+      "documentId": "NOR40279966",
+      "fileSha256": "6437f08c0639dd994a5b8e23a1f6fa19c042fbf05f3d73e8d187bb857ddcdf7d",
+      "role": "interface",
+      "statements": [
+        {
+          "id": "kschw2026b.3.1.amounts-defence",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "432 000 Euro",
+          "status": "documented",
+          "premises": [
+            "Schwellenwerte für das Bundesvergabegesetz Verteidigung und Sicherheit 2012; nicht Teil des Modells."
+          ],
+          "formalizationLinks": {
+            "leanRules": [],
+            "leanTheorems": [],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "kschw2026b.3.2.applicable-from",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ab 1. Jänner 2026 anzuwenden",
+          "status": "documented",
+          "premises": [
+            "Nicht Teil des Modells."
+          ],
+          "formalizationLinks": {
+            "leanRules": [],
+            "leanTheorems": [],
+            "caseIds": []
+          }
+        }
+      ]
+    },
     {
       "sourceId": "ris-brkons-bvergg2018-20261210",
       "paragraph": "12",

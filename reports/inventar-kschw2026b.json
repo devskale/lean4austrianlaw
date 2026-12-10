@@ -1,0 +1,30 @@
+{
+ "schemaVersion": 1,
+ "sourceId": "ris-brkons-kschw2026b-20261210",
+ "law": "Kundmachung betreffend die von der Europäischen Kommission festgesetzten Schwellenwerte für Auftragsvergabeverfahren ab 1. Jänner 2026",
+ "abbreviation": "KSchw 2026b",
+ "gesetzesnummer": "20013246",
+ "fassungVom": "2026-12-10",
+ "fassungAggregateSha256": "753e61916a3fa8d30326faa0bfa3e164248b292f1a20b8098e99718668b15605",
+ "documents": 2,
+ "inventoryStatus": "rejected",
+ "inventoryMessage": "Inventar abgelehnt: Stammnummern bis § 3 sind nicht lückenlos durch Paragraphen oder Wegfall belegt",
+ "inventoryNote": "Die Kundmachung BGBl. II Nr. 215/2026 führt im RIS nur § 3 (Schwellenwerte für das Bundesvergabegesetz Verteidigung und Sicherheit 2012). Die §§ 1 und 2 fehlen; die Schwellenwerte für öffentliche Auftraggeber und Konzessionen stehen in BGBl. II Nr. 214/2026. Die Inventarprüfung muss die Nummerierung deshalb ablehnen.",
+ "checked": {},
+ "statementCount": 2,
+ "boundSections": [
+  {
+   "paragraph": "3",
+   "documentId": "NOR40279966",
+   "role": "interface",
+   "statements": 2
+  }
+ ],
+ "verlauf": {
+  "documents": 2,
+  "versions": {
+   "§ 0": 1,
+   "§ 3": 1
+  }
+ }
+}

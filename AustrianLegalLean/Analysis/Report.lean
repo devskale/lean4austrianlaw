@@ -105,12 +105,39 @@ def footnoteFor (column : Nat) (on : Date) : List String :=
   | some row => [footnoteSource column row.validFrom.year]
   | none => []
 
+/-- Kennungen der Aussagen der Schwellenwert-Kundmachungen: der Betrag in der
+    Tabelle (Abs. 1) und der Tag der Anwendung (Abs. 2). Das Jahr der Kundmachung
+    (BGBl. II Nr. 358/2019, 560/2021, 374/2023, 214/2026) liegt vor dem Jahr der Anwendung. -/
+def kundmachungYear (applicable : Nat) : Nat :=
+  match applicable with | 2020 => 2019 | 2022 => 2021 | 2024 => 2023 | y => y
+
+def kundmachungAmount (column : Nat) (applicable : Nat) : String :=
+  let ziffer := match column with | 0 => "z1" | 1 => "z3" | _ => "z4"
+  s!"kschw{kundmachungYear applicable}.1.1.{ziffer}-amount"
+
+def kundmachungApplicable (applicable : Nat) : String :=
+  s!"kschw{kundmachungYear applicable}.1.2.applicable-from"
+
+/-- Quellen, auf denen der Schwellenwert einer Auftragsart am Stichtag beruht:
+    die Fußnote in § 12 und die Kundmachung mit Betrag und Anwendungstag. -/
+def thresholdSources (column : Nat) (on : Date) : List String :=
+  match (kundmachungen.filter fun row => row.validFrom.le on).getLast? with
+  | some row => [footnoteSource column row.validFrom.year, kundmachungAmount column row.validFrom.year,
+      kundmachungApplicable row.validFrom.year]
+  | none => []
+
+/-- Alle Aussagen der vier Schwellenwert-Kundmachungen zu § 12 BVergG 2018. -/
+def kundmachungSources : List String :=
+  kundmachungen.flatMap fun row =>
+    [kundmachungAmount 0 row.validFrom.year, kundmachungAmount 1 row.validFrom.year,
+      kundmachungAmount 2 row.validFrom.year, kundmachungApplicable row.validFrom.year]
+
 /-- Quellen der Schwellenwerte nach der Beleglage zur Auftraggeberkategorie. -/
 def annexSources (on : Date) : Evidence → List String
-  | .yes => [Statement.z1Central] ++ footnoteFor 0 on
-  | .no => [Statement.z3Other] ++ footnoteFor 1 on
+  | .yes => [Statement.z1Central] ++ thresholdSources 0 on
+  | .no => [Statement.z3Other] ++ thresholdSources 1 on
   | .unknown | .disputed =>
-    [Statement.z1Central, Statement.z3Other] ++ footnoteFor 0 on ++ footnoteFor 1 on
+    [Statement.z1Central, Statement.z3Other] ++ thresholdSources 0 on ++ thresholdSources 1 on
 
 def rangeText : Range → String
   | .ober => "Oberschwellenbereich"
@@ -141,13 +168,13 @@ def findingText (finding : Finding Range) : String :=
 /-- Quellen der in Betracht kommenden Schwellenwerte eines Falls. -/
 def candidateSources (c : Case) : List String :=
   (match c.kind with
-    | .works => [Statement.z4Works] ++ footnoteFor 2 c.on
+    | .works => [Statement.z4Works] ++ thresholdSources 2 c.on
     | .services => if c.socialServices then [Statement.z2Social] else annexSources c.on c.listedInAnnexIII
     | .supplies => annexSources c.on c.listedInAnnexIII) ++
   [Statement.above, Statement.below]
 
 def lotCandidateSources (c : LotCase) : List String :=
-  (if c.works then [Statement.z4Works] ++ footnoteFor 2 c.on
+  (if c.works then [Statement.z4Works] ++ thresholdSources 2 c.on
   else annexSources c.on c.listedInAnnexIII) ++
   (Statement.lotSources ++ [Statement.z4Works])
 
@@ -183,12 +210,13 @@ def lotCaseJson (c : LotCase) : String :=
       (lotCandidates c)),
     ("sources", strings (lotCandidateSources c)), ("lots", arrayOf (lotJson c) c.lots)]
 
-/-- Ein Schwellenwert mit Stichtag und Quelle. -/
+/-- Ein Schwellenwert mit Stichtag und Quellen: Fußnote in § 12, Betrag und
+    Anwendungstag der Kundmachung; beim Gesetzestext die Stelle selbst. -/
 structure ThresholdFact where
   name : String
   validFrom : Date
   amount : Nat
-  source : String
+  sources : List String
   statutory : Bool
 
 /-- Tag des Inkrafttretens des BVergG 2018 (BGBl. I Nr. 65/2018). -/
@@ -197,24 +225,24 @@ def entryIntoForce : Date := ⟨2018, 8, 21⟩
 def thresholdFacts : List ThresholdFact :=
   kundmachungen.flatMap (fun row =>
     [{ name := "central", validFrom := row.validFrom, amount := row.central,
-       source := footnoteSource 0 row.validFrom.year, statutory := false },
+       sources := thresholdSources 0 row.validFrom, statutory := false },
      { name := "other", validFrom := row.validFrom, amount := row.other,
-       source := footnoteSource 1 row.validFrom.year, statutory := false },
+       sources := thresholdSources 1 row.validFrom, statutory := false },
      { name := "works", validFrom := row.validFrom, amount := row.works,
-       source := footnoteSource 2 row.validFrom.year, statutory := false }]) ++
+       sources := thresholdSources 2 row.validFrom, statutory := false }]) ++
   [{ name := "central", validFrom := entryIntoForce, amount := statutoryCentral,
-     source := Statement.z1Central, statutory := true },
+     sources := [Statement.z1Central], statutory := true },
    { name := "other", validFrom := entryIntoForce, amount := statutoryOther,
-     source := Statement.z3Other, statutory := true },
+     sources := [Statement.z3Other], statutory := true },
    { name := "works", validFrom := entryIntoForce, amount := statutoryWorks,
-     source := Statement.z4Works, statutory := true },
+     sources := [Statement.z4Works], statutory := true },
    { name := "socialServices", validFrom := entryIntoForce, amount := socialServicesThreshold,
-     source := Statement.z2Social, statutory := true }]
+     sources := [Statement.z2Social], statutory := true }]
 
 def factJson (fact : ThresholdFact) : String :=
   obj [("name", str fact.name), ("validFrom", str fact.validFrom.render),
     ("amount", num fact.amount), ("text", str (euro fact.amount ++ " Euro")),
-    ("source", str fact.source), ("statutory", flag fact.statutory)]
+    ("sources", strings fact.sources), ("statutory", flag fact.statutory)]
 
 structure Rule where
   ruleId : String
@@ -230,7 +258,7 @@ def rules : List Rule :=
         "AustrianLegalLean.BVergG2018.range_at_threshold", "AustrianLegalLean.BVergG2018.range_one_below",
         "AustrianLegalLean.BVergG2018.range_monotone"] },
     { ruleId := "thresholds", sources := [Statement.z1Central, Statement.z2Social, Statement.z3Other,
-        Statement.z4Works] ++ Statement.footnoteSources,
+        Statement.z4Works] ++ Statement.footnoteSources ++ kundmachungSources,
       theorems := ["AustrianLegalLean.BVergG2018.kundmachungen_ascending",
         "AustrianLegalLean.BVergG2018.lookup_ineligible", "AustrianLegalLean.BVergG2018.lookup_all_eligible",
         "AustrianLegalLean.BVergG2018.lookup_later_entry", "AustrianLegalLean.BVergG2018.lookup_later_not_yet",

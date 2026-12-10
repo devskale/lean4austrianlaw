@@ -23,10 +23,10 @@ python3 scripts/fetch_sources.py verify --demo reports/demo.json   # nur Quellen
 
 | Gegenstand | Stand |
 |---|---|
-| Quellen | ABGB, BVergG 2018, BVergGKonz 2018, BVergGVS 2012: Fassung vom 10.12.2026 und Fassungsverlauf, 3.623 RIS-XML-Dokumente, Sammelhash je Normenstand |
+| Quellen | ABGB, BVergG 2018, BVergGKonz 2018, BVergGVS 2012 und die fünf Schwellenwert-Kundmachungen: Fassung vom 10.12.2026 und Fassungsverlauf, 3.641 RIS-XML-Dokumente, Sammelhash je Normenstand |
 | Inventare | Alle vier Gesetze in Lean geprüft: Schlüssel, Reihenfolge, lückenlose Paragraphennummern, Status |
-| Aussagen | 55 Aussagen in §§ 12–16 BVergG 2018, davon 39 modelliert und 16 nur dokumentiert; jeder Quellausschnitt am XML geprüft |
-| Schwellenwerte | § 12 Abs. 1 mit den Fußnoten Anm. 1 bis 3: 16 Einträge, jeder Betrag im Wortlaut nachgewiesen, Stichtagsabhängigkeit bewiesen |
+| Aussagen | 77 Aussagen in §§ 12–16 BVergG 2018 und in den Schwellenwert-Kundmachungen, davon 55 modelliert und 22 nur dokumentiert; jeder Quellausschnitt am XML geprüft |
+| Schwellenwerte | § 12 Abs. 1 mit den Fußnoten Anm. 1 bis 3: 16 Einträge, jeder gestützt auf Fußnote, Betrag und Anwendungstag der Kundmachung, Stichtagsabhängigkeit bewiesen |
 | Bereich | § 12 Abs. 1 und 3: Ober- und Unterschwellenbereich, erschöpfend und ausschließend, Grenzfälle "mindestens" und "nicht erreicht" |
 | Schätzung | § 13 Abs. 1 und 3, § 15 Abs. 1, § 16 Abs. 2: Wert ohne Umsatzsteuer, Stichtag der Schätzung, 12- und 48-Monats-Grenzen |
 | Lose | §§ 14 Abs. 3–4, 15 Abs. 4–5, 16 Abs. 5–6: Kumulierung, Losgrenzen, 20-%-Grenze ohne Rundung |

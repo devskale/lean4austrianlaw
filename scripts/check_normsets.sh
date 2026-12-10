@@ -17,11 +17,23 @@ for source in [item for item in manifest["sources"] if item["role"] == "normativ
     subprocess.run(["python3", "scripts/normset_inventory.py", "prepare", source_id, str(inventory)], check=True)
     checked = scratch / f"{source_id}.checked.tsv"
     with checked.open("w", encoding="utf-8") as output:
-        subprocess.run(["lake", "exe", "legal-demo", "--inventory", source_id, str(inventory)],
-                       check=True, stdout=output)
+        run = subprocess.run(["lake", "exe", "legal-demo", "--inventory", source_id, str(inventory)],
+                             stdout=output, stderr=subprocess.PIPE, text=True)
+    expected = source.get("inventoryExpectation", "complete")
     name = source["abbreviation"].lower().replace(" ", "")
+    if run.returncode != 0:
+        # Eine erwartete Ablehnung ist ein dokumentierter Befund, kein Fehler des Laufs.
+        if expected != "incomplete" or "nicht lückenlos" not in run.stderr:
+            sys.stderr.write(run.stderr)
+            raise SystemExit(f"{source_id}: Inventar unerwartet abgelehnt.")
+        checked.write_text("", encoding="utf-8")
+    elif expected == "incomplete":
+        raise SystemExit(f"{source_id}: Die erwartete Ablehnung des Inventars ist ausgeblieben.")
     subprocess.run(["python3", "scripts/normset_inventory.py", "report", source_id, str(checked),
-                    f"reports/inventar-{name}.json", f"reports/inventar-{name}.md"], check=True)
-    print(f"{source_id}: Inventar geprüft.")
+                    f"reports/inventar-{name}.json", f"reports/inventar-{name}.md",
+                    "--rejected", run.stderr.strip()] if run.returncode != 0 else
+                    ["python3", "scripts/normset_inventory.py", "report", source_id, str(checked),
+                     f"reports/inventar-{name}.json", f"reports/inventar-{name}.md"], check=True)
+    print(f"{source_id}: Inventar {'erwartet abgelehnt' if run.returncode else 'geprüft'}.")
 PY
 printf '%s\n' 'Berichte in reports/inventar-*.md und reports/inventar-*.json.'

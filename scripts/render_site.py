@@ -547,6 +547,9 @@ def render(demo, manifest, inventories, axioms, generated):
     theorems = sorted({name for rule in demo["rules"] for name in rule["theorems"]})
     audited = len(re.findall(r"^'[^']+' (?:does not depend on any axioms|depends on axioms:)", axioms, re.M))
     norm_sets = [item for item in manifest["sources"] if item["role"] == "normative_source"]
+    laws = [item for item in norm_sets if item.get("lawType") == "BG"]
+    notices = [item for item in norm_sets if item.get("lawType") == "K"]
+    ordinances = [item for item in norm_sets if item.get("lawType") == "V"]
     source = demo["source"]
     paragraphs = sorted({section["paragraph"] for section in manifest.get("sections", [])})
     facts = demo["thresholds"]
@@ -558,9 +561,21 @@ def render(demo, manifest, inventories, axioms, generated):
         "works": "Bauaufträge (Z 4)",
         "socialServices": "Dienstleistungsaufträge gemäß Anhang XVI (Z 2)",
     }
+    def fact_sources(ids):
+        """Quellen eines Tabelleneintrags als Kurzverweise auf die Aussagen."""
+        labels = []
+        for identity in ids:
+            if ".fn.anm" in identity:
+                labels.append(f'<a href="#st-{e(identity)}">Anm. {identity.split("anm")[1][0]}, § 12</a>')
+            elif identity.startswith("kschw"):
+                labels.append(f'<a href="#st-{e(identity)}">Kundmachung {identity[5:9]}</a>')
+            else:
+                labels.append(f'<a href="#st-{e(identity)}"><code>{e(identity.rsplit(".", 1)[-1][:28])}</code></a>')
+        return " · ".join(labels)
+
     threshold_rows = [
         (names[fact["name"]], day(fact["validFrom"]) + (" (Gesetzestext)" if fact["statutory"] else ""),
-         euro(fact["amount"]) + " Euro", f'<code>{e(fact["source"])}</code>')
+         euro(fact["amount"]) + " Euro", fact_sources(fact["sources"]))
         for fact in sorted(facts, key=lambda fact: (["central", "other", "works", "socialServices"].index(fact["name"]),
                                                     fact["validFrom"]))]
 
@@ -602,8 +617,9 @@ def render(demo, manifest, inventories, axioms, generated):
         last = inventory.get("checked", {}).get("paragraph", {}).get("maxStem")
         inventory_link = (f'<a href="{REPO}/reports/inventar-{item["abbreviation"].lower().replace(" ", "")}.md">'
                           f'Inventar</a>') if inventory else "–"
+        law = item["law"] if item.get("lawType") == "BG" else item["kundmachungsorgan"] + " (" + item["law"][:60] + "…)"
         source_rows.append((
-            e(item["abbreviation"]), e(item["law"]), f'<code>{e(item["gesetzesnummer"])}</code>',
+            e(item["abbreviation"]), e(item.get("lawTypeText") or "–"), e(law), f'<code>{e(item["gesetzesnummer"])}</code>',
             f'{item["fassungDocuments"]:,}'.replace(",", "\u00a0") + " / " + f'{item["documents"]:,}'.replace(",", "\u00a0"),
             e(day(item["fassungVom"])), e(f"bis § {last}" if last else "–"),
             e(str(lapsed) if lapsed is not None else "–"), inventory_link,
@@ -630,7 +646,7 @@ def render(demo, manifest, inventories, axioms, generated):
 Erster Gegenstand: <strong>Schwellenwerte und Bereichsbestimmung nach §§ 12 bis 16 BVergG 2018</strong>.</p>
 <ul class="chips">
 <li>Fassung vom <b>{e(day(source["fassungVom"]))}</b></li>
-<li><b>{len(norm_sets)}</b> Gesetze aus dem RIS</li>
+<li><b>{len(laws)}</b> Gesetze und <b>{len(notices)}</b> Kundmachungen aus dem RIS</li>
 <li><b>{len(modeled)}</b> modellierte Aussagen</li>
 <li><b>{len(theorems)}</b> Nachweise im Regelkatalog</li>
 <li><b>{len(certain)}</b> von {len(cases)} Fällen sicher entschieden</li>
@@ -657,7 +673,7 @@ Erster Gegenstand: <strong>Schwellenwerte und Bereichsbestimmung nach §§ 12 bi
 {card(f"{len(lot_cases)} / {len(lots)}", "Losfälle / Lose, davon " + str(len(lot_open)) + " offen")}
 {card(f"{len(modeled)} / {len(statements)}", "modellierte / erfasste Aussagen")}
 {card(f"{len(theorems)} / {audited}", "Nachweise im Regelkatalog / im Axiomaudit")}
-{card(len(norm_sets), "archivierte Gesetze aus dem RIS")}
+{card(len(norm_sets), "archivierte Vorschriften aus dem RIS")}
 </div>
 <p class="reason">Normenstand <code>{e(source["sourceId"])}</code>, Sammelhash <code>{e(source["fassungAggregateSha256"][:16])}…</code>.
 Jede Zahl auf dieser Seite stammt aus <a href="../../reports/demo.json">reports/demo.json</a>; die Rechtsfolgen sind von Lean bewiesen.</p>
@@ -670,7 +686,7 @@ Alles dazu in der <a href="methodik.html">Methodik</a>: Vertrauenskette, Korpusr
 
 <h2 id="pruefung">Was geprüft ist</h2>
 {table(["Gegenstand", "Stand"], [
- ("Quellen", f"{len(norm_sets)} Gesetze aus dem RIS (Bundesrecht konsolidiert, OGD-RIS API), Fassung vom {e(source['fassungVom'])} und Fassungsverlauf; jede Datei per SHA-256 gebunden, offline geprüft."),
+ ("Quellen", f"{len(laws)} Gesetze und {len(notices) + len(ordinances)} weitere Vorschriften aus dem RIS (Bundesrecht konsolidiert, OGD-RIS API), Fassung vom {e(source['fassungVom'])} und Fassungsverlauf; jede Datei per SHA-256 gebunden, offline geprüft."),
  ("Inventare", "Alle Gesetze in Lean geprüft: eindeutige Schlüssel, aufsteigende und lückenlose Paragraphennummern, Status."),
  ("Aussagen", f"{len(statements)} Aussagen in §§ {', '.join(paragraphs[:-1])} und {paragraphs[-1] if len(paragraphs) > 1 else paragraphs[0]} BVergG 2018 mit Fundstelle und Quellausschnitt; {len(modeled)} an Regeln gebunden, {len(statements) - len(modeled)} nur dokumentiert."),
  ("Schwellenwerte", f"§ 12 Abs. 1 mit den Fußnoten Anm. 1 bis 3: {checked_facts} Einträge, jeder Betrag im Wortlaut nachgewiesen; Stichtagsabhängigkeit bewiesen."),
@@ -685,7 +701,9 @@ Alles dazu in der <a href="methodik.html">Methodik</a>: Vertrauenskette, Korpusr
 <p class="lede-text">Der Gesetzestext von 2018 nennt 144 000, 221 000 und 5 548 000 Euro. Die Fußnoten zu § 12 Abs. 1 führen die geänderten Beträge mit Stichtag an.
 Welcher Betrag gilt, hängt daher vom Stichtag ab: Am Stichtag einer Kundmachung gilt bereits der neue Betrag, am Tag davor noch der alte.</p>
 {table(["Auftragsart", "ab", "Betrag", "Quelle im Manifest"], threshold_rows, numeric=(1, 2))}
-<p class="reason">Die Fußnoten 2 und 3 nennen ihre Kundmachungsorgane nicht. Die Kundmachungen im Bundesgesetzblatt II sind nicht archiviert.</p>
+<p class="reason">Jeder Eintrag beruht auf drei Quellen: der Fußnote in § 12, dem Betrag in der Kundmachung und ihrem Anwendungstag („ab 1. Jänner … anzuwenden“).
+Die Fußnoten 2 und 3 nennen ihre Kundmachungsorgane nicht; die fünf Schwellenwert-Kundmachungen (BGBl. II Nr. 358/2019, 560/2021, 374/2023, 214/2026, 215/2026) sind seit dem 10.12.2026 selbst archiviert.
+Ihr Inkrafttreten im RIS (30.11.2019, 18.12.2021, 14.12.2023, 21.7.2026) ist der Tag der Kundmachung; die Anwendung beginnt nach ihrem Wortlaut jeweils am 1. Jänner.</p>
 
 <h2 id="faelle">Fälle</h2>
 <p class="lede-text">Ein Fall nennt Auftragsart, Auftraggeberkategorie mit Beleglage, Stichtag und geschätzten Auftragswert. Das Ergebnis ist nur sicher, wenn es für
@@ -705,7 +723,7 @@ Losen unter der Losgrenze (Bauaufträge 1 000 000 Euro, sonst 80 000 Euro), sofe
 <h2 id="quellen">Quellen</h2>
 <p class="lede-text">Alle Normtexte stammen aus dem Rechtsinformationssystem des Bundes, abgerufen über die OGD-RIS API v2.6 (Applikation <code>BrKons</code>).
 Je Gesetz sind die Fassung vom Stichtag und der gesamte Fassungsverlauf archiviert; außer Kraft getretene Paragraphen erklären die Nummernlücken der Fassung.</p>
-{table(["Abkürzung", "Gesetz", "Gesetzesnummer", "Dokumente Fassung / Verlauf", "Fassung vom", "Stammnummern", "außer Kraft", "Bericht"], source_rows, numeric=(3, 4, 6))}
+{table(["Abkürzung", "Art", "Vorschrift", "Gesetzesnummer", "Dokumente Fassung / Verlauf", "Fassung vom", "Stammnummern", "außer Kraft", "Bericht"], source_rows, numeric=(3, 4, 6))}
 <p class="reason">Die konsolidierte Fassung im RIS dient der Information und ist rechtlich nicht verbindlich.
 Details: {link("docs/quellen.md")} und {link("sources/manifest.json")}.</p>
 <h3>Quellenarchiv aktualisieren</h3>

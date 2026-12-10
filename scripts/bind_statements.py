@@ -21,16 +21,20 @@ def bind(section_file, demo_path):
     definitions = json.loads(section_file.read_text(encoding="utf-8"))
     demo = json.loads(demo_path.read_text(encoding="utf-8"))
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    source = next(item for item in manifest["sources"] if item["id"] == definitions["sourceId"])
-    records = {record["id"]: record for record in load_capture(source)["records"]
-               if record["inFassung"]}
-    by_paragraph = {record["paragraph"]: record for record in records.values()}
     rules, theorems, cases = statements.demo_links(demo)
+    paragraphs = {}
     sections = []
     for definition in definitions["sections"]:
+        source_id = definition.get("sourceId", definitions["sourceId"])
+        if source_id not in paragraphs:
+            source = next(item for item in manifest["sources"] if item["id"] == source_id)
+            paragraphs[source_id] = {record["paragraph"]: record for record in load_capture(source)["records"]
+                                     if record["inFassung"]}
+        source = next(item for item in manifest["sources"] if item["id"] == source_id)
+        by_paragraph = paragraphs[source_id]
         label = f'§ {definition["paragraph"]}'
         if label not in by_paragraph:
-            raise ValueError(f'{label} gehört nicht zur Fassung {source["id"]}.')
+            raise ValueError(f'{label} gehört nicht zur Fassung {source_id}.')
         record = by_paragraph[label]
         document = ris_xml.parse((ROOT / record["path"]).read_bytes())
         bound = []
@@ -53,9 +57,9 @@ def bind(section_file, demo_path):
             "role": definition["role"],
             "statements": bound,
         })
+    replaced = {(s["sourceId"], s["paragraph"]) for s in sections}
     others = [section for section in manifest.get("sections", [])
-              if section["sourceId"] != definitions["sourceId"]
-              or section["paragraph"] not in {s["paragraph"] for s in sections}]
+              if (section["sourceId"], section["paragraph"]) not in replaced]
     manifest["sections"] = others + sections
     MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     statements.check_statements(manifest, demo)

@@ -1,0 +1,112 @@
+{
+ "schemaVersion": 2,
+ "provider": "RIS – Rechtsinformationssystem des Bundes, OGD-RIS API",
+ "application": "BrKons",
+ "apiVersion": "2.6",
+ "gesetzesnummer": "20013246",
+ "abkuerzung": "KSchw 2026b",
+ "fassungVom": "2026-12-10",
+ "kundmachungsorgan": "BGBl. II Nr. 215/2026",
+ "kundmachungsorgane": {
+  "BGBl. II Nr. 215/2026": 2
+ },
+ "kurztitel": "Kundmachung betreffend die von der Europäischen Kommission festgesetzten Schwellenwerte für Auftragsvergabeverfahren ab 1. Jänner 2026",
+ "documents": 2,
+ "fassungDocuments": 2,
+ "fassungAggregateSha256": "753e61916a3fa8d30326faa0bfa3e164248b292f1a20b8098e99718668b15605",
+ "aggregateSha256": "753e61916a3fa8d30326faa0bfa3e164248b292f1a20b8098e99718668b15605",
+ "fassungPages": [
+  {
+   "path": "sources/originals/ris-brkons-kschw2026b-20261210/fassung/list-01.json",
+   "url": "https://data.bka.gv.at/ris/api/v2.6/Bundesrecht?Seitennummer=1&Applikation=BrKons&Gesetzesnummer=20013246&DokumenteProSeite=OneHundred&Fassung.FassungVom=2026-12-10",
+   "sha256": "742e5489db659ec5dd8fb98e74d3f53ff84dea32c4bff1628be75d3644e51fbd",
+   "bytes": 3637,
+   "retrievedAt": "2026-12-10T15:34:47+00:00",
+   "httpDate": "Thu, 10 Dec 2026 15:34:47 GMT",
+   "documents": 2,
+   "hits": 2
+  }
+ ],
+ "historyPages": [
+  {
+   "path": "sources/originals/ris-brkons-kschw2026b-20261210/historie/list-01.json",
+   "url": "https://data.bka.gv.at/ris/api/v2.6/Bundesrecht?Seitennummer=1&Applikation=BrKons&Gesetzesnummer=20013246&DokumenteProSeite=OneHundred",
+   "sha256": "742e5489db659ec5dd8fb98e74d3f53ff84dea32c4bff1628be75d3644e51fbd",
+   "bytes": 3637,
+   "retrievedAt": "2026-12-10T15:34:47+00:00",
+   "httpDate": "Thu, 10 Dec 2026 15:34:47 GMT",
+   "documents": 2,
+   "hits": 2
+  }
+ ],
+ "version": {
+  "path": "sources/originals/ris-brkons-kschw2026b-20261210/api/version.json",
+  "url": "https://data.bka.gv.at/ris/api/v2.6/version",
+  "sha256": "8528683226b9e0238ce92b4cffbf1ef099172a1300e9cc3cb082eb67dcabfa68",
+  "bytes": 37
+ },
+ "records": [
+  {
+   "id": "NOR40279967",
+   "xmlUrl": "https://ogd.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279967/NOR40279967.xml",
+   "eli": "https://ris.bka.gv.at/eli/bgbl/ii/2026/215/P0/NOR40279967",
+   "dokumentUrl": "https://ogd.ris.bka.gv.at/eli/bgbl/ii/2026/215/P0/NOR40279967",
+   "geaendert": "2026-07-21",
+   "kurztitel": "Kundmachung betreffend die von der Europäischen Kommission festgesetzten Schwellenwerte für Auftragsvergabeverfahren ab 1. Jänner 2026",
+   "abkuerzung": "",
+   "gesetzesnummer": "20013246",
+   "dokumenttyp": "Norm",
+   "paragraph": "§ 0",
+   "paragraphnummer": "0",
+   "paragraphbuchstabe": "",
+   "inKraftVon": "2026-07-21",
+   "inKraftBis": "",
+   "kundmachungsorgan": "BGBl. II Nr. 215/2026",
+   "novelle": {
+    "organ": "",
+    "nummer": "",
+    "beziehung": ""
+   },
+   "inFassung": true,
+   "path": "sources/originals/ris-brkons-kschw2026b-20261210/NOR40279967.xml",
+   "sha256": "e7df8fa343c02aea1585e6c0e3f790db2d696d7f1128f9ee8bb30513876fa30a",
+   "bytes": 3711,
+   "retrievedAt": "2026-12-10T15:34:47+00:00",
+   "httpDate": "Thu, 10 Dec 2026 15:34:47 GMT",
+   "lastModified": "",
+   "etag": "",
+   "contentType": "application/xml; charset=utf-8"
+  },
+  {
+   "id": "NOR40279966",
+   "xmlUrl": "https://ogd.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279966/NOR40279966.xml",
+   "eli": "https://ris.bka.gv.at/eli/bgbl/ii/2026/215/P3/NOR40279966",
+   "dokumentUrl": "https://ogd.ris.bka.gv.at/eli/bgbl/ii/2026/215/P3/NOR40279966",
+   "geaendert": "2026-07-21",
+   "kurztitel": "Kundmachung betreffend die von der Europäischen Kommission festgesetzten Schwellenwerte für Auftragsvergabeverfahren ab 1. Jänner 2026",
+   "abkuerzung": "",
+   "gesetzesnummer": "20013246",
+   "dokumenttyp": "Paragraph",
+   "paragraph": "§ 3",
+   "paragraphnummer": "3",
+   "paragraphbuchstabe": "",
+   "inKraftVon": "2026-07-21",
+   "inKraftBis": "",
+   "kundmachungsorgan": "BGBl. II Nr. 215/2026",
+   "novelle": {
+    "organ": "",
+    "nummer": "",
+    "beziehung": ""
+   },
+   "inFassung": true,
+   "path": "sources/originals/ris-brkons-kschw2026b-20261210/NOR40279966.xml",
+   "sha256": "6437f08c0639dd994a5b8e23a1f6fa19c042fbf05f3d73e8d187bb857ddcdf7d",
+   "bytes": 5392,
+   "retrievedAt": "2026-12-10T15:34:47+00:00",
+   "httpDate": "Thu, 10 Dec 2026 15:34:47 GMT",
+   "lastModified": "",
+   "etag": "",
+   "contentType": "application/xml; charset=utf-8"
+  }
+ ]
+}

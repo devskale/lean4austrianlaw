@@ -79,20 +79,31 @@ def check_statements(manifest, demo=None):
           f"{modeled} modelliert.")
 
 
+MONTHS = ["Jänner", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober",
+          "November", "Dezember"]
+
+
+def amount_forms(amount):
+    text = f"{int(amount):,}".replace(",", " ")
+    return {text, text.replace(" ", "\u202f"), text.replace(" ", "\u00a0")}
+
+
 def check_thresholds(index, demo):
-    """Jeden Betrag der Schwellenwert-Tabelle mit dem Wortlaut der zitierten Fußnote abgleichen."""
+    """Jeden Betrag der Schwellenwert-Tabelle mit dem Wortlaut der zitierten Quellen abgleichen:
+    Der Betrag muss in einer zitierten Aussage stehen, der Anwendungstag in einer anderen
+    oder derselben (Formen: 1.1.2026 oder 1. Jänner 2026). Beim Gesetzestext genügt der Betrag."""
     for fact in demo["thresholds"]:
-        _, statement = index[fact["source"]]
-        excerpt = ris_xml.normalized(statement["excerpt"])
-        amount = f'{fact["amount"]:,}'.replace(",", " ")
-        expected = f'{fact["amount"]:,}'.replace(",", "\u202f")
-        if amount not in excerpt and expected not in excerpt:
-            raise ValueError(f'Betrag {amount} fehlt im Quellausschnitt zu {fact["source"]}.')
-        if not fact["statutory"]:
-            day = fact["validFrom"]
-            date = f'{int(day[8:10])}.{int(day[5:7])}.{day[0:4]}'
-            if f'ab {date}: ' not in excerpt:
-                raise ValueError(f'Stichtag {date} fehlt im Quellausschnitt zu {fact["source"]}.')
+        excerpts = [ris_xml.normalized(index[source][1]["excerpt"]) for source in fact["sources"]]
+        if not any(form in excerpt for form in amount_forms(fact["amount"]) for excerpt in excerpts):
+            raise ValueError(f'Betrag {fact["amount"]} fehlt in den Quellausschnitten zu {fact["name"]} '
+                             f'{fact["validFrom"]}.')
+        if fact["statutory"]:
+            continue
+        day, month, year = int(fact["validFrom"][8:10]), int(fact["validFrom"][5:7]), fact["validFrom"][0:4]
+        forms = {f"ab {day}.{month}.{year}", f"ab {day}. {MONTHS[month - 1]} {year}"}
+        if not any(form in excerpt for form in forms for excerpt in excerpts):
+            raise ValueError(f'Anwendungstag {fact["validFrom"]} fehlt in den Quellausschnitten zu '
+                             f'{fact["name"]}.')
 
 
 def load_records(source):

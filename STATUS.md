@@ -4,7 +4,7 @@ Meilenstein 1 "Schwellenwerte und Bereiche nach §§ 12 bis 16 BVergG 2018" ist 
 
 ## Quellen
 
-Vier Normenstände aus dem RIS (Bundesrecht konsolidiert, OGD-RIS API v2.6), Fassung vom 10.12.2026 mit Fassungsverlauf, 3.623 XML-Dokumente: ABGB (1.380 Dokumente in der Fassung), BVergG 2018 (400), BVergGKonz 2018 (134), BVergGVS 2012 (166). `python3 scripts/fetch_sources.py verify` prüft Prüfsummen, Sammelhash, Zeitgrenzen und Dokumentköpfe.
+Neun Vorschriften aus dem RIS (Bundesrecht konsolidiert, OGD-RIS API v2.6), Fassung vom 10.12.2026 mit Fassungsverlauf, 3.641 XML-Dokumente: ABGB (1.380 Dokumente in der Fassung), BVergG 2018 (400), BVergGKonz 2018 (134), BVergGVS 2012 (166) und die fünf Schwellenwert-Kundmachungen BGBl. II Nr. 358/2019, 560/2021, 374/2023, 214/2026 und 215/2026 (17 Dokumente). `python3 scripts/fetch_sources.py verify` prüft Prüfsummen, Sammelhash, Zeitgrenzen und Dokumentköpfe.
 
 ## Inventare
 
@@ -12,13 +12,18 @@ Vier Normenstände aus dem RIS (Bundesrecht konsolidiert, OGD-RIS API v2.6), Fas
 
 ## Aussagen und Regelbindung
 
-55 Aussagen zu §§ 12–16 BVergG 2018 sind im Manifest verzeichnet, jede mit Dokument, Dateiprüfsumme, Fundstelle und Quellausschnitt; 39 sind an Lean-Regeln gebunden, 16 nur dokumentiert. Regel-, Theorem- und Fallbezug stammen aus dem JSON-Bericht der Auswertung. Gegenproben: Ein geänderter Betrag im Bericht, ein geänderter Quellausschnitt und eine ausgetragene Regelbindung werden abgelehnt.
+77 Aussagen sind im Manifest verzeichnet, jede mit Dokument, Dateiprüfsumme, Fundstelle und Quellausschnitt: 55 zu §§ 12–16 BVergG 2018 (39 an Regeln gebunden) und 22 zu den vier Schwellenwert-Kundmachungen für § 12 (16 an Regeln gebunden). Jeder Eintrag der Schwellenwert-Tabelle nennt drei Quellen: Fußnote, Betrag und Anwendungstag der Kundmachung. Regel-, Theorem- und Fallbezug stammen aus dem JSON-Bericht der Auswertung. Gegenproben: Ein geänderter Betrag im Bericht, ein geänderter Quellausschnitt und eine ausgetragene Regelbindung werden abgelehnt.
 
 ## Nachweise
 
 `bash scripts/verify.sh` baut, prüft die Axiomabhängigkeiten von 65 Theoremen (51 davon im Regelkatalog; nur `propext`, `Quot.sound`, `Classical.choice`), prüft Quellen und Quellenbindung, führt die Inventare und schreibt die Berichte.
 
 35 Fälle: 31 sicher (21 Oberschwellenbereich, 10 Unterschwellenbereich), 4 offen (zweimal ungeklärte, einmal strittige Auftraggeberkategorie, einmal Intervall). Jeder Fall nennt die Fußnote, auf der sein Schwellenwert am Stichtag beruht; jeder der zwölf Kundmachungseinträge hat mindestens einen Fall am Stichtag seiner Kundmachung. 9 Losfälle mit 30 Losen: 28 sicher, 2 offen (Gesamtwert zwischen den beiden Schwellenwerten bei ungeklärter Kategorie).
+
+## Befunde
+
+- Die Kundmachung BGBl. II Nr. 215/2026 führt im RIS nur § 3. Die Inventarprüfung lehnt sie erwartungsgemäß ab (Bericht `reports/inventar-kschw2026b.md`).
+- Im ABGB verweisen § 870 auf den 1938 aufgehobenen § 55 und § 904 auf den aufgehobenen § 704. Die Prüfung der inneren Verweise ist für die drei Vergabegesetze bewiesen; für das ABGB steht sie aus, weil der Beweisprüfer mit Zeichenketten als Schlüsseln zu langsam ist.
 
 ## Nicht Bestandteil
 

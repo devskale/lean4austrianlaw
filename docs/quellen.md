@@ -52,7 +52,11 @@ Eine Aussage im Manifest ([sources/sections/](sources/sections/)) nennt Absatz, 
 
 ## Zeitliche Anwendbarkeit
 
-Die Schwellenwerte des § 12 Abs. 1 BVergG 2018 stehen im Gesetzestext von 2018 (144 000, 221 000, 5 548 000 Euro); die Fußnoten Anm. 1 bis 3 nennen die geänderten Beträge mit Stichtag (Kundmachungen BGBl. II Nr. 358/2019, 560/2021, 374/2023 und 214/2026). Die Fußnoten 2 und 3 nennen die Kundmachungsorgane nicht. Das Modell liest nur die im Dokument `NOR40206713` (Fassung vom 10.12.2026) enthaltenen Beträge und Stichtage; das Inkrafttreten der Kundmachungen selbst ist nicht gesondert belegt.
+Die Schwellenwerte des § 12 Abs. 1 BVergG 2018 stehen im Gesetzestext von 2018 (144 000, 221 000, 5 548 000 Euro). Die Fußnoten Anm. 1 bis 3 nennen die geänderten Beträge mit dem Tag der Anwendung (1. Jänner 2020, 2022, 2024, 2026); die Fußnoten 2 und 3 nennen die Kundmachungsorgane nicht. Rechtsgrundlage sind fünf Kundmachungen des Bundesministers für Justiz, die seit dem 10.12.2026 archiviert sind: BGBl. II Nr. 358/2019, 560/2021, 374/2023, 214/2026 und 215/2026. Jede nennt in Abs. 1 die Beträge für die Stellen des BVergG 2018 und in Abs. 2: "Diese Schwellenwerte sind gemäß der Delegierten Verordnung (EU) … ab 1. Jänner 20XX anzuwenden." Jeder Eintrag der Schwellenwert-Tabelle stützt sich damit auf drei Aussagen: die Fußnote, den Betrag der Kundmachung und ihren Anwendungstag.
+
+Das Inkrafttretensdatum, das das RIS den Paragraphen der Kundmachungen zuordnet (30.11.2019, 18.12.2021, 14.12.2023, 21.7.2026), ist der Tag der Kundmachung, nicht der Tag der Anwendung. Das Modell liest nur die im Dokument `NOR40206713` (Fassung vom 10.12.2026) enthaltenen Beträge und Stichtage; die Übereinstimmung mit den Kundmachungen prüft das Skript. Die Delegierten Verordnungen der Kommission sind nicht archiviert.
+
+Auffälligkeit: Die Kundmachung BGBl. II Nr. 215/2026 führt im RIS nur § 3 (Schwellenwerte für das Bundesvergabegesetz Verteidigung und Sicherheit 2012). Die Inventarprüfung lehnt sie deshalb erwartungsgemäß ab; der Befund ist im Inventarbericht festgehalten.
 
 Der Fassungsverlauf enthält für §§ 274 und 275 ABGB Dokumente mit Inkrafttreten 1.1.2029. Sie sind im Verlauf, nicht in der Fassung vom Stichtag. Das Übergangsrecht der Novellen ist nicht Teil des Modells.
 

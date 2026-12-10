@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "sourceId": "ris-brkons-kschw2019-20261210",
+  "sections": [
+    {
+      "sourceId": "ris-brkons-kschw2019-20261210",
+      "paragraph": "1",
+      "role": "dependency",
+      "statements": [
+        {
+          "id": "kschw2019.1.1.z1-amount",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "139 000 Euro",
+          "status": "modeled",
+          "premises": [
+            "Der Betrag steht in der Tabelle der Kundmachung neben der Bezeichnung der Stelle im Bundesvergabegesetz 2018 (Z 1, Z 3 oder Z 4). Die Zuordnung ergibt sich aus der Tabelle, nicht aus diesem Zitat."
+          ]
+        },
+        {
+          "id": "kschw2019.1.1.z3-amount",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "214 000 Euro",
+          "status": "modeled",
+          "premises": [
+            "Der Betrag steht in der Tabelle der Kundmachung neben der Bezeichnung der Stelle im Bundesvergabegesetz 2018 (Z 1, Z 3 oder Z 4). Die Zuordnung ergibt sich aus der Tabelle, nicht aus diesem Zitat."
+          ]
+        },
+        {
+          "id": "kschw2019.1.1.z4-amount",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "5 350 000 Euro",
+          "status": "modeled",
+          "premises": [
+            "Der Betrag steht in der Tabelle der Kundmachung neben der Bezeichnung der Stelle im Bundesvergabegesetz 2018 (Z 1, Z 3 oder Z 4). Die Zuordnung ergibt sich aus der Tabelle, nicht aus diesem Zitat."
+          ]
+        },
+        {
+          "id": "kschw2019.1.2.applicable-from",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ab 1. Jänner 2020 anzuwenden",
+          "status": "modeled",
+          "premises": [
+            "Die Kundmachung nennt den Tag der Anwendung ausdrücklich; er ist nicht mit dem Inkrafttreten der Kundmachung im RIS gleich."
+          ]
+        },
+        {
+          "id": "kschw2019.1.2.legal-basis",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Delegierten Verordnung (EU)",
+          "status": "documented",
+          "premises": [
+            "Die Delegierten Verordtionen der Kommission sind nicht archiviert."
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "ris-brkons-kschw2021-20261210",
+      "paragraph": "1",
+      "role": "dependency",
+      "statements": [
+        {
+          "id": "kschw2021.1.1.z1-amount",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "140 000 Euro",
+          "status": "modeled",
+          "premises": [
+            "Der Betrag steht in der Tabelle der Kundmachung neben der Bezeichnung der Stelle im Bundesvergabegesetz 2018 (Z 1, Z 3 oder Z 4). Die Zuordnung ergibt sich aus der Tabelle, nicht aus diesem Zitat."
+          ]
+        },
+        {
+          "id": "kschw2021.1.1.z3-amount",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "215 000 Euro",
+          "status": "modeled",
+          "premises": [
+            "Der Betrag steht in der Tabelle der Kundmachung neben der Bezeichnung der Stelle im Bundesvergabegesetz 2018 (Z 1, Z 3 oder Z 4). Die Zuordnung ergibt sich aus der Tabelle, nicht aus diesem Zitat."
+          ]
+        },
+        {
+          "id": "kschw2021.1.1.z4-amount",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "5 382 000 Euro",
+          "status": "modeled",
+          "premises": [
+            "Der Betrag steht in der Tabelle der Kundmachung neben der Bezeichnung der Stelle im Bundesvergabegesetz 2018 (Z 1, Z 3 oder Z 4). Die Zuordnung ergibt sich aus der Tabelle, nicht aus diesem Zitat."
+          ]
+        },
+        {
+          "id": "kschw2021.1.2.applicable-from",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ab 1. Jänner 2022 anzuwenden",
+          "status": "modeled",
+          "premises": [
+            "Die Kundmachung nennt den Tag der Anwendung ausdrücklich; er ist nicht mit dem Inkrafttreten der Kundmachung im RIS gleich."
+          ]
+        },
+        {
+          "id": "kschw2021.1.2.legal-basis",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Delegierten Verordnung (EU)",
+          "status": "documented",
+          "premises": [
+            "Die Delegierten Verordtionen der Kommission sind nicht archiviert."
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "ris-brkons-kschw2023-20261210",
+      "paragraph": "1",
+      "role": "dependency",
+      "statements": [
+        {
+          "id": "kschw2023.1.1.z1-amount",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "143 000 Euro",
+          "status": "modeled",
+          "premises": [
+            "Der Betrag steht in der Tabelle der Kundmachung neben der Bezeichnung der Stelle im Bundesvergabegesetz 2018 (Z 1, Z 3 oder Z 4). Die Zuordnung ergibt sich aus der Tabelle, nicht aus diesem Zitat."
+          ]
+        },
+        {
+          "id": "kschw2023.1.1.z3-amount",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "221 000 Euro",
+          "status": "modeled",
+          "premises": [
+            "Der Betrag steht in der Tabelle der Kundmachung neben der Bezeichnung der Stelle im Bundesvergabegesetz 2018 (Z 1, Z 3 oder Z 4). Die Zuordnung ergibt sich aus der Tabelle, nicht aus diesem Zitat."
+          ]
+        },
+        {
+          "id": "kschw2023.1.1.z4-amount",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "5 538 000 Euro",
+          "status": "modeled",
+          "premises": [
+            "Der Betrag steht in der Tabelle der Kundmachung neben der Bezeichnung der Stelle im Bundesvergabegesetz 2018 (Z 1, Z 3 oder Z 4). Die Zuordnung ergibt sich aus der Tabelle, nicht aus diesem Zitat."
+          ]
+        },
+        {
+          "id": "kschw2023.1.2.applicable-from",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ab 1. Jänner 2024 anzuwenden",
+          "status": "modeled",
+          "premises": [
+            "Die Kundmachung nennt den Tag der Anwendung ausdrücklich; er ist nicht mit dem Inkrafttreten der Kundmachung im RIS gleich."
+          ]
+        },
+        {
+          "id": "kschw2023.1.2.legal-basis",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Delegierten Verordnung (EU)",
+          "status": "documented",
+          "premises": [
+            "Die Delegierten Verordtionen der Kommission sind nicht archiviert."
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "ris-brkons-kschw2026-20261210",
+      "paragraph": "1",
+      "role": "dependency",
+      "statements": [
+        {
+          "id": "kschw2026.1.1.z1-amount",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "140 000 Euro",
+          "status": "modeled",
+          "premises": [
+            "Der Betrag steht in der Tabelle der Kundmachung neben der Bezeichnung der Stelle im Bundesvergabegesetz 2018 (Z 1, Z 3 oder Z 4). Die Zuordnung ergibt sich aus der Tabelle, nicht aus diesem Zitat."
+          ]
+        },
+        {
+          "id": "kschw2026.1.1.z3-amount",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "216 000 Euro",
+          "status": "modeled",
+          "premises": [
+            "Der Betrag steht in der Tabelle der Kundmachung neben der Bezeichnung der Stelle im Bundesvergabegesetz 2018 (Z 1, Z 3 oder Z 4). Die Zuordnung ergibt sich aus der Tabelle, nicht aus diesem Zitat."
+          ]
+        },
+        {
+          "id": "kschw2026.1.1.z4-amount",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "5 404 000 Euro",
+          "status": "modeled",
+          "premises": [
+            "Der Betrag steht in der Tabelle der Kundmachung neben der Bezeichnung der Stelle im Bundesvergabegesetz 2018 (Z 1, Z 3 oder Z 4). Die Zuordnung ergibt sich aus der Tabelle, nicht aus diesem Zitat."
+          ]
+        },
+        {
+          "id": "kschw2026.1.2.applicable-from",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ab 1. Jänner 2026 anzuwenden",
+          "status": "modeled",
+          "premises": [
+            "Die Kundmachung nennt den Tag der Anwendung ausdrücklich; er ist nicht mit dem Inkrafttreten der Kundmachung im RIS gleich."
+          ]
+        },
+        {
+          "id": "kschw2026.1.2.legal-basis",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Delegierten Verordnung (EU)",
+          "status": "documented",
+          "premises": [
+            "Die Delegierten Verordtionen der Kommission sind nicht archiviert."
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "ris-brkons-kschw2026b-20261210",
+      "paragraph": "3",
+      "role": "interface",
+      "statements": [
+        {
+          "id": "kschw2026b.3.1.amounts-defence",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "432 000 Euro",
+          "status": "documented",
+          "premises": [
+            "Schwellenwerte für das Bundesvergabegesetz Verteidigung und Sicherheit 2012; nicht Teil des Modells."
+          ]
+        },
+        {
+          "id": "kschw2026b.3.2.applicable-from",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ab 1. Jänner 2026 anzuwenden",
+          "status": "documented",
+          "premises": [
+            "Nicht Teil des Modells."
+          ]
+        }
+      ]
+    }
+  ]
+}

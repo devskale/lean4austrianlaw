@@ -266,7 +266,10 @@ def capture(gesetzesnummer, abkuerzung, fassung_vom, destination, kundmachungsor
     return capture_record
 
 
-def write_manifest_entry(capture_record):
+LAW_TYPES = {"BG": "Bundesgesetz", "V": "Verordnung", "K": "Kundmachung"}
+
+
+def write_manifest_entry(capture_record, law_type=None):
     """Den Abruf als Normenstand in das Manifest eintragen."""
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else {
         "schemaVersion": 1, "normSet": "", "sources": []}
@@ -287,6 +290,8 @@ def write_manifest_entry(capture_record):
         "provider": capture_record["provider"],
         "application": "Bundesrecht konsolidiert (BrKons)",
         "apiVersion": capture_record["apiVersion"],
+        "lawType": law_type or "",
+        "lawTypeText": LAW_TYPES.get(law_type or "", ""),
         "law": capture_record["kurztitel"],
         "abbreviation": capture_record["abkuerzung"],
         "gesetzesnummer": capture_record["gesetzesnummer"],
@@ -478,7 +483,7 @@ def refresh(manifest, stichtag, only, report_path):
         destination.mkdir(parents=True)
         record = capture(source["gesetzesnummer"], source["abbreviation"], stichtag, destination,
                          source.get("stammfassung", source.get("kundmachungsorgan", "")))
-        entry = write_manifest_entry(record)
+        entry = write_manifest_entry(record, source.get("lawType"))
         entry["replacesForReview"] = source["id"]
         manifest["sources"] = [item for item in manifest["sources"] if item["id"] != entry["id"]] + [entry]
         MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -546,6 +551,7 @@ def main():
     capture_command.add_argument("--abkuerzung", required=True)
     capture_command.add_argument("--fassung-vom", required=True, help="Stichtag JJJJ-MM-TT")
     capture_command.add_argument("--kundmachungsorgan", required=True, help="Stammfassung, z. B. JGS Nr. 946/1811")
+    capture_command.add_argument("--typ", choices=sorted(LAW_TYPES), help="BG, V oder K")
     capture_command.add_argument("--destination", type=Path, default=ROOT / "sources/originals")
     verify_command = commands.add_parser("verify", help="Prüfsummen, Dokumentnummern und Metadaten im Offline-Archiv prüfen")
     verify_command.add_argument("--demo", type=Path, help="JSON-Bericht der Auswertung; prüft zusätzlich Regel- und Fallbezüge")
@@ -564,7 +570,7 @@ def main():
             log(f"Abruf {name}")
             capture_record = capture(args.gesetz, args.abkuerzung, args.fassung_vom, destination,
                                      args.kundmachungsorgan)
-            entry = write_manifest_entry(capture_record)
+            entry = write_manifest_entry(capture_record, args.typ)
             print(f"{entry['id']}: {entry['documents']} Dokumente archiviert, "
                   f"Sammelhash {entry['aggregateSha256']}.")
         elif args.command == "evidence":
