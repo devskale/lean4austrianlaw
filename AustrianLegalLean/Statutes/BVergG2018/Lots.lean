@@ -92,3 +92,35 @@ theorem selectedTotal_ignores_limit {works : Bool} (small large : Nat) (below : 
     have al : ¬ large < 1000000 := by simpa [lotLimit] using atLimit
     simp [selectedTotal, selectedLots, lotLimit, al, bl]
 
+/-- Mehr als 20 % übersteigt den Gesamtwert; kein ausgewähltes Los bleibt im
+    Unterschwellenbereich, solange der Gesamtwert den Schwellenwert erreicht. -/
+theorem lotRange_selection_too_large {threshold works lots lot}
+    (reached : threshold ≤ total lots) (tooLarge : total lots < 5 * selectedTotal works lots) :
+    lotRange threshold works lots lot = .ober := by
+  have notAdmissible : selectionAdmissible works lots = false := by
+    cases status : selectionAdmissible works lots with
+    | false => rfl
+    | true =>
+      simp only [selectionAdmissible, decide_eq_true_eq] at status
+      exact absurd status (by omega)
+  rw [lotRange_reaches_threshold_ober reached]
+  simp [lotRangeException, notAdmissible]
+
+/-- Ein nicht ausgewähltes Los bleibt im Oberschwellenbereich, sobald der
+    Gesamtwert den Schwellenwert erreicht. -/
+theorem lotRange_unselected {threshold works lots lot}
+    (reached : threshold ≤ total lots) (unselected : lot.selected = false) :
+    lotRange threshold works lots lot = .ober := by
+  rw [lotRange_reaches_threshold_ober reached]
+  simp [lotRangeException, unselected]
+
+/-- Ein ausgewähltes Los unter der Losgrenze mit höchstens 20 % Anteil wird im
+    Unterschwellenbereich vergeben. -/
+theorem lotRange_excepted {threshold works lots lot}
+    (reached : threshold ≤ total lots) (admissible : selectionAdmissible works lots = true)
+    (belowLimit : lot.value < lotLimit works) (selected : lot.selected = true) :
+    lotRange threshold works lots lot = .unter := by
+  rw [lotRange_reaches_threshold reached]
+  simp [lotRangeException, admissible, belowLimit, selected]
+
+end AustrianLegalLean.BVergG2018

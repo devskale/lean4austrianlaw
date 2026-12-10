@@ -1,0 +1,343 @@
+import AustrianLegalLean.Statutes.BVergG2018.LotCases
+
+/-!
+Bericht der Fallauswertung als Text und JSON. Die Rechtsfolgen stammen aus
+der geprüften Auswertung; dieser Teil formatiert und zitiert nur.
+-/
+
+namespace AustrianLegalLean.Report
+
+open AustrianLegalLean AustrianLegalLean.BVergG2018
+
+/-- Normenstand der Fallauswertung (sources/manifest.json). -/
+def pinnedNormSet := "ris-brkons-bvergg2018-20261210"
+def pinnedFassungVom := "2026-12-10"
+def pinnedAggregate := "760c6bf9b93559b172119ae06d4596765c8ebd0bf15a7cd05ff61c340fffac29"
+
+/-- RIS-Dokumentnummern der herangezogenen Paragraphen. -/
+def documents : List (String × String) :=
+  [("12", "NOR40206713"), ("13", "NOR40206714"), ("14", "NOR40206715"), ("15", "NOR40276039"),
+    ("16", "NOR40276040")]
+
+namespace Json
+
+def hexDigit (n : Nat) : Char := Char.ofNat (if n < 10 then 48 + n else 87 + n)
+
+def escapeChar (c : Char) : String :=
+  match c with
+  | '"' => "\\\""
+  | '\\' => "\\\\"
+  | '\n' => "\\n"
+  | '\r' => "\\r"
+  | '\t' => "\\t"
+  | _ =>
+    let n := c.toNat
+    if n < 32 then "\\u00" ++ String.mk [hexDigit (n / 16), hexDigit (n % 16)]
+    else String.singleton c
+
+def str (s : String) : String := "\"" ++ String.join (s.toList.map escapeChar) ++ "\""
+
+def num (n : Nat) : String := toString n
+
+def flag (b : Bool) : String := if b then "true" else "false"
+
+def array (elements : List String) : String := "[" ++ String.intercalate "," elements ++ "]"
+
+def arrayOf (encode : α → String) (elements : List α) : String := array (elements.map encode)
+
+def strings := arrayOf str
+
+def obj (fields : List (String × String)) : String :=
+  "{" ++ String.intercalate "," (fields.map fun (name, value) => str name ++ ":" ++ value) ++ "}"
+
+def optional (encode : α → String) (value : Option α) : String := value.elim "null" encode
+
+end Json
+
+open Json
+
+/-- Betrag in Euro mit Tausendergruppen wie im Gesetzestext. -/
+def euro (amount : Nat) : String :=
+  match euro.groups amount with
+  | [] => "0"
+  | [group] => toString group
+  | group :: rest => toString group ++ " " ++ String.intercalate " " (rest.map euro.pad)
+where
+  /-- Dreiergruppen von links, die letzte Gruppe ohne führende Nullen. -/
+  groups : Nat → List Nat
+    | n => if n ≤ 999 then [n] else groups (n / 1000) ++ [n % 1000]
+  termination_by n => n
+  decreasing_by omega
+  /-- Nachfolgende Gruppen stehen mit drei Stellen im Text. -/
+  pad (group : Nat) : String :=
+    if group < 10 then "00" ++ toString group else if group < 100 then "0" ++ toString group else toString group
+
+def tagRange : Range → String
+  | .ober => "ober"
+  | .unter => "unter"
+
+def tagKind : ContractKind → String
+  | .supplies => "supplies"
+  | .services => "services"
+  | .works => "works"
+
+def tagEvidence : Evidence → String
+  | .yes => "yes"
+  | .no => "no"
+  | .unknown => "unknown"
+  | .disputed => "disputed"
+
+/-- Quellen der Schwellenwerte nach der Beleglage zur Auftraggeberkategorie. -/
+def annexSources : Evidence → List String
+  | .yes => [Statement.z1Central]
+  | .no => [Statement.z3Other]
+  | .unknown | .disputed => [Statement.z1Central, Statement.z3Other]
+
+def rangeText : Range → String
+  | .ober => "Oberschwellenbereich"
+  | .unter => "Unterschwellenbereich"
+
+def kindText : ContractKind → String
+  | .supplies => "Lieferauftrag"
+  | .services => "Dienstleistungsauftrag"
+  | .works => "Bauauftrag"
+
+def evidenceText : Evidence → String
+  | .yes => "in Anhang III genannt"
+  | .no => "übriger Auftraggeber"
+  | .unknown => "ungeklärt"
+  | .disputed => "strittig"
+
+def findingJson (finding : Finding Range) : String :=
+  match finding with
+  | .certain outcome => obj [("status", str "certain"), ("range", str (tagRange outcome)), ("reasons", array [])]
+  | .open reason => obj [("status", str "open"), ("range", "null"),
+    ("reasons", if reason.isEmpty then array [] else arrayOf str (reason.splitOn "; "))]
+
+def findingText (finding : Finding Range) : String :=
+  match finding with
+  | .certain outcome => rangeText outcome
+  | .open reason => "offen" ++ (if reason.isEmpty then "" else " · " ++ reason)
+
+/-- Quellen der in Betracht kommenden Schwellenwerte eines Falls. -/
+def candidateSources (c : Case) : List String :=
+  (match c.kind with
+    | .works => [Statement.z4Works]
+    | .services => if c.socialServices then [Statement.z2Social] else annexSources c.listedInAnnexIII
+    | .supplies => annexSources c.listedInAnnexIII) ++
+  [Statement.below]
+
+def lotCandidateSources (c : LotCase) : List String :=
+  (if c.works then [Statement.z4Works] else annexSources c.listedInAnnexIII) ++ Statement.lotSources
+
+def caseJson (c : Case) : String :=
+  let finding := assess c
+  obj [
+    ("id", str c.id), ("description", str c.description), ("kind", str (tagKind c.kind)),
+    ("kindText", str (kindText c.kind)), ("socialServices", flag c.socialServices),
+    ("annexIII", str (tagEvidence c.listedInAnnexIII)),
+    ("annexIIIText", str (evidenceText c.listedInAnnexIII)),
+    ("on", str c.on.render), ("valueLow", num c.value.low), ("valueHigh", num c.value.high),
+    ("candidates", arrayOf (fun t => obj [("amount", num t), ("text", str (euro t ++ " Euro"))])
+      (candidateThresholds c)),
+    ("sources", strings ((candidateSources c).eraseDups)),
+    ("finding", findingJson finding),
+    ("categoryOpen",
+      flag (c.listedInAnnexIII == .unknown || c.listedInAnnexIII == .disputed))]
+
+def lotJson (c : LotCase) (lot : Lot) : String :=
+  obj [
+    ("value", num lot.value), ("valueText", str (euro lot.value ++ " Euro")),
+    ("selected", flag lot.selected), ("total", num (total c.lots)),
+    ("selectedTotal", num (selectedTotal c.works c.lots)),
+    ("limit", num (lotLimit c.works)),
+    ("selectionAdmissible", flag (selectionAdmissible c.works c.lots)),
+    ("finding", findingJson (lotFinding c lot))]
+
+def lotCaseJson (c : LotCase) : String :=
+  obj [
+    ("id", str c.id), ("description", str c.description), ("works", flag c.works),
+    ("annexIII", str (tagEvidence c.listedInAnnexIII)), ("on", str c.on.render),
+    ("candidates", arrayOf (fun t => obj [("amount", num t), ("text", str (euro t ++ " Euro"))])
+      (lotCandidates c)),
+    ("sources", strings (lotCandidateSources c)), ("lots", arrayOf (lotJson c) c.lots)]
+
+/-- Ein Schwellenwert mit Stichtag und Quelle. -/
+structure ThresholdFact where
+  name : String
+  validFrom : Date
+  amount : Nat
+  source : String
+  statutory : Bool
+
+def footnoteSource (column : Nat) (year : Nat) : String :=
+  match column, year with
+  | 0, 2020 => Statement.anm1_2020 | 0, 2022 => Statement.anm1_2022 | 0, 2024 => Statement.anm1_2024
+  | 0, 2026 => Statement.anm1_2026
+  | 1, 2020 => Statement.anm2_2020 | 1, 2022 => Statement.anm2_2022 | 1, 2024 => Statement.anm2_2024
+  | 1, 2026 => Statement.anm2_2026
+  | 2, 2020 => Statement.anm3_2020 | 2, 2022 => Statement.anm3_2022 | 2, 2024 => Statement.anm3_2024
+  | 2, 2026 => Statement.anm3_2026
+  | _, _ => ""
+
+/-- Tag des Inkrafttretens des BVergG 2018 (BGBl. I Nr. 65/2018). -/
+def entryIntoForce : Date := ⟨2018, 8, 21⟩
+
+def thresholdFacts : List ThresholdFact :=
+  kundmachungen.flatMap (fun row =>
+    [{ name := "central", validFrom := row.validFrom, amount := row.central,
+       source := footnoteSource 0 row.validFrom.year, statutory := false },
+     { name := "other", validFrom := row.validFrom, amount := row.other,
+       source := footnoteSource 1 row.validFrom.year, statutory := false },
+     { name := "works", validFrom := row.validFrom, amount := row.works,
+       source := footnoteSource 2 row.validFrom.year, statutory := false }]) ++
+  [{ name := "central", validFrom := entryIntoForce, amount := statutoryCentral,
+     source := Statement.z1Central, statutory := true },
+   { name := "other", validFrom := entryIntoForce, amount := statutoryOther,
+     source := Statement.z3Other, statutory := true },
+   { name := "works", validFrom := entryIntoForce, amount := statutoryWorks,
+     source := Statement.z4Works, statutory := true },
+   { name := "socialServices", validFrom := entryIntoForce, amount := socialServicesThreshold,
+     source := Statement.z2Social, statutory := true }]
+
+def factJson (fact : ThresholdFact) : String :=
+  obj [("name", str fact.name), ("validFrom", str fact.validFrom.render),
+    ("amount", num fact.amount), ("text", str (euro fact.amount ++ " Euro")),
+    ("source", str fact.source), ("statutory", flag fact.statutory)]
+
+structure Rule where
+  ruleId : String
+  sources : List String
+  theorems : List String
+
+/-- Regelkatalog: Regelkennung, gestützte Aussagen und Nachweise. -/
+def rules : List Rule :=
+  [ { ruleId := "range", sources := [Statement.z1Central, Statement.z2Social, Statement.z3Other,
+        Statement.z4Works, Statement.below],
+      theorems := ["AustrianLegalLean.BVergG2018.range_ober_iff", "AustrianLegalLean.BVergG2018.range_unter_iff",
+        "AustrianLegalLean.BVergG2018.range_decides", "AustrianLegalLean.BVergG2018.range_exclusive",
+        "AustrianLegalLean.BVergG2018.range_at_threshold", "AustrianLegalLean.BVergG2018.range_one_below",
+        "AustrianLegalLean.BVergG2018.range_monotone"] },
+    { ruleId := "thresholds", sources := [Statement.z1Central, Statement.z2Social, Statement.z3Other,
+        Statement.z4Works] ++ Statement.footnoteSources,
+      theorems := ["AustrianLegalLean.BVergG2018.kundmachungen_ascending",
+        "AustrianLegalLean.BVergG2018.lookup_ineligible", "AustrianLegalLean.BVergG2018.lookup_all_eligible",
+        "AustrianLegalLean.BVergG2018.lookup_later_entry", "AustrianLegalLean.BVergG2018.lookup_later_not_yet",
+        "AustrianLegalLean.BVergG2018.central_le_other", "AustrianLegalLean.BVergG2018.central_2019",
+        "AustrianLegalLean.BVergG2018.central_2020", "AustrianLegalLean.BVergG2018.central_2025",
+        "AustrianLegalLean.BVergG2018.central_2026", "AustrianLegalLean.BVergG2018.other_2024",
+        "AustrianLegalLean.BVergG2018.other_2026", "AustrianLegalLean.BVergG2018.works_2024",
+        "AustrianLegalLean.BVergG2018.works_2026"] },
+    { ruleId := "assessment", sources := [Statement.z1Central, Statement.z2Social, Statement.z3Other,
+        Statement.z4Works, Statement.below],
+      theorems := ["AustrianLegalLean.BVergG2018.candidates_nonempty",
+        "AustrianLegalLean.BVergG2018.assess_certain_ober_sound",
+        "AustrianLegalLean.BVergG2018.assess_certain_unter_sound",
+        "AustrianLegalLean.BVergG2018.assess_open_witness", "AustrianLegalLean.BVergG2018.cases_checked",
+        "AustrianLegalLean.BVergG2018.cases_mixed", "AustrianLegalLean.BVergG2018.cases_ids_unique"] },
+    { ruleId := "lots", sources := Statement.lotSources,
+      theorems := ["AustrianLegalLean.BVergG2018.lotRange_below_threshold",
+        "AustrianLegalLean.BVergG2018.lotRange_reaches_threshold",
+        "AustrianLegalLean.BVergG2018.lotRange_reaches_threshold_ober",
+        "AustrianLegalLean.BVergG2018.lotRange_at_limit_not_excepted",
+        "AustrianLegalLean.BVergG2018.selectionAdmissible_at_twenty_percent",
+        "AustrianLegalLean.BVergG2018.selectedTotal_ignores_limit",
+        "AustrianLegalLean.BVergG2018.lotRange_selection_too_large",
+        "AustrianLegalLean.BVergG2018.lotRange_unselected", "AustrianLegalLean.BVergG2018.lotRange_excepted",
+        "AustrianLegalLean.BVergG2018.lotFinding_sound", "AustrianLegalLean.BVergG2018.lot_cases_checked",
+        "AustrianLegalLean.BVergG2018.lot_cases_mixed", "AustrianLegalLean.BVergG2018.lot_cases_ids_unique"] },
+    { ruleId := "estimation", sources := [Statement.totalWithoutVat, Statement.optionsExtensions,
+        Statement.relevantMoment, Statement.priorNotice, Statement.noPriorNotice, Statement.rentalShort,
+        Statement.rentalLong, Statement.rentalOpen, Statement.serviceShort, Statement.serviceLong],
+      theorems := ["AustrianLegalLean.BVergG2018.rental_twelve_months",
+        "AustrianLegalLean.BVergG2018.rental_thirteen_months", "AustrianLegalLean.BVergG2018.rental_open_ended",
+        "AustrianLegalLean.BVergG2018.rental_residual", "AustrianLegalLean.BVergG2018.rental_without_residual_iff",
+        "AustrianLegalLean.BVergG2018.service_term_value", "AustrianLegalLean.BVergG2018.service_term_value_iff",
+        "AustrianLegalLean.BVergG2018.relevantDate_with_notice",
+        "AustrianLegalLean.BVergG2018.relevantDate_without_notice",
+        "AustrianLegalLean.BVergG2018.central_at_relevant_date"] } ]
+
+structure Estimation where
+  id : String
+  description : String
+  value : Nat
+  sources : List String
+
+/-- Rechenbeispiele zum geschätzten Auftragswert. -/
+def estimations : List Estimation :=
+  [ { id := "total", description := "Grundwert 100 000, Optionen 20 000, Verlängerungen 5 000 Euro ohne Umsatzsteuer.",
+      value := estimatedTotal 100000 20000 5000, sources := [Statement.totalWithoutVat, Statement.optionsExtensions] },
+    { id := "rental-12", description := "Miete zwölf Monate, Entgelte 12 000, Restwert 5 000, Monatsentgelt 1 000 Euro.",
+      value := rentalValue (.fixed 12) 12000 5000 1000, sources := [Statement.rentalShort] },
+    { id := "rental-13", description := "Miete 13 Monate, Entgelte 13 000, Restwert 5 000, Monatsentgelt 1 000 Euro.",
+      value := rentalValue (.fixed 13) 13000 5000 1000, sources := [Statement.rentalLong] },
+    { id := "rental-open", description := "Unbefristetes Leasing, Monatsentgelt 1 000 Euro.",
+      value := rentalValue .openEnded 0 0 1000, sources := [Statement.rentalOpen] },
+    { id := "service-48", description := "Dienstleistung ohne Gesamtpreis, 48 Monate, Laufzeitwert 96 000, Monatsentgelt 2 000 Euro.",
+      value := serviceValue (.fixed 48) 96000 2000, sources := [Statement.serviceShort] },
+    { id := "service-49", description := "Dienstleistung ohne Gesamtpreis, 49 Monate, Laufzeitwert 98 000, Monatsentgelt 2 000 Euro.",
+      value := serviceValue (.fixed 49) 98000 2000, sources := [Statement.serviceLong] } ]
+
+def estimationJson (e : Estimation) : String :=
+  obj [("id", str e.id), ("description", str e.description), ("value", num e.value),
+    ("text", str (euro e.value ++ " Euro")), ("sources", strings e.sources)]
+
+def ruleJson (rule : Rule) : String :=
+  obj [("ruleId", str rule.ruleId), ("sources", strings rule.sources),
+    ("theorems", strings rule.theorems)]
+
+def sourceJson : String :=
+  obj [("sourceId", str pinnedNormSet), ("fassungVom", str pinnedFassungVom),
+    ("fassungAggregateSha256", str pinnedAggregate), ("manifest", str "sources/manifest.json"),
+    ("documents", obj (documents.map fun (paragraph, id) => (paragraph, str id))),
+    ("temporalApplicability", str "Schwellenwerte nach Stichtag; Übergangsrecht der Novellen ist nicht Gegenstand")]
+
+def scope := "Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach §§ 12 bis 16 BVergG 2018. " ++
+  "Die Auftragsart, die Einstufung als Anhang-XVI-Dienstleistung, der Stichtag und der geschätzte " ++
+  "Auftragswert sind Fallprämissen. Wettbewerbe (§ 12 Abs. 2), die Einschränkung für das " ++
+  "Bundesministerium für Landesverteidigung und das Übergangsrecht der Novellen sind nicht Teil des Modells."
+
+def demoJson : String :=
+  obj [
+    ("schemaVersion", num 1),
+    ("source", sourceJson),
+    ("scope", str scope),
+    ("thresholds", arrayOf factJson thresholdFacts),
+    ("cases", arrayOf caseJson cases),
+    ("lotCases", arrayOf lotCaseJson lotCases),
+    ("estimations", arrayOf estimationJson estimations),
+    ("rules", arrayOf ruleJson rules)]
+
+def caseText (c : Case) : String :=
+  let finding := assess c
+  let candidates := String.intercalate ", " ((candidateThresholds c).map fun t => euro t ++ " Euro")
+  String.intercalate "\n"
+    [ s!"{c.id} · {kindText c.kind} · {evidenceText c.listedInAnnexIII} · Stichtag {c.on.short} · " ++
+        (if c.value.low == c.value.high then euro c.value.low ++ " Euro"
+        else euro c.value.low ++ " bis " ++ euro c.value.high ++ " Euro"),
+      "  " ++ c.description,
+      s!"  Schwellenwerte: {candidates}",
+      "  → " ++ findingText finding ]
+
+def lotCaseText (c : LotCase) : String :=
+  String.intercalate "\n" ([
+    s!"{c.id} · " ++ (if c.works then "Bauauftrag" else "Liefer- oder Dienstleistungsauftrag") ++
+      " · " ++ evidenceText c.listedInAnnexIII ++ s!" · Stichtag {c.on.short} · " ++
+      s!"Gesamt {euro (total c.lots)} Euro, ausgewählt {euro (selectedTotal c.works c.lots)} Euro, " ++
+      s!"Losgrenze {euro (lotLimit c.works)} Euro",
+    "  " ++ c.description ] ++
+    c.lots.map fun lot =>
+      s!"  Los {euro lot.value} Euro" ++ (if lot.selected then ", ausgewählt" else "") ++ " → " ++
+        findingText (lotFinding c lot))
+
+def summary : String :=
+  let decided := outcomes.filter fun f => not f.isOpen
+  String.intercalate "\n"
+    [ "AustrianLegalLean · Schwellenwerte und Bereiche nach §§ 12 bis 16 BVergG 2018",
+      s!"Normenstand {pinnedNormSet}, Fassung vom {pinnedFassungVom}",
+      s!"{cases.length} Fälle: {decided.length} sicher entschieden, {(outcomes.filter Finding.isOpen).length} offen",
+      s!"{lotCases.length} Losfälle mit {(lotCases.flatMap fun c => c.lots).length} Losen",
+      "Fall-IDs: " ++ String.intercalate ", " (cases.map (·.id)),
+      "Losfall-IDs: " ++ String.intercalate ", " (lotCases.map (·.id)) ]
+
+end AustrianLegalLean.Report

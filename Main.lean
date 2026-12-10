@@ -1,9 +1,10 @@
+import AustrianLegalLean.Analysis.Report
 import AustrianLegalLean.Statutes.Inventory
 
-open AustrianLegalLean.Inventory
+open AustrianLegalLean AustrianLegalLean.Inventory
 
 private def usage : String :=
-  "Verwendung: lake exe legal-demo --inventory QUELL-ID DATEI"
+  "Verwendung: lake exe legal-demo [--json | --case FALL-ID [--json] | --los LOSFALL-ID | --inventory QUELL-ID DATEI]"
 
 private def checkInventory (sourceId path : String) : IO UInt32 := do
   let data ← IO.FS.readFile path
@@ -18,6 +19,38 @@ private def checkInventory (sourceId path : String) : IO UInt32 := do
 def main (args : List String) : IO UInt32 := do
   match args with
   | ["--inventory", sourceId, path] => return ← checkInventory sourceId path
+  | ["--json"] =>
+    IO.println Report.demoJson
+    return 0
+  | ["--case", id] | ["--case", id, "--json"] =>
+    match BVergG2018.cases.find? (·.id == id) with
+    | some c =>
+      if args.contains "--json" then
+        IO.println (Report.Json.obj [("case", Report.caseJson c)])
+      else
+        IO.println (Report.caseText c)
+      return 0
+    | none =>
+      IO.eprintln ("Unbekannte Fall-ID: " ++ id)
+      return 2
+  | ["--los", id] | ["--los", id, "--json"] =>
+    match BVergG2018.lotCases.find? (·.id == id) with
+    | some c =>
+      if args.contains "--json" then
+        IO.println (Report.lotCaseJson c)
+      else
+        IO.println (Report.lotCaseText c)
+      return 0
+    | none =>
+      IO.eprintln ("Unbekannte Losfall-ID: " ++ id)
+      return 2
+  | [] =>
+    IO.println Report.summary
+    IO.println ""
+    BVergG2018.cases.forM (fun c => do IO.println (Report.caseText c); IO.println "")
+    BVergG2018.lotCases.forM (fun c => do IO.println (Report.lotCaseText c); IO.println "")
+    IO.println usage
+    return 0
   | ["--help"] =>
     IO.println usage
     return 0
