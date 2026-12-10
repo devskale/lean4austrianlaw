@@ -617,7 +617,8 @@ def render(demo, manifest, inventories, axioms, generated):
         last = inventory.get("checked", {}).get("paragraph", {}).get("maxStem")
         inventory_link = (f'<a href="{REPO}/reports/inventar-{item["abbreviation"].lower().replace(" ", "")}.md">'
                           f'Inventar</a>') if inventory else "–"
-        law = item["law"] if item.get("lawType") == "BG" else item["kundmachungsorgan"] + " (" + item["law"][:60] + "…)"
+        organ = item.get("stammfassung") or item.get("kundmachungsorgan") or ""
+        law = item["law"] if item.get("lawType") == "BG" else organ + " (" + item["law"][:60] + "…)"
         source_rows.append((
             e(item["abbreviation"]), e(item.get("lawTypeText") or "–"), e(law), f'<code>{e(item["gesetzesnummer"])}</code>',
             f'{item["fassungDocuments"]:,}'.replace(",", "\u00a0") + " / " + f'{item["documents"]:,}'.replace(",", "\u00a0"),
