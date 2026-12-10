@@ -24,7 +24,7 @@ def render(demo, text_output):
         "",
         f"- {len(demo['cases'])} Fälle, davon {len(decided)} sicher entschieden und {len(open_cases)} offen.",
         f"- {len(demo['lotCases'])} Losfälle mit {len(lots)} Losen, davon {len(lot_open)} offen.",
-        f"- {len(demo['thresholds'])} Einträge der Schwellenwert-Tabelle, jeder Betrag im Wortlaut nachgewiesen.",
+        f"- {len(demo['thresholds'])} Einträge der Schwellenwert-Tabelle, jeder gestützt auf Fußnote, Betrag und Anwendungstag der Kundmachung.",
         f"- {len(demo['rules'])} Regeln mit {sum(len(rule['theorems']) for rule in demo['rules'])} geprüften Nachweisen.",
         "",
         "## Offene Ergebnisse",
@@ -42,7 +42,8 @@ def render(demo, text_output):
              "other": "übrige Liefer- und Dienstleistungsaufträge (Z 3)", "works": "Bauaufträge (Z 4)",
              "socialServices": "Dienstleistungsaufträge gemäß Anhang XVI (Z 2)"}
     for fact in sorted(demo["thresholds"], key=lambda f: (f["name"], f["validFrom"])):
-        lines.append(f"| {names[fact['name']]} | {fact['validFrom']} | {fact['text']} | `{fact['source']}` |")
+        lines.append(f"| {names[fact['name']]} | {fact['validFrom']} | {fact['text']} | "
+                     + ", ".join(f"`{source}`" for source in fact["sources"]) + " |")
     lines += ["", "## Fälle", "", "```", text_output.rstrip(), "```", ""]
     return "\n".join(lines)
 

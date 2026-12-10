@@ -8,7 +8,7 @@ Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach §§ 12 bis 1
 
 - 35 Fälle, davon 31 sicher entschieden und 4 offen.
 - 9 Losfälle mit 30 Losen, davon 2 offen.
-- 16 Einträge der Schwellenwert-Tabelle, jeder Betrag im Wortlaut nachgewiesen.
+- 16 Einträge der Schwellenwert-Tabelle, jeder gestützt auf Fußnote, Betrag und Anwendungstag der Kundmachung.
 - 5 Regeln mit 51 geprüften Nachweisen.
 
 ## Offene Ergebnisse
@@ -23,21 +23,21 @@ Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach §§ 12 bis 1
 | Auftragsart | ab | Betrag | Quelle |
 |---|---|---|---|
 | Liefer- und Dienstleistungsaufträge, in Anhang III genannte Auftraggeber (Z 1) | 2018-08-21 | 144 000 Euro | `bvergg2018.12.1.z1.central-supply-and-service-threshold` |
-| Liefer- und Dienstleistungsaufträge, in Anhang III genannte Auftraggeber (Z 1) | 2020-01-01 | 139 000 Euro | `bvergg2018.12.fn.anm1-2020` |
-| Liefer- und Dienstleistungsaufträge, in Anhang III genannte Auftraggeber (Z 1) | 2022-01-01 | 140 000 Euro | `bvergg2018.12.fn.anm1-2022` |
-| Liefer- und Dienstleistungsaufträge, in Anhang III genannte Auftraggeber (Z 1) | 2024-01-01 | 143 000 Euro | `bvergg2018.12.fn.anm1-2024` |
-| Liefer- und Dienstleistungsaufträge, in Anhang III genannte Auftraggeber (Z 1) | 2026-01-01 | 140 000 Euro | `bvergg2018.12.fn.anm1-2026` |
+| Liefer- und Dienstleistungsaufträge, in Anhang III genannte Auftraggeber (Z 1) | 2020-01-01 | 139 000 Euro | `bvergg2018.12.fn.anm1-2020`, `kschw2019.1.1.z1-amount`, `kschw2019.1.2.applicable-from` |
+| Liefer- und Dienstleistungsaufträge, in Anhang III genannte Auftraggeber (Z 1) | 2022-01-01 | 140 000 Euro | `bvergg2018.12.fn.anm1-2022`, `kschw2021.1.1.z1-amount`, `kschw2021.1.2.applicable-from` |
+| Liefer- und Dienstleistungsaufträge, in Anhang III genannte Auftraggeber (Z 1) | 2024-01-01 | 143 000 Euro | `bvergg2018.12.fn.anm1-2024`, `kschw2023.1.1.z1-amount`, `kschw2023.1.2.applicable-from` |
+| Liefer- und Dienstleistungsaufträge, in Anhang III genannte Auftraggeber (Z 1) | 2026-01-01 | 140 000 Euro | `bvergg2018.12.fn.anm1-2026`, `kschw2026.1.1.z1-amount`, `kschw2026.1.2.applicable-from` |
 | übrige Liefer- und Dienstleistungsaufträge (Z 3) | 2018-08-21 | 221 000 Euro | `bvergg2018.12.1.z3.other-supply-and-service-threshold` |
-| übrige Liefer- und Dienstleistungsaufträge (Z 3) | 2020-01-01 | 214 000 Euro | `bvergg2018.12.fn.anm2-2020` |
-| übrige Liefer- und Dienstleistungsaufträge (Z 3) | 2022-01-01 | 215 000 Euro | `bvergg2018.12.fn.anm2-2022` |
-| übrige Liefer- und Dienstleistungsaufträge (Z 3) | 2024-01-01 | 221 000 Euro | `bvergg2018.12.fn.anm2-2024` |
-| übrige Liefer- und Dienstleistungsaufträge (Z 3) | 2026-01-01 | 216 000 Euro | `bvergg2018.12.fn.anm2-2026` |
+| übrige Liefer- und Dienstleistungsaufträge (Z 3) | 2020-01-01 | 214 000 Euro | `bvergg2018.12.fn.anm2-2020`, `kschw2019.1.1.z3-amount`, `kschw2019.1.2.applicable-from` |
+| übrige Liefer- und Dienstleistungsaufträge (Z 3) | 2022-01-01 | 215 000 Euro | `bvergg2018.12.fn.anm2-2022`, `kschw2021.1.1.z3-amount`, `kschw2021.1.2.applicable-from` |
+| übrige Liefer- und Dienstleistungsaufträge (Z 3) | 2024-01-01 | 221 000 Euro | `bvergg2018.12.fn.anm2-2024`, `kschw2023.1.1.z3-amount`, `kschw2023.1.2.applicable-from` |
+| übrige Liefer- und Dienstleistungsaufträge (Z 3) | 2026-01-01 | 216 000 Euro | `bvergg2018.12.fn.anm2-2026`, `kschw2026.1.1.z3-amount`, `kschw2026.1.2.applicable-from` |
 | Dienstleistungsaufträge gemäß Anhang XVI (Z 2) | 2018-08-21 | 750 000 Euro | `bvergg2018.12.1.z2.social-services-threshold` |
 | Bauaufträge (Z 4) | 2018-08-21 | 5 548 000 Euro | `bvergg2018.12.1.z4.works-threshold` |
-| Bauaufträge (Z 4) | 2020-01-01 | 5 350 000 Euro | `bvergg2018.12.fn.anm3-2020` |
-| Bauaufträge (Z 4) | 2022-01-01 | 5 382 000 Euro | `bvergg2018.12.fn.anm3-2022` |
-| Bauaufträge (Z 4) | 2024-01-01 | 5 538 000 Euro | `bvergg2018.12.fn.anm3-2024` |
-| Bauaufträge (Z 4) | 2026-01-01 | 5 404 000 Euro | `bvergg2018.12.fn.anm3-2026` |
+| Bauaufträge (Z 4) | 2020-01-01 | 5 350 000 Euro | `bvergg2018.12.fn.anm3-2020`, `kschw2019.1.1.z4-amount`, `kschw2019.1.2.applicable-from` |
+| Bauaufträge (Z 4) | 2022-01-01 | 5 382 000 Euro | `bvergg2018.12.fn.anm3-2022`, `kschw2021.1.1.z4-amount`, `kschw2021.1.2.applicable-from` |
+| Bauaufträge (Z 4) | 2024-01-01 | 5 538 000 Euro | `bvergg2018.12.fn.anm3-2024`, `kschw2023.1.1.z4-amount`, `kschw2023.1.2.applicable-from` |
+| Bauaufträge (Z 4) | 2026-01-01 | 5 404 000 Euro | `bvergg2018.12.fn.anm3-2026`, `kschw2026.1.1.z4-amount`, `kschw2026.1.2.applicable-from` |
 
 ## Fälle
 
