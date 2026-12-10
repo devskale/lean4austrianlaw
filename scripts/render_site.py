@@ -80,6 +80,7 @@ def reasons(finding):
 
 REPO = "https://github.com/devskale/lean4austrianlaw/blob/main"
 PAGES = {
+    "docs/intro.md": ("intro.html", "Intro"),
     "docs/methodik.md": ("methodik.html", "Methodik"),
     "docs/quellen.md": ("quellen.html", "Quellen"),
     "docs/modell.md": ("modell.html", "Modell und Grenzen"),
@@ -674,6 +675,7 @@ Erster Gegenstand: <strong>Schwellenwerte und Bereichsbestimmung nach §§ 12 bi
 </ul>
 <p class="hero-links">
 <a class="button" href="https://github.com/devskale/lean4austrianlaw">Quellcode auf GitHub</a>
+<a class="button ghost" href="intro.html">Intro</a>
 <a class="button ghost" href="methodik.html">Methodik</a>
 <a class="button ghost" href="#stand">Was geprüft ist</a>
 <a class="button ghost" href="#faelle">Fälle</a>
@@ -704,7 +706,7 @@ Jede Zahl auf dieser Seite stammt aus <a href="../../reports/demo.json">reports/
 <p class="lede-text">Bewiesen wird, was das Modell unter einer offen daliegenden Lesart folgt; nicht bewiesen wird die Lesart.
 Fünf Ebenen prüfen das Archiv, das Inventar, die Aussagen, das Modell und die Querverweise, jede mit eigener Maschine und eigener Grenze.
 Der Korpus folgt Regeln: die drei Vergabegesetze als Paket, das ABGB als Grundlage und Maßstab, weitere Vorschriften nur, wenn eine Frage sie verlangt.
-Alles dazu in der <a href="methodik.html">Methodik</a>: Vertrauenskette, Korpusregeln und das, was ein schwächeres Modell übernehmen darf.</p>
+Kurz und ohne Vorwissen: das <a href="intro.html">Intro</a>. Alles dazu in der <a href="methodik.html">Methodik</a>: Vertrauenskette, Korpusregeln und das, was ein schwächeres Modell übernehmen darf.</p>
 
 <h2 id="pruefung">Was geprüft ist</h2>
 {table(["Gegenstand", "Stand"], [
