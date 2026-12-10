@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "normSet": "ris-brkons-abgb-20261210",
+  "sources": [
+    {
+      "id": "ris-brkons-abgb-20261210",
+      "role": "normative_source",
+      "provider": "RIS – Rechtsinformationssystem des Bundes, OGD-RIS API",
+      "application": "Bundesrecht konsolidiert (BrKons)",
+      "law": "Allgemeines bürgerliches Gesetzbuch",
+      "abbreviation": "ABGB",
+      "gesetzesnummer": "10001622",
+      "kundmachungsorgan": "JGS Nr. 946/1811",
+      "fassungVom": "2026-12-10",
+      "consolidation": "rechtlich unverbindliche konsolidierte Fassung (Information)",
+      "documents": 1380,
+      "aggregateSha256": "7924ecd01f030738ea8a3dde884472f0cb232cfccfba0b074fe147ac9ce600f0",
+      "path": "sources/originals/ris-brkons-abgb-20261210/capture.json",
+      "sha256": "09b3dd2b76a9b3c909fad9c31f1fbb265dc7cce3986c9124d3daefef0653ac6d",
+      "retrievedAt": "2026-12-10T12:09:52+00:00",
+      "apiVersion": "2.6",
+      "directory": "sources/originals/ris-brkons-abgb-20261210",
+      "temporalApplicability": "geltende Fassung vom 2026-12-10",
+      "documentationSourceId": "ogd-ris-api-handbuch-v2_6"
+    },
+    {
+      "id": "ogd-ris-api-handbuch-v2_6",
+      "role": "origin_evidence",
+      "title": "OGD-RIS API Handbuch V2_6, Juli 2025",
+      "url": "https://www.data.gv.at/katalog/dataset/0fb9ae1a-92cb-4ab8-a589-470c16d4fe21/resource/42070d46-01fe-4b36-803f-4af925290f59/download/dokumentation_ogd-ris_api.pdf",
+      "path": "sources/originals/ogd-ris-api-handbuch-v2_6/dokumentation_ogd-ris_api.pdf",
+      "retrievedAt": "2026-12-10T12:03:00Z",
+      "sha256": "a808f6caabc21afc54c1dc20ba62bd483db95d69422fa351d507f5ea60a54621",
+      "bytes": 842229,
+      "mediaType": "application/pdf",
+      "purpose": "Dokumentation der OGD-RIS API (Bundesrecht konsolidiert, Applikation BrKons), auf der der Quellenabruf beruht."
+    }
+  ]
+}
