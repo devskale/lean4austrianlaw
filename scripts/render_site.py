@@ -53,6 +53,16 @@ def reasons(finding):
     return '<div class="reason">' + e("; ".join(finding["reasons"])) + "</div>"
 
 
+watch_list = "".join(
+    f'<li><a href="{e(link)}">{e(name)}</a>: {e(text)}</li>' for name, link, text in [
+        ("offenesrecht.at", "https://offenesrecht.at",
+         "Plattform mit Rechtsvorschriften aus dem RIS, Kommentaren, Änderungsvorschlägen und einer Law-as-Codierung in Lean; lesender API-Zugang frei."),
+        ("lean4germanlaw", "https://github.com/lukaskawerau/lean4germanlaw",
+         "Schwesterprojekt für das deutsche BGB, Vorbild für Quellenbindung, Inventur und Axiomprüfung."),
+        ("lexifina.com", "https://lexifina.com/",
+         "Legal-AI-Produkt; \"Global law\" hält Rechtsvorschriften mit Änderungsgeschichte in Git, darunter ein Österreich-Ordner mit Bundesrecht und Rechtsprechung aus dem RIS; Blog zu formalen Methoden im Recht."),
+    ])
+
 evidence_text = {"yes": "in Anhang III genannt", "no": "übriger Auftraggeber",
                  "unknown": "ungeklärte Auftraggeberkategorie", "disputed": "strittige Auftraggeberkategorie"}
 
@@ -267,8 +277,7 @@ Die fachjuristische Prüfung bleibt eigene Aufgabe.</div>
 
 <h2 id="beobachten">Beobachten</h2>
 <ul>
-<li><a href="https://offenesrecht.at">offenesrecht.at</a>: Plattform mit Rechtsvorschriften aus dem RIS, Kommentaren, Änderungsvorschlägen und einer Law-as-Codierung in Lean; lesender API-Zugang frei.</li>
-<li><a href="https://github.com/lukaskawerau/lean4germanlaw">lean4germanlaw</a>: Schwesterprojekt für das deutsche BGB, Vorbild für Quellenbindung, Inventur und Axiomprüfung.</li>
+{watch_list}
 </ul>
 <p class="reason">Siehe <a href="../../NOTES.md">NOTES.md</a>.</p>
 
