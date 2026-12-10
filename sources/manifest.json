@@ -184,6 +184,8 @@
               "AustrianLegalLean.BVergG2018.range_unter_iff"
             ],
             "caseIds": [
+              "B-2020-5350k",
+              "B-2022-5382k",
               "B-2024-5538k",
               "B-2026-5300-5400k",
               "B-2026-5403999",
@@ -195,6 +197,10 @@
               "Z!-2026-150k",
               "Z1-2019-143500",
               "Z1-2019-144k",
+              "Z1-2020-139k",
+              "Z1-2021-139500",
+              "Z1-2022-139500",
+              "Z1-2022-140k",
               "Z1-2024-141k",
               "Z1-2025-143k",
               "Z1-2026-135-145k",
@@ -204,6 +210,8 @@
               "Z1-2026-143k",
               "Z1-2026-150-160k",
               "Z1-2026-150k",
+              "Z3-2020-214k",
+              "Z3-2022-215k",
               "Z3-2024-217k",
               "Z3-2026-215999",
               "Z3-2026-216k",
@@ -268,6 +276,10 @@
               "Z!-2026-150k",
               "Z1-2019-143500",
               "Z1-2019-144k",
+              "Z1-2020-139k",
+              "Z1-2021-139500",
+              "Z1-2022-139500",
+              "Z1-2022-140k",
               "Z1-2024-141k",
               "Z1-2025-143k",
               "Z1-2026-135-145k",
@@ -406,6 +418,8 @@
               "L-L?-2026",
               "L-L?-2026-mid",
               "Z!-2026-150k",
+              "Z3-2020-214k",
+              "Z3-2022-215k",
               "Z3-2024-217k",
               "Z3-2026-215999",
               "Z3-2026-216k",
@@ -463,6 +477,8 @@
               "AustrianLegalLean.BVergG2018.works_2026"
             ],
             "caseIds": [
+              "B-2020-5350k",
+              "B-2022-5382k",
               "B-2024-5538k",
               "B-2026-5300-5400k",
               "B-2026-5403999",
@@ -541,6 +557,8 @@
               "AustrianLegalLean.BVergG2018.range_unter_iff"
             ],
             "caseIds": [
+              "B-2020-5350k",
+              "B-2022-5382k",
               "B-2024-5538k",
               "B-2026-5300-5400k",
               "B-2026-5403999",
@@ -552,6 +570,10 @@
               "Z!-2026-150k",
               "Z1-2019-143500",
               "Z1-2019-144k",
+              "Z1-2020-139k",
+              "Z1-2021-139500",
+              "Z1-2022-139500",
+              "Z1-2022-140k",
               "Z1-2024-141k",
               "Z1-2025-143k",
               "Z1-2026-135-145k",
@@ -561,6 +583,8 @@
               "Z1-2026-143k",
               "Z1-2026-150-160k",
               "Z1-2026-150k",
+              "Z3-2020-214k",
+              "Z3-2022-215k",
               "Z3-2024-217k",
               "Z3-2026-215999",
               "Z3-2026-216k",
@@ -617,7 +641,10 @@
               "AustrianLegalLean.BVergG2018.works_2024",
               "AustrianLegalLean.BVergG2018.works_2026"
             ],
-            "caseIds": []
+            "caseIds": [
+              "Z1-2020-139k",
+              "Z1-2021-139500"
+            ]
           }
         },
         {
@@ -648,7 +675,10 @@
               "AustrianLegalLean.BVergG2018.works_2024",
               "AustrianLegalLean.BVergG2018.works_2026"
             ],
-            "caseIds": []
+            "caseIds": [
+              "Z1-2022-139500",
+              "Z1-2022-140k"
+            ]
           }
         },
         {
@@ -679,7 +709,10 @@
               "AustrianLegalLean.BVergG2018.works_2024",
               "AustrianLegalLean.BVergG2018.works_2026"
             ],
-            "caseIds": []
+            "caseIds": [
+              "Z1-2024-141k",
+              "Z1-2025-143k"
+            ]
           }
         },
         {
@@ -710,7 +743,22 @@
               "AustrianLegalLean.BVergG2018.works_2024",
               "AustrianLegalLean.BVergG2018.works_2026"
             ],
-            "caseIds": []
+            "caseIds": [
+              "D?-2026-150k",
+              "L-L?-2026",
+              "L-L?-2026-mid",
+              "Z!-2026-150k",
+              "Z1-2026-135-145k",
+              "Z1-2026-139999",
+              "Z1-2026-140k",
+              "Z1-2026-141k",
+              "Z1-2026-143k",
+              "Z1-2026-150-160k",
+              "Z1-2026-150k",
+              "Z?-2026-100k",
+              "Z?-2026-150k",
+              "Z?-2026-220k"
+            ]
           }
         },
         {
@@ -743,7 +791,9 @@
               "AustrianLegalLean.BVergG2018.works_2024",
               "AustrianLegalLean.BVergG2018.works_2026"
             ],
-            "caseIds": []
+            "caseIds": [
+              "Z3-2020-214k"
+            ]
           }
         },
         {
@@ -774,7 +824,9 @@
               "AustrianLegalLean.BVergG2018.works_2024",
               "AustrianLegalLean.BVergG2018.works_2026"
             ],
-            "caseIds": []
+            "caseIds": [
+              "Z3-2022-215k"
+            ]
           }
         },
         {
@@ -805,7 +857,9 @@
               "AustrianLegalLean.BVergG2018.works_2024",
               "AustrianLegalLean.BVergG2018.works_2026"
             ],
-            "caseIds": []
+            "caseIds": [
+              "Z3-2024-217k"
+            ]
           }
         },
         {
@@ -836,7 +890,21 @@
               "AustrianLegalLean.BVergG2018.works_2024",
               "AustrianLegalLean.BVergG2018.works_2026"
             ],
-            "caseIds": []
+            "caseIds": [
+              "D?-2026-150k",
+              "L-L-2026",
+              "L-L-2026-below",
+              "L-L-2026-toomuch",
+              "L-L?-2026",
+              "L-L?-2026-mid",
+              "Z!-2026-150k",
+              "Z3-2026-215999",
+              "Z3-2026-216k",
+              "Z3-2026-217k",
+              "Z?-2026-100k",
+              "Z?-2026-150k",
+              "Z?-2026-220k"
+            ]
           }
         },
         {
@@ -869,7 +937,9 @@
               "AustrianLegalLean.BVergG2018.works_2024",
               "AustrianLegalLean.BVergG2018.works_2026"
             ],
-            "caseIds": []
+            "caseIds": [
+              "B-2020-5350k"
+            ]
           }
         },
         {
@@ -900,7 +970,9 @@
               "AustrianLegalLean.BVergG2018.works_2024",
               "AustrianLegalLean.BVergG2018.works_2026"
             ],
-            "caseIds": []
+            "caseIds": [
+              "B-2022-5382k"
+            ]
           }
         },
         {
@@ -931,7 +1003,9 @@
               "AustrianLegalLean.BVergG2018.works_2024",
               "AustrianLegalLean.BVergG2018.works_2026"
             ],
-            "caseIds": []
+            "caseIds": [
+              "B-2024-5538k"
+            ]
           }
         },
         {
@@ -962,7 +1036,15 @@
               "AustrianLegalLean.BVergG2018.works_2024",
               "AustrianLegalLean.BVergG2018.works_2026"
             ],
-            "caseIds": []
+            "caseIds": [
+              "B-2026-5300-5400k",
+              "B-2026-5403999",
+              "B-2026-5404k",
+              "L-B-2026",
+              "L-B-2026-below",
+              "L-B-2026-limit",
+              "L-B-2026-toomuch"
+            ]
           }
         }
       ]

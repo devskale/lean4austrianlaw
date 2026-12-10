@@ -30,14 +30,14 @@ python3 scripts/fetch_sources.py verify --demo reports/demo.json   # nur Quellen
 | Bereich | § 12 Abs. 1 und 3: Ober- und Unterschwellenbereich, erschöpfend und ausschließend, Grenzfälle "mindestens" und "nicht erreicht" |
 | Schätzung | § 13 Abs. 1 und 3, § 15 Abs. 1, § 16 Abs. 2: Wert ohne Umsatzsteuer, Stichtag der Schätzung, 12- und 48-Monats-Grenzen |
 | Lose | §§ 14 Abs. 3–4, 15 Abs. 4–5, 16 Abs. 5–6: Kumulierung, Losgrenzen, 20-%-Grenze ohne Rundung |
-| Fälle | 27 Fälle (23 sicher, 4 offen) und 9 Losfälle mit 30 Losen (28 sicher, 2 offen), Ergebnisse per `decide` geprüft |
+| Fälle | 35 Fälle (31 sicher, 4 offen) und 9 Losfälle mit 30 Losen (28 sicher, 2 offen), Ergebnisse per `decide` geprüft; jeder Tabelleneintrag der Schwellenwerte hat einen Grenzfall am Stichtag seiner Kundmachung |
 | Nachweise | 65 Theoreme im Axiomaudit, nur `propext`, `Quot.sound` und `Classical.choice` |
 
 Berichte: [Fallbericht](reports/demo.md) · [JSON](reports/demo.json) · [Axiomprotokoll](reports/axioms.txt) · [Inventar BVergG 2018](reports/inventar-bvergg2018.md) · [Inventar ABGB](reports/inventar-abgb.md)
 
 ## Website
 
-Die begleitende Website ist eine einzelne, statische Seite ohne JavaScript und ohne Fremdressourcen: [docs/site/index.html](docs/site/index.html). Sie wird bei jedem Gesamtlauf aus den Berichten neu erzeugt.
+Die begleitende Website ist eine einzelne, statische Seite ohne JavaScript und ohne Fremdressourcen: [docs/site/index.html](docs/site/index.html). Sie wird bei jedem Gesamtlauf aus den Berichten neu erzeugt und zeigt: Stand, was geprüft ist, Schwellenwerte nach Stichtag, alle Fälle mit der Fußnote, auf der ihr Schwellenwert beruht, Lose, Schätzung, Quellen, Grenzen, alle Aussagen mit Zitat und Fundstelle, alle Nachweise mit Axiomen, den Fassungsverlauf ausgewählter Paragraphen und die Beobachtungsliste.
 
 ```bash
 python3 -m http.server 8000   # im Wurzelverzeichnis, dann http://localhost:8000/docs/site/ öffnen

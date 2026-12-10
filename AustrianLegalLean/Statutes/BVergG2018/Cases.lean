@@ -227,6 +227,9 @@ def mid2024 : Date := ⟨2024, 7, 1⟩
 def in2019 : Date := ⟨2019, 6, 1⟩
 def end2025 : Date := ⟨2025, 12, 31⟩
 def start2026 : Date := ⟨2026, 1, 1⟩
+def first2020 : Date := ⟨2020, 1, 1⟩
+def end2021 : Date := ⟨2021, 12, 31⟩
+def first2022 : Date := ⟨2022, 1, 1⟩
 
 def exactly (v : Nat) : Interval := ⟨v, v⟩
 def between (low high : Nat) : Interval := ⟨low, high⟩
@@ -318,7 +321,27 @@ def cases : List Case :=
       .disputed true today (exactly 800000),
     serviceCase "D?-2026-150k"
       "Übriger Dienstleistungsauftrag, 150 000 Euro, Auftraggeberkategorie nach Anhang III ungeklärt."
-      .unknown false today (exactly 150000)
+      .unknown false today (exactly 150000),
+    supplyCase "Z1-2020-139k"
+      "Genau 139 000 Euro am 1.1.2020: erster Tag des Schwellenwerts gemäß BGBl. II Nr. 358/2019."
+      .yes first2020 (exactly 139000),
+    supplyCase "Z3-2020-214k"
+      "Lieferauftrag eines übrigen Auftraggebers, genau 214 000 Euro am 1.1.2020."
+      .no first2020 (exactly 214000),
+    worksCase "B-2020-5350k" "Bauauftrag, genau 5 350 000 Euro am 1.1.2020." first2020 (exactly 5350000),
+    supplyCase "Z1-2021-139500"
+      "Genau 139 500 Euro am 31.12.2021: über dem Schwellenwert von 139 000 Euro (BGBl. II Nr. 358/2019)."
+      .yes end2021 (exactly 139500),
+    supplyCase "Z1-2022-140k"
+      "Genau 140 000 Euro am 1.1.2022: erster Tag des Schwellenwerts gemäß BGBl. II Nr. 560/2021."
+      .yes first2022 (exactly 140000),
+    supplyCase "Z1-2022-139500"
+      "Derselbe Auftrag mit 139 500 Euro am 1.1.2022: unter dem neuen Schwellenwert von 140 000 Euro."
+      .yes first2022 (exactly 139500),
+    supplyCase "Z3-2022-215k"
+      "Lieferauftrag eines übrigen Auftraggebers, genau 215 000 Euro am 1.1.2022."
+      .no first2022 (exactly 215000),
+    worksCase "B-2022-5382k" "Bauauftrag, genau 5 382 000 Euro am 1.1.2022." first2022 (exactly 5382000)
   ]
 
 /-- Aus dem Gesetzestext abgeleitete Erwartungen in der Reihenfolge der Fälle. -/
@@ -327,7 +350,9 @@ def expected : List (Finding Range) :=
     .certain .unter, .certain .ober, .certain .unter, .certain .unter, .certain .ober, .certain .unter,
     .certain .ober, .certain .unter, .certain .ober, .certain .ober, .certain .ober, .open "",
     .certain .ober, .certain .unter, .open "", .open "", .certain .ober, .certain .ober,
-    .certain .unter, .certain .ober, .open ""]
+    .certain .unter, .certain .ober, .open "",
+    .certain .ober, .certain .ober, .certain .ober, .certain .ober, .certain .ober, .certain .unter,
+    .certain .ober, .certain .ober]
 
 /-- Ergebnisse der Fallauswertung in der Reihenfolge der Fälle. -/
 def outcomes : List (Finding Range) := cases.map assess
@@ -337,11 +362,11 @@ def outcomes : List (Finding Range) := cases.map assess
     Benennung Teil der Erwartung. -/
 theorem cases_checked : outcomes.map (·.replaceOpen) = expected := by decide
 
-/-- 23 Fälle sind sicher entschieden, davon 14 im Oberschwellenbereich und 9 im
+/-- 31 Fälle sind sicher entschieden, davon 21 im Oberschwellenbereich und 10 im
     Unterschwellenbereich; 4 bleiben aus Benennung der Beleglage offen. -/
-theorem cases_mixed : outcomes.length = 27 ∧ (outcomes.filter Finding.isOpen).length = 4 ∧
-    (outcomes.filter fun f => f.certain? .ober).length = 14 ∧
-    (outcomes.filter fun f => f.certain? .unter).length = 9 := by decide
+theorem cases_mixed : outcomes.length = 35 ∧ (outcomes.filter Finding.isOpen).length = 4 ∧
+    (outcomes.filter fun f => f.certain? .ober).length = 21 ∧
+    (outcomes.filter fun f => f.certain? .unter).length = 10 := by decide
 
 theorem cases_ids_unique : (cases.map (·.id)).eraseDups.length = cases.length := by decide
 

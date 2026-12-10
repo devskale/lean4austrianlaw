@@ -6,7 +6,7 @@ Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach §§ 12 bis 1
 
 ## Ergebnisse
 
-- 27 Fälle, davon 23 sicher entschieden und 4 offen.
+- 35 Fälle, davon 31 sicher entschieden und 4 offen.
 - 9 Losfälle mit 30 Losen, davon 2 offen.
 - 16 Einträge der Schwellenwert-Tabelle, jeder Betrag im Wortlaut nachgewiesen.
 - 5 Regeln mit 51 geprüften Nachweisen.
@@ -44,9 +44,9 @@ Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach §§ 12 bis 1
 ```
 AustrianLegalLean · Schwellenwerte und Bereiche nach §§ 12 bis 16 BVergG 2018
 Normenstand ris-brkons-bvergg2018-20261210, Fassung vom 2026-12-10
-27 Fälle: 23 sicher entschieden, 4 offen
+35 Fälle: 31 sicher entschieden, 4 offen
 9 Losfälle mit 30 Losen
-Fall-IDs: Z1-2026-150k, Z1-2026-139999, Z1-2026-140k, Z3-2026-216k, Z3-2026-215999, B-2026-5404k, B-2026-5403999, S-2026-750k, S-2026-749999, Z1-2024-141k, Z1-2026-141k, Z3-2024-217k, Z3-2026-217k, Z1-2019-143500, Z1-2019-144k, Z1-2025-143k, Z1-2026-143k, Z?-2026-150k, Z?-2026-220k, Z?-2026-100k, Z!-2026-150k, Z1-2026-135-145k, Z1-2026-150-160k, B-2024-5538k, B-2026-5300-5400k, S?-2026-800k, D?-2026-150k
+Fall-IDs: Z1-2026-150k, Z1-2026-139999, Z1-2026-140k, Z3-2026-216k, Z3-2026-215999, B-2026-5404k, B-2026-5403999, S-2026-750k, S-2026-749999, Z1-2024-141k, Z1-2026-141k, Z3-2024-217k, Z3-2026-217k, Z1-2019-143500, Z1-2019-144k, Z1-2025-143k, Z1-2026-143k, Z?-2026-150k, Z?-2026-220k, Z?-2026-100k, Z!-2026-150k, Z1-2026-135-145k, Z1-2026-150-160k, B-2024-5538k, B-2026-5300-5400k, S?-2026-800k, D?-2026-150k, Z1-2020-139k, Z3-2020-214k, B-2020-5350k, Z1-2021-139500, Z1-2022-140k, Z1-2022-139500, Z3-2022-215k, B-2022-5382k
 Losfall-IDs: L-B-2026, L-B-2026-toomuch, L-B-2026-limit, L-B-2026-below, L-L-2026, L-L-2026-toomuch, L-L-2026-below, L-L?-2026, L-L?-2026-mid
 
 Z1-2026-150k · Lieferauftrag · in Anhang III genannt · Stichtag 10.12.2026 · 150 000 Euro
@@ -183,6 +183,46 @@ D?-2026-150k · Dienstleistungsauftrag · ungeklärt · Stichtag 10.12.2026 · 1
   Übriger Dienstleistungsauftrag, 150 000 Euro, Auftraggeberkategorie nach Anhang III ungeklärt.
   Schwellenwerte: 140 000 Euro, 216 000 Euro
   → offen · Schwellenwert 216000 Euro von der Untergrenze 150000 Euro nicht sicher erreicht; Auftraggeberkategorie nach Anhang III ungeklärt
+
+Z1-2020-139k · Lieferauftrag · in Anhang III genannt · Stichtag 1.1.2020 · 139 000 Euro
+  Genau 139 000 Euro am 1.1.2020: erster Tag des Schwellenwerts gemäß BGBl. II Nr. 358/2019.
+  Schwellenwerte: 139 000 Euro
+  → Oberschwellenbereich
+
+Z3-2020-214k · Lieferauftrag · übriger Auftraggeber · Stichtag 1.1.2020 · 214 000 Euro
+  Lieferauftrag eines übrigen Auftraggebers, genau 214 000 Euro am 1.1.2020.
+  Schwellenwerte: 214 000 Euro
+  → Oberschwellenbereich
+
+B-2020-5350k · Bauauftrag · Stichtag 1.1.2020 · 5 350 000 Euro
+  Bauauftrag, genau 5 350 000 Euro am 1.1.2020.
+  Schwellenwerte: 5 350 000 Euro
+  → Oberschwellenbereich
+
+Z1-2021-139500 · Lieferauftrag · in Anhang III genannt · Stichtag 31.12.2021 · 139 500 Euro
+  Genau 139 500 Euro am 31.12.2021: über dem Schwellenwert von 139 000 Euro (BGBl. II Nr. 358/2019).
+  Schwellenwerte: 139 000 Euro
+  → Oberschwellenbereich
+
+Z1-2022-140k · Lieferauftrag · in Anhang III genannt · Stichtag 1.1.2022 · 140 000 Euro
+  Genau 140 000 Euro am 1.1.2022: erster Tag des Schwellenwerts gemäß BGBl. II Nr. 560/2021.
+  Schwellenwerte: 140 000 Euro
+  → Oberschwellenbereich
+
+Z1-2022-139500 · Lieferauftrag · in Anhang III genannt · Stichtag 1.1.2022 · 139 500 Euro
+  Derselbe Auftrag mit 139 500 Euro am 1.1.2022: unter dem neuen Schwellenwert von 140 000 Euro.
+  Schwellenwerte: 140 000 Euro
+  → Unterschwellenbereich
+
+Z3-2022-215k · Lieferauftrag · übriger Auftraggeber · Stichtag 1.1.2022 · 215 000 Euro
+  Lieferauftrag eines übrigen Auftraggebers, genau 215 000 Euro am 1.1.2022.
+  Schwellenwerte: 215 000 Euro
+  → Oberschwellenbereich
+
+B-2022-5382k · Bauauftrag · Stichtag 1.1.2022 · 5 382 000 Euro
+  Bauauftrag, genau 5 382 000 Euro am 1.1.2022.
+  Schwellenwerte: 5 382 000 Euro
+  → Oberschwellenbereich
 
 L-B-2026 · Bauauftrag · Stichtag 10.12.2026 · Gesamt 6 800 000 Euro, ausgewählt 1 300 000 Euro, Losgrenze 1 000 000 Euro
   Bauauftrag in vier Losen: 3 000 000, 2 500 000, 900 000 und 400 000 Euro.

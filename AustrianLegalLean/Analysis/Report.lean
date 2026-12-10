@@ -87,11 +87,30 @@ def tagEvidence : Evidence → String
   | .unknown => "unknown"
   | .disputed => "disputed"
 
+def footnoteSource (column : Nat) (year : Nat) : String :=
+  match column, year with
+  | 0, 2020 => Statement.anm1_2020 | 0, 2022 => Statement.anm1_2022 | 0, 2024 => Statement.anm1_2024
+  | 0, 2026 => Statement.anm1_2026
+  | 1, 2020 => Statement.anm2_2020 | 1, 2022 => Statement.anm2_2022 | 1, 2024 => Statement.anm2_2024
+  | 1, 2026 => Statement.anm2_2026
+  | 2, 2020 => Statement.anm3_2020 | 2, 2022 => Statement.anm3_2022 | 2, 2024 => Statement.anm3_2024
+  | 2, 2026 => Statement.anm3_2026
+  | _, _ => ""
+
+/-- Fußnote, auf der der Schwellenwert einer Auftragsart am Stichtag beruht
+    (Spalte 0: Anm. 1, 1: Anm. 2, 2: Anm. 3). Vor der ersten Kundmachung gilt
+    der Gesetzestext ohne Fußnote. -/
+def footnoteFor (column : Nat) (on : Date) : List String :=
+  match (kundmachungen.filter fun row => row.validFrom.le on).getLast? with
+  | some row => [footnoteSource column row.validFrom.year]
+  | none => []
+
 /-- Quellen der Schwellenwerte nach der Beleglage zur Auftraggeberkategorie. -/
-def annexSources : Evidence → List String
-  | .yes => [Statement.z1Central]
-  | .no => [Statement.z3Other]
-  | .unknown | .disputed => [Statement.z1Central, Statement.z3Other]
+def annexSources (on : Date) : Evidence → List String
+  | .yes => [Statement.z1Central] ++ footnoteFor 0 on
+  | .no => [Statement.z3Other] ++ footnoteFor 1 on
+  | .unknown | .disputed =>
+    [Statement.z1Central, Statement.z3Other] ++ footnoteFor 0 on ++ footnoteFor 1 on
 
 def rangeText : Range → String
   | .ober => "Oberschwellenbereich"
@@ -122,13 +141,14 @@ def findingText (finding : Finding Range) : String :=
 /-- Quellen der in Betracht kommenden Schwellenwerte eines Falls. -/
 def candidateSources (c : Case) : List String :=
   (match c.kind with
-    | .works => [Statement.z4Works]
-    | .services => if c.socialServices then [Statement.z2Social] else annexSources c.listedInAnnexIII
-    | .supplies => annexSources c.listedInAnnexIII) ++
+    | .works => [Statement.z4Works] ++ footnoteFor 2 c.on
+    | .services => if c.socialServices then [Statement.z2Social] else annexSources c.on c.listedInAnnexIII
+    | .supplies => annexSources c.on c.listedInAnnexIII) ++
   [Statement.above, Statement.below]
 
 def lotCandidateSources (c : LotCase) : List String :=
-  (if c.works then [Statement.z4Works] else annexSources c.listedInAnnexIII) ++
+  (if c.works then [Statement.z4Works] ++ footnoteFor 2 c.on
+  else annexSources c.on c.listedInAnnexIII) ++
   (Statement.lotSources ++ [Statement.z4Works])
 
 def caseJson (c : Case) : String :=
@@ -170,16 +190,6 @@ structure ThresholdFact where
   amount : Nat
   source : String
   statutory : Bool
-
-def footnoteSource (column : Nat) (year : Nat) : String :=
-  match column, year with
-  | 0, 2020 => Statement.anm1_2020 | 0, 2022 => Statement.anm1_2022 | 0, 2024 => Statement.anm1_2024
-  | 0, 2026 => Statement.anm1_2026
-  | 1, 2020 => Statement.anm2_2020 | 1, 2022 => Statement.anm2_2022 | 1, 2024 => Statement.anm2_2024
-  | 1, 2026 => Statement.anm2_2026
-  | 2, 2020 => Statement.anm3_2020 | 2, 2022 => Statement.anm3_2022 | 2, 2024 => Statement.anm3_2024
-  | 2, 2026 => Statement.anm3_2026
-  | _, _ => ""
 
 /-- Tag des Inkrafttretens des BVergG 2018 (BGBl. I Nr. 65/2018). -/
 def entryIntoForce : Date := ⟨2018, 8, 21⟩

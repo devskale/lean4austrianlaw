@@ -37,7 +37,32 @@ def table(headers, rows, numeric=()):
         "<tr>" + "".join(f'<td class="num">{cell}</td>' if i in numeric else f"<td>{cell}</td>"
                         for i, cell in enumerate(row)) + "</tr>"
         for row in rows)
-    return f"<table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>"
+    return f'<div class="scroll"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+
+
+def case_table(cases, category, basis):
+    """Falltabelle in sechs Spalten; offene Gründe stehen in einer eigenen Zeile."""
+    rows = []
+    for case in cases:
+        kind = case["kindText"] + (" · Anhang XVI" if case["socialServices"] else "")
+        cat = category(case)
+        auftrag = e(kind) + (f'<div class="reason">{e(cat)}</div>' if cat != "–" else "")
+        if case["valueLow"] == case["valueHigh"]:
+            value = euro(case["valueLow"]) + " Euro"
+        else:
+            value = euro(case["valueLow"]) + " bis " + euro(case["valueHigh"]) + " Euro"
+        schwelle = (e(" / ".join(candidate["text"] for candidate in case["candidates"]))
+                    + f'<div class="reason">{e(basis(case))}</div>')
+        rows.append(
+            f'<tr><td><code>{e(case["id"])}</code></td><td>{auftrag}</td><td class="num">{e(day(case["on"]))}</td>'
+            f'<td class="num">{e(value)}</td><td class="num">{schwelle}</td><td>{badge(case["finding"])}</td></tr>')
+        if case["finding"]["status"] == "open" and case["finding"]["reasons"]:
+            rows.append('<tr class="explain"><td colspan="6">Offen: '
+                        + e("; ".join(case["finding"]["reasons"])) + "</td></tr>")
+    head = "".join(f'<th class="num">{e(h)}</th>' if h in ("Stichtag", "Geschätzter Wert", "Schwellenwert")
+                   else f"<th>{e(h)}</th>"
+                   for h in ["Fall", "Auftrag", "Stichtag", "Geschätzter Wert", "Schwellenwert", "Ergebnis"])
+    return (f'<div class="scroll"><table><thead><tr>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
 
 
 def badge(finding):
@@ -76,6 +101,151 @@ def card(number, label):
     return f'<div class="card"><div class="n">{e(number)}</div><div class="l">{e(label)}</div></div>'
 
 
+def location(statement):
+    """Fundstelle einer Aussage in der Notation des Gesetzes."""
+    absatz = statement.get("absatz")
+    if absatz == "fn":
+        return "Fußnoten"
+    parts = []
+    if absatz:
+        parts.append(f"Abs. {absatz}")
+    if statement.get("satz"):
+        parts.append(f"Satz {statement['satz']}")
+    if statement.get("nummer"):
+        parts.append(f"Z. {statement['nummer']}")
+    if statement.get("buchstabe"):
+        parts.append(f"lit. {statement['buchstabe']})")
+    return ", ".join(parts) or "–"
+
+
+def badge_status(status):
+    if status == "modeled":
+        return '<span class="badge unter">modelliert</span>'
+    return '<span class="badge documented">nur dokumentiert</span>'
+
+
+def statements_section(manifest):
+    """Aussagen mit Fundstelle, Zitat, Status, Regel- und Fallbezug."""
+    blocks = []
+    for section in manifest.get("sections", []):
+        law = next((item["abbreviation"] for item in manifest["sources"] if item["id"] == section["sourceId"]), "")
+        rows = []
+        for statement in section["statements"]:
+            links = statement.get("formalizationLinks", {})
+            cases = links.get("caseIds", [])
+            cases_cell = f"{len(cases)}" if cases else "–"
+            if cases:
+                cases_cell = f'<span title="{e(", ".join(cases))}">{len(cases)}</span>'
+            premises = "".join(f'<div class="reason">{e(text)}</div>' for text in statement.get("premises", []))
+            rows.append((
+                f'<code id="st-{e(statement["id"])}">{e(statement["id"])}</code>',
+                e(location(statement)), "„" + e(statement["excerpt"]) + "“",
+                badge_status(statement["status"]) + premises,
+                e(", ".join(links.get("leanRules", []))) or "–", cases_cell,
+            ))
+        blocks.append(
+            f'<h3>§ {e(section["paragraph"])} {e(law)} · Dokument <code>{e(section["documentId"])}</code> · '
+            f'{len(rows)} Aussagen</h3>'
+            + table(["Aussage", "Fundstelle", "Zitat aus dem RIS-XML", "Status und Prämissen", "Regeln", "Fälle"],
+                    rows, numeric=(5,)))
+    return "".join(blocks)
+
+
+def proofs_section(demo, axioms):
+    """Nachweise mit Axiomabhängigkeit, geordnet nach Regelkatalog."""
+    found = re.findall(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", axioms)
+    axioms_of = {}
+    for name, listed in found:
+        axioms_of[name] = [item.strip() for item in listed.split(",")] if listed else []
+    listed_rules = {name for rule in demo["rules"] for name in rule["theorems"]}
+
+    def short(name):
+        return name[len("AustrianLegalLean."):] if name.startswith("AustrianLegalLean.") else name
+
+    def axioms_cell(name):
+        listed = axioms_of.get(name)
+        if listed is None:
+            return '<span class="reason">nicht im Protokoll</span>'
+        return "keine" if not listed else ", ".join(f"<code>{e(item)}</code>" for item in listed)
+
+    blocks = []
+    for rule in demo["rules"]:
+        rows = [(f"<code>{e(short(name))}</code>", axioms_cell(name)) for name in rule["theorems"]]
+        blocks.append(f'<h3>Regel <code>{e(rule["ruleId"])}</code> · {len(rows)} Nachweise</h3>'
+                      + table(["Nachweis", "Axiome"], rows))
+    rest = sorted((name for name in axioms_of if name not in listed_rules),
+                  key=lambda name: (0 if ".Inventory." in name else 1 if "Date." in name else 2, name))
+    rows = [(f"<code>{e(short(name))}</code>", axioms_cell(name)) for name in rest]
+    blocks.append(f"<h3>Grundlagen und Inventarprüfung · {len(rows)} Nachweise</h3>"
+                  + table(["Nachweis", "Axiome"], rows))
+    return "".join(blocks)
+
+
+def capture_records(item):
+    path = ROOT / item["path"]
+    return json.loads(path.read_text(encoding="utf-8"))["records"] if path.exists() else []
+
+
+def history_table(records, paragraph, fassung_vom):
+    rows = []
+    for record in sorted((r for r in records if r["paragraph"] == paragraph), key=lambda r: (r["inKraftVon"], r["id"])):
+        novelle = record.get("novelle") or {}
+        change = ""
+        if novelle.get("beziehung"):
+            change = f'{e(novelle["beziehung"])} {e(novelle["organ"])} {e(novelle["nummer"])}'
+        note = ""
+        if record["inKraftBis"] and record["inKraftBis"] < record["inKraftVon"]:
+            note = '<div class="reason">Außerkrafttreten vor Inkrafttreten (Angabe des RIS)</div>'
+        in_force = record["inFassung"]
+        rows.append((
+            e(day(record["inKraftVon"])), e(day(record["inKraftBis"])) if record["inKraftBis"] else "–",
+            ('<span class="badge unter">in der Fassung vom ' + e(day(fassung_vom)) + "</span>")
+            if in_force else ('<span class="badge open">künftig</span>' if record["inKraftVon"] > fassung_vom
+                              else "frühere Fassung") + note,
+            change or "Stammfassung",
+            f'<a href="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/{e(record["id"])}/{e(record["id"])}.html">'
+            f'<code>{e(record["id"])}</code></a>',
+        ))
+    return table(["Inkrafttreten", "Außerkrafttreten", "Stellung", "Änderung", "RIS-Dokument"], rows,
+                 numeric=(0, 1))
+
+
+def history_section(manifest):
+    """Fassungsverlauf ausgewählter Paragraphen aus den archivierten Verlaufsdaten."""
+    blocks = []
+    for item in manifest["sources"]:
+        if item["role"] != "normative_source":
+            continue
+        records = capture_records(item)
+        if not records:
+            continue
+        counts = {}
+        for record in records:
+            if record["paragraph"] != "§ 0":
+                counts[record["paragraph"]] = counts.get(record["paragraph"], 0) + 1
+        top = sorted(counts.items(), key=lambda pair: (-pair[1], pair[0]))[:6]
+        abbrev = item["abbreviation"]
+        blocks.append(
+            f"<h3>{e(item['law'])} ({e(abbrev)})</h3>"
+            + table(["Meist geänderte Paragraphen", "Fassungen im Verlauf"],
+                    [(f"§ {e(key[2:])}" if key.startswith("§ ") else e(key), e(count)) for key, count in top],
+                    numeric=(1,)))
+        chosen = {
+            "BVergG 2018": ["§ 12", "§ 13", "§ 14", "§ 15", "§ 16", "§ 94", "§ 182"],
+            "ABGB": ["§ 21", "§ 24", "§ 274", "§ 275", "§ 1503"],
+        }.get(abbrev, [])
+        for paragraph in chosen:
+            if paragraph not in counts:
+                continue
+            rows_html = history_table(records, paragraph, item["fassungVom"])
+            caption = f"§ {e(paragraph[2:])} · {counts[paragraph]} Fassung{'en' if counts[paragraph] != 1 else ''} im Verlauf"
+            if counts[paragraph] > 8:
+                blocks.append(f"<details><summary>{caption}</summary>{rows_html}</details>")
+            else:
+                blocks.append(f"<p><strong>{caption}</strong></p>{rows_html}")
+    return "".join(blocks)
+
+
 def render(demo, manifest, inventories, axioms, generated):
     cases = demo["cases"]
     lot_cases = demo["lotCases"]
@@ -112,16 +282,14 @@ def render(demo, manifest, inventories, axioms, generated):
             return "–"
         return case["annexIIIText"]
 
-    case_rows = []
-    for case in cases:
-        kind = case["kindText"] + (" · Anhang XVI" if case["socialServices"] else "")
-        value = euro(case["valueLow"]) + " Euro" if case["valueLow"] == case["valueHigh"] else \
-            euro(case["valueLow"]) + " bis " + euro(case["valueHigh"]) + " Euro"
-        case_rows.append((
-            f'<code>{e(case["id"])}</code>', e(kind), e(category(case)), e(day(case["on"])),
-            e(value), e(" / ".join(candidate["text"] for candidate in case["candidates"])),
-            badge(case["finding"]) + reasons(case["finding"]),
-        ))
+    def basis(case):
+        notes = sorted({source for source in case["sources"] if ".fn." in source},
+                       key=lambda source: (source.rsplit("-", 1)[0], source))
+        if not notes:
+            return "Gesetzestext 2018"
+        return ", ".join(f"Anm. {note.split('anm')[1][0]} ab {note.rsplit('-', 1)[1]}" for note in notes)
+
+    case_rows_html = case_table(cases, category, basis)
 
     lot_sections = []
     for case in lot_cases:
@@ -181,7 +349,10 @@ code { background:var(--soft); padding:.05rem .3rem; border-radius:.25rem; font-
 .badge.ober { background:#fde8e2; color:var(--ober); }
 .badge.unter { background:#dcf5e7; color:var(--unter); }
 .badge.open { background:#fff4c2; color:var(--open); }
+.badge.documented { background:#e9edf1; color:var(--muted); }
 .reason { color:var(--muted); font-size:.9rem; margin-top:.2rem; }
+.scroll { overflow-x:auto; }
+tr.explain td { background:#fffaf0; color:var(--muted); font-size:.9rem; }
 .note { background:var(--soft); border-left: 4px solid var(--accent); padding: .6rem .9rem; margin: .75rem 0; }
 a { color: var(--accent); }
 li { margin: .2rem 0; }
@@ -207,7 +378,8 @@ Erster Gegenstand: Schwellenwerte und Bereichsbestimmung nach §§ 12 bis 16 BVe
 <nav aria-label="Inhalt">
 <a href="#stand">Stand</a><a href="#pruefung">Was geprüft ist</a><a href="#schwellenwerte">Schwellenwerte</a>
 <a href="#faelle">Fälle</a><a href="#lose">Lose</a><a href="#schaetzung">Schätzung</a><a href="#quellen">Quellen</a>
-<a href="#grenzen">Grenzen</a><a href="#beobachten">Beobachten</a>
+<a href="#grenzen">Grenzen</a><a href="#aussagen">Aussagen</a><a href="#nachweise">Nachweise</a>
+<a href="#verlauf">Fassungsverlauf</a><a href="#beobachten">Beobachten</a>
 </nav>
 <main>
 
@@ -244,7 +416,7 @@ Welcher Betrag gilt, hängt daher vom Stichtag ab: Am Stichtag einer Kundmachung
 <h2 id="faelle">Fälle</h2>
 <p>Ein Fall nennt Auftragsart, Auftraggeberkategorie mit Beleglage, Stichtag und geschätzten Auftragswert. Das Ergebnis ist nur sicher, wenn es für
 jeden in Betracht kommenden Schwellenwert und jeden Wert des Intervalls gleich lautet; sonst bleibt es offen, und die Lücken werden benannt.</p>
-{table(["Fall", "Auftragsart", "Auftraggeber", "Stichtag", "Geschätzter Wert", "Schwellenwert", "Ergebnis"], case_rows, numeric=(3, 4))}
+{case_rows_html}
 <p class="reason">Die Bezeichnungen Z 1, Z 3 und S beziehen sich auf Liefer- und Dienstleistungsaufträge (Z 1, Z 3) und Dienstleistungen nach Anhang XVI (S).
 „?“ kennzeichnet eine ungeklärte, „!“ eine strittige Auftraggeberkategorie.</p>
 
@@ -274,6 +446,21 @@ Die fachjuristische Prüfung bleibt eigene Aufgabe.</div>
 <li>Bei den Losen zählt ein ausgewähltes Los ab der Losgrenze nicht zur 20-%-Grenze; das ist eine ausgewiesene Lesart des Texts.</li>
 </ul>
 <p class="reason">Mehr in <a href="../../docs/modell.md">docs/modell.md</a>.</p>
+
+<h2 id="aussagen">Aussagen</h2>
+<p>Jede Aussage ist an eine Fundstelle im archivierten RIS-Dokument gebunden. Das Zitat steht wörtlich an dieser Stelle; ein Skript prüft das beim Gesamtlauf.
+Modellierte Aussagen tragen eine Regel in Lean; nur dokumentierte Aussagen markieren die Grenze des Modells.</p>
+{statements_section(manifest)}
+
+<h2 id="nachweise">Nachweise</h2>
+<p>Die Axiomabhängigkeit jedes Satzes steht im <a href="../../reports/axioms.txt">Axiomprotokoll</a>. Zulässig sind nur <code>propext</code>,
+<code>Quot.sound</code> und <code>Classical.choice</code>. Die Fallergebnisse selbst sind durch <code>decide</code> geprüft.</p>
+{proofs_section(demo, axioms)}
+
+<h2 id="verlauf">Fassungsverlauf</h2>
+<p>Für jedes Gesetz ist der gesamte Fassungsverlauf aus dem RIS archiviert: jede Fassung eines Paragraphen mit Inkrafttreten, Außerkrafttreten und der Novelle.
+Die Tabellen zeigen die gebundenen Paragraphen, die durch die Novelle BGBl. I Nr. 8/2026 entfallenen §§ 94 und 182 BVergG 2018 sowie Beispiele aus dem ABGB.</p>
+{history_section(manifest)}
 
 <h2 id="beobachten">Beobachten</h2>
 <ul>

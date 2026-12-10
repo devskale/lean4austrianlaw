@@ -18,7 +18,7 @@ Vier Normenstände aus dem RIS (Bundesrecht konsolidiert, OGD-RIS API v2.6), Fas
 
 `bash scripts/verify.sh` baut, prüft die Axiomabhängigkeiten von 65 Theoremen (51 davon im Regelkatalog; nur `propext`, `Quot.sound`, `Classical.choice`), prüft Quellen und Quellenbindung, führt die Inventare und schreibt die Berichte.
 
-27 Fälle: 23 sicher (14 Oberschwellenbereich, 9 Unterschwellenbereich), 4 offen (zweimal ungeklärte, einmal strittige Auftraggeberkategorie, einmal Intervall). 9 Losfälle mit 30 Losen: 28 sicher, 2 offen (Gesamtwert zwischen den beiden Schwellenwerten bei ungeklärter Kategorie).
+35 Fälle: 31 sicher (21 Oberschwellenbereich, 10 Unterschwellenbereich), 4 offen (zweimal ungeklärte, einmal strittige Auftraggeberkategorie, einmal Intervall). Jeder Fall nennt die Fußnote, auf der sein Schwellenwert am Stichtag beruht; jeder der zwölf Kundmachungseinträge hat mindestens einen Fall am Stichtag seiner Kundmachung. 9 Losfälle mit 30 Losen: 28 sicher, 2 offen (Gesamtwert zwischen den beiden Schwellenwerten bei ungeklärter Kategorie).
 
 ## Nicht Bestandteil
 
