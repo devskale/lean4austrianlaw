@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Methodik – AustrianLegalLean</title>
+<style>
+:root {
+  --bg:#fbfcfd; --panel:#ffffff; --ink:#15202b; --muted:#5b6773; --line:#dde3e8; --soft:#eef2f5;
+  --accent:#0b5cad; --accent-2:#0e7c86; --hero:#0f2233; --hero-ink:#eaf2f8; --hero-muted:#9fb3c2;
+  --ober-bg:#fde6df; --ober:#9a3412; --unter-bg:#dcf3e6; --unter:#166534; --open-bg:#fff2c2; --open:#7a5600;
+  --doc-bg:#e7ecf0; --focus:#8bbcf5; color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#0e1419; --panel:#151d24; --ink:#e6edf2; --muted:#9aa8b4; --line:#27333d; --soft:#1a242d;
+    --accent:#74b5ff; --accent-2:#5fd3dd; --hero:#0a131a; --hero-ink:#eaf2f8; --hero-muted:#8fa3b3;
+    --ober-bg:#4a2418; --ober:#ffb59d; --unter-bg:#143a26; --unter:#8ee2b4; --open-bg:#4a3b0a; --open:#ffd97a;
+    --doc-bg:#26323c; --focus:#74b5ff;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color:var(--ink); background:var(--bg); line-height:1.6; font-size:16px; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.wrap { max-width: 74rem; margin: 0 auto; padding: 0 1.25rem; }
+.skip { position:absolute; left:-999px; top: 0; background: var(--accent); color:#fff; padding:.5rem 1rem; z-index: 20; }
+.skip:focus { left: 1rem; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: .9em;
+  background: var(--soft); padding: .08rem .35rem; border-radius: .3rem; }
+pre { background: var(--soft); border: 1px solid var(--line); border-radius: .6rem; padding: .8rem 1rem; overflow-x: auto;
+  font-size: .9rem; line-height: 1.5; }
+pre code { background: none; padding: 0; }
+
+.hero { background: linear-gradient(135deg, var(--hero) 0%, #16374f 60%, #1b4a5a 100%); color: var(--hero-ink); padding: 3.25rem 0 2.5rem; }
+@media (prefers-color-scheme: dark) { .hero { background: linear-gradient(135deg, var(--hero) 0%, #102b3d 60%, #123f4a 100%); } }
+.eyebrow { margin: 0 0 .75rem; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--hero-muted); font-weight: 600; }
+.hero h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; letter-spacing: -.01em; font-weight: 750; }
+.hero .lede { margin: 1rem 0 0; max-width: 46rem; font-size: 1.1rem; color: var(--hero-ink); }
+.hero .lede strong { color: #fff; }
+.chips { list-style: none; margin: 1.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.chips li { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); color: var(--hero-ink);
+  padding: .3rem .8rem; border-radius: 999px; font-size: .92rem; }
+.chips li b { color: #fff; font-weight: 650; }
+.hero-links { margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.button { display: inline-block; padding: .5rem 1rem; border-radius: .5rem; background: #fff; color: #0f2233; font-weight: 600; text-decoration: none; }
+.button:hover { background: #eaf2f8; }
+.button.ghost { background: transparent; color: var(--hero-ink); border: 1px solid rgba(255,255,255,.45); }
+.button.ghost:hover { background: rgba(255,255,255,.1); }
+
+.toc { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.toc .wrap { display: flex; flex-wrap: wrap; gap: .1rem 1.1rem; padding-top: .6rem; padding-bottom: .6rem; }
+.toc a { font-size: .93rem; text-decoration: none; color: var(--ink); padding: .15rem 0; border-bottom: 2px solid transparent; }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+main { padding-bottom: 2rem; }
+h2 { margin: 3rem 0 .75rem; font-size: 1.45rem; line-height: 1.25; letter-spacing: -.005em; display: flex; align-items: center; gap: .6rem;
+  scroll-margin-top: 4rem; }
+h2::before { content: ""; width: .9rem; height: .9rem; border-radius: .25rem; background: linear-gradient(135deg, var(--accent), var(--accent-2)); flex: none; }
+h3 { margin: 2rem 0 .4rem; font-size: 1.08rem; scroll-margin-top: 4rem; }
+p { max-width: 48rem; }
+.lede-text { font-size: 1.05rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .8rem; margin: 1.25rem 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: .75rem; padding: .9rem 1.1rem;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04); position: relative; overflow: hidden; }
+.card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, var(--accent), var(--accent-2)); }
+.card .n { font-size: 1.85rem; font-weight: 700; line-height: 1.15; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.card .l { color: var(--muted); font-size: .95rem; margin-top: .15rem; }
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: .6rem; background: var(--panel); margin: .9rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: .94rem; }
+th, td { border-bottom: 1px solid var(--line); border-collapse: separate; padding: .45rem .7rem; text-align: left; vertical-align: top; }
+th { background: var(--soft); font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 650;
+  position: sticky; top: 0; }
+tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--soft) 45%, transparent); }
+tbody tr:hover td { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+tr:last-child td { border-bottom: 0; }
+th.num, td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; padding: .1rem .6rem; border-radius: 999px; font-size: .84rem; font-weight: 600; white-space: nowrap; }
+.badge.ober { background: var(--ober-bg); color: var(--ober); }
+.badge.unter { background: var(--unter-bg); color: var(--unter); }
+.badge.open { background: var(--open-bg); color: var(--open); }
+.badge.documented { background: var(--doc-bg); color: var(--muted); }
+.reason { color: var(--muted); font-size: .9rem; margin-top: .2rem; }
+tr.explain td { background: color-mix(in srgb, var(--open-bg) 45%, transparent) !important; color: var(--ink); font-size: .92rem; }
+.note { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: .6rem; padding: .7rem 1rem; margin: 1rem 0; max-width: 48rem; }
+li { margin: .25rem 0; }
+details { border: 1px solid var(--line); border-radius: .6rem; padding: .4rem .9rem; margin: .6rem 0; background: var(--panel); }
+details[open] { padding-bottom: .6rem; }
+summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+details > .scroll { border: 0; margin-bottom: 0; }
+footer { color: var(--muted); font-size: .92rem; border-top: 1px solid var(--line); margin-top: 2rem; padding: 1.5rem 0 3rem; }
+.hero-small { padding: 1.5rem 0 1.25rem; }
+.hero-small .hero-links { margin: .25rem 0 0; }
+.doc h1 { font-size: 2rem; margin: 1.75rem 0 .75rem; line-height: 1.2; }
+.doc p, .doc pre { max-width: 48rem; }
+.doc hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
+@media (max-width: 640px) { .hero { padding: 2.25rem 0 1.75rem; } .cards { grid-template-columns: repeat(2, 1fr); } h2 { font-size: 1.3rem; } }
+@media print { .toc, .hero-links, .skip { display: none; } .hero { background: #fff; color: #000; padding: 1rem 0; } .hero .lede, .chips li { color: #000; }
+  h2 { break-after: avoid; } .scroll { overflow: visible; border: 0; } tbody tr:nth-child(even) td { background: #fff; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="hero hero-small">
+<div class="wrap">
+<p class="eyebrow">AustrianLegalLean · Dokumentation</p>
+<p class="hero-links"><a class="button" href="index.html">Zur Startseite</a>
+<a class="button ghost" href="https://github.com/devskale/lean4austrianlaw/blob/main/docs/methodik.md">Im Repository ansehen</a></p>
+</div>
+</header>
+<nav class="toc" aria-label="Inhalt"><div class="wrap"><a href="index.html">Startseite</a><a href="methodik.html">Methodik</a><a href="quellen.html">Quellen</a><a href="modell.html">Modell und Grenzen</a><a href="lean-nachweise.html">Lean-Nachweise im Vergleich</a><a href="notizen.html">Beobachten</a></div></nav>
+<main id="main" class="wrap doc">
+<h1 id="methodik">Methodik</h1>
+<p>Leitsatz: Bewiesen wird, was das Modell unter einer offen daliegenden Lesart folgt. Nicht bewiesen wird die Lesart.</p>
+<p>Diese Seite wird geführt: Sie beschreibt, was wir tun, warum wir es so tun, und was sich ändert. Stand und Änderungen stehen unten im Protokoll.</p>
+<h2 id="1-frage-und-zweck">1. Frage und Zweck</h2>
+<p>Gesetze sind Regelwerke mit Zahlen, Fristen und Bedingungen. Wir übersetzen Vorschriften so in Lean 4, dass ein Beweisprüfer nachrechnen kann, was die Regeln für jeden denkbaren Fall ergeben. Zweck ist dreierlei:</p>
+<ol><li>Eine Rechtsfrage für alle Fälle beantworten, nicht nur für Beispiele.</li><li>Jede Zahl und jedes Zitat an eine archivierte Fassung des Gesetzestextes binden, sodass eine Änderung des Gesetzes die Prüfung an der betroffenen Stelle abbrechen lässt.</li><li>Offenlegen, was bewiesen, was nur gelesen und was angenommen ist.</li></ol>
+<h2 id="2-die-vertrauenskette">2. Die Vertrauenskette</h2>
+<div class="scroll"><table><thead><tr><th>Glied</th><th>Was es ist</th><th>Wer bürgt dafür</th></tr></thead><tbody><tr><td>Quelle</td><td>RIS-Dokument im XML, mit Prüfsumme archiviert</td><td>Skript: Prüfsumme, Sammelhash, Zeitgrenzen gegen die Dokumentliste</td></tr><tr><td>Aussage</td><td>Fundstelle und wörtliches Zitat aus dem Dokument</td><td>Skript: Ausschnitt muss an der Stelle stehen</td></tr><tr><td>Definition</td><td>Zahlen und Regeln in Lean, geschrieben von Menschen</td><td>Lesart. Niemand beweist sie; sie ist nachlesbar</td></tr><tr><td>Satz</td><td>Eigenschaft der Definition für alle Eingaben</td><td>Lean-Kernel, nur mit drei Standardaxiomen</td></tr><tr><td>Fall</td><td>Konkrete Eingabe und Ergebnis</td><td>Lean-Kernel durch Rechnung</td></tr></tbody></table></div>
+<p>Zwei Glieder sind Interpretation: die Aussage (was gehört zur Regel) und die Definition (wie ist sie gelesen). Drei Glieder sind Maschinenprüfung. Ein Beweis ist ein korrekt rechnender Taschenrechner; ob die richtige Formel eingegeben wurde, entscheidet die Lesart.</p>
+<h2 id="3-die-fünf-prüf-ebenen">3. Die fünf Prüf-Ebenen</h2>
+<div class="scroll"><table><thead><tr><th>Ebene</th><th>Was geprüft wird</th><th>Wovon</th><th>Wie</th><th>Grenze</th></tr></thead><tbody><tr><td>1 Archiv</td><td>Jede Datei ist der abgerufene Stand; die Stichtagsliste passt zu den Zeitangaben</td><td>4 Gesetze, 3.623 XML-Dateien</td><td>SHA-256 je Datei, Sammelhash, Dokumentlisten, Kopfdaten; offline</td><td>Prüft Integrität, nicht rechtliche Verbindlichkeit</td></tr><tr><td>2 Inventar</td><td>Schlüssel eindeutig, Nummern aufsteigend und lückenlos, Status stimmig</td><td>Dieselben 4 Gesetze: 2.080 geltende, 583 außer Kraft getretene Stellen</td><td>Skript liest das XML, Lean prüft die Struktur; der Prüfer hat eigene Sätze und Gegenproben</td><td>Struktur, nicht Inhalt</td></tr><tr><td>3 Aussagen</td><td>Jede Aussage steht wörtlich an ihrer Stelle; Betrag und Stichtag jedes Tabelleneintrags stehen im Text</td><td>55 Aussagen in §§ 12–16 BVergG 2018</td><td>Skript: Ausschnitt im XML; Regel-, Theorem- und Fallbezug gegen den Lean-Bericht</td><td>Die Auswahl der Aussagen ist Lesung</td></tr><tr><td>4 Modell</td><td>Fälle rechnen richtig; die Regeln haben bewiesene Eigenschaften</td><td>35 Fälle, 30 Lose, 65 Sätze</td><td>Kernel rechnet die Fälle; allgemeine Sätze sind bewiesen; Axiomaudit; verbotene Konstrukte werden abgewiesen</td><td>Gilt unter der Lesart</td></tr><tr><td>5 Querverweise</td><td>Jeder innerer Verweis nennt eine geltende Stelle desselben Gesetzes</td><td>1.904 innere Verweise der drei Vergabegesetze, bewiesen; 1.748 im ABGB in Arbeit</td><td>Skript sammelt und ordnet; Lean prüft die Auflösung</td><td>Die Einordnung als innerer Verweis ist Lesung</td></tr></tbody></table></div>
+<h2 id="4-korpus-warum-diese-vier-gesetze">4. Korpus: warum diese vier Gesetze</h2>
+<h3 id="der-gesamtkorpus">Der Gesamtkorpus</h3>
+<p>Das RIS führt das konsolidierte Bundesrecht in 442.668 Dokumenten über alle Fassungen; am 10.12.2026 sind 158.979 in Kraft. Die Zahl der Vorschriften selbst nennt die Schnittstelle nicht, offenesrecht.at zählt 10.691 Gesetze und Verordnungen. Unsere vier Gesetze sind 2.080 der 158.979 geltenden Dokumente, also 1,3 Prozent.</p>
+<p>Für das Vergaberecht gibt es einen eigenen RIS-Index, &quot;97 Öffentliches Auftragswesen&quot;. Er führt am selben Stichtag 15 Rechtsvorschriften mit 753 geltenden Dokumenten:</p>
+<div class="scroll"><table><thead><tr><th>Art</th><th>Vorschrift</th><th>Dokumente</th><th>bei uns</th></tr></thead><tbody><tr><td>Bundesgesetz</td><td>BVergG 2018</td><td>400</td><td>archiviert, inventarisiert, §§ 12–16 inhaltlich</td></tr><tr><td>Bundesgesetz</td><td>BVergGVS 2012 (Verteidigung und Sicherheit)</td><td>166</td><td>archiviert, inventarisiert</td></tr><tr><td>Bundesgesetz</td><td>BVergGKonz 2018 (Konzessionen)</td><td>134</td><td>archiviert, inventarisiert</td></tr><tr><td>Bundesgesetz</td><td>SFBG (Straßenfahrzeug-Beschaffungsgesetz)</td><td>16</td><td>fehlt</td></tr><tr><td>Verordnung</td><td>VergBmV 2026 (Metadaten, Kerndatenquellen, Standardformulare)</td><td>5</td><td>fehlt</td></tr><tr><td>Verordnung</td><td>Sanktionsmaßnahmen-Verordnung 2022</td><td>6</td><td>fehlt</td></tr><tr><td>Verordnung</td><td>SFBG-Statistik-Verordnung 2025</td><td>3</td><td>fehlt</td></tr><tr><td>Kundmachung</td><td>Schwellenwerte, BGBl. II Nr. 358/2019, 560/2021, 374/2023, 214/2026, 215/2026</td><td>17</td><td>fehlt; Grundlage der Fußnoten zu § 12</td></tr><tr><td>Kundmachung</td><td>Bekanntmachungsverfahren, BGBl. II Nr. 105/2012 und 36/2006</td><td>4</td><td>fehlt</td></tr><tr><td>Kundmachung</td><td>Durchführungsbeschluss Nichtwirtschaftlichkeit, BGBl. II Nr. 163/2022</td><td>2</td><td>fehlt</td></tr></tbody></table></div>
+<p>Von den vier Bundesgesetzen des Vergaberechts haben wir drei, von den Verordnungen und Kundmachungen keine. Nach Dokumenten sind es 700 von 753. Ein &quot;Vergabekontrollgesetz 2018&quot; gibt es auf Bundesebene nicht; nur Länder haben eines. Das Nachprüfungsverfahren steht im vierten Teil des BVergG 2018. Eine &quot;Vergabeverordnung 2018&quot; steht heute nicht im Index und wird im Gesetz nicht erwähnt.</p>
+<h3 id="auswahlkriterien">Auswahlkriterien</h3>
+<p>Ein Gesetz kommt in den Korpus, wenn drei Bedingungen erfüllt sind:</p>
+<ol><li><strong>Eine konkrete Frage verlangt es.</strong> Die Rechtsfrage, die beantwortet werden soll, stützt sich auf das Gesetz, oder eine bereits erfasste Vorschrift verweist darauf.</li><li><strong>Es ist maschinenlesbar und stabil abrufbar.</strong> Das RIS führt es konsolidiert mit bleibenden Dokumentnummern und Zeitgrenzen je Fassung.</li><li><strong>Seine Regeln sind präzise genug für einen Beweis.</strong> Zahlen, Fristen und Bedingungen lassen sich ohne offene Wertung als Regel schreiben. Was nur Auslegung ist, wird dokumentiert, nicht bewiesen.</li></ol>
+<h3 id="die-drei-vergabegesetze-als-paket">Die drei Vergabegesetze als Paket</h3>
+<p>Das Vergaberecht 2018 besteht aus drei Bundesgesetzen: BVergG 2018 für öffentliche Auftraggeber, BVergGKonz 2018 für Konzessionen, BVergGVS 2012 für den Verteidigungs- und Sicherheitsbereich. Sie teilen die Stammfassung BGBl. I Nr. 65/2018 bzw. sind aufeinander bezogen: BVergGVS 2012 verweist in § 4 auf §§ 168 bis 175 BVergG 2018, und die Novelle BGBl. I Nr. 8/2026 änderte alle drei zugleich. Eines davon allein zu archivieren ließee Verweise ins Leere laufen. Deshalb alle drei.</p>
+<h3 id="das-abgb-als-grundlage-und-maßstab">Das ABGB als Grundlage und Maßstab</h3>
+<p>Das ABGB ist das allgemeine Zivilrecht. Der Zuschlag ist ein Vertrag nach ABGB, und Fragen der Nichtigkeit oder des Schadensersatzes im Vergabeverfahren führen in es hinein. Es entspricht dem BGB im Schwesterprojekt lean4germanlaw und macht die Ansätze vergleichbar. Mit 1.333 Paragraphen und knapp 200 Jahren Änderungen ist es zudem der Härtetest für die Werkzeuge: Erste Ergebnisse sind zwei tote Verweise in gültigem Text, § 870 auf den 1938 aufgehobenen § 55 und § 904 auf den aufgehobenen § 704.</p>
+<p>Ehrlicherweise: Im ABGB ist noch kein Paragraph inhaltlich bearbeitet. Sein Wert liegt bisher in Archiv, Inventar und Querverweisprüfung.</p>
+<h3 id="warum-nicht-weniger">Warum nicht weniger</h3>
+<p>Weniger als die drei Vergabegesetze hieße, den Gegenstand zu zerschneiden, weil sie ein Paket sind. Das ABGB streichen würde den Maßstab und den Härtetest kosten und die Vergleichbarkeit mit dem deutschen Projekt aufgeben.</p>
+<h3 id="warum-nicht-mehr">Warum nicht mehr</h3>
+<p>Mehr Gesetze kosten beim Archiv und Inventar nur Minuten, inhaltlich aber den ganzen Aufwand von Aussage, Modell und Beweis. Ein Gesetz ohne bearbeitete Frage hätte eine geprüfte Struktur, aber keinen geprüften Inhalt. Deshalb gilt: Tiefe zuerst im Gesetz, das die Frage beantwortet; Breite nur, wo eine Frage sie verlangt.</p>
+<p>Den ganzen Korpus zu archivieren wäre technisch möglich, brächte aber ohne Fragen keine bewiesene Aussage. Er würde nur den Speicher und die Abrufzeit beim RIS vergrößern.</p>
+<h3 id="regel-für-weitere-gesetze">Regel für weitere Gesetze</h3>
+<div class="scroll"><table><thead><tr><th>Kandidat</th><th>Grund</th><th>Stand</th></tr></thead><tbody><tr><td>Die fünf Schwellenwert-Kundmachungen</td><td>Sie sind die Rechtsgrundlage der Beträge in den Fußnoten zu § 12; bisher sind nur die Fußnoten erfasst</td><td>Nächster Abruf</td></tr><tr><td>Übrige Paragraphen des BVergG 2018 (375)</td><td>Ausschlussgründe, Fristen, Zuschlag, Nachprüfungsverfahren</td><td>Vor weiteren Gesetzen</td></tr><tr><td>SFBG</td><td>Beschaffung sauberer Straßenfahrzeuge; verweist auf die Vergabevorschriften</td><td>Bei der Frage &quot;Gilt das SFBG für diesen Auftrag?&quot;</td></tr><tr><td>Verordnungen des Index</td><td>VergBmV regelt Metadaten und Standardformulare, die in den Anlagen des BVergG 2018 vorausgesetzt werden</td><td>Wenn eine Frage sie braucht</td></tr></tbody></table></div>
+<h2 id="5-auswahl-der-paragraphen">5. Auswahl der Paragraphen</h2>
+<p>Die ersten fünf Paragraphen sind §§ 12 bis 16 BVergG 2018: Schwellenwerte, geschätzter Auftragswert und Lose. Sie sind bewusst gewählt:</p>
+<ul><li>Die Antwort hängt von Zahlen, Stichtagen und Auftraggeberkategorie ab; das ist eine Rechnung.</li><li>Die Grenzfälle sind eindeutig (&quot;mindestens&quot;, &quot;nicht erreicht&quot;, &quot;weniger als&quot;, &quot;nicht übersteigt&quot;).</li><li>Die Stichtagsabhängigkeit zwingt, den Fassungsverlauf sauber zu behandeln.</li><li>Es lässt sich zeigen, was passiert, wenn Tatsachen ungeklärt sind.</li></ul>
+<p>Die Regel für die nächsten Paragraphen ist dieselbe wie für Gesetze: zuerst solche, deren Regeln präzise sind und die eine praktische Frage beantworten; Streitfragen der Auslegung werden dokumentiert oder in zwei Lesarten geführt, nicht stillschweigend entschieden.</p>
+<h2 id="6-was-bewiesen-was-gelesen-was-angenommen-ist">6. Was bewiesen, was gelesen, was angenommen ist</h2>
+<p><strong>Bewiesen</strong> (Lean-Kernel, nur <code>propext</code>, <code>Quot.sound</code>, <code>Classical.choice</code>):</p>
+<ul><li>Die 35 Fälle und 30 Lose liefern die hinterlegten Ergebnisse.</li><li>Ein als sicher ausgegebenes Ergebnis gilt für jeden in Betracht kommenden Schwellenwert und jeden Wert des Intervalls.</li><li>Ein offenes Ergebnis hat in jede Richtung einen Zeugen.</li><li>Die Schwellenwert-Suche hat die zeitliche Semantik: vor der ersten Kundmachung der Gesetzestext, am Stichtag der neue Betrag, am Tag davor der alte.</li><li>Die Auflösung der inneren Verweise der drei Vergabegesetze.</li><li>Die Eigenschaften des Inventarprüfers.</li></ul>
+<p><strong>Gelesen</strong> (Skripte nach Regeln, vom Menschen festgelegt):</p>
+<ul><li>Welche Stellen eines Dokuments Normtext sind.</li><li>Welche Fundstellen als Verweis gelten und ob sie die eigene Vorschrift meinen.</li><li>Welche Aussagen eine Vorschrift hat und wo sie genau steht.</li></ul>
+<p><strong>Angenommen</strong> (Fallprämissen, keine Behauptung des Modells):</p>
+<ul><li>Auftragsart, Einstufung nach Anhang XVI, Auftraggeberkategorie, geschätzter Auftragswert und Stichtag eines Falls.</li><li>Dass die konsolidierte RIS-Fassung den Fall richtig wiedergibt; Übergangsrecht ist nicht erfasst.</li></ul>
+<h2 id="7-gegenproben-und-audits">7. Gegenproben und Audits</h2>
+<ul><li><strong>Axiomaudit:</strong> Alle Sätze werden auf ihre Axiomabhängigkeit geprüft. Zulässig sind nur die drei Standardaxiome; ein <code>sorry</code> oder eigenes Axiom fällt auf.</li><li><strong>Verbotene Konstrukte:</strong> Der Gesamtlauf weist <code>sorry</code>, <code>native_decide</code>, <code>axiom</code>, <code>implemented_by</code>, <code>extern</code>, <code>unsafe</code>, <code>partial</code> und <code>#eval</code> in den Lean-Dateien ab. Sie könnten die kompilierte Ausgabe vom bewiesenen Term trennen.</li><li><strong>Quellenbindung:</strong> Wird eine Zahl im Bericht, ein Zitat in der Abschnittsdatei oder eine Regelbindung im Manifest geändert, schlägt die Prüfung fehl. Das ist mit drei Gegenproben belegt.</li><li><strong>Inventarprüfer:</strong> Neun Gegenproben an einer Beispieldatei zeigen, dass doppelte Schlüssel, Lücken, falsche Reihenfolge und unstimmige Status abgelehnt werden.</li><li><strong>Was fehlt:</strong> Eine unabhängige Gegenprobe durch eine zweite Person oder ein zweites, anders geschriebenes Modell. Die Erwartungen der Fälle stammen von derselben Hand wie die Implementierung. Siehe <a href="lean-nachweise.html">Lean-Nachweise im Vergleich</a>.</li></ul>
+<h2 id="8-ablauf-und-werkzeuge">8. Ablauf und Werkzeuge</h2>
+<div class="scroll"><table><thead><tr><th>Schritt</th><th>Werkzeug</th><th>Netz nötig</th></tr></thead><tbody><tr><td>Gesetz archivieren</td><td><code>scripts/fetch_sources.py capture</code></td><td>ja</td></tr><tr><td>Archiv mit dem RIS abgleichen, neuere Fassung als Prüfkandidaten</td><td><code>scripts/update_sources.sh</code></td><td>ja</td></tr><tr><td>Alles andere prüfen</td><td><code>bash scripts/verify.sh</code></td><td>nein</td></tr></tbody></table></div>
+<p>Der Gesamtlauf baut, weist verbotene Konstrukte ab, prüft die Axiome, die Quellen und ihre Bindung, führt die Inventare und die Querverweisprüfung aus und erzeugt Berichte und Website. Ein sauberer Lauf dauert auf diesem Rechner wenige Minuten; die Querverweisprüfung des ABGB wird noch beschleunigt.</p>
+<h2 id="8a-delegation-an-ein-schwächeres-modell">8a. Delegation an ein schwächeres Modell</h2>
+<p>Ziel: Auch ein weniger mächtiges Sprachmodell soll die Arbeit ausführen können, ohne dass die Sicherheit der Ergebnisse von seiner Kraft abhängt. Dafür gelten drei Bedingungen:</p>
+<ol><li><strong>Jeder Schritt hat eine Vorlage und ein Abnahmekriterium, das eine Maschine prüft.</strong> Das Modell liefert in ein Schema; Skripte und der Lean-Kernel entscheiden, ob es angenommen wird.</li><li><strong>Das Modell schreibt keinen Gesetzestext und keine Zahl ab.</strong> Skripte übernehmen Zitate, Beträge und Stichtage aus dem XML und legen sie als Vorschlag vor.</li><li><strong>Was Lesung ist, wird als Lesung markiert</strong> und landet als Prüfkandidat, nicht als Ergebnis.</li></ol>
+<div class="scroll"><table><thead><tr><th>Schritt</th><th>Schwächeres Modell</th><th>Tor (Maschine prüft)</th><th>Bleibt bei Mensch oder starkem Modell</th></tr></thead><tbody><tr><td>Archiv und Inventar</td><td>nicht nötig</td><td>Prüfsummen, Inventarsätze</td><td>–</td></tr><tr><td>Aussagen vorschlagen</td><td>ja, aus vom Skript vorbereiteten Absätzen und Ziffern</td><td>Zitat steht an der Stelle; Schema stimmt</td><td>Abgrenzung streitiger Aussagen</td></tr><tr><td>Regel definieren</td><td>ja, nach Mustern für Schwellenwert, Frist, Aufzählung, Betrag</td><td>Build, Axiomaudit, verbotene Konstrukte</td><td>neue Muster; Mehrdeutigkeiten als zwei Lesarten</td></tr><tr><td>Fälle und Erwartungen</td><td>ja, in Tabellenform</td><td>Kernel rechnet die Fälle</td><td>unabhängige Herleitung der Erwartungen</td></tr><tr><td>Sätze</td><td>ja, aus einem Katalog wiederverwendbarer Sätze</td><td>Build, Axiomaudit</td><td>neue Beweismuster</td></tr><tr><td>Bericht, Website, Doku</td><td>ja</td><td>Skripte</td><td>–</td></tr><tr><td>Gegenproben</td><td>ja, nach Liste</td><td>Prüfungen müssen anschlagen</td><td>neue Angriffe</td></tr></tbody></table></div>
+<p>Nicht delegierbar sind drei Dinge: die Lesart einer Vorschrift, die Entscheidung, was eine Aussage ist, und die Bewertung, ob ein Befund ein Fehler im Gesetz ist. Für sie gilt die Regel aus Abschnitt 5: dokumentieren oder in zwei Lesarten führen, nie stillschweigend entscheiden.</p>
+<p>Was dafür noch fehlt: ein Gerüstwerkzeug, das zu einem Paragraphen die Absätze und Ziffern aus dem XML liest, Aussagen und Beträge vorbelegt und die Lean-Dateien anlegt; ein Katalog bewährter Sätze; und eine Arbeitsanleitung mit diesen Toren als Checkliste.</p>
+<h2 id="9-vergleich-mit-anderen-projekten">9. Vergleich mit anderen Projekten</h2>
+<p>lean4germanlaw, Lexifinas <code>lean-us-law</code> und offenesrecht.at halten dieselbe Grundregel ein: nur Lean-Kern, keine eigenen Axiome, kleine Kerne mit Sätzen, Fälle per Kernel, Trennung von Bewiesenem und Gelesenem. Unterschiede und übernehmbare Ideen stehen in <a href="lean-nachweise.html">Lean-Nachweise im Vergleich</a>, die beobachteten Quellen in <a href="notizen.html">NOTES.md</a>.</p>
+<h2 id="10-offene-fragen">10. Offene Fragen</h2>
+<ul><li>Beschleunigung der Querverweisprüfung für das ABGB durch Zahlen statt Zeichenketten als Schlüssel (erster Versuch: fünfmal schneller).</li><li>Gerüstwerkzeug, Satzkatalog und Arbeitsanleitung für die Delegation.</li><li>Herleitung der Schwellenwert-Tabelle aus dem Fußnotentext innerhalb von Lean, damit der Kernel die Übernahme prüft und nicht nur das Skript.</li><li>Ein Gleichheitssatz für die Auswertung, der &quot;sicher&quot; und &quot;eindeutig&quot; in beide Richtungen verbindet.</li><li>Zweitlesart der 20-%-Grenze bei Losen als eigener Satz.</li><li>Unabhängige Gegenprobe.</li><li>Ob der Gesamtkorpus für die Ebenen 1 und 2 vollständig archiviert werden soll.</li></ul>
+<h2 id="11-änderungsprotokoll">11. Änderungsprotokoll</h2>
+<div class="scroll"><table><thead><tr><th>Datum</th><th>Änderung</th></tr></thead><tbody><tr><td>10.12.2026</td><td>Methodikseite angelegt: Vertrauenskette, fünf Ebenen, Korpusregeln für Gesetze und Paragraphen</td></tr><tr><td>10.12.2026</td><td>Querverweisprüfung als Ebene 5 aufgenommen: drei Vergabegesetze bewiesen, ABGB in Arbeit</td></tr><tr><td>10.12.2026</td><td>Verbotene Konstrukte werden im Gesamtlauf abgewiesen</td></tr><tr><td>10.12.2026</td><td>Korpus nach dem RIS-Index &quot;Öffentliches Auftragswesen&quot; gezählt: 15 Vorschriften, drei bei uns; &quot;Vergabekontrollgesetz 2018&quot; gestrichen, es gibt es auf Bundesebene nicht; Schwellenwert-Kundmachungen als nächster Abruf</td></tr><tr><td>10.12.2026</td><td>Abschnitt zur Delegation an schwächere Modelle ergänzt</td></tr></tbody></table></div>
+</main>
+<footer><div class="wrap">
+Quelle dieser Seite: <code>docs/methodik.md</code> im Repository, gerendert durch <code>scripts/render_site.py</code>.
+</div></footer>
+</body>
+</html>

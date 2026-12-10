@@ -95,6 +95,11 @@ details[open] { padding-bottom: .6rem; }
 summary { cursor: pointer; color: var(--accent); font-weight: 600; }
 details > .scroll { border: 0; margin-bottom: 0; }
 footer { color: var(--muted); font-size: .92rem; border-top: 1px solid var(--line); margin-top: 2rem; padding: 1.5rem 0 3rem; }
+.hero-small { padding: 1.5rem 0 1.25rem; }
+.hero-small .hero-links { margin: .25rem 0 0; }
+.doc h1 { font-size: 2rem; margin: 1.75rem 0 .75rem; line-height: 1.2; }
+.doc p, .doc pre { max-width: 48rem; }
+.doc hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
 @media (max-width: 640px) { .hero { padding: 2.25rem 0 1.75rem; } .cards { grid-template-columns: repeat(2, 1fr); } h2 { font-size: 1.3rem; } }
 @media print { .toc, .hero-links, .skip { display: none; } .hero { background: #fff; color: #000; padding: 1rem 0; } .hero .lede, .chips li { color: #000; }
   h2 { break-after: avoid; } .scroll { overflow: visible; border: 0; } tbody tr:nth-child(even) td { background: #fff; } }
@@ -117,13 +122,14 @@ Erster Gegenstand: <strong>Schwellenwerte und Bereichsbestimmung nach §§ 12 bi
 </ul>
 <p class="hero-links">
 <a class="button" href="https://github.com/devskale/lean4austrianlaw">Quellcode auf GitHub</a>
+<a class="button ghost" href="methodik.html">Methodik</a>
 <a class="button ghost" href="#stand">Was geprüft ist</a>
 <a class="button ghost" href="#faelle">Fälle</a>
 </p>
 </div>
 </header>
 <nav class="toc" aria-label="Inhalt"><div class="wrap">
-<a href="#stand">Stand</a><a href="#pruefung">Was geprüft ist</a><a href="#schwellenwerte">Schwellenwerte</a>
+<a href="methodik.html">Methodik</a><a href="#stand">Stand</a><a href="#pruefung">Was geprüft ist</a><a href="#schwellenwerte">Schwellenwerte</a>
 <a href="#faelle">Fälle</a><a href="#lose">Lose</a><a href="#schaetzung">Schätzung</a><a href="#quellen">Quellen</a>
 <a href="#grenzen">Grenzen</a><a href="#aussagen">Aussagen</a><a href="#nachweise">Nachweise</a>
 <a href="#verlauf">Fassungsverlauf</a><a href="#beobachten">Beobachten</a>
@@ -140,6 +146,12 @@ Erster Gegenstand: <strong>Schwellenwerte und Bereichsbestimmung nach §§ 12 bi
 </div>
 <p class="reason">Normenstand <code>ris-brkons-bvergg2018-20261210</code>, Sammelhash <code>760c6bf9b93559b1…</code>.
 Jede Zahl auf dieser Seite stammt aus <a href="../../reports/demo.json">reports/demo.json</a>; die Rechtsfolgen sind von Lean bewiesen.</p>
+
+<h2 id="methodik-kurz">Methodik in drei Sätzen</h2>
+<p class="lede-text">Bewiesen wird, was das Modell unter einer offen daliegenden Lesart folgt; nicht bewiesen wird die Lesart.
+Fünf Ebenen prüfen das Archiv, das Inventar, die Aussagen, das Modell und die Querverweise, jede mit eigener Maschine und eigener Grenze.
+Der Korpus folgt Regeln: die drei Vergabegesetze als Paket, das ABGB als Grundlage und Maßstab, weitere Vorschriften nur, wenn eine Frage sie verlangt.
+Alles dazu in der <a href="methodik.html">Methodik</a>: Vertrauenskette, Korpusregeln und das, was ein schwächeres Modell übernehmen darf.</p>
 
 <h2 id="pruefung">Was geprüft ist</h2>
 <div class="scroll"><table><thead><tr><th>Gegenstand</th><th>Stand</th></tr></thead><tbody><tr><td>Quellen</td><td>4 Gesetze aus dem RIS (Bundesrecht konsolidiert, OGD-RIS API), Fassung vom 2026-12-10 und Fassungsverlauf; jede Datei per SHA-256 gebunden, offline geprüft.</td></tr><tr><td>Inventare</td><td>Alle Gesetze in Lean geprüft: eindeutige Schlüssel, aufsteigende und lückenlose Paragraphennummern, Status.</td></tr><tr><td>Aussagen</td><td>55 Aussagen in §§ 12, 13, 14, 15 und 16 BVergG 2018 mit Fundstelle und Quellausschnitt; 39 an Regeln gebunden, 16 nur dokumentiert.</td></tr><tr><td>Schwellenwerte</td><td>§ 12 Abs. 1 mit den Fußnoten Anm. 1 bis 3: 16 Einträge, jeder Betrag im Wortlaut nachgewiesen; Stichtagsabhängigkeit bewiesen.</td></tr><tr><td>Bereich</td><td>§ 12 Abs. 1 und 3: Ober- und Unterschwellenbereich, erschöpfend und gegenseitig ausschließend, Grenzfälle „mindestens“ und „nicht erreicht“.</td></tr><tr><td>Schätzung</td><td>§ 13 Abs. 1 und 3, § 15 Abs. 1, § 16 Abs. 2: Wert ohne Umsatzsteuer, Stichtag der Schätzung, 12- und 48-Monats-Grenzen.</td></tr><tr><td>Lose</td><td>§ 14 Abs. 3 und 4, § 15 Abs. 4 und 5, § 16 Abs. 5 und 6: Kumulierung, Losgrenzen, 20-%-Grenze ohne Rundung.</td></tr><tr><td>Fälle</td><td>35 Fälle: 31 sicher (21 Ober-, 10 Unterschwellenbereich), 4 offen. 9 Losfälle mit 30 Losen: 28 sicher, 2 offen. Alle Ergebnisse per <code>decide</code> geprüft.</td></tr><tr><td>Nachweise</td><td>65 Theoreme im Axiomaudit, nur <code>propext</code>, <code>Quot.sound</code> und <code>Classical.choice</code>; 51 davon im Regelkatalog.</td></tr></tbody></table></div>
@@ -178,7 +190,7 @@ Losen unter der Losgrenze (Bauaufträge 1 000 000 Euro, sonst 80 000 Euro), sofe
 Je Gesetz sind die Fassung vom Stichtag und der gesamte Fassungsverlauf archiviert; außer Kraft getretene Paragraphen erklären die Nummernlücken der Fassung.</p>
 <div class="scroll"><table><thead><tr><th>Abkürzung</th><th>Gesetz</th><th>Gesetzesnummer</th><th class="num">Dokumente Fassung / Verlauf</th><th class="num">Fassung vom</th><th>Stammnummern</th><th class="num">außer Kraft</th><th>Bericht</th></tr></thead><tbody><tr><td>ABGB</td><td>Allgemeines bürgerliches Gesetzbuch</td><td><code>10001622</code></td><td class="num">1 380 / 2 566</td><td class="num">10.12.2026</td><td>bis § 1503</td><td class="num">313</td><td><a href="https://github.com/devskale/lean4austrianlaw/blob/main/reports/inventar-abgb.md">Inventar</a></td></tr><tr><td>BVergG 2018</td><td>Bundesvergabegesetz 2018</td><td><code>20010295</code></td><td class="num">400 / 563</td><td class="num">10.12.2026</td><td>bis § 382</td><td class="num">2</td><td><a href="https://github.com/devskale/lean4austrianlaw/blob/main/reports/inventar-bvergg2018.md">Inventar</a></td></tr><tr><td>BVergGKonz 2018</td><td>Bundesvergabegesetz Konzessionen 2018</td><td><code>20010294</code></td><td class="num">134 / 207</td><td class="num">10.12.2026</td><td>bis § 123</td><td class="num">0</td><td><a href="https://github.com/devskale/lean4austrianlaw/blob/main/reports/inventar-bverggkonz2018.md">Inventar</a></td></tr><tr><td>BVergGVS 2012</td><td>Bundesvergabegesetz Verteidigung und Sicherheit 2012</td><td><code>20007693</code></td><td class="num">166 / 287</td><td class="num">10.12.2026</td><td>bis § 150</td><td class="num">1</td><td><a href="https://github.com/devskale/lean4austrianlaw/blob/main/reports/inventar-bverggvs2012.md">Inventar</a></td></tr></tbody></table></div>
 <p class="reason">Die konsolidierte Fassung im RIS dient der Information und ist rechtlich nicht verbindlich.
-Details: <a href="https://github.com/devskale/lean4austrianlaw/blob/main/docs/quellen.md">quellen.md</a> und <a href="../../sources/manifest.json">manifest.json</a>.</p>
+Details: <a href="quellen.html">quellen.md</a> und <a href="../../sources/manifest.json">manifest.json</a>.</p>
 <h3>Quellenarchiv aktualisieren</h3>
 <p class="lede-text">Das Quellenarchiv ist nicht Teil dieser Website; es liegt im Repository. Dieses Skript ruft die Fassung aller Gesetze am heutigen Stichtag erneut ab,
 vergleicht sie mit dem Archiv und archiviert eine neuere Fassung als eigenen Abruf, ohne den Normenstand des Modells zu ändern:</p>
@@ -188,7 +200,7 @@ bash scripts/update_sources.sh                        # alle Gesetze am heutigen
 bash scripts/update_sources.sh --stichtag 2027-01-01 # Fassung zu einem späteren Stichtag
 bash scripts/update_sources.sh --only "BVergG 2018"  # nur ein Gesetz</code></pre>
 <p class="reason">Skripte: <a href="../../scripts/update_sources.sh">update_sources.sh</a> · <a href="../../scripts/fetch_sources.py">fetch_sources.py</a> ·
-Erläuterung in <a href="https://github.com/devskale/lean4austrianlaw/blob/main/docs/quellen.md">docs/quellen.md, Abschnitt Aktualisieren</a>.</p>
+Erläuterung in <a href="quellen.html">docs/quellen.md, Abschnitt Aktualisieren</a>.</p>
 
 <h2 id="grenzen">Grenzen</h2>
 <p class="lede-text">Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach §§ 12 bis 16 BVergG 2018. Die Auftragsart, die Einstufung als Anhang-XVI-Dienstleistung, der Stichtag und der geschätzte Auftragswert sind Fallprämissen. Wettbewerbe (§ 12 Abs. 2), die Einschränkung für das Bundesministerium für Landesverteidigung und das Übergangsrecht der Novellen sind nicht Teil des Modells.</p>
@@ -200,7 +212,7 @@ Die fachjuristische Prüfung bleibt eigene Aufgabe.</div>
 <li>Die Schwellenwerte stammen aus den Fußnoten der konsolidierten RIS-Fassung.</li>
 <li>Bei den Losen zählt ein ausgewähltes Los ab der Losgrenze nicht zur 20-%-Grenze; das ist eine ausgewiesene Lesart des Texts.</li>
 </ul>
-<p class="reason">Mehr in <a href="https://github.com/devskale/lean4austrianlaw/blob/main/docs/modell.md">modell.md</a>; wie wir Lean einsetzen, verglichen mit lean4germanlaw, Lexifina und offenesrecht.at: <a href="https://github.com/devskale/lean4austrianlaw/blob/main/docs/lean-nachweise.md">docs/lean-nachweise.md</a>.</p>
+<p class="reason">Mehr in <a href="modell.html">modell.md</a>; wie wir Lean einsetzen, verglichen mit lean4germanlaw, Lexifina und offenesrecht.at: <a href="lean-nachweise.html">docs/lean-nachweise.md</a>.</p>
 
 <h2 id="aussagen">Aussagen</h2>
 <p class="lede-text">Jede Aussage ist an eine Fundstelle im archivierten RIS-Dokument gebunden. Das Zitat steht wörtlich an dieser Stelle; ein Skript prüft das beim Gesamtlauf.
@@ -221,7 +233,7 @@ Die Tabellen zeigen die gebundenen Paragraphen, die durch die Novelle BGBl. I Nr
 <ul>
 <li><a href="https://offenesrecht.at">offenesrecht.at</a>: Plattform mit Rechtsvorschriften aus dem RIS, Kommentaren, Änderungsvorschlägen und einer Law-as-Codierung in Lean; lesender API-Zugang frei.</li><li><a href="https://github.com/lukaskawerau/lean4germanlaw">lean4germanlaw</a>: Schwesterprojekt für das deutsche BGB, Vorbild für Quellenbindung, Inventur und Axiomprüfung.</li><li><a href="https://lexifina.com/">lexifina.com</a>: Legal-AI-Produkt; &quot;Global law&quot; hält Rechtsvorschriften mit Änderungsgeschichte in Git, darunter ein Österreich-Ordner mit Bundesrecht und Rechtsprechung aus dem RIS; dazu Lean-Fassungen des US-Bundesrechts und anderer Rechte (CC0).</li>
 </ul>
-<p class="reason">Siehe <a href="https://github.com/devskale/lean4austrianlaw/blob/main/NOTES.md">NOTES.md</a>.</p>
+<p class="reason">Siehe <a href="notizen.html">NOTES.md</a>.</p>
 
 <h2 id="nachvollziehen">Nachvollziehen</h2>
 <ul>

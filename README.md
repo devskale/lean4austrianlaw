@@ -37,7 +37,7 @@ Berichte: [Fallbericht](reports/demo.md) · [JSON](reports/demo.json) · [Axiomp
 
 ## Website
 
-Die begleitende Website ist eine einzelne, statische Seite ohne JavaScript und ohne Fremdressourcen: **https://devskale.github.io/lean4austrianlaw/docs/site/** (Quelle: [docs/site/index.html](docs/site/index.html)). Sie wird bei jedem Gesamtlauf aus den Berichten neu erzeugt und bei jedem Push über einen GitHub-Actions-Workflow ausgeliefert, zusammen mit den Berichten und dem Manifest, ohne das Quellenarchiv. Sie zeigt: Stand, was geprüft ist, Schwellenwerte nach Stichtag, alle Fälle mit der Fußnote, auf der ihr Schwellenwert beruht, Lose, Schätzung, Quellen, Grenzen, alle Aussagen mit Zitat und Fundstelle, alle Nachweise mit Axiomen, den Fassungsverlauf ausgewählter Paragraphen und die Beobachtungsliste.
+Die begleitende Website ist statisch, ohne JavaScript und ohne Fremdressourcen: Startseite, Methodik, Quellen, Modell, Lean-Nachweise und Beobachten als eigene Seiten. Startseite: **https://devskale.github.io/lean4austrianlaw/docs/site/** (Quelle: [docs/site/index.html](docs/site/index.html)). Sie wird bei jedem Gesamtlauf aus den Berichten neu erzeugt und bei jedem Push über einen GitHub-Actions-Workflow ausgeliefert, zusammen mit den Berichten und dem Manifest, ohne das Quellenarchiv. Sie zeigt: Stand, was geprüft ist, Schwellenwerte nach Stichtag, alle Fälle mit der Fußnote, auf der ihr Schwellenwert beruht, Lose, Schätzung, Quellen, Grenzen, alle Aussagen mit Zitat und Fundstelle, alle Nachweise mit Axiomen, den Fassungsverlauf ausgewählter Paragraphen und die Beobachtungsliste.
 
 Lokal ansehen:
 
@@ -58,6 +58,7 @@ Markdown-Verweise der Website öffnen auf GitHub, damit sie gerendert werden; Da
 - `scripts/ris_xml.py`: Parser für Normtext, Aufzählungen, Fußnoten und Quellausschnitte
 - `scripts/normset_inventory.py`, `scripts/bind_statements.py`, `scripts/statements.py`: Inventar, Quellenbindung, Prüfung
 - `sources/manifest.json`, `sources/sections/`: Quellen, Aussagen und ihre Regelbindung
+- [Methodik](docs/methodik.md): Frage und Zweck, Vertrauenskette, fünf Prüf-Ebenen, Korpusregeln, Delegation an schwächere Modelle, Änderungsprotokoll
 - [Quellen](docs/quellen.md) · [Modell und Grenzen](docs/modell.md) · [Lean-Nachweise im Vergleich](docs/lean-nachweise.md) · [Arbeitsstand](STATUS.md) · [Beobachten](NOTES.md)
 
 ## Quellenarchiv aktualisieren

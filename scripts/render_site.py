@@ -79,15 +79,290 @@ def reasons(finding):
 
 
 REPO = "https://github.com/devskale/lean4austrianlaw/blob/main"
+PAGES = {
+    "docs/methodik.md": ("methodik.html", "Methodik"),
+    "docs/quellen.md": ("quellen.html", "Quellen"),
+    "docs/modell.md": ("modell.html", "Modell und Grenzen"),
+    "docs/lean-nachweise.md": ("lean-nachweise.html", "Lean-Nachweise im Vergleich"),
+    "NOTES.md": ("notizen.html", "Beobachten"),
+}
 
 
 def link(path, text=None):
-    """Verweis auf eine Repository-Datei: Markdown wird auf GitHub gerendert,
-    andere Dateien liegen relativ zur ausgelieferten Website."""
+    """Verweis auf eine Repository-Datei: Dokumentation liegt als Seite der Website bereit,
+    andere Dateien auf GitHub, Berichte relativ zur ausgelieferten Website."""
     text = text or path.rsplit("/", 1)[-1]
+    if path in PAGES:
+        return f'<a href="{PAGES[path][0]}">{e(text)}</a>'
     if path.endswith(".md"):
         return f'<a href="{REPO}/{e(path)}">{e(text)}</a>'
     return f'<a href="../../{e(path)}">{e(text)}</a>'
+
+
+CSS = """
+:root {
+  --bg:#fbfcfd; --panel:#ffffff; --ink:#15202b; --muted:#5b6773; --line:#dde3e8; --soft:#eef2f5;
+  --accent:#0b5cad; --accent-2:#0e7c86; --hero:#0f2233; --hero-ink:#eaf2f8; --hero-muted:#9fb3c2;
+  --ober-bg:#fde6df; --ober:#9a3412; --unter-bg:#dcf3e6; --unter:#166534; --open-bg:#fff2c2; --open:#7a5600;
+  --doc-bg:#e7ecf0; --focus:#8bbcf5; color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#0e1419; --panel:#151d24; --ink:#e6edf2; --muted:#9aa8b4; --line:#27333d; --soft:#1a242d;
+    --accent:#74b5ff; --accent-2:#5fd3dd; --hero:#0a131a; --hero-ink:#eaf2f8; --hero-muted:#8fa3b3;
+    --ober-bg:#4a2418; --ober:#ffb59d; --unter-bg:#143a26; --unter:#8ee2b4; --open-bg:#4a3b0a; --open:#ffd97a;
+    --doc-bg:#26323c; --focus:#74b5ff;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color:var(--ink); background:var(--bg); line-height:1.6; font-size:16px; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.wrap { max-width: 74rem; margin: 0 auto; padding: 0 1.25rem; }
+.skip { position:absolute; left:-999px; top: 0; background: var(--accent); color:#fff; padding:.5rem 1rem; z-index: 20; }
+.skip:focus { left: 1rem; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: .9em;
+  background: var(--soft); padding: .08rem .35rem; border-radius: .3rem; }
+pre { background: var(--soft); border: 1px solid var(--line); border-radius: .6rem; padding: .8rem 1rem; overflow-x: auto;
+  font-size: .9rem; line-height: 1.5; }
+pre code { background: none; padding: 0; }
+
+.hero { background: linear-gradient(135deg, var(--hero) 0%, #16374f 60%, #1b4a5a 100%); color: var(--hero-ink); padding: 3.25rem 0 2.5rem; }
+@media (prefers-color-scheme: dark) { .hero { background: linear-gradient(135deg, var(--hero) 0%, #102b3d 60%, #123f4a 100%); } }
+.eyebrow { margin: 0 0 .75rem; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--hero-muted); font-weight: 600; }
+.hero h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; letter-spacing: -.01em; font-weight: 750; }
+.hero .lede { margin: 1rem 0 0; max-width: 46rem; font-size: 1.1rem; color: var(--hero-ink); }
+.hero .lede strong { color: #fff; }
+.chips { list-style: none; margin: 1.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.chips li { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); color: var(--hero-ink);
+  padding: .3rem .8rem; border-radius: 999px; font-size: .92rem; }
+.chips li b { color: #fff; font-weight: 650; }
+.hero-links { margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.button { display: inline-block; padding: .5rem 1rem; border-radius: .5rem; background: #fff; color: #0f2233; font-weight: 600; text-decoration: none; }
+.button:hover { background: #eaf2f8; }
+.button.ghost { background: transparent; color: var(--hero-ink); border: 1px solid rgba(255,255,255,.45); }
+.button.ghost:hover { background: rgba(255,255,255,.1); }
+
+.toc { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.toc .wrap { display: flex; flex-wrap: wrap; gap: .1rem 1.1rem; padding-top: .6rem; padding-bottom: .6rem; }
+.toc a { font-size: .93rem; text-decoration: none; color: var(--ink); padding: .15rem 0; border-bottom: 2px solid transparent; }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+main { padding-bottom: 2rem; }
+h2 { margin: 3rem 0 .75rem; font-size: 1.45rem; line-height: 1.25; letter-spacing: -.005em; display: flex; align-items: center; gap: .6rem;
+  scroll-margin-top: 4rem; }
+h2::before { content: ""; width: .9rem; height: .9rem; border-radius: .25rem; background: linear-gradient(135deg, var(--accent), var(--accent-2)); flex: none; }
+h3 { margin: 2rem 0 .4rem; font-size: 1.08rem; scroll-margin-top: 4rem; }
+p { max-width: 48rem; }
+.lede-text { font-size: 1.05rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .8rem; margin: 1.25rem 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: .75rem; padding: .9rem 1.1rem;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04); position: relative; overflow: hidden; }
+.card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, var(--accent), var(--accent-2)); }
+.card .n { font-size: 1.85rem; font-weight: 700; line-height: 1.15; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.card .l { color: var(--muted); font-size: .95rem; margin-top: .15rem; }
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: .6rem; background: var(--panel); margin: .9rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: .94rem; }
+th, td { border-bottom: 1px solid var(--line); border-collapse: separate; padding: .45rem .7rem; text-align: left; vertical-align: top; }
+th { background: var(--soft); font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 650;
+  position: sticky; top: 0; }
+tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--soft) 45%, transparent); }
+tbody tr:hover td { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+tr:last-child td { border-bottom: 0; }
+th.num, td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; padding: .1rem .6rem; border-radius: 999px; font-size: .84rem; font-weight: 600; white-space: nowrap; }
+.badge.ober { background: var(--ober-bg); color: var(--ober); }
+.badge.unter { background: var(--unter-bg); color: var(--unter); }
+.badge.open { background: var(--open-bg); color: var(--open); }
+.badge.documented { background: var(--doc-bg); color: var(--muted); }
+.reason { color: var(--muted); font-size: .9rem; margin-top: .2rem; }
+tr.explain td { background: color-mix(in srgb, var(--open-bg) 45%, transparent) !important; color: var(--ink); font-size: .92rem; }
+.note { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: .6rem; padding: .7rem 1rem; margin: 1rem 0; max-width: 48rem; }
+li { margin: .25rem 0; }
+details { border: 1px solid var(--line); border-radius: .6rem; padding: .4rem .9rem; margin: .6rem 0; background: var(--panel); }
+details[open] { padding-bottom: .6rem; }
+summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+details > .scroll { border: 0; margin-bottom: 0; }
+footer { color: var(--muted); font-size: .92rem; border-top: 1px solid var(--line); margin-top: 2rem; padding: 1.5rem 0 3rem; }
+.hero-small { padding: 1.5rem 0 1.25rem; }
+.hero-small .hero-links { margin: .25rem 0 0; }
+.doc h1 { font-size: 2rem; margin: 1.75rem 0 .75rem; line-height: 1.2; }
+.doc p, .doc pre { max-width: 48rem; }
+.doc hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
+@media (max-width: 640px) { .hero { padding: 2.25rem 0 1.75rem; } .cards { grid-template-columns: repeat(2, 1fr); } h2 { font-size: 1.3rem; } }
+@media print { .toc, .hero-links, .skip { display: none; } .hero { background: #fff; color: #000; padding: 1rem 0; } .hero .lede, .chips li { color: #000; }
+  h2 { break-after: avoid; } .scroll { overflow: visible; border: 0; } tbody tr:nth-child(even) td { background: #fff; } }
+"""
+
+
+def slug(title):
+    """Anker einer Überschrift, wie GitHub ihn bildet."""
+    cleaned = re.sub(r"[^\w\s-]", "", title.strip().lower(), flags=re.UNICODE)
+    return re.sub(r"\s+", "-", cleaned)
+
+
+def resolve_link(label, target, base):
+    """Verweise innerhalb eines Dokuments auflösen."""
+    if target.startswith(("http://", "https://", "mailto:")):
+        return f'<a href="{e(target)}">{e(label)}</a>'
+    path, _, anchor = target.partition("#")
+    if not path:
+        return f'<a href="#{e(anchor)}">{e(label)}</a>'
+    try:
+        relative_path = (ROOT / base / path).resolve().relative_to(ROOT).as_posix()
+    except ValueError:
+        return f'<a href="{REPO}/{e(path)}">{e(label)}</a>'
+    if relative_path in PAGES:
+        return f'<a href="{PAGES[relative_path][0]}{"#" + e(anchor) if anchor else ""}">{e(label)}</a>'
+    return f'<a href="{REPO}/{e(relative_path)}">{e(label)}</a>'
+
+
+def inline_markdown(text, base):
+    """Code, Fettdruck und Verweise innerhalb eines Absatzes."""
+    out = ""
+    for token in re.split(r"(`[^`]+`)", text):
+        if len(token) >= 2 and token.startswith("`") and token.endswith("`"):
+            out += "<code>" + e(token[1:-1]) + "</code>"
+        else:
+            escaped = e(token)
+            escaped = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", escaped)
+            escaped = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)",
+                             lambda match: resolve_link(match.group(1), match.group(2), base), escaped)
+            out += escaped
+    return out
+
+
+def list_html(items, base):
+    """Aufzählung mit einer Ebene verschachtelter Punkte."""
+    out, depth = [], 0
+    tag = "ol" if re.match(r"^\d+\. ", items[0]) else "ul"
+    out.append(f"<{tag}>")
+    for index, item in enumerate(items):
+        match = re.match(r"^(\s*)(?:- |\* |\d+\. )(.*)$", item)
+        level, text = len(match.group(1)) // 2, match.group(2)
+        if index == 0:
+            pass
+        elif level > depth:
+            out.append("<ul>")
+        elif level < depth:
+            out.append("</li></ul></li>")
+        else:
+            out.append("</li>")
+        out.append("<li>" + inline_markdown(text, base))
+        depth = level
+    if items:
+        if depth > 0:
+            out.append("</li></ul>")
+        out.append("</li>")
+    out.append(f"</{tag}>")
+    return "".join(out)
+
+
+def markdown(text, base):
+    """Die verwendete Teilmenge von Markdown: Überschriften, Absätze, Listen, Tabellen, Code, Verweise."""
+    lines = text.split("\n")
+    out, index = [], 0
+    starts_block = re.compile(r"^(#{1,6} |\||```|- |\* |\d+\. )")
+    while index < len(lines):
+        line = lines[index]
+        if not line.strip():
+            index += 1
+            continue
+        if line.startswith("```"):
+            index += 1
+            buffer = []
+            while index < len(lines) and not lines[index].startswith("```"):
+                buffer.append(lines[index])
+                index += 1
+            index += 1
+            out.append("<pre><code>" + e("\n".join(buffer)) + "</code></pre>")
+        elif (heading := re.match(r"^(#{1,6}) (.*)$", line)):
+            level, title = len(heading.group(1)), heading.group(2)
+            if level == 1 and not out:
+                out.append(f'<h1 id="{e(slug(title))}">{inline_markdown(title, base)}</h1>')
+            else:
+                level = max(level, 2)
+                out.append(f'<h{level} id="{e(slug(title))}">{inline_markdown(title, base)}</h{level}>')
+            index += 1
+        elif line.startswith("|"):
+            rows = []
+            while index < len(lines) and lines[index].startswith("|"):
+                rows.append([cell.strip() for cell in lines[index].strip().strip("|").split("|")])
+                index += 1
+            rows = [row for row in rows if not all(re.fullmatch(r":?-{3,}:?", cell) for cell in row)]
+            head = "".join(f"<th>{inline_markdown(cell, base)}</th>" for cell in rows[0])
+            body = "".join("<tr>" + "".join(f"<td>{inline_markdown(cell, base)}</td>" for cell in row) + "</tr>"
+                           for row in rows[1:])
+            out.append('<div class="scroll"><table><thead><tr>' + head + "</tr></thead><tbody>" + body
+                       + "</tbody></table></div>")
+        elif re.match(r"^(\s*)(- |\* |\d+\. )", line):
+            items = []
+            while index < len(lines) and re.match(r"^(\s*)(- |\* |\d+\. )", lines[index]):
+                items.append(lines[index])
+                index += 1
+            out.append(list_html(items, base))
+        elif re.fullmatch(r"-{3,}|\*{3,}", line.strip()):
+            out.append("<hr>")
+            index += 1
+        else:
+            buffer = [line]
+            index += 1
+            while index < len(lines) and lines[index].strip() and not starts_block.match(lines[index]) \
+                    and not re.fullmatch(r"-{3,}|\*{3,}", lines[index].strip()):
+                buffer.append(lines[index])
+                index += 1
+            out.append("<p>" + inline_markdown(" ".join(buffer), base) + "</p>")
+    return "\n".join(out)
+
+
+def doc_pages(css):
+    """Dokumentation als Seiten der Website, mit gemeinsamer Gestaltung und Navigation."""
+    nav = "".join(f'<a href="{target}">{e(label)}</a>' for target, label in PAGES.values())
+    written = []
+    for path, (target, label) in PAGES.items():
+        source = ROOT / path
+        if not source.exists():
+            continue
+        body = markdown(source.read_text(encoding="utf-8"), source.parent.relative_to(ROOT).as_posix())
+        title = re.search(r"<h1[^>]*>(.*?)</h1>", body)
+        heading = re.sub("<[^>]+>", "", title.group(1)) if title else label
+        document = f"""<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{e(heading)} – AustrianLegalLean</title>
+<style>{css}</style>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="hero hero-small">
+<div class="wrap">
+<p class="eyebrow">AustrianLegalLean · Dokumentation</p>
+<p class="hero-links"><a class="button" href="index.html">Zur Startseite</a>
+<a class="button ghost" href="https://github.com/devskale/lean4austrianlaw/blob/main/{e(path)}">Im Repository ansehen</a></p>
+</div>
+</header>
+<nav class="toc" aria-label="Inhalt"><div class="wrap"><a href="index.html">Startseite</a>{nav}</div></nav>
+<main id="main" class="wrap doc">
+{body}
+</main>
+<footer><div class="wrap">
+Quelle dieser Seite: <code>{e(path)}</code> im Repository, gerendert durch <code>scripts/render_site.py</code>.
+</div></footer>
+</body>
+</html>
+"""
+        (TARGET.parent / target).write_text(document, encoding="utf-8")
+        written.append(target)
+    return written
+
+
 
 
 watch_list = "".join(
@@ -334,100 +609,7 @@ def render(demo, manifest, inventories, axioms, generated):
             e(str(lapsed) if lapsed is not None else "–"), inventory_link,
         ))
 
-    css = """
-:root {
-  --bg:#fbfcfd; --panel:#ffffff; --ink:#15202b; --muted:#5b6773; --line:#dde3e8; --soft:#eef2f5;
-  --accent:#0b5cad; --accent-2:#0e7c86; --hero:#0f2233; --hero-ink:#eaf2f8; --hero-muted:#9fb3c2;
-  --ober-bg:#fde6df; --ober:#9a3412; --unter-bg:#dcf3e6; --unter:#166534; --open-bg:#fff2c2; --open:#7a5600;
-  --doc-bg:#e7ecf0; --focus:#8bbcf5; color-scheme: light dark;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg:#0e1419; --panel:#151d24; --ink:#e6edf2; --muted:#9aa8b4; --line:#27333d; --soft:#1a242d;
-    --accent:#74b5ff; --accent-2:#5fd3dd; --hero:#0a131a; --hero-ink:#eaf2f8; --hero-muted:#8fa3b3;
-    --ober-bg:#4a2418; --ober:#ffb59d; --unter-bg:#143a26; --unter:#8ee2b4; --open-bg:#4a3b0a; --open:#ffd97a;
-    --doc-bg:#26323c; --focus:#74b5ff;
-  }
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  color:var(--ink); background:var(--bg); line-height:1.6; font-size:16px; }
-a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
-a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
-.wrap { max-width: 74rem; margin: 0 auto; padding: 0 1.25rem; }
-.skip { position:absolute; left:-999px; top: 0; background: var(--accent); color:#fff; padding:.5rem 1rem; z-index: 20; }
-.skip:focus { left: 1rem; }
-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: .9em;
-  background: var(--soft); padding: .08rem .35rem; border-radius: .3rem; }
-pre { background: var(--soft); border: 1px solid var(--line); border-radius: .6rem; padding: .8rem 1rem; overflow-x: auto;
-  font-size: .9rem; line-height: 1.5; }
-pre code { background: none; padding: 0; }
-
-.hero { background: linear-gradient(135deg, var(--hero) 0%, #16374f 60%, #1b4a5a 100%); color: var(--hero-ink); padding: 3.25rem 0 2.5rem; }
-@media (prefers-color-scheme: dark) { .hero { background: linear-gradient(135deg, var(--hero) 0%, #102b3d 60%, #123f4a 100%); } }
-.eyebrow { margin: 0 0 .75rem; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--hero-muted); font-weight: 600; }
-.hero h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; letter-spacing: -.01em; font-weight: 750; }
-.hero .lede { margin: 1rem 0 0; max-width: 46rem; font-size: 1.1rem; color: var(--hero-ink); }
-.hero .lede strong { color: #fff; }
-.chips { list-style: none; margin: 1.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
-.chips li { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); color: var(--hero-ink);
-  padding: .3rem .8rem; border-radius: 999px; font-size: .92rem; }
-.chips li b { color: #fff; font-weight: 650; }
-.hero-links { margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: .6rem; }
-.button { display: inline-block; padding: .5rem 1rem; border-radius: .5rem; background: #fff; color: #0f2233; font-weight: 600; text-decoration: none; }
-.button:hover { background: #eaf2f8; }
-.button.ghost { background: transparent; color: var(--hero-ink); border: 1px solid rgba(255,255,255,.45); }
-.button.ghost:hover { background: rgba(255,255,255,.1); }
-
-.toc { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-.toc .wrap { display: flex; flex-wrap: wrap; gap: .1rem 1.1rem; padding-top: .6rem; padding-bottom: .6rem; }
-.toc a { font-size: .93rem; text-decoration: none; color: var(--ink); padding: .15rem 0; border-bottom: 2px solid transparent; }
-.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
-
-main { padding-bottom: 2rem; }
-h2 { margin: 3rem 0 .75rem; font-size: 1.45rem; line-height: 1.25; letter-spacing: -.005em; display: flex; align-items: center; gap: .6rem;
-  scroll-margin-top: 4rem; }
-h2::before { content: ""; width: .9rem; height: .9rem; border-radius: .25rem; background: linear-gradient(135deg, var(--accent), var(--accent-2)); flex: none; }
-h3 { margin: 2rem 0 .4rem; font-size: 1.08rem; scroll-margin-top: 4rem; }
-p { max-width: 48rem; }
-.lede-text { font-size: 1.05rem; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .8rem; margin: 1.25rem 0; }
-.card { background: var(--panel); border: 1px solid var(--line); border-radius: .75rem; padding: .9rem 1.1rem;
-  box-shadow: 0 1px 2px rgba(0,0,0,.04); position: relative; overflow: hidden; }
-.card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, var(--accent), var(--accent-2)); }
-.card .n { font-size: 1.85rem; font-weight: 700; line-height: 1.15; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
-.card .l { color: var(--muted); font-size: .95rem; margin-top: .15rem; }
-.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: .6rem; background: var(--panel); margin: .9rem 0; }
-table { border-collapse: collapse; width: 100%; font-size: .94rem; }
-th, td { border-bottom: 1px solid var(--line); border-collapse: separate; padding: .45rem .7rem; text-align: left; vertical-align: top; }
-th { background: var(--soft); font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 650;
-  position: sticky; top: 0; }
-tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--soft) 45%, transparent); }
-tbody tr:hover td { background: color-mix(in srgb, var(--accent) 7%, transparent); }
-tr:last-child td { border-bottom: 0; }
-th.num, td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.badge { display: inline-block; padding: .1rem .6rem; border-radius: 999px; font-size: .84rem; font-weight: 600; white-space: nowrap; }
-.badge.ober { background: var(--ober-bg); color: var(--ober); }
-.badge.unter { background: var(--unter-bg); color: var(--unter); }
-.badge.open { background: var(--open-bg); color: var(--open); }
-.badge.documented { background: var(--doc-bg); color: var(--muted); }
-.reason { color: var(--muted); font-size: .9rem; margin-top: .2rem; }
-tr.explain td { background: color-mix(in srgb, var(--open-bg) 45%, transparent) !important; color: var(--ink); font-size: .92rem; }
-.note { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: .6rem; padding: .7rem 1rem; margin: 1rem 0; max-width: 48rem; }
-li { margin: .25rem 0; }
-details { border: 1px solid var(--line); border-radius: .6rem; padding: .4rem .9rem; margin: .6rem 0; background: var(--panel); }
-details[open] { padding-bottom: .6rem; }
-summary { cursor: pointer; color: var(--accent); font-weight: 600; }
-details > .scroll { border: 0; margin-bottom: 0; }
-footer { color: var(--muted); font-size: .92rem; border-top: 1px solid var(--line); margin-top: 2rem; padding: 1.5rem 0 3rem; }
-@media (max-width: 640px) { .hero { padding: 2.25rem 0 1.75rem; } .cards { grid-template-columns: repeat(2, 1fr); } h2 { font-size: 1.3rem; } }
-@media print { .toc, .hero-links, .skip { display: none; } .hero { background: #fff; color: #000; padding: 1rem 0; } .hero .lede, .chips li { color: #000; }
-  h2 { break-after: avoid; } .scroll { overflow: visible; border: 0; } tbody tr:nth-child(even) td { background: #fff; } }
-"""
-
+    css = CSS
     document = f"""<!doctype html>
 <html lang="de">
 <head>
@@ -455,13 +637,14 @@ Erster Gegenstand: <strong>Schwellenwerte und Bereichsbestimmung nach §§ 12 bi
 </ul>
 <p class="hero-links">
 <a class="button" href="https://github.com/devskale/lean4austrianlaw">Quellcode auf GitHub</a>
+<a class="button ghost" href="methodik.html">Methodik</a>
 <a class="button ghost" href="#stand">Was geprüft ist</a>
 <a class="button ghost" href="#faelle">Fälle</a>
 </p>
 </div>
 </header>
 <nav class="toc" aria-label="Inhalt"><div class="wrap">
-<a href="#stand">Stand</a><a href="#pruefung">Was geprüft ist</a><a href="#schwellenwerte">Schwellenwerte</a>
+<a href="methodik.html">Methodik</a><a href="#stand">Stand</a><a href="#pruefung">Was geprüft ist</a><a href="#schwellenwerte">Schwellenwerte</a>
 <a href="#faelle">Fälle</a><a href="#lose">Lose</a><a href="#schaetzung">Schätzung</a><a href="#quellen">Quellen</a>
 <a href="#grenzen">Grenzen</a><a href="#aussagen">Aussagen</a><a href="#nachweise">Nachweise</a>
 <a href="#verlauf">Fassungsverlauf</a><a href="#beobachten">Beobachten</a>
@@ -478,6 +661,12 @@ Erster Gegenstand: <strong>Schwellenwerte und Bereichsbestimmung nach §§ 12 bi
 </div>
 <p class="reason">Normenstand <code>{e(source["sourceId"])}</code>, Sammelhash <code>{e(source["fassungAggregateSha256"][:16])}…</code>.
 Jede Zahl auf dieser Seite stammt aus <a href="../../reports/demo.json">reports/demo.json</a>; die Rechtsfolgen sind von Lean bewiesen.</p>
+
+<h2 id="methodik-kurz">Methodik in drei Sätzen</h2>
+<p class="lede-text">Bewiesen wird, was das Modell unter einer offen daliegenden Lesart folgt; nicht bewiesen wird die Lesart.
+Fünf Ebenen prüfen das Archiv, das Inventar, die Aussagen, das Modell und die Querverweise, jede mit eigener Maschine und eigener Grenze.
+Der Korpus folgt Regeln: die drei Vergabegesetze als Paket, das ABGB als Grundlage und Maßstab, weitere Vorschriften nur, wenn eine Frage sie verlangt.
+Alles dazu in der <a href="methodik.html">Methodik</a>: Vertrauenskette, Korpusregeln und das, was ein schwächeres Modell übernehmen darf.</p>
 
 <h2 id="pruefung">Was geprüft ist</h2>
 {table(["Gegenstand", "Stand"], [
@@ -594,7 +783,9 @@ def main():
     axioms = (ROOT / "reports/axioms.txt").read_text(encoding="utf-8") if (ROOT / "reports/axioms.txt").exists() else ""
     TARGET.parent.mkdir(parents=True, exist_ok=True)
     TARGET.write_text(render(demo, manifest, inventories, axioms, date.today().isoformat()), encoding="utf-8")
-    print(f"{TARGET.relative_to(ROOT)}: {TARGET.stat().st_size:,} Bytes".replace(",", "\u00a0"))
+    pages = doc_pages(CSS)
+    total = sum((TARGET.parent / page).stat().st_size for page in pages) + TARGET.stat().st_size
+    print(f"{TARGET.relative_to(ROOT)} und {len(pages)} Dokumentationsseiten: {total:,} Bytes".replace(",", "\u00a0"))
     return 0
 
 

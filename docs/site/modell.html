@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Modell und Grenzen – AustrianLegalLean</title>
+<style>
+:root {
+  --bg:#fbfcfd; --panel:#ffffff; --ink:#15202b; --muted:#5b6773; --line:#dde3e8; --soft:#eef2f5;
+  --accent:#0b5cad; --accent-2:#0e7c86; --hero:#0f2233; --hero-ink:#eaf2f8; --hero-muted:#9fb3c2;
+  --ober-bg:#fde6df; --ober:#9a3412; --unter-bg:#dcf3e6; --unter:#166534; --open-bg:#fff2c2; --open:#7a5600;
+  --doc-bg:#e7ecf0; --focus:#8bbcf5; color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#0e1419; --panel:#151d24; --ink:#e6edf2; --muted:#9aa8b4; --line:#27333d; --soft:#1a242d;
+    --accent:#74b5ff; --accent-2:#5fd3dd; --hero:#0a131a; --hero-ink:#eaf2f8; --hero-muted:#8fa3b3;
+    --ober-bg:#4a2418; --ober:#ffb59d; --unter-bg:#143a26; --unter:#8ee2b4; --open-bg:#4a3b0a; --open:#ffd97a;
+    --doc-bg:#26323c; --focus:#74b5ff;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color:var(--ink); background:var(--bg); line-height:1.6; font-size:16px; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.wrap { max-width: 74rem; margin: 0 auto; padding: 0 1.25rem; }
+.skip { position:absolute; left:-999px; top: 0; background: var(--accent); color:#fff; padding:.5rem 1rem; z-index: 20; }
+.skip:focus { left: 1rem; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: .9em;
+  background: var(--soft); padding: .08rem .35rem; border-radius: .3rem; }
+pre { background: var(--soft); border: 1px solid var(--line); border-radius: .6rem; padding: .8rem 1rem; overflow-x: auto;
+  font-size: .9rem; line-height: 1.5; }
+pre code { background: none; padding: 0; }
+
+.hero { background: linear-gradient(135deg, var(--hero) 0%, #16374f 60%, #1b4a5a 100%); color: var(--hero-ink); padding: 3.25rem 0 2.5rem; }
+@media (prefers-color-scheme: dark) { .hero { background: linear-gradient(135deg, var(--hero) 0%, #102b3d 60%, #123f4a 100%); } }
+.eyebrow { margin: 0 0 .75rem; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--hero-muted); font-weight: 600; }
+.hero h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; letter-spacing: -.01em; font-weight: 750; }
+.hero .lede { margin: 1rem 0 0; max-width: 46rem; font-size: 1.1rem; color: var(--hero-ink); }
+.hero .lede strong { color: #fff; }
+.chips { list-style: none; margin: 1.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.chips li { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); color: var(--hero-ink);
+  padding: .3rem .8rem; border-radius: 999px; font-size: .92rem; }
+.chips li b { color: #fff; font-weight: 650; }
+.hero-links { margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.button { display: inline-block; padding: .5rem 1rem; border-radius: .5rem; background: #fff; color: #0f2233; font-weight: 600; text-decoration: none; }
+.button:hover { background: #eaf2f8; }
+.button.ghost { background: transparent; color: var(--hero-ink); border: 1px solid rgba(255,255,255,.45); }
+.button.ghost:hover { background: rgba(255,255,255,.1); }
+
+.toc { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.toc .wrap { display: flex; flex-wrap: wrap; gap: .1rem 1.1rem; padding-top: .6rem; padding-bottom: .6rem; }
+.toc a { font-size: .93rem; text-decoration: none; color: var(--ink); padding: .15rem 0; border-bottom: 2px solid transparent; }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+main { padding-bottom: 2rem; }
+h2 { margin: 3rem 0 .75rem; font-size: 1.45rem; line-height: 1.25; letter-spacing: -.005em; display: flex; align-items: center; gap: .6rem;
+  scroll-margin-top: 4rem; }
+h2::before { content: ""; width: .9rem; height: .9rem; border-radius: .25rem; background: linear-gradient(135deg, var(--accent), var(--accent-2)); flex: none; }
+h3 { margin: 2rem 0 .4rem; font-size: 1.08rem; scroll-margin-top: 4rem; }
+p { max-width: 48rem; }
+.lede-text { font-size: 1.05rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .8rem; margin: 1.25rem 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: .75rem; padding: .9rem 1.1rem;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04); position: relative; overflow: hidden; }
+.card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, var(--accent), var(--accent-2)); }
+.card .n { font-size: 1.85rem; font-weight: 700; line-height: 1.15; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.card .l { color: var(--muted); font-size: .95rem; margin-top: .15rem; }
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: .6rem; background: var(--panel); margin: .9rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: .94rem; }
+th, td { border-bottom: 1px solid var(--line); border-collapse: separate; padding: .45rem .7rem; text-align: left; vertical-align: top; }
+th { background: var(--soft); font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 650;
+  position: sticky; top: 0; }
+tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--soft) 45%, transparent); }
+tbody tr:hover td { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+tr:last-child td { border-bottom: 0; }
+th.num, td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; padding: .1rem .6rem; border-radius: 999px; font-size: .84rem; font-weight: 600; white-space: nowrap; }
+.badge.ober { background: var(--ober-bg); color: var(--ober); }
+.badge.unter { background: var(--unter-bg); color: var(--unter); }
+.badge.open { background: var(--open-bg); color: var(--open); }
+.badge.documented { background: var(--doc-bg); color: var(--muted); }
+.reason { color: var(--muted); font-size: .9rem; margin-top: .2rem; }
+tr.explain td { background: color-mix(in srgb, var(--open-bg) 45%, transparent) !important; color: var(--ink); font-size: .92rem; }
+.note { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: .6rem; padding: .7rem 1rem; margin: 1rem 0; max-width: 48rem; }
+li { margin: .25rem 0; }
+details { border: 1px solid var(--line); border-radius: .6rem; padding: .4rem .9rem; margin: .6rem 0; background: var(--panel); }
+details[open] { padding-bottom: .6rem; }
+summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+details > .scroll { border: 0; margin-bottom: 0; }
+footer { color: var(--muted); font-size: .92rem; border-top: 1px solid var(--line); margin-top: 2rem; padding: 1.5rem 0 3rem; }
+.hero-small { padding: 1.5rem 0 1.25rem; }
+.hero-small .hero-links { margin: .25rem 0 0; }
+.doc h1 { font-size: 2rem; margin: 1.75rem 0 .75rem; line-height: 1.2; }
+.doc p, .doc pre { max-width: 48rem; }
+.doc hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
+@media (max-width: 640px) { .hero { padding: 2.25rem 0 1.75rem; } .cards { grid-template-columns: repeat(2, 1fr); } h2 { font-size: 1.3rem; } }
+@media print { .toc, .hero-links, .skip { display: none; } .hero { background: #fff; color: #000; padding: 1rem 0; } .hero .lede, .chips li { color: #000; }
+  h2 { break-after: avoid; } .scroll { overflow: visible; border: 0; } tbody tr:nth-child(even) td { background: #fff; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="hero hero-small">
+<div class="wrap">
+<p class="eyebrow">AustrianLegalLean · Dokumentation</p>
+<p class="hero-links"><a class="button" href="index.html">Zur Startseite</a>
+<a class="button ghost" href="https://github.com/devskale/lean4austrianlaw/blob/main/docs/modell.md">Im Repository ansehen</a></p>
+</div>
+</header>
+<nav class="toc" aria-label="Inhalt"><div class="wrap"><a href="index.html">Startseite</a><a href="methodik.html">Methodik</a><a href="quellen.html">Quellen</a><a href="modell.html">Modell und Grenzen</a><a href="lean-nachweise.html">Lean-Nachweise im Vergleich</a><a href="notizen.html">Beobachten</a></div></nav>
+<main id="main" class="wrap doc">
+<h1 id="modell-und-grenzen">Modell und Grenzen</h1>
+<h2 id="grundbegriffe">Grundbegriffe</h2>
+<ul><li>**Beleg (<code>Evidence</code>)**: <code>yes</code>, <code>no</code>, <code>unknown</code>, <code>disputed</code>. Nur ausdrücklich festgestellte Tatsachen gehen als sichere Prämisse ein.</li><li>**Kalenderdatum (<code>Date</code>)**: Jahr, Monat, Tag; verglichen über eine laufende Nummer, die Jahr, Monat und Tag ordnungstreu abbildet. Ein Stichtag schließt den Tag selbst ein.</li><li>**Wertintervall (<code>Interval</code>)**: Untergrenze und Obergrenze des geschätzten Auftragswerts in Euro ohne Umsatzsteuer. Ein bekannter Wert ist ein Intervall mit gleicher Unter- und Obergrenze.</li><li>**Ergebnis (<code>Finding</code>)**: &quot;sicher&quot; mit Rechtsfolge oder &quot;offen&quot; mit benannten Lücken.</li></ul>
+<h2 id="schwellenwerte-12-abs-1-bvergg-2018">Schwellenwerte (§ 12 Abs. 1 BVergG 2018)</h2>
+<p>Die Tabelle <code>kundmachungen</code> enthält die Beträge der Fußnoten Anm. 1 bis 3 mit ihrem Stichtag. <code>lookup</code> wählt den letzten in Kraft getretenen Eintrag (Stichtag erreicht), sonst den Betrag des Gesetzestextes. Die Folge ist aufsteigend (<code>kundmachungen_ascending</code>).</p>
+<div class="scroll"><table><thead><tr><th>Auftragsart</th><th>Gesetzestext 2018</th><th>ab 2020</th><th>ab 2022</th><th>ab 2024</th><th>ab 2026</th></tr></thead><tbody><tr><td>Z 1: Liefer- und Dienstleistungsaufträge in Anhang III genannter Auftraggeber</td><td>144 000</td><td>139 000</td><td>140 000</td><td>143 000</td><td>140 000</td></tr><tr><td>Z 3: übrige Liefer- und Dienstleistungsaufträge</td><td>221 000</td><td>214 000</td><td>215 000</td><td>221 000</td><td>216 000</td></tr><tr><td>Z 4: Bauaufträge</td><td>5 548 000</td><td>5 350 000</td><td>5 382 000</td><td>5 538 000</td><td>5 404 000</td></tr><tr><td>Z 2: Dienstleistungsaufträge gemäß Anhang XVI</td><td>750 000</td><td>–</td><td>–</td><td>–</td><td>–</td></tr></tbody></table></div>
+<p>Nachgewiesen: Vor der ersten Kundmachung gilt der Gesetzestext (<code>lookup_ineligible</code>); sind alle Einträge in Kraft, gilt der letzte (<code>lookup_all_eligible</code>); ein späterer Eintrag ersetzt den früheren, ein noch nicht in Kraft getretener wirkt nicht (<code>lookup_later_entry</code>, <code>lookup_later_not_yet</code>); der Schwellenwert der Z 1 ist an jedem Stichtag nicht höher als der der Z 3 (<code>central_le_other</code>); die Grenztage 31.12.2025/1.1.2026 und 1.1.2020 sind einzeln geprüft.</p>
+<h2 id="bereich-12-abs-1-und-3">Bereich (§ 12 Abs. 1 und 3)</h2>
+<p><code>range threshold value</code> lautet <code>ober</code>, wenn der Wert den Schwellenwert mindestens erreicht, sonst <code>unter</code>. &quot;Mindestens erreicht&quot; schließt den Schwellenwert selbst ein; &quot;nicht erreicht&quot; beginnt einen Euro darunter. Beides ist erschöpfend (<code>range_decides</code>) und schließt sich aus (<code>range_exclusive</code>).</p>
+<h2 id="auswertung-eines-falls">Auswertung eines Falls</h2>
+<p>Die in Betracht kommenden Schwellenwerte hängen von der Auftragsart ab. Bei Liefer- und Dienstleistungsaufträgen ist es der Schwellenwert der Z 1, wenn der Auftraggeber in Anhang III genannt ist, sonst der der Z 3. Ist die Kategorie ungeklärt oder strittig, bleiben beide in Betracht; bei Dienstleistungen nach Anhang XVI gilt unabhängig davon 750 000 Euro.</p>
+<p>Das Ergebnis ist sicher &quot;Oberschwellenbereich&quot;, wenn jeder in Betracht kommende Schwellenwert von der Untergrenze erreicht wird, und sicher &quot;Unterschwellenbereich&quot;, wenn keiner von der Obergrenze erreicht wird. Sonst ist es offen.</p>
+<p>Nachgewiesen: Ein sicheres Ergebnis gilt für jeden in Betracht kommenden Schwellenwert und jeden Wert des Intervalls (<code>assess_certain_ober_sound</code>, <code>assess_certain_unter_sound</code>). Ein offenes Ergebnis hat einen Zeugen in jede Richtung: einen Schwellenwert, den die Untergrenze nicht erreicht, und einen, den die Obergrenze erreicht (<code>assess_open_witness</code>). Die Benennung der Lücken nennt die nicht sicher erreichten Schwellenwerte, die Intervallbreite und die Beleglage zur Auftraggeberkategorie.</p>
+<h2 id="lose-14-abs-3-und-4-15-abs-4-und-5-16-abs-5-und-6">Lose (§ 14 Abs. 3 und 4, § 15 Abs. 4 und 5, § 16 Abs. 5 und 6)</h2>
+<ul><li>Übersteigt der kumulierte Wert aller Lose den Schwellenwert nicht, bleiben alle Lose im Unterschwellenbereich.</li><li>Sonst gelten alle Lose als im Oberschwellenbereich, außer den vom Auftraggeber ausgewählten Losen unter der Losgrenze (Bauaufträge 1 000 000 Euro, sonst 80 000 Euro), sofern ihr kumulierter Wert 20 % des Gesamtwerts nicht übersteigt. &quot;20 % nicht übersteigen&quot; wird ohne Rundung als <code>5 · ausgewählter Wert ≤ Gesamtwert</code> gerechnet; genau 20 % ist zulässig, ein Los in Höhe der Losgrenze ist nicht &quot;unter&quot; ihr.</li><li>Ein ausgewähltes Los in Höhe oder über der Losgrenze zählt nicht zur Auswahl und verhindert die Ausnahme für die übrigen ausgewählten Lose nicht. Diese Lesart setzt die Auswahl als Menge der für den Unterschwellenbereich bestimmten kleinen Lose voraus; der Gesetzestext sagt dazu nur &quot;die vom öffentlichen Auftraggeber ausgewählten Lose&quot;.</li></ul>
+<p>Jedes Los wird für jeden in Betracht kommenden Schwellenwert ausgewertet; sicher ist das Ergebnis nur bei Übereinstimmung (<code>lotFinding_sound</code>).</p>
+<h2 id="geschätzter-auftragswert-13-abs-1-und-3-15-abs-1-16-abs-2">Geschätzter Auftragswert (§ 13 Abs. 1 und 3, § 15 Abs. 1, § 16 Abs. 2)</h2>
+<ul><li>Gesamtwert ohne Umsatzsteuer aus Grundwert, ausdrücklich vorgesehenen Optionen und Vertragsverlängerungen.</li><li>Maßgeblicher Stichtag: Einleitung des Verfahrens, bei vorheriger Bekanntmachung die Absendung, sonst die erste nach außen in Erscheinung tretende Entscheidung.</li><li>Leasing, Miete, Pacht, Ratenkauf: bis zwölf Monate die Entgelte, darüber einschließlich Restwert, unbefristet oder unklar das 48-fache Monatsentgelt.</li><li>Dienstleistungen ohne Gesamtpreis: bis 48 Monaten der Laufzeitwert, sonst das 48-fache Monatsentgelt.</li></ul>
+<h2 id="was-nicht-modelliert-ist">Was nicht modelliert ist</h2>
+<ul><li>Die Auftragsart (§§ 5–8), die Einstufung nach Anhang XVI, die Auftraggeberkategorie und der geschätzte Wert sind Fallprämissen. Eine sachkundige Schätzung, die Verarbeitung von Prämien, wiederkehrenden Aufträgen und Organisationseinheiten (§ 13 Abs. 2 und 4, § 15 Abs. 2 und 3, § 16 Abs. 1 und 3 und 4) ist nur dokumentiert.</li><li>Wettbewerbe (§ 12 Abs. 2 und 3), die Einschränkung für das Bundesministerium für Landesverteidigung (Anhang IV), die Wahl des Vergabeverfahrens und das Übergangsrecht der Novellen sind nicht Teil des Modells.</li><li>Die Beträge stammen aus der konsolidierten Fassung im RIS mit ihren Fußnoten. Die Kundmachungen im Bundesgesetzblatt II sind nicht archiviert; die Fußnoten 2 und 3 nennen ihre Organe nicht.</li></ul>
+<h2 id="nachweise">Nachweise</h2>
+<p>Die Ergebnisse aller Fälle und Lose sind durch <code>decide</code> geprüft (<code>cases_checked</code>, <code>lot_cases_checked</code>). Die allgemeinen Sätze über Schwellenwerte, Bereich, Auswertung, Lose und Schätzung sind bewiesen; das Axiomprotokoll weist nur <code>propext</code>, <code>Quot.sound</code> und <code>Classical.choice</code> aus. Die Quellenbindung prüft ein Skript: Fundstelle jeder Aussage im XML, Betrag und Stichtag jedes Tabelleneintrags im Wortlaut, Regel- und Fallbezug jeder Aussagen gegen den Bericht.</p>
+</main>
+<footer><div class="wrap">
+Quelle dieser Seite: <code>docs/modell.md</code> im Repository, gerendert durch <code>scripts/render_site.py</code>.
+</div></footer>
+</body>
+</html>

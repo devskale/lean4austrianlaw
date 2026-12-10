@@ -1,4 +1,4 @@
-ℹ [11/25] Replayed AustrianLegalLean.Verification.Trust
+ℹ [11/27] Replayed AustrianLegalLean.Verification.Trust
 info: ././././AustrianLegalLean/Verification/Trust.lean:11:0: 'AustrianLegalLean.Date.le_refl' depends on axioms: [propext]
 info: ././././AustrianLegalLean/Verification/Trust.lean:12:0: 'AustrianLegalLean.Date.le_antisymm' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././AustrianLegalLean/Verification/Trust.lean:13:0: 'AustrianLegalLean.Date.le_trans' depends on axioms: [propext]

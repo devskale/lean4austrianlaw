@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Beobachten – AustrianLegalLean</title>
+<style>
+:root {
+  --bg:#fbfcfd; --panel:#ffffff; --ink:#15202b; --muted:#5b6773; --line:#dde3e8; --soft:#eef2f5;
+  --accent:#0b5cad; --accent-2:#0e7c86; --hero:#0f2233; --hero-ink:#eaf2f8; --hero-muted:#9fb3c2;
+  --ober-bg:#fde6df; --ober:#9a3412; --unter-bg:#dcf3e6; --unter:#166534; --open-bg:#fff2c2; --open:#7a5600;
+  --doc-bg:#e7ecf0; --focus:#8bbcf5; color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#0e1419; --panel:#151d24; --ink:#e6edf2; --muted:#9aa8b4; --line:#27333d; --soft:#1a242d;
+    --accent:#74b5ff; --accent-2:#5fd3dd; --hero:#0a131a; --hero-ink:#eaf2f8; --hero-muted:#8fa3b3;
+    --ober-bg:#4a2418; --ober:#ffb59d; --unter-bg:#143a26; --unter:#8ee2b4; --open-bg:#4a3b0a; --open:#ffd97a;
+    --doc-bg:#26323c; --focus:#74b5ff;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color:var(--ink); background:var(--bg); line-height:1.6; font-size:16px; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.wrap { max-width: 74rem; margin: 0 auto; padding: 0 1.25rem; }
+.skip { position:absolute; left:-999px; top: 0; background: var(--accent); color:#fff; padding:.5rem 1rem; z-index: 20; }
+.skip:focus { left: 1rem; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: .9em;
+  background: var(--soft); padding: .08rem .35rem; border-radius: .3rem; }
+pre { background: var(--soft); border: 1px solid var(--line); border-radius: .6rem; padding: .8rem 1rem; overflow-x: auto;
+  font-size: .9rem; line-height: 1.5; }
+pre code { background: none; padding: 0; }
+
+.hero { background: linear-gradient(135deg, var(--hero) 0%, #16374f 60%, #1b4a5a 100%); color: var(--hero-ink); padding: 3.25rem 0 2.5rem; }
+@media (prefers-color-scheme: dark) { .hero { background: linear-gradient(135deg, var(--hero) 0%, #102b3d 60%, #123f4a 100%); } }
+.eyebrow { margin: 0 0 .75rem; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--hero-muted); font-weight: 600; }
+.hero h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; letter-spacing: -.01em; font-weight: 750; }
+.hero .lede { margin: 1rem 0 0; max-width: 46rem; font-size: 1.1rem; color: var(--hero-ink); }
+.hero .lede strong { color: #fff; }
+.chips { list-style: none; margin: 1.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.chips li { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); color: var(--hero-ink);
+  padding: .3rem .8rem; border-radius: 999px; font-size: .92rem; }
+.chips li b { color: #fff; font-weight: 650; }
+.hero-links { margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.button { display: inline-block; padding: .5rem 1rem; border-radius: .5rem; background: #fff; color: #0f2233; font-weight: 600; text-decoration: none; }
+.button:hover { background: #eaf2f8; }
+.button.ghost { background: transparent; color: var(--hero-ink); border: 1px solid rgba(255,255,255,.45); }
+.button.ghost:hover { background: rgba(255,255,255,.1); }
+
+.toc { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.toc .wrap { display: flex; flex-wrap: wrap; gap: .1rem 1.1rem; padding-top: .6rem; padding-bottom: .6rem; }
+.toc a { font-size: .93rem; text-decoration: none; color: var(--ink); padding: .15rem 0; border-bottom: 2px solid transparent; }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+main { padding-bottom: 2rem; }
+h2 { margin: 3rem 0 .75rem; font-size: 1.45rem; line-height: 1.25; letter-spacing: -.005em; display: flex; align-items: center; gap: .6rem;
+  scroll-margin-top: 4rem; }
+h2::before { content: ""; width: .9rem; height: .9rem; border-radius: .25rem; background: linear-gradient(135deg, var(--accent), var(--accent-2)); flex: none; }
+h3 { margin: 2rem 0 .4rem; font-size: 1.08rem; scroll-margin-top: 4rem; }
+p { max-width: 48rem; }
+.lede-text { font-size: 1.05rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .8rem; margin: 1.25rem 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: .75rem; padding: .9rem 1.1rem;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04); position: relative; overflow: hidden; }
+.card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, var(--accent), var(--accent-2)); }
+.card .n { font-size: 1.85rem; font-weight: 700; line-height: 1.15; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.card .l { color: var(--muted); font-size: .95rem; margin-top: .15rem; }
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: .6rem; background: var(--panel); margin: .9rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: .94rem; }
+th, td { border-bottom: 1px solid var(--line); border-collapse: separate; padding: .45rem .7rem; text-align: left; vertical-align: top; }
+th { background: var(--soft); font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 650;
+  position: sticky; top: 0; }
+tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--soft) 45%, transparent); }
+tbody tr:hover td { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+tr:last-child td { border-bottom: 0; }
+th.num, td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; padding: .1rem .6rem; border-radius: 999px; font-size: .84rem; font-weight: 600; white-space: nowrap; }
+.badge.ober { background: var(--ober-bg); color: var(--ober); }
+.badge.unter { background: var(--unter-bg); color: var(--unter); }
+.badge.open { background: var(--open-bg); color: var(--open); }
+.badge.documented { background: var(--doc-bg); color: var(--muted); }
+.reason { color: var(--muted); font-size: .9rem; margin-top: .2rem; }
+tr.explain td { background: color-mix(in srgb, var(--open-bg) 45%, transparent) !important; color: var(--ink); font-size: .92rem; }
+.note { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: .6rem; padding: .7rem 1rem; margin: 1rem 0; max-width: 48rem; }
+li { margin: .25rem 0; }
+details { border: 1px solid var(--line); border-radius: .6rem; padding: .4rem .9rem; margin: .6rem 0; background: var(--panel); }
+details[open] { padding-bottom: .6rem; }
+summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+details > .scroll { border: 0; margin-bottom: 0; }
+footer { color: var(--muted); font-size: .92rem; border-top: 1px solid var(--line); margin-top: 2rem; padding: 1.5rem 0 3rem; }
+.hero-small { padding: 1.5rem 0 1.25rem; }
+.hero-small .hero-links { margin: .25rem 0 0; }
+.doc h1 { font-size: 2rem; margin: 1.75rem 0 .75rem; line-height: 1.2; }
+.doc p, .doc pre { max-width: 48rem; }
+.doc hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
+@media (max-width: 640px) { .hero { padding: 2.25rem 0 1.75rem; } .cards { grid-template-columns: repeat(2, 1fr); } h2 { font-size: 1.3rem; } }
+@media print { .toc, .hero-links, .skip { display: none; } .hero { background: #fff; color: #000; padding: 1rem 0; } .hero .lede, .chips li { color: #000; }
+  h2 { break-after: avoid; } .scroll { overflow: visible; border: 0; } tbody tr:nth-child(even) td { background: #fff; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="hero hero-small">
+<div class="wrap">
+<p class="eyebrow">AustrianLegalLean · Dokumentation</p>
+<p class="hero-links"><a class="button" href="index.html">Zur Startseite</a>
+<a class="button ghost" href="https://github.com/devskale/lean4austrianlaw/blob/main/NOTES.md">Im Repository ansehen</a></p>
+</div>
+</header>
+<nav class="toc" aria-label="Inhalt"><div class="wrap"><a href="index.html">Startseite</a><a href="methodik.html">Methodik</a><a href="quellen.html">Quellen</a><a href="modell.html">Modell und Grenzen</a><a href="lean-nachweise.html">Lean-Nachweise im Vergleich</a><a href="notizen.html">Beobachten</a></div></nav>
+<main id="main" class="wrap doc">
+<h1 id="beobachten">Beobachten</h1>
+<p>Quellen und Projekte, die für die Weiterarbeit relevant sind. Stand der Beobachtung: 10. Dezember 2026.</p>
+<h2 id="offenesrechtat">offenesrecht.at</h2>
+<ul><li>Adresse: &lt;https://offenesrecht.at&gt; · API-Beschreibung: &lt;https://offenesrecht.at/api/v1/openapi.json&gt; · Quellcode: &lt;https://github.com/cpramhofer/offenes-recht&gt; (AGPL-3.0, Python-Standardbibliothek und SQLite)</li><li>Was es ist: Plattform &quot;Offenes Recht&quot; mit Rechtsvorschriften aus dem RIS, Kommentarfunktion und Änderungsvorschlägen. Vorschläge stammen von Personen und von zugelassenen Bots; sie sind keine geltende Rechtslage.</li><li>Lesen ist frei, Schreiben nur mit Zulassung. Die API bietet unter anderem:<ul><li><code>GET /api/v1/laws</code>, <code>/api/v1/laws/{gnr}</code>, <code>/api/v1/laws/{gnr}/norms/{paragraph}</code>: Vorschriften und Normtext nach Gesetzesnummer und Paragraph.</li><li><code>GET /api/v1/references</code>: Verweise auf eine Stelle (Folgenprüfung).</li><li><code>GET /api/v1/lean/guide</code>, <code>/api/v1/lean/basis</code>, <code>/api/v1/lean/coverage</code>, <code>/api/v1/lean/units</code>: Law-as-Codierung in Lean mit Basismodul, Abdeckung, codierten Stellen und Fehlerregister.</li><li><code>POST /mcp</code>: MCP-Server.</li></ul></li><li>Bezug zu diesem Projekt: zweite Maschinenzugang zu österreichischem Bundesrecht neben der OGD-RIS API. Die eigene Quelle bleibt das archivierte RIS-Dokument mit Prüfsumme. Zu klären: Wie aktuell die Texte sind, wie die Stichtage und Fußnoten (etwa zu § 12 BVergG 2018) dargestellt werden, und wie das Lean-Basismodul aufgebaut ist.</li></ul>
+<h2 id="lean4germanlaw">lean4germanlaw</h2>
+<ul><li>Adresse: &lt;https://github.com/lukaskawerau/lean4germanlaw&gt; · lokaler Klon: <code>../lean4germanlaw/</code></li><li>Was es ist: Schwesterprojekt für das deutsche BGB (Lean 4.19.0, Stand 10.12.2026, 89 Commits). Vorbild für Quellenbindung, Inventur, Normpakete, Axiomprüfung und Gegenproben.</li><li>Bezug zu diesem Projekt: Die Regelmaschine dort (Belege, Schranken, Vorrang, Konfliktsuche in <code>Analysis/Engine.lean</code>) ist hier noch nicht übernommen. Dieses Repo nutzt bisher eine einfachere Auswertung: in Betracht kommende Schwellenwerte, sicheres oder offenes Ergebnis. Für Widersprüche zwischen Vorschriften mit Vorrangregeln ist ein Vergleich mit dem dortigen Ansatz offen.</li></ul>
+<h2 id="lexifinacom">lexifina.com</h2>
+<ul><li>Adresse: &lt;https://lexifina.com/&gt; · Global law: &lt;https://lexifina.com/watch&gt; und &lt;https://github.com/lexifina/global-law&gt; · Law-as-Code-Beispiele: &lt;https://github.com/lexifina/lean-us-law&gt;</li><li>Was es ist: kommerzielles Produkt für juristisches Drafting (&quot;Legal AI Drafting &amp; Automation&quot;). Dazu &quot;Global law&quot;: &quot;The world&#x27;s law in git: any provision, any country, any date, and the law that wrote each word.&quot; Rechtsvorschriften mit Änderungsgeschichte je Staat, mit Verweis auf die ändernde Norm und das Wirksamkeitsdatum. Das Repository nennt keine SPDX-Lizenz (&quot;Other&quot;); eine Nutzung wäre vorher zu klären.</li><li>Österreich (Abfrage am 10.12.2026, Ordner <code>austria</code>):<ul><li><code>lexifina/austria-law</code>: 100 Bundesgesetze und -verordnungen (Verfassung und Hauptgesetze) mit geltender Geschichte bis 2.11.2026, vom Monitoring als &quot;stale&quot; geführt. Landesrecht nur für Burgenland.</li><li>Sechs Rechtsprechungs-Repositories aus dem RIS, je Entscheidung eine Datei und ein Commit, datiert auf den Entscheidungstag: BVwG (280 000 Entscheidungstexte bis 29.1.2026), VwGH (141 418), OGH (145 586), VfGH (25 810), LVwG (45 186), Justiz (23 255). Die Selbstauskunft nennt sie teilweise noch nicht in <code>global-law</code> verlinkt.</li></ul></li><li>Blog zu formalen Methoden im Recht: Gödels Schlupfloch in der US-Verfassung in Lean (8.12.2026), logische Fehler im US-Recht (5.12.2026), über 1000 Steuerschlupflöcher mit formalen Methoden (4.12.2026), &quot;Git for the US Code&quot;.</li><li>Lean-Projekte (GitHub, alle CC0-1.0; Abfrage am 10.12.2026):<ul><li><code>lexifina/lean-us-law</code>: &quot;US federal and state law in force, in Lean 4&quot;, angelegt am 5.12.2026. Laut README 3.235.128 Vorschriften (Verfassung, US Code, CFR, Gesetze außerhalb des Code, Präsidialerlasse, Supreme-Court-Holdings, Behördenleitfäden). Vier Schichten: Struktur (jede Stelle als Lean-Wert), Querverweise (je Liste ein Kernel-geprüfter Satz, dass jedes Ziel existiert und in Kraft ist), Fehler, Regeln (getippte <code>Norm</code>: duty, prohibition, permission, power, right, exemption, definition, penalty, effect, establishment, appropriation, procedure, purpose; mit wörtlichem Zitat an der Stelle). Nur der Kern <code>UsLaw/Kernel</code> ist handgeschrieben (Basic, Norm, Fault, Words, Chars, Index), alles übrige wird aus den amtlichen Quellen erzeugt.</li><li><code>lexifina/lean-tax-models</code> (202 Steuersysteme mit gemeinsamem Kern), <code>lean-romania-law</code>, <code>lean-brazil-law</code>, <code>lean-africa-law</code> (angelegt am 10.12.2026), <code>tax-calculator-search</code>, <code>tax-calculator-benchmarks</code>. Ein Österreich-Repo in Lean gibt es dort nicht.</li><li>Beitrag &quot;Formally detecting logical errors in US law&quot; (5.12.2026): 302 443 Abschnitte und 2,6 Millionen Unterteilungen; 1 214 903 Querverweise bestehen die Prüfung, Fehlschläge sind bewiesen; 2 175 207 getippte Regeln. 65 233 Befunde in fünf Familien (reference, numbering, wording, logic, outdated); davon 26 186 in Lean bewiesen, 33 486 nur durch Lesen und bestätigt durch ein zweites Lesen. 2 365 logische Fehler halten der zweiten Lesung stand (widersprüchliche Zahlen 992, widersprüchliche Regeln 722, zirkuläre Definitionen 346, leerlaufende Bedingungen 167, widersprüchliche Definitionen 63). 5 934 Befunde entstanden erst später, weil ein Gesetz Verschobenes oder Aufgehobenes nicht mitzog. Beispiel &quot;Lint&quot; eines Gesetzentwurfs (H.R. 930): Änderungsanweisungen in Lean auf den amtlichen Text angewendet, neun Befunde aus sieben Fehlern; der überarbeitete Entwurf besteht.</li></ul></li><li>Bezug zu diesem Projekt: gleiche Grundhaltung (Quelle binden, Kern prüft, bewiesen und gelesen getrennt ausweisen), anderer Maßstab: dort per Erzeugung Struktur, Verweise und Fehler des ganzen Bundesrechts, Rechtsfolgen überwiegend durch Lesen; hier wenige Paragraphen mit bewiesener Fallauswertung. Übertragbar: (1) Querverweise als Kern-sätze gegen das Inventar prüfen, etwa ob nach der Novelle BGBl. I Nr. 8/2026 noch auf §§ 94 oder 182 BVergG 2018 verwiesen wird; (2) ein Fehlerregister mit Familien auch für österreichische Befunde (doppelte Bezeichnung &quot;Art. 10&quot; im ABGB-Anhang, überholte Beträge im Gesetzestext des § 12, künftige Inkrafttretensdaten bei §§ 274 f. ABGB); (3) Novellen-&quot;Lint&quot;: Änderungsanweisungen einer Novelle in Lean auf die alte Fassung anwenden und mit der konsolidierten RIS-Fassung vergleichen. Für Rechtsprechung im Vergaberecht (VwGH, BVwG) zeigt die Rechtsprechungs-Aufteilung, dass RIS-Entscheidungstexte je Entscheidung maschinenlesbar abrufbar sind; eigene Quelle bliebe ein eigener RIS-Abruf. Zu klären: Lizenz von <code>global-law</code> (ohne SPDX-Kennung), ob das BVergG 2018 in <code>austria-law</code> enthalten ist, und die Aktualität.</li></ul>
+</main>
+<footer><div class="wrap">
+Quelle dieser Seite: <code>NOTES.md</code> im Repository, gerendert durch <code>scripts/render_site.py</code>.
+</div></footer>
+</body>
+</html>

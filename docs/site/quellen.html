@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Quellen – AustrianLegalLean</title>
+<style>
+:root {
+  --bg:#fbfcfd; --panel:#ffffff; --ink:#15202b; --muted:#5b6773; --line:#dde3e8; --soft:#eef2f5;
+  --accent:#0b5cad; --accent-2:#0e7c86; --hero:#0f2233; --hero-ink:#eaf2f8; --hero-muted:#9fb3c2;
+  --ober-bg:#fde6df; --ober:#9a3412; --unter-bg:#dcf3e6; --unter:#166534; --open-bg:#fff2c2; --open:#7a5600;
+  --doc-bg:#e7ecf0; --focus:#8bbcf5; color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#0e1419; --panel:#151d24; --ink:#e6edf2; --muted:#9aa8b4; --line:#27333d; --soft:#1a242d;
+    --accent:#74b5ff; --accent-2:#5fd3dd; --hero:#0a131a; --hero-ink:#eaf2f8; --hero-muted:#8fa3b3;
+    --ober-bg:#4a2418; --ober:#ffb59d; --unter-bg:#143a26; --unter:#8ee2b4; --open-bg:#4a3b0a; --open:#ffd97a;
+    --doc-bg:#26323c; --focus:#74b5ff;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color:var(--ink); background:var(--bg); line-height:1.6; font-size:16px; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.wrap { max-width: 74rem; margin: 0 auto; padding: 0 1.25rem; }
+.skip { position:absolute; left:-999px; top: 0; background: var(--accent); color:#fff; padding:.5rem 1rem; z-index: 20; }
+.skip:focus { left: 1rem; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: .9em;
+  background: var(--soft); padding: .08rem .35rem; border-radius: .3rem; }
+pre { background: var(--soft); border: 1px solid var(--line); border-radius: .6rem; padding: .8rem 1rem; overflow-x: auto;
+  font-size: .9rem; line-height: 1.5; }
+pre code { background: none; padding: 0; }
+
+.hero { background: linear-gradient(135deg, var(--hero) 0%, #16374f 60%, #1b4a5a 100%); color: var(--hero-ink); padding: 3.25rem 0 2.5rem; }
+@media (prefers-color-scheme: dark) { .hero { background: linear-gradient(135deg, var(--hero) 0%, #102b3d 60%, #123f4a 100%); } }
+.eyebrow { margin: 0 0 .75rem; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--hero-muted); font-weight: 600; }
+.hero h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; letter-spacing: -.01em; font-weight: 750; }
+.hero .lede { margin: 1rem 0 0; max-width: 46rem; font-size: 1.1rem; color: var(--hero-ink); }
+.hero .lede strong { color: #fff; }
+.chips { list-style: none; margin: 1.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.chips li { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); color: var(--hero-ink);
+  padding: .3rem .8rem; border-radius: 999px; font-size: .92rem; }
+.chips li b { color: #fff; font-weight: 650; }
+.hero-links { margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.button { display: inline-block; padding: .5rem 1rem; border-radius: .5rem; background: #fff; color: #0f2233; font-weight: 600; text-decoration: none; }
+.button:hover { background: #eaf2f8; }
+.button.ghost { background: transparent; color: var(--hero-ink); border: 1px solid rgba(255,255,255,.45); }
+.button.ghost:hover { background: rgba(255,255,255,.1); }
+
+.toc { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.toc .wrap { display: flex; flex-wrap: wrap; gap: .1rem 1.1rem; padding-top: .6rem; padding-bottom: .6rem; }
+.toc a { font-size: .93rem; text-decoration: none; color: var(--ink); padding: .15rem 0; border-bottom: 2px solid transparent; }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+main { padding-bottom: 2rem; }
+h2 { margin: 3rem 0 .75rem; font-size: 1.45rem; line-height: 1.25; letter-spacing: -.005em; display: flex; align-items: center; gap: .6rem;
+  scroll-margin-top: 4rem; }
+h2::before { content: ""; width: .9rem; height: .9rem; border-radius: .25rem; background: linear-gradient(135deg, var(--accent), var(--accent-2)); flex: none; }
+h3 { margin: 2rem 0 .4rem; font-size: 1.08rem; scroll-margin-top: 4rem; }
+p { max-width: 48rem; }
+.lede-text { font-size: 1.05rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .8rem; margin: 1.25rem 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: .75rem; padding: .9rem 1.1rem;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04); position: relative; overflow: hidden; }
+.card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, var(--accent), var(--accent-2)); }
+.card .n { font-size: 1.85rem; font-weight: 700; line-height: 1.15; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.card .l { color: var(--muted); font-size: .95rem; margin-top: .15rem; }
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: .6rem; background: var(--panel); margin: .9rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: .94rem; }
+th, td { border-bottom: 1px solid var(--line); border-collapse: separate; padding: .45rem .7rem; text-align: left; vertical-align: top; }
+th { background: var(--soft); font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 650;
+  position: sticky; top: 0; }
+tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--soft) 45%, transparent); }
+tbody tr:hover td { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+tr:last-child td { border-bottom: 0; }
+th.num, td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; padding: .1rem .6rem; border-radius: 999px; font-size: .84rem; font-weight: 600; white-space: nowrap; }
+.badge.ober { background: var(--ober-bg); color: var(--ober); }
+.badge.unter { background: var(--unter-bg); color: var(--unter); }
+.badge.open { background: var(--open-bg); color: var(--open); }
+.badge.documented { background: var(--doc-bg); color: var(--muted); }
+.reason { color: var(--muted); font-size: .9rem; margin-top: .2rem; }
+tr.explain td { background: color-mix(in srgb, var(--open-bg) 45%, transparent) !important; color: var(--ink); font-size: .92rem; }
+.note { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: .6rem; padding: .7rem 1rem; margin: 1rem 0; max-width: 48rem; }
+li { margin: .25rem 0; }
+details { border: 1px solid var(--line); border-radius: .6rem; padding: .4rem .9rem; margin: .6rem 0; background: var(--panel); }
+details[open] { padding-bottom: .6rem; }
+summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+details > .scroll { border: 0; margin-bottom: 0; }
+footer { color: var(--muted); font-size: .92rem; border-top: 1px solid var(--line); margin-top: 2rem; padding: 1.5rem 0 3rem; }
+.hero-small { padding: 1.5rem 0 1.25rem; }
+.hero-small .hero-links { margin: .25rem 0 0; }
+.doc h1 { font-size: 2rem; margin: 1.75rem 0 .75rem; line-height: 1.2; }
+.doc p, .doc pre { max-width: 48rem; }
+.doc hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
+@media (max-width: 640px) { .hero { padding: 2.25rem 0 1.75rem; } .cards { grid-template-columns: repeat(2, 1fr); } h2 { font-size: 1.3rem; } }
+@media print { .toc, .hero-links, .skip { display: none; } .hero { background: #fff; color: #000; padding: 1rem 0; } .hero .lede, .chips li { color: #000; }
+  h2 { break-after: avoid; } .scroll { overflow: visible; border: 0; } tbody tr:nth-child(even) td { background: #fff; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="hero hero-small">
+<div class="wrap">
+<p class="eyebrow">AustrianLegalLean · Dokumentation</p>
+<p class="hero-links"><a class="button" href="index.html">Zur Startseite</a>
+<a class="button ghost" href="https://github.com/devskale/lean4austrianlaw/blob/main/docs/quellen.md">Im Repository ansehen</a></p>
+</div>
+</header>
+<nav class="toc" aria-label="Inhalt"><div class="wrap"><a href="index.html">Startseite</a><a href="methodik.html">Methodik</a><a href="quellen.html">Quellen</a><a href="modell.html">Modell und Grenzen</a><a href="lean-nachweise.html">Lean-Nachweise im Vergleich</a><a href="notizen.html">Beobachten</a></div></nav>
+<main id="main" class="wrap doc">
+<h1 id="quellen">Quellen</h1>
+<h2 id="herkunft">Herkunft</h2>
+<p>Alle Normtexte stammen aus dem <strong>Rechtsinformationssystem des Bundes (RIS)</strong>, abgerufen über die <strong>OGD-RIS API v2.6</strong>, Applikation <code>BrKons</code> (Bundesrecht konsolidiert). Grundlage ist das <a href="https://github.com/devskale/lean4austrianlaw/blob/main/docs/sources/originals/ogd-ris-api-handbuch-v2_6/dokumentation_ogd-ris_api.pdf">OGD-RIS API Handbuch V2_6</a>, archiviert unter der Kennung <code>ogd-ris-api-handbuch-v2_6</code>.</p>
+<p>Die konsolidierte Fassung dient laut RIS der Information und ist rechtlich nicht verbindlich. Verbindlich sind die kundgemachten Fassungen im Bundesgesetzblatt; sie sind für die hier modellierten Aussagen nicht gesondert archiviert.</p>
+<h2 id="normenstände">Normenstände</h2>
+<div class="scroll"><table><thead><tr><th>Kennung</th><th>Gesetz</th><th>Gesetzesnummer</th><th>Fassung</th><th>Dokumente der Fassung</th><th>Fassungsverlauf</th></tr></thead><tbody><tr><td><code>ris-brkons-bvergg2018-20261210</code></td><td>BVergG 2018 (Vergaberecht 2018), BGBl. I Nr. 65/2018</td><td>20010295</td><td>10.12.2026</td><td>400</td><td>563</td></tr><tr><td><code>ris-brkons-bverggkonz2018-20261210</code></td><td>BVergGKonz 2018, BGBl. I Nr. 65/2018</td><td>20010294</td><td>10.12.2026</td><td>134</td><td>207</td></tr><tr><td><code>ris-brkons-bverggvs2012-20261210</code></td><td>BVergGVS 2012, BGBl. I Nr. 10/2012</td><td>20007693</td><td>10.12.2026</td><td>166</td><td>287</td></tr><tr><td><code>ris-brkons-abgb-20261210</code></td><td>ABGB, JGS Nr. 946/1811</td><td>10001622</td><td>10.12.2026</td><td>1.380</td><td>2.566</td></tr></tbody></table></div>
+<p>Je Abruf liegen gespeichert:</p>
+<ul><li>die XML-Dokumente aller Fassungen (eine Datei je Dokumentationseinheit und Fassung),</li><li>die Dokumentliste der Fassung vom Stichtag (<code>fassung/list-NN.json</code>) und des gesamten Verlaufs (<code>historie/list-NN.json</code>),</li><li><code>capture.json</code> mit Abrufzeit, HTTP-Antwort, Prüfsumme und Zeitgrenzen (Inkrafttreten, Außerkrafttreten) jedes Dokuments.</li></ul>
+<h2 id="prüfung">Prüfung</h2>
+<p><code>python3 scripts/fetch_sources.py verify</code> prüft offline:</p>
+<ol><li>die SHA-256-Prüfsumme jeder archivierten Datei gegen das Manifest,</li><li>den Sammelhash je Normenstand (Prüfsumme über alle Dokument-Prüfsummen der Fassung und des Verlaufs),</li><li>dass die Dokumentliste der Fassung genau die Dokumente enthält, deren Zeitgrenzen den Stichtag einschließen,</li><li>Dokumentnummer, Gesetzesnummer und Paragrafenbezeichnung im XML gegen die Liste (bei den 2015 konvertierten Dokumenten fehlen Dokument- und Gesetzesnummer im Kopf; sie werden geprüft, wo vorhanden).</li></ol>
+<h2 id="aktualisieren">Aktualisieren</h2>
+<p>Das Quellenarchiv ist nicht Teil der Website, sondern im Repository. Es lässt sich jederzeit gegen das RIS abgleichen und um neuere Fassungen ergänzen:</p>
+<pre><code>bash scripts/update_sources.sh                        # alle Gesetze am heutigen Stichtag
+bash scripts/update_sources.sh --stichtag 2027-01-01 # Fassung zu einem späteren Stichtag
+bash scripts/update_sources.sh --only &quot;BVergG 2018&quot;  # nur ein Gesetz</code></pre>
+<p><code>fetch_sources.py refresh</code> ruft die Fassung am Stichtag erneut ab. Trägt die gespeicherte Fassung bereits diesen Stichtag, werden alle Dokumente der Fassung neu geladen und mit dem Archiv verglichen; das Ergebnis ist eine Angabe, wie viele Dokumente bytegleich sind. Liegt der Stichtag später, wird die neue Fassung als eigener Abruf mit eigener Kennung archiviert und im Manifest verzeichnet, mit einem Vergleich je Paragraph (abweichend, neu, entfernt, neue Fassungen im Verlauf). Der Normenstand des Modells bleibt dabei unverändert; der neue Abruf ist ein Prüfkandidat. Der Bericht steht in <code>reports/quellenabgleich.md</code>. Ein Lauf über alle vier Gesetze dauert wegen der etwa 3.600 Einzelabrufe einige Minuten.</p>
+<p>Am 10.12.2026 wurde der Abgleich für BVergGKonz 2018 ausgeführt: 134 Dokumente der Fassung bytegleich, keine neuen Fassungen im Verlauf. Ein Abruf zum Stichtag 11.12.2026 war ebenfalls bytegleich und wurde nach der Probe wieder entfernt.</p>
+<h2 id="vom-xml-zum-quellausschnitt">Vom XML zum Quellausschnitt</h2>
+<p><code>scripts/ris_xml.py</code> liest ein RIS-Dokument: nur Elemente mit <code>ct=&quot;text&quot;</code> sind Normtext; Kopfdaten, Schlagworte und redaktionelle Anmerkungen sind getrennt. Aufzählungen tragen ihre Ebene im Attribut <code>ebene</code>, Fußnoten stehen als Erläuterungstexte nach den Absätzen. Die unterstützte Auszeichnung ist abschließend aufgezählt; eine unbekannte Form führt zu einem Fehler. Alle 3.623 archivierten Dokumente werden gelesen.</p>
+<p>Eine Aussage im Manifest (<a href="https://github.com/devskale/lean4austrianlaw/blob/main/docs/sources/sections">sources/sections/</a>) nennt Absatz, Satz, Ziffer und Buchstabe sowie den Quellausschnitt. <code>scripts/statements.py</code> prüft, dass der Ausschnitt an dieser Stelle steht. Fußnoten werden mit <code>&quot;absatz&quot;: &quot;fn&quot;</code> bezeichnet.</p>
+<h2 id="zeitliche-anwendbarkeit">Zeitliche Anwendbarkeit</h2>
+<p>Die Schwellenwerte des § 12 Abs. 1 BVergG 2018 stehen im Gesetzestext von 2018 (144 000, 221 000, 5 548 000 Euro); die Fußnoten Anm. 1 bis 3 nennen die geänderten Beträge mit Stichtag (Kundmachungen BGBl. II Nr. 358/2019, 560/2021, 374/2023 und 214/2026). Die Fußnoten 2 und 3 nennen die Kundmachungsorgane nicht. Das Modell liest nur die im Dokument <code>NOR40206713</code> (Fassung vom 10.12.2026) enthaltenen Beträge und Stichtage; das Inkrafttreten der Kundmachungen selbst ist nicht gesondert belegt.</p>
+<p>Der Fassungsverlauf enthält für §§ 274 und 275 ABGB Dokumente mit Inkrafttreten 1.1.2029. Sie sind im Verlauf, nicht in der Fassung vom Stichtag. Das Übergangsrecht der Novellen ist nicht Teil des Modells.</p>
+<h2 id="auffälligkeiten">Auffälligkeiten</h2>
+<ul><li>Das BVergG 2018 wurde durch BGBl. I Nr. 8/2026 geändert (Inkrafttreten 1.3.2026 und 1.10.2026). Die §§ 94 und 182 sind entfallen; der Fassungsverlauf hält ihre letzte Fassung mit dem Vermerk &quot;aufgehoben durch BGBl. I Nr. 8/2026&quot;.</li><li>Die Bezeichnung &quot;Art. 10&quot; kommt im ABGB-Anhang zweimal vor (BGBl. Nr. 566/1983 und BGBl. I Nr. 136/1983); eindeutig ist nur die ELI-Adresse. Das Inventar verwendet sie als Schlüssel.</li><li>Das RIS listet aufgehobene Paragraphen nicht in der Fassung, sondern nur im Verlauf. Die Inventarprüfung erklärt Nummernlücken deshalb aus den Verlaufsdaten (ABGB: 313 außer Kraft getretene Nummern, davon 269 mit Aufhebungsvermerk).</li><li>In den 2015 konvertierten Dokumenten fehlen Dokument- und Gesetzesnummer im Kopf; die Verknüpfung beruht dort allein auf Dateiname und Dokumentliste.</li></ul>
+</main>
+<footer><div class="wrap">
+Quelle dieser Seite: <code>docs/quellen.md</code> im Repository, gerendert durch <code>scripts/render_site.py</code>.
+</div></footer>
+</body>
+</html>
