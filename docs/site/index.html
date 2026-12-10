@@ -66,7 +66,7 @@ Erster Gegenstand: Schwellenwerte und Bereichsbestimmung nach §§ 12 bis 16 BVe
 <div class="card"><div class="n">4</div><div class="l">archivierte Gesetze aus dem RIS</div></div>
 </div>
 <p class="reason">Normenstand <code>ris-brkons-bvergg2018-20261210</code>, Sammelhash <code>760c6bf9b93559b1…</code>.
-Jede Zahl auf dieser Seite stammt aus <a href="../../reports/demo.json">reports/demo.json</a>; die Rechtsfolgen sind von Lean bewiesen.</p>
+Jede Zahl auf dieser Seite stammt aus <a href="../../reports/demo.json">demo.json</a>; die Rechtsfolgen sind von Lean bewiesen.</p>
 
 <h2 id="pruefung">Was geprüft ist</h2>
 <div class="scroll"><table><thead><tr><th>Gegenstand</th><th>Stand</th></tr></thead><tbody><tr><td>Quellen</td><td>4 Gesetze aus dem RIS (Bundesrecht konsolidiert, OGD-RIS API), Fassung vom 2026-12-10 und Fassungsverlauf; jede Datei per SHA-256 gebunden, offline geprüft.</td></tr><tr><td>Inventare</td><td>Alle Gesetze in Lean geprüft: eindeutige Schlüssel, aufsteigende und lückenlose Paragraphennummern, Status.</td></tr><tr><td>Aussagen</td><td>55 Aussagen in §§ 12, 13, 14, 15 und 16 BVergG 2018 mit Fundstelle und Quellausschnitt; 39 an Regeln gebunden, 16 nur dokumentiert.</td></tr><tr><td>Schwellenwerte</td><td>§ 12 Abs. 1 mit den Fußnoten Anm. 1 bis 3: 16 Einträge, jeder Betrag im Wortlaut nachgewiesen; Stichtagsabhängigkeit bewiesen.</td></tr><tr><td>Bereich</td><td>§ 12 Abs. 1 und 3: Ober- und Unterschwellenbereich, erschöpfend und gegenseitig ausschließend, Grenzfälle „mindestens“ und „nicht erreicht“.</td></tr><tr><td>Schätzung</td><td>§ 13 Abs. 1 und 3, § 15 Abs. 1, § 16 Abs. 2: Wert ohne Umsatzsteuer, Stichtag der Schätzung, 12- und 48-Monats-Grenzen.</td></tr><tr><td>Lose</td><td>§ 14 Abs. 3 und 4, § 15 Abs. 4 und 5, § 16 Abs. 5 und 6: Kumulierung, Losgrenzen, 20-%-Grenze ohne Rundung.</td></tr><tr><td>Fälle</td><td>35 Fälle: 31 sicher (21 Ober-, 10 Unterschwellenbereich), 4 offen. 9 Losfälle mit 30 Losen: 28 sicher, 2 offen. Alle Ergebnisse per <code>decide</code> geprüft.</td></tr><tr><td>Nachweise</td><td>65 Theoreme im Axiomaudit, nur <code>propext</code>, <code>Quot.sound</code> und <code>Classical.choice</code>; 51 davon im Regelkatalog.</td></tr></tbody></table></div>
@@ -103,9 +103,9 @@ Losen unter der Losgrenze (Bauaufträge 1 000 000 Euro, sonst 80 000 Euro), sofe
 <h2 id="quellen">Quellen</h2>
 <p>Alle Normtexte stammen aus dem Rechtsinformationssystem des Bundes, abgerufen über die OGD-RIS API v2.6 (Applikation <code>BrKons</code>).
 Je Gesetz sind die Fassung vom Stichtag und der gesamte Fassungsverlauf archiviert; außer Kraft getretene Paragraphen erklären die Nummernlücken der Fassung.</p>
-<div class="scroll"><table><thead><tr><th>Abkürzung</th><th>Gesetz</th><th>Gesetzesnummer</th><th class="num">Dokumente Fassung</th><th class="num">Dokumente Verlauf</th><th>Fassung vom</th><th class="num">Stammnummern</th><th class="num">außer Kraft</th><th>Bericht</th></tr></thead><tbody><tr><td>ABGB</td><td>Allgemeines bürgerliches Gesetzbuch</td><td><code>10001622</code></td><td class="num">1 380</td><td class="num">2 566</td><td>2026-12-10</td><td class="num">bis § 1503</td><td class="num">313</td><td><a href="../../reports/inventar-abgb.md">Inventar</a></td></tr><tr><td>BVergG 2018</td><td>Bundesvergabegesetz 2018</td><td><code>20010295</code></td><td class="num">400</td><td class="num">563</td><td>2026-12-10</td><td class="num">bis § 382</td><td class="num">2</td><td><a href="../../reports/inventar-bvergg2018.md">Inventar</a></td></tr><tr><td>BVergGKonz 2018</td><td>Bundesvergabegesetz Konzessionen 2018</td><td><code>20010294</code></td><td class="num">134</td><td class="num">207</td><td>2026-12-10</td><td class="num">bis § 123</td><td class="num">0</td><td><a href="../../reports/inventar-bverggkonz2018.md">Inventar</a></td></tr><tr><td>BVergGVS 2012</td><td>Bundesvergabegesetz Verteidigung und Sicherheit 2012</td><td><code>20007693</code></td><td class="num">166</td><td class="num">287</td><td>2026-12-10</td><td class="num">bis § 150</td><td class="num">1</td><td><a href="../../reports/inventar-bverggvs2012.md">Inventar</a></td></tr></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Abkürzung</th><th>Gesetz</th><th>Gesetzesnummer</th><th class="num">Dokumente Fassung</th><th class="num">Dokumente Verlauf</th><th>Fassung vom</th><th class="num">Stammnummern</th><th class="num">außer Kraft</th><th>Bericht</th></tr></thead><tbody><tr><td>ABGB</td><td>Allgemeines bürgerliches Gesetzbuch</td><td><code>10001622</code></td><td class="num">1 380</td><td class="num">2 566</td><td>2026-12-10</td><td class="num">bis § 1503</td><td class="num">313</td><td><a href="https://github.com/devskale/lean4austrianlaw/blob/main/reports/inventar-abgb.md">Inventar</a></td></tr><tr><td>BVergG 2018</td><td>Bundesvergabegesetz 2018</td><td><code>20010295</code></td><td class="num">400</td><td class="num">563</td><td>2026-12-10</td><td class="num">bis § 382</td><td class="num">2</td><td><a href="https://github.com/devskale/lean4austrianlaw/blob/main/reports/inventar-bvergg2018.md">Inventar</a></td></tr><tr><td>BVergGKonz 2018</td><td>Bundesvergabegesetz Konzessionen 2018</td><td><code>20010294</code></td><td class="num">134</td><td class="num">207</td><td>2026-12-10</td><td class="num">bis § 123</td><td class="num">0</td><td><a href="https://github.com/devskale/lean4austrianlaw/blob/main/reports/inventar-bverggkonz2018.md">Inventar</a></td></tr><tr><td>BVergGVS 2012</td><td>Bundesvergabegesetz Verteidigung und Sicherheit 2012</td><td><code>20007693</code></td><td class="num">166</td><td class="num">287</td><td>2026-12-10</td><td class="num">bis § 150</td><td class="num">1</td><td><a href="https://github.com/devskale/lean4austrianlaw/blob/main/reports/inventar-bverggvs2012.md">Inventar</a></td></tr></tbody></table></div>
 <p class="reason">Die konsolidierte Fassung im RIS dient der Information und ist rechtlich nicht verbindlich.
-Details: <a href="../../docs/quellen.md">docs/quellen.md</a> und <a href="../../sources/manifest.json">sources/manifest.json</a>.</p>
+Details: <a href="https://github.com/devskale/lean4austrianlaw/blob/main/docs/quellen.md">quellen.md</a> und <a href="../../sources/manifest.json">manifest.json</a>.</p>
 
 <h2 id="grenzen">Grenzen</h2>
 <p>Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach §§ 12 bis 16 BVergG 2018. Die Auftragsart, die Einstufung als Anhang-XVI-Dienstleistung, der Stichtag und der geschätzte Auftragswert sind Fallprämissen. Wettbewerbe (§ 12 Abs. 2), die Einschränkung für das Bundesministerium für Landesverteidigung und das Übergangsrecht der Novellen sind nicht Teil des Modells.</p>
@@ -117,7 +117,7 @@ Die fachjuristische Prüfung bleibt eigene Aufgabe.</div>
 <li>Die Schwellenwerte stammen aus den Fußnoten der konsolidierten RIS-Fassung.</li>
 <li>Bei den Losen zählt ein ausgewähltes Los ab der Losgrenze nicht zur 20-%-Grenze; das ist eine ausgewiesene Lesart des Texts.</li>
 </ul>
-<p class="reason">Mehr in <a href="../../docs/modell.md">docs/modell.md</a>.</p>
+<p class="reason">Mehr in <a href="https://github.com/devskale/lean4austrianlaw/blob/main/docs/modell.md">modell.md</a>.</p>
 
 <h2 id="aussagen">Aussagen</h2>
 <p>Jede Aussage ist an eine Fundstelle im archivierten RIS-Dokument gebunden. Das Zitat steht wörtlich an dieser Stelle; ein Skript prüft das beim Gesamtlauf.
@@ -138,18 +138,18 @@ Die Tabellen zeigen die gebundenen Paragraphen, die durch die Novelle BGBl. I Nr
 <ul>
 <li><a href="https://offenesrecht.at">offenesrecht.at</a>: Plattform mit Rechtsvorschriften aus dem RIS, Kommentaren, Änderungsvorschlägen und einer Law-as-Codierung in Lean; lesender API-Zugang frei.</li><li><a href="https://github.com/lukaskawerau/lean4germanlaw">lean4germanlaw</a>: Schwesterprojekt für das deutsche BGB, Vorbild für Quellenbindung, Inventur und Axiomprüfung.</li><li><a href="https://lexifina.com/">lexifina.com</a>: Legal-AI-Produkt; &quot;Global law&quot; hält Rechtsvorschriften mit Änderungsgeschichte in Git, darunter ein Österreich-Ordner mit Bundesrecht und Rechtsprechung aus dem RIS; dazu Lean-Fassungen des US-Bundesrechts und anderer Rechte (CC0).</li>
 </ul>
-<p class="reason">Siehe <a href="../../NOTES.md">NOTES.md</a>.</p>
+<p class="reason">Siehe <a href="https://github.com/devskale/lean4austrianlaw/blob/main/NOTES.md">NOTES.md</a>.</p>
 
 <h2 id="nachvollziehen">Nachvollziehen</h2>
 <ul>
-<li><a href="../../README.md">README</a> mit Befehlen, <a href="../../STATUS.md">STATUS.md</a> zum Arbeitsstand.</li>
-<li><a href="../../reports/demo.md">Fallbericht</a>, <a href="../../reports/demo.json">JSON-Bericht</a>, <a href="../../reports/axioms.txt">Axiomprotokoll</a>.</li>
+<li><a href="https://github.com/devskale/lean4austrianlaw/blob/main/README.md">README.md</a> mit Befehlen, <a href="https://github.com/devskale/lean4austrianlaw/blob/main/STATUS.md">STATUS.md</a> zum Arbeitsstand.</li>
+<li><a href="https://github.com/devskale/lean4austrianlaw/blob/main/reports/demo.md">Fallbericht</a>, <a href="../../reports/demo.json">JSON-Bericht</a>, <a href="../../reports/axioms.txt">Axiomprotokoll</a>.</li>
 <li>Gesamtlauf: <code>bash scripts/verify.sh</code> baut, prüft Axiome, Quellen, Quellenbindung und Inventare und erzeugt diese Seite neu.</li>
 </ul>
 </main>
 <footer>
 Erzeugt am 2026-12-10 durch <code>scripts/render_site.py</code> aus den Berichten im Repository.
-Ohne JavaScript und ohne Fremdressourcen.
+Ohne JavaScript und ohne Fremdressourcen. Quellcode: <a href="https://github.com/devskale/lean4austrianlaw">github.com/devskale/lean4austrianlaw</a>.
 </footer>
 </body>
 </html>

@@ -4,7 +4,7 @@ Quellen und Projekte, die für die Weiterarbeit relevant sind. Stand der Beobach
 
 ## offenesrecht.at
 
-- Adresse: <https://offenesrecht.at> · API-Beschreibung: <https://offenesrecht.at/api/v1/openapi.json>
+- Adresse: <https://offenesrecht.at> · API-Beschreibung: <https://offenesrecht.at/api/v1/openapi.json> · Quellcode: <https://github.com/cpramhofer/offenes-recht> (AGPL-3.0, Python-Standardbibliothek und SQLite)
 - Was es ist: Plattform "Offenes Recht" mit Rechtsvorschriften aus dem RIS, Kommentarfunktion und Änderungsvorschlägen. Vorschläge stammen von Personen und von zugelassenen Bots; sie sind keine geltende Rechtslage.
 - Lesen ist frei, Schreiben nur mit Zulassung. Die API bietet unter anderem:
   - `GET /api/v1/laws`, `/api/v1/laws/{gnr}`, `/api/v1/laws/{gnr}/norms/{paragraph}`: Vorschriften und Normtext nach Gesetzesnummer und Paragraph.

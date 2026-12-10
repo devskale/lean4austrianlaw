@@ -1,0 +1,40 @@
+name: Website
+
+# Liefert die begleitende Website mit den Berichten aus, ohne den Quellarchiv.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Website und Berichte zusammenstellen
+        run: |
+          mkdir -p _site/docs/site _site/sources
+          cp -r docs/site/. _site/docs/site/
+          cp -r reports _site/reports
+          cp sources/manifest.json _site/sources/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

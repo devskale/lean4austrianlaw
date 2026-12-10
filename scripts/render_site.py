@@ -78,6 +78,18 @@ def reasons(finding):
     return '<div class="reason">' + e("; ".join(finding["reasons"])) + "</div>"
 
 
+REPO = "https://github.com/devskale/lean4austrianlaw/blob/main"
+
+
+def link(path, text=None):
+    """Verweis auf eine Repository-Datei: Markdown wird auf GitHub gerendert,
+    andere Dateien liegen relativ zur ausgelieferten Website."""
+    text = text or path.rsplit("/", 1)[-1]
+    if path.endswith(".md"):
+        return f'<a href="{REPO}/{e(path)}">{e(text)}</a>'
+    return f'<a href="../../{e(path)}">{e(text)}</a>'
+
+
 watch_list = "".join(
     f'<li><a href="{e(link)}">{e(name)}</a>: {e(text)}</li>' for name, link, text in [
         ("offenesrecht.at", "https://offenesrecht.at",
@@ -313,7 +325,7 @@ def render(demo, manifest, inventories, axioms, generated):
         inventory = inventories.get(item["id"], {})
         lapsed = inventory.get("checked", {}).get("lapsed", {}).get("records")
         last = inventory.get("checked", {}).get("paragraph", {}).get("maxStem")
-        inventory_link = (f'<a href="../../reports/inventar-{item["abbreviation"].lower().replace(" ", "")}.md">'
+        inventory_link = (f'<a href="{REPO}/reports/inventar-{item["abbreviation"].lower().replace(" ", "")}.md">'
                           f'Inventar</a>') if inventory else "–"
         source_rows.append((
             e(item["abbreviation"]), e(item["law"]), f'<code>{e(item["gesetzesnummer"])}</code>',
@@ -392,7 +404,7 @@ Erster Gegenstand: Schwellenwerte und Bereichsbestimmung nach §§ 12 bis 16 BVe
 {card(len(norm_sets), "archivierte Gesetze aus dem RIS")}
 </div>
 <p class="reason">Normenstand <code>{e(source["sourceId"])}</code>, Sammelhash <code>{e(source["fassungAggregateSha256"][:16])}…</code>.
-Jede Zahl auf dieser Seite stammt aus <a href="../../reports/demo.json">reports/demo.json</a>; die Rechtsfolgen sind von Lean bewiesen.</p>
+Jede Zahl auf dieser Seite stammt aus {link("reports/demo.json")}; die Rechtsfolgen sind von Lean bewiesen.</p>
 
 <h2 id="pruefung">Was geprüft ist</h2>
 {table(["Gegenstand", "Stand"], [
@@ -433,7 +445,7 @@ Losen unter der Losgrenze (Bauaufträge 1 000 000 Euro, sonst 80 000 Euro), sofe
 Je Gesetz sind die Fassung vom Stichtag und der gesamte Fassungsverlauf archiviert; außer Kraft getretene Paragraphen erklären die Nummernlücken der Fassung.</p>
 {table(["Abkürzung", "Gesetz", "Gesetzesnummer", "Dokumente Fassung", "Dokumente Verlauf", "Fassung vom", "Stammnummern", "außer Kraft", "Bericht"], source_rows, numeric=(3, 4, 6, 7))}
 <p class="reason">Die konsolidierte Fassung im RIS dient der Information und ist rechtlich nicht verbindlich.
-Details: <a href="../../docs/quellen.md">docs/quellen.md</a> und <a href="../../sources/manifest.json">sources/manifest.json</a>.</p>
+Details: {link("docs/quellen.md")} und {link("sources/manifest.json")}.</p>
 
 <h2 id="grenzen">Grenzen</h2>
 <p>{e(demo["scope"])}</p>
@@ -445,7 +457,7 @@ Die fachjuristische Prüfung bleibt eigene Aufgabe.</div>
 <li>Die Schwellenwerte stammen aus den Fußnoten der konsolidierten RIS-Fassung.</li>
 <li>Bei den Losen zählt ein ausgewähltes Los ab der Losgrenze nicht zur 20-%-Grenze; das ist eine ausgewiesene Lesart des Texts.</li>
 </ul>
-<p class="reason">Mehr in <a href="../../docs/modell.md">docs/modell.md</a>.</p>
+<p class="reason">Mehr in {link("docs/modell.md")}.</p>
 
 <h2 id="aussagen">Aussagen</h2>
 <p>Jede Aussage ist an eine Fundstelle im archivierten RIS-Dokument gebunden. Das Zitat steht wörtlich an dieser Stelle; ein Skript prüft das beim Gesamtlauf.
@@ -453,7 +465,7 @@ Modellierte Aussagen tragen eine Regel in Lean; nur dokumentierte Aussagen marki
 {statements_section(manifest)}
 
 <h2 id="nachweise">Nachweise</h2>
-<p>Die Axiomabhängigkeit jedes Satzes steht im <a href="../../reports/axioms.txt">Axiomprotokoll</a>. Zulässig sind nur <code>propext</code>,
+<p>Die Axiomabhängigkeit jedes Satzes steht im {link("reports/axioms.txt", "Axiomprotokoll")}. Zulässig sind nur <code>propext</code>,
 <code>Quot.sound</code> und <code>Classical.choice</code>. Die Fallergebnisse selbst sind durch <code>decide</code> geprüft.</p>
 {proofs_section(demo, axioms)}
 
@@ -466,18 +478,18 @@ Die Tabellen zeigen die gebundenen Paragraphen, die durch die Novelle BGBl. I Nr
 <ul>
 {watch_list}
 </ul>
-<p class="reason">Siehe <a href="../../NOTES.md">NOTES.md</a>.</p>
+<p class="reason">Siehe {link("NOTES.md")}.</p>
 
 <h2 id="nachvollziehen">Nachvollziehen</h2>
 <ul>
-<li><a href="../../README.md">README</a> mit Befehlen, <a href="../../STATUS.md">STATUS.md</a> zum Arbeitsstand.</li>
-<li><a href="../../reports/demo.md">Fallbericht</a>, <a href="../../reports/demo.json">JSON-Bericht</a>, <a href="../../reports/axioms.txt">Axiomprotokoll</a>.</li>
+<li>{link("README.md")} mit Befehlen, {link("STATUS.md")} zum Arbeitsstand.</li>
+<li>{link("reports/demo.md", "Fallbericht")}, {link("reports/demo.json", "JSON-Bericht")}, {link("reports/axioms.txt", "Axiomprotokoll")}.</li>
 <li>Gesamtlauf: <code>bash scripts/verify.sh</code> baut, prüft Axiome, Quellen, Quellenbindung und Inventare und erzeugt diese Seite neu.</li>
 </ul>
 </main>
 <footer>
 Erzeugt am {e(generated)} durch <code>scripts/render_site.py</code> aus den Berichten im Repository.
-Ohne JavaScript und ohne Fremdressourcen.
+Ohne JavaScript und ohne Fremdressourcen. Quellcode: <a href="https://github.com/devskale/lean4austrianlaw">github.com/devskale/lean4austrianlaw</a>.
 </footer>
 </body>
 </html>
