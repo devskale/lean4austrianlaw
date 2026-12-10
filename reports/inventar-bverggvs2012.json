@@ -1,0 +1,106 @@
+{
+ "schemaVersion": 1,
+ "sourceId": "ris-brkons-bverggvs2012-20261210",
+ "law": "Bundesvergabegesetz Verteidigung und Sicherheit 2012",
+ "abbreviation": "BVergGVS 2012",
+ "gesetzesnummer": "20007693",
+ "fassungVom": "2026-12-10",
+ "fassungAggregateSha256": "0d06288f5653a3302f8622882ea6d266ddb558f807fc72d1984116cafc8fa7d5",
+ "documents": 166,
+ "checked": {
+  "document": {
+   "records": 1,
+   "text": 0,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 0,
+   "coverage": {
+    "source": 0,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 1
+   }
+  },
+  "paragraph": {
+   "records": 155,
+   "text": 155,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 150,
+   "coverage": {
+    "source": 155,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 0
+   }
+  },
+  "annex": {
+   "records": 10,
+   "text": 10,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 0,
+   "coverage": {
+    "source": 10,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 0
+   }
+  },
+  "provision": {
+   "records": 0,
+   "text": 0,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 0,
+   "coverage": {
+    "source": 0,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 0
+   }
+  },
+  "lapsed": {
+   "records": 1,
+   "text": 0,
+   "empty": 0,
+   "repealed": 1,
+   "historic": 0,
+   "maxStem": 143,
+   "coverage": {
+    "source": 0,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 1
+   }
+  }
+ },
+ "statementCount": 0,
+ "boundSections": [],
+ "verlauf": {
+  "documents": 287,
+  "versions": {
+   "Anl. 1": 12,
+   "§ 0": 7,
+   "§ 3": 7,
+   "Anl. 5": 6,
+   "§ 145": 5,
+   "§ 150": 5,
+   "§ 41": 4,
+   "§ 61": 4,
+   "§ 144": 4,
+   "§ 148": 4,
+   "§ 9": 3,
+   "§ 13": 3
+  }
+ }
+}

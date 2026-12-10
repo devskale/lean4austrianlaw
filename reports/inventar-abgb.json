@@ -1,0 +1,106 @@
+{
+ "schemaVersion": 1,
+ "sourceId": "ris-brkons-abgb-20261210",
+ "law": "Allgemeines bürgerliches Gesetzbuch",
+ "abbreviation": "ABGB",
+ "gesetzesnummer": "10001622",
+ "fassungVom": "2026-12-10",
+ "fassungAggregateSha256": "7924ecd01f030738ea8a3dde884472f0cb232cfccfba0b074fe147ac9ce600f0",
+ "documents": 1380,
+ "checked": {
+  "document": {
+   "records": 1,
+   "text": 0,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 0,
+   "coverage": {
+    "source": 0,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 1
+   }
+  },
+  "paragraph": {
+   "records": 1333,
+   "text": 1333,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 1503,
+   "coverage": {
+    "source": 1333,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 0
+   }
+  },
+  "annex": {
+   "records": 0,
+   "text": 0,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 0,
+   "coverage": {
+    "source": 0,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 0
+   }
+  },
+  "provision": {
+   "records": 46,
+   "text": 46,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 0,
+   "coverage": {
+    "source": 46,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 0
+   }
+  },
+  "lapsed": {
+   "records": 313,
+   "text": 0,
+   "empty": 0,
+   "repealed": 269,
+   "historic": 44,
+   "maxStem": 1490,
+   "coverage": {
+    "source": 0,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 313
+   }
+  }
+ },
+ "statementCount": 0,
+ "boundSections": [],
+ "verlauf": {
+  "documents": 2566,
+  "versions": {
+   "§ 1503": 33,
+   "§ 145": 7,
+   "§ 211": 6,
+   "§ 212": 6,
+   "§ 214": 6,
+   "§ 215": 6,
+   "§ 274": 6,
+   "§ 275": 6,
+   "§ 1154b": 6,
+   "§ 144": 5,
+   "§ 154": 5,
+   "§ 164": 5
+  }
+ }
+}

@@ -1,0 +1,106 @@
+{
+ "schemaVersion": 1,
+ "sourceId": "ris-brkons-bverggkonz2018-20261210",
+ "law": "Bundesvergabegesetz Konzessionen 2018",
+ "abbreviation": "BVergGKonz 2018",
+ "gesetzesnummer": "20010294",
+ "fassungVom": "2026-12-10",
+ "fassungAggregateSha256": "33e4d7e69d19c08ff9a868a3c24583cc10066df53fd539b649a18cc3d34ab54b",
+ "documents": 134,
+ "checked": {
+  "document": {
+   "records": 1,
+   "text": 0,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 0,
+   "coverage": {
+    "source": 0,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 1
+   }
+  },
+  "paragraph": {
+   "records": 124,
+   "text": 124,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 123,
+   "coverage": {
+    "source": 124,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 0
+   }
+  },
+  "annex": {
+   "records": 9,
+   "text": 9,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 0,
+   "coverage": {
+    "source": 9,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 0
+   }
+  },
+  "provision": {
+   "records": 0,
+   "text": 0,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 0,
+   "coverage": {
+    "source": 0,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 0
+   }
+  },
+  "lapsed": {
+   "records": 0,
+   "text": 0,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 0,
+   "coverage": {
+    "source": 0,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 0
+   }
+  }
+ },
+ "statementCount": 0,
+ "boundSections": [],
+ "verlauf": {
+  "documents": 207,
+  "versions": {
+   "§ 0": 6,
+   "§ 100": 4,
+   "§ 118": 4,
+   "§ 2": 3,
+   "§ 30": 3,
+   "§ 33": 3,
+   "§ 35": 3,
+   "§ 36": 3,
+   "§ 37": 3,
+   "Anl. 7": 3,
+   "§ 8": 2,
+   "§ 11": 2
+  }
+ }
+}
