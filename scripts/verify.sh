@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+if [[ "${1:-}" == "--clean" ]]; then
+  lake clean
+elif [[ "$#" != 0 ]]; then
+  printf '%s\n' 'Verwendung: bash scripts/verify.sh [--clean]' >&2
+  exit 2
+fi
+
+lean --version
+lake --version
+lake build 2>&1 | tee reports/build.txt | grep -v "^info:" || test "${PIPESTATUS[0]}" -eq 0
+mkdir -p reports
+scratch_dir="$(mktemp -d reports/.verify.XXXXXX)"
+trap 'rm -rf -- "$scratch_dir"' EXIT
+
+# Axiomprüfung: jeder im Regelkatalog verzeichnete Nachweis genau einmal, nur Standardaxiome.
+lake env lean AustrianLegalLean/Verification/Trust.lean > "$scratch_dir/axioms.txt" 2>&1
+lake exe legal-demo --json > "$scratch_dir/demo.json"
+python3 - "$scratch_dir/axioms.txt" "$scratch_dir/demo.json" <<'PY'
+from pathlib import Path
+import json, re, sys
+
+log = Path(sys.argv[1]).read_text()
+demo = json.loads(Path(sys.argv[2]).read_text())
+if "error" in log:
+    raise SystemExit("Das Axiomaudit enthält Fehler.")
+names = set(re.findall(r"'([^']+)' (?:does not depend on any axioms|depends on axioms:)", log))
+expected = {name for rule in demo["rules"] for name in rule["theorems"]}
+audit = set(re.findall(r"^#print axioms (\S+)$", Path("AustrianLegalLean/Verification/Trust.lean").read_text(), re.M))
+def known(name):
+    return any(listed == name or listed.endswith("." + name) for listed in names)
+
+if len(names) != len(audit) or not all(known(name) for name in audit):
+    raise SystemExit("Das Axiomaudit enthält nicht alle vorgesehenen Theoreme.")
+if not all(known(name) for name in expected):
+    raise SystemExit(f"Regelkatalog verweist auf nicht geprüfte Theoreme: {sorted(n for n in expected if not known(n))}")
+allowed = {"propext", "Quot.sound", "Classical.choice"}
+for axioms in re.findall(r"depends on axioms: \[([^\]]*)\]", log):
+    unexpected = {a.strip() for a in axioms.split(",")} - allowed
+    if unexpected:
+        raise SystemExit(f"Unzulässige Axiomabhängigkeit: {unexpected}")
+print(f"Axiomprüfung: {len(names)} Theoreme, davon {len(expected)} im Regelkatalog")
+PY
+
+# Quellen, Aussagen, Regel- und Fallbezüge sowie die Schwellenwert-Tabelle.
+python3 scripts/fetch_sources.py verify --demo "$scratch_dir/demo.json"
+
+# Inventare aller Normenstände in Lean.
+bash scripts/check_normsets.sh
+
+# Berichte.
+lake exe legal-demo > "$scratch_dir/demo.md"
+python3 scripts/render_report.py "$scratch_dir/demo.json" "$scratch_dir/demo.md"
+mv "$scratch_dir/axioms.txt" reports/axioms.txt
+mv "$scratch_dir/demo.json" reports/demo.json
+mv "$scratch_dir/demo.md" reports/demo.md
+printf '%s\n' 'Berichte in reports/ aktualisiert.'

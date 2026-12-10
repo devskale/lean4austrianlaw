@@ -1,0 +1,253 @@
+# Schwellenwerte und Bereiche nach §§ 12 bis 16 BVergG 2018
+
+Quelle: `ris-brkons-bvergg2018-20261210`, Fassung vom 2026-12-10, Sammelhash `760c6bf9b93559b172119ae06d4596765c8ebd0bf15a7cd05ff61c340fffac29`.
+
+Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach §§ 12 bis 16 BVergG 2018. Die Auftragsart, die Einstufung als Anhang-XVI-Dienstleistung, der Stichtag und der geschätzte Auftragswert sind Fallprämissen. Wettbewerbe (§ 12 Abs. 2), die Einschränkung für das Bundesministerium für Landesverteidigung und das Übergangsrecht der Novellen sind nicht Teil des Modells.
+
+## Ergebnisse
+
+- 27 Fälle, davon 23 sicher entschieden und 4 offen.
+- 9 Losfälle mit 30 Losen, davon 2 offen.
+- 16 Einträge der Schwellenwert-Tabelle, jeder Betrag im Wortlaut nachgewiesen.
+- 5 Regeln mit 51 geprüften Nachweisen.
+
+## Offene Ergebnisse
+
+- **Z?-2026-150k**: Schwellenwert 216000 Euro von der Untergrenze 150000 Euro nicht sicher erreicht; Auftraggeberkategorie nach Anhang III ungeklärt.
+- **Z!-2026-150k**: Schwellenwert 216000 Euro von der Untergrenze 150000 Euro nicht sicher erreicht; Auftraggeberkategorie nach Anhang III strittig.
+- **Z1-2026-135-145k**: Schwellenwert 140000 Euro von der Untergrenze 135000 Euro nicht sicher erreicht; Geschätzter Auftragswert nur zwischen 135000 und 145000 Euro belegt.
+- **D?-2026-150k**: Schwellenwert 216000 Euro von der Untergrenze 150000 Euro nicht sicher erreicht; Auftraggeberkategorie nach Anhang III ungeklärt.
+
+## Schwellenwerte nach Stichtag
+
+| Auftragsart | ab | Betrag | Quelle |
+|---|---|---|---|
+| Liefer- und Dienstleistungsaufträge, in Anhang III genannte Auftraggeber (Z 1) | 2018-08-21 | 144 000 Euro | `bvergg2018.12.1.z1.central-supply-and-service-threshold` |
+| Liefer- und Dienstleistungsaufträge, in Anhang III genannte Auftraggeber (Z 1) | 2020-01-01 | 139 000 Euro | `bvergg2018.12.fn.anm1-2020` |
+| Liefer- und Dienstleistungsaufträge, in Anhang III genannte Auftraggeber (Z 1) | 2022-01-01 | 140 000 Euro | `bvergg2018.12.fn.anm1-2022` |
+| Liefer- und Dienstleistungsaufträge, in Anhang III genannte Auftraggeber (Z 1) | 2024-01-01 | 143 000 Euro | `bvergg2018.12.fn.anm1-2024` |
+| Liefer- und Dienstleistungsaufträge, in Anhang III genannte Auftraggeber (Z 1) | 2026-01-01 | 140 000 Euro | `bvergg2018.12.fn.anm1-2026` |
+| übrige Liefer- und Dienstleistungsaufträge (Z 3) | 2018-08-21 | 221 000 Euro | `bvergg2018.12.1.z3.other-supply-and-service-threshold` |
+| übrige Liefer- und Dienstleistungsaufträge (Z 3) | 2020-01-01 | 214 000 Euro | `bvergg2018.12.fn.anm2-2020` |
+| übrige Liefer- und Dienstleistungsaufträge (Z 3) | 2022-01-01 | 215 000 Euro | `bvergg2018.12.fn.anm2-2022` |
+| übrige Liefer- und Dienstleistungsaufträge (Z 3) | 2024-01-01 | 221 000 Euro | `bvergg2018.12.fn.anm2-2024` |
+| übrige Liefer- und Dienstleistungsaufträge (Z 3) | 2026-01-01 | 216 000 Euro | `bvergg2018.12.fn.anm2-2026` |
+| Dienstleistungsaufträge gemäß Anhang XVI (Z 2) | 2018-08-21 | 750 000 Euro | `bvergg2018.12.1.z2.social-services-threshold` |
+| Bauaufträge (Z 4) | 2018-08-21 | 5 548 000 Euro | `bvergg2018.12.1.z4.works-threshold` |
+| Bauaufträge (Z 4) | 2020-01-01 | 5 350 000 Euro | `bvergg2018.12.fn.anm3-2020` |
+| Bauaufträge (Z 4) | 2022-01-01 | 5 382 000 Euro | `bvergg2018.12.fn.anm3-2022` |
+| Bauaufträge (Z 4) | 2024-01-01 | 5 538 000 Euro | `bvergg2018.12.fn.anm3-2024` |
+| Bauaufträge (Z 4) | 2026-01-01 | 5 404 000 Euro | `bvergg2018.12.fn.anm3-2026` |
+
+## Fälle
+
+```
+AustrianLegalLean · Schwellenwerte und Bereiche nach §§ 12 bis 16 BVergG 2018
+Normenstand ris-brkons-bvergg2018-20261210, Fassung vom 2026-12-10
+27 Fälle: 23 sicher entschieden, 4 offen
+9 Losfälle mit 30 Losen
+Fall-IDs: Z1-2026-150k, Z1-2026-139999, Z1-2026-140k, Z3-2026-216k, Z3-2026-215999, B-2026-5404k, B-2026-5403999, S-2026-750k, S-2026-749999, Z1-2024-141k, Z1-2026-141k, Z3-2024-217k, Z3-2026-217k, Z1-2019-143500, Z1-2019-144k, Z1-2025-143k, Z1-2026-143k, Z?-2026-150k, Z?-2026-220k, Z?-2026-100k, Z!-2026-150k, Z1-2026-135-145k, Z1-2026-150-160k, B-2024-5538k, B-2026-5300-5400k, S?-2026-800k, D?-2026-150k
+Losfall-IDs: L-B-2026, L-B-2026-toomuch, L-B-2026-limit, L-B-2026-below, L-L-2026, L-L-2026-toomuch, L-L-2026-below, L-L?-2026, L-L?-2026-mid
+
+Z1-2026-150k · Lieferauftrag · in Anhang III genannt · Stichtag 10.12.2026 · 150 000 Euro
+  Lieferauftrag eines in Anhang III genannten Auftraggebers, geschätzter Wert 150 000 Euro, Stichtag 10.12.2026.
+  Schwellenwerte: 140 000 Euro
+  → Oberschwellenbereich
+
+Z1-2026-139999 · Lieferauftrag · in Anhang III genannt · Stichtag 10.12.2026 · 139 999 Euro
+  Dieselbe Auftragsart, 139 999 Euro: Ein Euro unter dem Schwellenwert von 140 000 Euro.
+  Schwellenwerte: 140 000 Euro
+  → Unterschwellenbereich
+
+Z1-2026-140k · Lieferauftrag · in Anhang III genannt · Stichtag 10.12.2026 · 140 000 Euro
+  Genau 140 000 Euro: Der Schwellenwert wird mindestens erreicht.
+  Schwellenwerte: 140 000 Euro
+  → Oberschwellenbereich
+
+Z3-2026-216k · Lieferauftrag · übriger Auftraggeber · Stichtag 10.12.2026 · 216 000 Euro
+  Lieferauftrag eines übrigen Auftraggebers, genau 216 000 Euro.
+  Schwellenwerte: 216 000 Euro
+  → Oberschwellenbereich
+
+Z3-2026-215999 · Lieferauftrag · übriger Auftraggeber · Stichtag 10.12.2026 · 215 999 Euro
+  Lieferauftrag eines übrigen Auftraggebers, 215 999 Euro.
+  Schwellenwerte: 216 000 Euro
+  → Unterschwellenbereich
+
+B-2026-5404k · Bauauftrag · Stichtag 10.12.2026 · 5 404 000 Euro
+  Bauauftrag, genau 5 404 000 Euro am 10.12.2026.
+  Schwellenwerte: 5 404 000 Euro
+  → Oberschwellenbereich
+
+B-2026-5403999 · Bauauftrag · Stichtag 10.12.2026 · 5 403 999 Euro
+  Bauauftrag, 5 403 999 Euro am 10.12.2026.
+  Schwellenwerte: 5 404 000 Euro
+  → Unterschwellenbereich
+
+S-2026-750k · Dienstleistungsauftrag · Stichtag 10.12.2026 · 750 000 Euro
+  Dienstleistungsauftrag gemäß Anhang XVI, genau 750 000 Euro.
+  Schwellenwerte: 750 000 Euro
+  → Oberschwellenbereich
+
+S-2026-749999 · Dienstleistungsauftrag · Stichtag 10.12.2026 · 749 999 Euro
+  Dienstleistungsauftrag gemäß Anhang XVI, 749 999 Euro.
+  Schwellenwerte: 750 000 Euro
+  → Unterschwellenbereich
+
+Z1-2024-141k · Lieferauftrag · in Anhang III genannt · Stichtag 1.7.2024 · 141 000 Euro
+  Lieferauftrag eines in Anhang III genannten Auftraggebers, 141 000 Euro, Stichtag 1.7.2024 (Schwellenwert 143 000 Euro).
+  Schwellenwerte: 143 000 Euro
+  → Unterschwellenbereich
+
+Z1-2026-141k · Lieferauftrag · in Anhang III genannt · Stichtag 10.12.2026 · 141 000 Euro
+  Derselbe Auftrag am 10.12.2026: Der Schwellenwert beträgt nun 140 000 Euro.
+  Schwellenwerte: 140 000 Euro
+  → Oberschwellenbereich
+
+Z3-2024-217k · Lieferauftrag · übriger Auftraggeber · Stichtag 1.7.2024 · 217 000 Euro
+  Lieferauftrag eines übrigen Auftraggebers, 217 000 Euro, Stichtag 1.7.2024 (Schwellenwert 221 000 Euro).
+  Schwellenwerte: 221 000 Euro
+  → Unterschwellenbereich
+
+Z3-2026-217k · Lieferauftrag · übriger Auftraggeber · Stichtag 10.12.2026 · 217 000 Euro
+  Derselbe Auftrag am 10.12.2026: Der Schwellenwert beträgt nun 216 000 Euro.
+  Schwellenwerte: 216 000 Euro
+  → Oberschwellenbereich
+
+Z1-2019-143500 · Lieferauftrag · in Anhang III genannt · Stichtag 1.6.2019 · 143 500 Euro
+  Lieferauftrag eines in Anhang III genannten Auftraggebers, 143 500 Euro, Stichtag 1.6.2019: Es gilt der Gesetzestext mit 144 000 Euro.
+  Schwellenwerte: 144 000 Euro
+  → Unterschwellenbereich
+
+Z1-2019-144k · Lieferauftrag · in Anhang III genannt · Stichtag 1.6.2019 · 144 000 Euro
+  Lieferauftrag eines in Anhang III genannten Auftraggebers, genau 144 000 Euro, Stichtag 1.6.2019.
+  Schwellenwerte: 144 000 Euro
+  → Oberschwellenbereich
+
+Z1-2025-143k · Lieferauftrag · in Anhang III genannt · Stichtag 31.12.2025 · 143 000 Euro
+  Genau 143 000 Euro am 31.12.2025: letzter Tag des Schwellenwerts von 143 000 Euro.
+  Schwellenwerte: 143 000 Euro
+  → Oberschwellenbereich
+
+Z1-2026-143k · Lieferauftrag · in Anhang III genannt · Stichtag 1.1.2026 · 143 000 Euro
+  Genau 143 000 Euro am 1.1.2026: neuer Schwellenwert 140 000 Euro.
+  Schwellenwerte: 140 000 Euro
+  → Oberschwellenbereich
+
+Z?-2026-150k · Lieferauftrag · ungeklärt · Stichtag 10.12.2026 · 150 000 Euro
+  Lieferauftrag, 150 000 Euro, Auftraggeberkategorie nach Anhang III ungeklärt.
+  Schwellenwerte: 140 000 Euro, 216 000 Euro
+  → offen · Schwellenwert 216000 Euro von der Untergrenze 150000 Euro nicht sicher erreicht; Auftraggeberkategorie nach Anhang III ungeklärt
+
+Z?-2026-220k · Lieferauftrag · ungeklärt · Stichtag 10.12.2026 · 220 000 Euro
+  Lieferauftrag, 220 000 Euro: Beide in Betracht kommenden Schwellenwerte sind erreicht.
+  Schwellenwerte: 140 000 Euro, 216 000 Euro
+  → Oberschwellenbereich
+
+Z?-2026-100k · Lieferauftrag · ungeklärt · Stichtag 10.12.2026 · 100 000 Euro
+  Lieferauftrag, 100 000 Euro: Keiner der in Betracht kommenden Schwellenwerte ist erreicht.
+  Schwellenwerte: 140 000 Euro, 216 000 Euro
+  → Unterschwellenbereich
+
+Z!-2026-150k · Lieferauftrag · strittig · Stichtag 10.12.2026 · 150 000 Euro
+  Lieferauftrag, 150 000 Euro, Auftraggeberkategorie nach Anhang III strittig.
+  Schwellenwerte: 140 000 Euro, 216 000 Euro
+  → offen · Schwellenwert 216000 Euro von der Untergrenze 150000 Euro nicht sicher erreicht; Auftraggeberkategorie nach Anhang III strittig
+
+Z1-2026-135-145k · Lieferauftrag · in Anhang III genannt · Stichtag 10.12.2026 · 135 000 bis 145 000 Euro
+  Lieferauftrag eines in Anhang III genannten Auftraggebers, Wert nur zwischen 135 000 und 145 000 Euro geschätzt.
+  Schwellenwerte: 140 000 Euro
+  → offen · Schwellenwert 140000 Euro von der Untergrenze 135000 Euro nicht sicher erreicht; Geschätzter Auftragswert nur zwischen 135000 und 145000 Euro belegt
+
+Z1-2026-150-160k · Lieferauftrag · in Anhang III genannt · Stichtag 10.12.2026 · 150 000 bis 160 000 Euro
+  Lieferauftrag eines in Anhang III genannten Auftraggebers, Wert zwischen 150 000 und 160 000 Euro geschätzt.
+  Schwellenwerte: 140 000 Euro
+  → Oberschwellenbereich
+
+B-2024-5538k · Bauauftrag · Stichtag 1.7.2024 · 5 538 000 Euro
+  Bauauftrag, genau 5 538 000 Euro am 1.7.2024.
+  Schwellenwerte: 5 538 000 Euro
+  → Oberschwellenbereich
+
+B-2026-5300-5400k · Bauauftrag · Stichtag 10.12.2026 · 5 300 000 bis 5 400 000 Euro
+  Bauauftrag am 10.12.2026, Wert zwischen 5 300 000 und 5 400 000 Euro geschätzt: unter 5 404 000 Euro.
+  Schwellenwerte: 5 404 000 Euro
+  → Unterschwellenbereich
+
+S?-2026-800k · Dienstleistungsauftrag · Stichtag 10.12.2026 · 800 000 Euro
+  Dienstleistung gemäß Anhang XVI, 800 000 Euro: Für sie gilt unabhängig von der Auftraggeberkategorie 750 000 Euro.
+  Schwellenwerte: 750 000 Euro
+  → Oberschwellenbereich
+
+D?-2026-150k · Dienstleistungsauftrag · ungeklärt · Stichtag 10.12.2026 · 150 000 Euro
+  Übriger Dienstleistungsauftrag, 150 000 Euro, Auftraggeberkategorie nach Anhang III ungeklärt.
+  Schwellenwerte: 140 000 Euro, 216 000 Euro
+  → offen · Schwellenwert 216000 Euro von der Untergrenze 150000 Euro nicht sicher erreicht; Auftraggeberkategorie nach Anhang III ungeklärt
+
+L-B-2026 · Bauauftrag · Stichtag 10.12.2026 · Gesamt 6 800 000 Euro, ausgewählt 1 300 000 Euro, Losgrenze 1 000 000 Euro
+  Bauauftrag in vier Losen: 3 000 000, 2 500 000, 900 000 und 400 000 Euro.
+      Die beiden kleinen Lose sind ausgewählt; ihr Wert bleibt unter 20 % von 6 800 000 Euro.
+  Los 3 000 000 Euro → Oberschwellenbereich
+  Los 2 500 000 Euro → Oberschwellenbereich
+  Los 900 000 Euro, ausgewählt → Unterschwellenbereich
+  Los 400 000 Euro, ausgewählt → Unterschwellenbereich
+
+L-B-2026-toomuch · Bauauftrag · Stichtag 10.12.2026 · Gesamt 7 300 000 Euro, ausgewählt 1 800 000 Euro, Losgrenze 1 000 000 Euro
+  Wie L-B-2026, zusätzlich ist ein Los über 500 000 Euro ausgewählt: 1 800 000 Euro übersteigen 20 %.
+  Los 3 000 000 Euro → Oberschwellenbereich
+  Los 2 500 000 Euro → Oberschwellenbereich
+  Los 900 000 Euro, ausgewählt → Oberschwellenbereich
+  Los 400 000 Euro, ausgewählt → Oberschwellenbereich
+  Los 500 000 Euro, ausgewählt → Oberschwellenbereich
+
+L-B-2026-limit · Bauauftrag · Stichtag 10.12.2026 · Gesamt 6 900 000 Euro, ausgewählt 400 000 Euro, Losgrenze 1 000 000 Euro
+  Wie L-B-2026, das Los über 900 000 Euro hat nun genau 1 000 000 Euro. Es ist nicht unter der Losgrenze.
+      Das Los über 400 000 Euro bleibt ausgewählt und unter 20 %.
+  Los 3 000 000 Euro → Oberschwellenbereich
+  Los 2 500 000 Euro → Oberschwellenbereich
+  Los 1 000 000 Euro, ausgewählt → Oberschwellenbereich
+  Los 400 000 Euro, ausgewählt → Unterschwellenbereich
+
+L-B-2026-below · Bauauftrag · Stichtag 10.12.2026 · Gesamt 5 300 000 Euro, ausgewählt 300 000 Euro, Losgrenze 1 000 000 Euro
+  Bauauftrag in drei Losen: 4 000 000, 1 000 000 und 300 000 Euro, Gesamt 5 300 000 Euro.
+      Der kumulierte Wert erreicht 5 404 000 Euro nicht.
+  Los 4 000 000 Euro → Unterschwellenbereich
+  Los 1 000 000 Euro, ausgewählt → Unterschwellenbereich
+  Los 300 000 Euro, ausgewählt → Unterschwellenbereich
+
+L-L-2026 · Liefer- oder Dienstleistungsauftrag · übriger Auftraggeber · Stichtag 10.12.2026 · Gesamt 300 000 Euro, ausgewählt 60 000 Euro, Losgrenze 80 000 Euro
+  Lieferauftrag eines übrigen Auftraggebers in drei Losen: 150 000, 90 000 und 60 000 Euro.
+      Das ausgewählte Los erreicht genau 20 % von 300 000 Euro.
+  Los 150 000 Euro → Oberschwellenbereich
+  Los 90 000 Euro → Oberschwellenbereich
+  Los 60 000 Euro, ausgewählt → Unterschwellenbereich
+
+L-L-2026-toomuch · Liefer- oder Dienstleistungsauftrag · übriger Auftraggeber · Stichtag 10.12.2026 · Gesamt 280 000 Euro, ausgewählt 130 000 Euro, Losgrenze 80 000 Euro
+  Lieferauftrag eines übrigen Auftraggebers: 150 000, 50 000, 50 000 und 30 000 Euro.
+      Die drei ausgewählten Lose erreichen 130 000 Euro und übersteigen 20 % von 280 000 Euro.
+  Los 150 000 Euro → Oberschwellenbereich
+  Los 50 000 Euro, ausgewählt → Oberschwellenbereich
+  Los 50 000 Euro, ausgewählt → Oberschwellenbereich
+  Los 30 000 Euro, ausgewählt → Oberschwellenbereich
+
+L-L-2026-below · Liefer- oder Dienstleistungsauftrag · übriger Auftraggeber · Stichtag 10.12.2026 · Gesamt 180 000 Euro, ausgewählt 60 000 Euro, Losgrenze 80 000 Euro
+  Lieferauftrag eines übrigen Auftraggebers: 120 000 und 60 000 Euro, Gesamt 180 000 Euro.
+      Der kumulierte Wert erreicht 216 000 Euro nicht.
+  Los 120 000 Euro → Unterschwellenbereich
+  Los 60 000 Euro, ausgewählt → Unterschwellenbereich
+
+L-L?-2026 · Liefer- oder Dienstleistungsauftrag · ungeklärt · Stichtag 10.12.2026 · Gesamt 300 000 Euro, ausgewählt 60 000 Euro, Losgrenze 80 000 Euro
+  Lieferauftrag mit ungeklärter Auftraggeberkategorie: 150 000, 90 000 und 60 000 Euro.
+      Beide Schwellenwerte (140 000 und 216 000 Euro) sind vom Gesamtwert 300 000 Euro erreicht.
+  Los 150 000 Euro → Oberschwellenbereich
+  Los 90 000 Euro → Oberschwellenbereich
+  Los 60 000 Euro, ausgewählt → Unterschwellenbereich
+
+L-L?-2026-mid · Liefer- oder Dienstleistungsauftrag · ungeklärt · Stichtag 10.12.2026 · Gesamt 180 000 Euro, ausgewählt 60 000 Euro, Losgrenze 80 000 Euro
+  Lieferauftrag mit ungeklärter Auftraggeberkategorie: 120 000 und 60 000 Euro, Gesamt 180 000 Euro.
+      Der Gesamtwert erreicht 140 000 Euro, aber nicht 216 000 Euro.
+  Los 120 000 Euro → offen · Schwellenwert hängt von der ungeklärten oder strittigen Auftraggeberkategorie ab
+  Los 60 000 Euro, ausgewählt → offen · Schwellenwert hängt von der ungeklärten oder strittigen Auftraggeberkategorie ab
+
+Verwendung: lake exe legal-demo [--json | --case FALL-ID [--json] | --los LOSFALL-ID | --inventory QUELL-ID DATEI]
+```

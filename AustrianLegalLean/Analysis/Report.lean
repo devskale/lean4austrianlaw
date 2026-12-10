@@ -125,10 +125,11 @@ def candidateSources (c : Case) : List String :=
     | .works => [Statement.z4Works]
     | .services => if c.socialServices then [Statement.z2Social] else annexSources c.listedInAnnexIII
     | .supplies => annexSources c.listedInAnnexIII) ++
-  [Statement.below]
+  [Statement.above, Statement.below]
 
 def lotCandidateSources (c : LotCase) : List String :=
-  (if c.works then [Statement.z4Works] else annexSources c.listedInAnnexIII) ++ Statement.lotSources
+  (if c.works then [Statement.z4Works] else annexSources c.listedInAnnexIII) ++
+  (Statement.lotSources ++ [Statement.z4Works])
 
 def caseJson (c : Case) : String :=
   let finding := assess c
@@ -212,7 +213,7 @@ structure Rule where
 
 /-- Regelkatalog: Regelkennung, gestützte Aussagen und Nachweise. -/
 def rules : List Rule :=
-  [ { ruleId := "range", sources := [Statement.z1Central, Statement.z2Social, Statement.z3Other,
+  [ { ruleId := "range", sources := [Statement.above, Statement.z1Central, Statement.z2Social, Statement.z3Other,
         Statement.z4Works, Statement.below],
       theorems := ["AustrianLegalLean.BVergG2018.range_ober_iff", "AustrianLegalLean.BVergG2018.range_unter_iff",
         "AustrianLegalLean.BVergG2018.range_decides", "AustrianLegalLean.BVergG2018.range_exclusive",
@@ -228,7 +229,7 @@ def rules : List Rule :=
         "AustrianLegalLean.BVergG2018.central_2026", "AustrianLegalLean.BVergG2018.other_2024",
         "AustrianLegalLean.BVergG2018.other_2026", "AustrianLegalLean.BVergG2018.works_2024",
         "AustrianLegalLean.BVergG2018.works_2026"] },
-    { ruleId := "assessment", sources := [Statement.z1Central, Statement.z2Social, Statement.z3Other,
+    { ruleId := "assessment", sources := [Statement.above, Statement.z1Central, Statement.z2Social, Statement.z3Other,
         Statement.z4Works, Statement.below],
       theorems := ["AustrianLegalLean.BVergG2018.candidates_nonempty",
         "AustrianLegalLean.BVergG2018.assess_certain_ober_sound",
@@ -312,7 +313,9 @@ def caseText (c : Case) : String :=
   let finding := assess c
   let candidates := String.intercalate ", " ((candidateThresholds c).map fun t => euro t ++ " Euro")
   String.intercalate "\n"
-    [ s!"{c.id} · {kindText c.kind} · {evidenceText c.listedInAnnexIII} · Stichtag {c.on.short} · " ++
+    [ s!"{c.id} · " ++ (kindText c.kind) ++
+        (if c.kind == .works || (c.kind == .services && c.socialServices) then ""
+        else " · " ++ evidenceText c.listedInAnnexIII) ++ s!" · Stichtag {c.on.short} · " ++
         (if c.value.low == c.value.high then euro c.value.low ++ " Euro"
         else euro c.value.low ++ " bis " ++ euro c.value.high ++ " Euro"),
       "  " ++ c.description,
@@ -321,8 +324,9 @@ def caseText (c : Case) : String :=
 
 def lotCaseText (c : LotCase) : String :=
   String.intercalate "\n" ([
-    s!"{c.id} · " ++ (if c.works then "Bauauftrag" else "Liefer- oder Dienstleistungsauftrag") ++
-      " · " ++ evidenceText c.listedInAnnexIII ++ s!" · Stichtag {c.on.short} · " ++
+    s!"{c.id} · " ++ (if c.works then "Bauauftrag"
+      else "Liefer- oder Dienstleistungsauftrag · " ++ evidenceText c.listedInAnnexIII) ++
+      s!" · Stichtag {c.on.short} · " ++
       s!"Gesamt {euro (total c.lots)} Euro, ausgewählt {euro (selectedTotal c.works c.lots)} Euro, " ++
       s!"Losgrenze {euro (lotLimit c.works)} Euro",
     "  " ++ c.description ] ++

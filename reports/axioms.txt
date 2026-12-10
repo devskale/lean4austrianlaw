@@ -1,0 +1,65 @@
+'AustrianLegalLean.Date.le_refl' depends on axioms: [propext]
+'AustrianLegalLean.Date.le_antisymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AustrianLegalLean.Date.le_trans' depends on axioms: [propext]
+'AustrianLegalLean.Date.le_total' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.kundmachungen_ascending' does not depend on any axioms
+'AustrianLegalLean.BVergG2018.lookup_ineligible' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.lookup_all_eligible' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.lookup_later_entry' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.lookup_later_not_yet' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.central_le_other' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.central_2019' does not depend on any axioms
+'AustrianLegalLean.BVergG2018.central_2020' does not depend on any axioms
+'AustrianLegalLean.BVergG2018.central_2025' does not depend on any axioms
+'AustrianLegalLean.BVergG2018.central_2026' does not depend on any axioms
+'AustrianLegalLean.BVergG2018.other_2024' does not depend on any axioms
+'AustrianLegalLean.BVergG2018.other_2026' does not depend on any axioms
+'AustrianLegalLean.BVergG2018.works_2024' does not depend on any axioms
+'AustrianLegalLean.BVergG2018.works_2026' does not depend on any axioms
+'AustrianLegalLean.BVergG2018.range_ober_iff' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.range_unter_iff' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.range_decides' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.range_exclusive' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.range_at_threshold' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.range_one_below' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.range_monotone' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.rental_twelve_months' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.rental_thirteen_months' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.rental_open_ended' does not depend on any axioms
+'AustrianLegalLean.BVergG2018.rental_residual' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.rental_without_residual_iff' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.service_term_value' does not depend on any axioms
+'AustrianLegalLean.BVergG2018.service_term_value_iff' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.relevantDate_with_notice' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.relevantDate_without_notice' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.central_at_relevant_date' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.lotRange_below_threshold' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.lotRange_reaches_threshold' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.lotRange_reaches_threshold_ober' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.lotRange_at_limit_not_excepted' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.selectionAdmissible_at_twenty_percent' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.selectedTotal_ignores_limit' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.lotRange_selection_too_large' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.lotRange_unselected' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.lotRange_excepted' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.candidates_nonempty' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.exists_not_of_all_false' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.allBelow_sound' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.allAbove_sound' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.assess_certain_ober_sound' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.assess_certain_unter_sound' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.assess_open_witness' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.cases_checked' does not depend on any axioms
+'AustrianLegalLean.BVergG2018.cases_mixed' does not depend on any axioms
+'AustrianLegalLean.BVergG2018.cases_ids_unique' does not depend on any axioms
+'AustrianLegalLean.BVergG2018.lotFinding_sound' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.lot_cases_checked' does not depend on any axioms
+'AustrianLegalLean.BVergG2018.lot_cases_mixed' does not depend on any axioms
+'AustrianLegalLean.BVergG2018.lot_cases_ids_unique' does not depend on any axioms
+'AustrianLegalLean.Inventory.coversFrom_iff' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.Inventory.coversRange_iff' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.Inventory.coversRange_complete' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.Inventory.paragraphKey_examples' depends on axioms: [propext]
+'AustrianLegalLean.Inventory.provisionLabel_examples' depends on axioms: [propext]
+'AustrianLegalLean.Inventory.boundParagraphHasText' depends on axioms: [propext]
+'AustrianLegalLean.Inventory.lapsedParagraphHasLeftForce' depends on axioms: [propext]

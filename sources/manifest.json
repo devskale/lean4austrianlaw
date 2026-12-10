@@ -143,5 +143,1783 @@
       "temporalApplicability": "Dokumente mit Inkrafttreten bis 2026-12-10 und ohne Außerkrafttreten bis dahin; Übergangsrecht bleibt Einzelfallfrage",
       "documentationSourceId": "ogd-ris-api-handbuch-v2_6"
     }
+  ],
+  "sections": [
+    {
+      "sourceId": "ris-brkons-bvergg2018-20261210",
+      "paragraph": "12",
+      "documentId": "NOR40206713",
+      "fileSha256": "d4a53334d6e8fa8066ba263056d36f7751bf9d7eb6f79d9a3a1a8d4e3f3fe3fc",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.12.1.1.above-threshold-is-ober",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verfahren von öffentlichen Auftraggebern zur Vergabe von Aufträgen erfolgen im Oberschwellenbereich, wenn der geschätzte Auftragswert",
+          "status": "modeled",
+          "premises": [
+            "Die Auftragsart und der geschätzte Auftragswert ohne Umsatzsteuer sind Fallfeststellungen nach §§ 5 bis 8 und §§ 13 bis 19."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "assessment",
+              "range"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.assess_certain_ober_sound",
+              "AustrianLegalLean.BVergG2018.assess_certain_unter_sound",
+              "AustrianLegalLean.BVergG2018.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.candidates_nonempty",
+              "AustrianLegalLean.BVergG2018.cases_checked",
+              "AustrianLegalLean.BVergG2018.cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.cases_mixed",
+              "AustrianLegalLean.BVergG2018.range_at_threshold",
+              "AustrianLegalLean.BVergG2018.range_decides",
+              "AustrianLegalLean.BVergG2018.range_exclusive",
+              "AustrianLegalLean.BVergG2018.range_monotone",
+              "AustrianLegalLean.BVergG2018.range_ober_iff",
+              "AustrianLegalLean.BVergG2018.range_one_below",
+              "AustrianLegalLean.BVergG2018.range_unter_iff"
+            ],
+            "caseIds": [
+              "B-2024-5538k",
+              "B-2026-5300-5400k",
+              "B-2026-5403999",
+              "B-2026-5404k",
+              "D?-2026-150k",
+              "S-2026-749999",
+              "S-2026-750k",
+              "S?-2026-800k",
+              "Z!-2026-150k",
+              "Z1-2019-143500",
+              "Z1-2019-144k",
+              "Z1-2024-141k",
+              "Z1-2025-143k",
+              "Z1-2026-135-145k",
+              "Z1-2026-139999",
+              "Z1-2026-140k",
+              "Z1-2026-141k",
+              "Z1-2026-143k",
+              "Z1-2026-150-160k",
+              "Z1-2026-150k",
+              "Z3-2024-217k",
+              "Z3-2026-215999",
+              "Z3-2026-216k",
+              "Z3-2026-217k",
+              "Z?-2026-100k",
+              "Z?-2026-150k",
+              "Z?-2026-220k"
+            ]
+          }
+        },
+        {
+          "id": "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": "1",
+          "excerpt": "bei Liefer- und Dienstleistungsaufträgen, die von in Anhang III genannten öffentlichen Auftraggebern vergeben werden, mindestens 144 000 Euro",
+          "status": "modeled",
+          "premises": [
+            "Die Zugehörigkeit des Auftraggebers zu Anhang III ist eine Fallfeststellung.",
+            "Die Einschränkung für Lieferaufträge des Bundesministeriums für Landesverteidigung ist nicht Teil des Modells."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "assessment",
+              "range",
+              "thresholds"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.assess_certain_ober_sound",
+              "AustrianLegalLean.BVergG2018.assess_certain_unter_sound",
+              "AustrianLegalLean.BVergG2018.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.candidates_nonempty",
+              "AustrianLegalLean.BVergG2018.cases_checked",
+              "AustrianLegalLean.BVergG2018.cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.cases_mixed",
+              "AustrianLegalLean.BVergG2018.central_2019",
+              "AustrianLegalLean.BVergG2018.central_2020",
+              "AustrianLegalLean.BVergG2018.central_2025",
+              "AustrianLegalLean.BVergG2018.central_2026",
+              "AustrianLegalLean.BVergG2018.central_le_other",
+              "AustrianLegalLean.BVergG2018.kundmachungen_ascending",
+              "AustrianLegalLean.BVergG2018.lookup_all_eligible",
+              "AustrianLegalLean.BVergG2018.lookup_ineligible",
+              "AustrianLegalLean.BVergG2018.lookup_later_entry",
+              "AustrianLegalLean.BVergG2018.lookup_later_not_yet",
+              "AustrianLegalLean.BVergG2018.other_2024",
+              "AustrianLegalLean.BVergG2018.other_2026",
+              "AustrianLegalLean.BVergG2018.range_at_threshold",
+              "AustrianLegalLean.BVergG2018.range_decides",
+              "AustrianLegalLean.BVergG2018.range_exclusive",
+              "AustrianLegalLean.BVergG2018.range_monotone",
+              "AustrianLegalLean.BVergG2018.range_ober_iff",
+              "AustrianLegalLean.BVergG2018.range_one_below",
+              "AustrianLegalLean.BVergG2018.range_unter_iff",
+              "AustrianLegalLean.BVergG2018.works_2024",
+              "AustrianLegalLean.BVergG2018.works_2026"
+            ],
+            "caseIds": [
+              "D?-2026-150k",
+              "L-L?-2026",
+              "L-L?-2026-mid",
+              "Z!-2026-150k",
+              "Z1-2019-143500",
+              "Z1-2019-144k",
+              "Z1-2024-141k",
+              "Z1-2025-143k",
+              "Z1-2026-135-145k",
+              "Z1-2026-139999",
+              "Z1-2026-140k",
+              "Z1-2026-141k",
+              "Z1-2026-143k",
+              "Z1-2026-150-160k",
+              "Z1-2026-150k",
+              "Z?-2026-100k",
+              "Z?-2026-150k",
+              "Z?-2026-220k"
+            ]
+          }
+        },
+        {
+          "id": "bvergg2018.12.1.z1.defence-ministry-restriction",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": "1",
+          "excerpt": "bei Lieferaufträgen, die im Bereich des Bundesministeriums für Landesverteidigung vergeben werden, gilt dies nur für Aufträge im Verteidigungsbereich betreffend Waren, die in Anhang IV genannt sind",
+          "status": "documented",
+          "premises": [
+            "Nicht modelliert: Die Zuordnung zum Verteidigungsbereich und zu Anhang IV ist nicht erfasst."
+          ],
+          "formalizationLinks": {
+            "leanRules": [],
+            "leanTheorems": [],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.12.1.z2.social-services-threshold",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": "2",
+          "excerpt": "bei Dienstleistungsaufträgen gemäß Anhang XVI mindestens 750 000 Euro beträgt",
+          "status": "modeled",
+          "premises": [
+            "Die Einstufung als Dienstleistungsauftrag gemäß Anhang XVI ist eine Fallfeststellung."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "assessment",
+              "range",
+              "thresholds"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.assess_certain_ober_sound",
+              "AustrianLegalLean.BVergG2018.assess_certain_unter_sound",
+              "AustrianLegalLean.BVergG2018.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.candidates_nonempty",
+              "AustrianLegalLean.BVergG2018.cases_checked",
+              "AustrianLegalLean.BVergG2018.cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.cases_mixed",
+              "AustrianLegalLean.BVergG2018.central_2019",
+              "AustrianLegalLean.BVergG2018.central_2020",
+              "AustrianLegalLean.BVergG2018.central_2025",
+              "AustrianLegalLean.BVergG2018.central_2026",
+              "AustrianLegalLean.BVergG2018.central_le_other",
+              "AustrianLegalLean.BVergG2018.kundmachungen_ascending",
+              "AustrianLegalLean.BVergG2018.lookup_all_eligible",
+              "AustrianLegalLean.BVergG2018.lookup_ineligible",
+              "AustrianLegalLean.BVergG2018.lookup_later_entry",
+              "AustrianLegalLean.BVergG2018.lookup_later_not_yet",
+              "AustrianLegalLean.BVergG2018.other_2024",
+              "AustrianLegalLean.BVergG2018.other_2026",
+              "AustrianLegalLean.BVergG2018.range_at_threshold",
+              "AustrianLegalLean.BVergG2018.range_decides",
+              "AustrianLegalLean.BVergG2018.range_exclusive",
+              "AustrianLegalLean.BVergG2018.range_monotone",
+              "AustrianLegalLean.BVergG2018.range_ober_iff",
+              "AustrianLegalLean.BVergG2018.range_one_below",
+              "AustrianLegalLean.BVergG2018.range_unter_iff",
+              "AustrianLegalLean.BVergG2018.works_2024",
+              "AustrianLegalLean.BVergG2018.works_2026"
+            ],
+            "caseIds": [
+              "S-2026-749999",
+              "S-2026-750k",
+              "S?-2026-800k"
+            ]
+          }
+        },
+        {
+          "id": "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": "3",
+          "excerpt": "bei allen übrigen Liefer- und Dienstleistungsaufträgen mindestens 221 000 Euro",
+          "status": "modeled",
+          "premises": [
+            "Dass kein in Anhang III genannter Auftraggeber vorliegt, ist eine Fallfeststellung."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "assessment",
+              "range",
+              "thresholds"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.assess_certain_ober_sound",
+              "AustrianLegalLean.BVergG2018.assess_certain_unter_sound",
+              "AustrianLegalLean.BVergG2018.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.candidates_nonempty",
+              "AustrianLegalLean.BVergG2018.cases_checked",
+              "AustrianLegalLean.BVergG2018.cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.cases_mixed",
+              "AustrianLegalLean.BVergG2018.central_2019",
+              "AustrianLegalLean.BVergG2018.central_2020",
+              "AustrianLegalLean.BVergG2018.central_2025",
+              "AustrianLegalLean.BVergG2018.central_2026",
+              "AustrianLegalLean.BVergG2018.central_le_other",
+              "AustrianLegalLean.BVergG2018.kundmachungen_ascending",
+              "AustrianLegalLean.BVergG2018.lookup_all_eligible",
+              "AustrianLegalLean.BVergG2018.lookup_ineligible",
+              "AustrianLegalLean.BVergG2018.lookup_later_entry",
+              "AustrianLegalLean.BVergG2018.lookup_later_not_yet",
+              "AustrianLegalLean.BVergG2018.other_2024",
+              "AustrianLegalLean.BVergG2018.other_2026",
+              "AustrianLegalLean.BVergG2018.range_at_threshold",
+              "AustrianLegalLean.BVergG2018.range_decides",
+              "AustrianLegalLean.BVergG2018.range_exclusive",
+              "AustrianLegalLean.BVergG2018.range_monotone",
+              "AustrianLegalLean.BVergG2018.range_ober_iff",
+              "AustrianLegalLean.BVergG2018.range_one_below",
+              "AustrianLegalLean.BVergG2018.range_unter_iff",
+              "AustrianLegalLean.BVergG2018.works_2024",
+              "AustrianLegalLean.BVergG2018.works_2026"
+            ],
+            "caseIds": [
+              "D?-2026-150k",
+              "L-L-2026",
+              "L-L-2026-below",
+              "L-L-2026-toomuch",
+              "L-L?-2026",
+              "L-L?-2026-mid",
+              "Z!-2026-150k",
+              "Z3-2024-217k",
+              "Z3-2026-215999",
+              "Z3-2026-216k",
+              "Z3-2026-217k",
+              "Z?-2026-100k",
+              "Z?-2026-150k",
+              "Z?-2026-220k"
+            ]
+          }
+        },
+        {
+          "id": "bvergg2018.12.1.z4.works-threshold",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": "4",
+          "excerpt": "bei Bauaufträgen mindestens 5 548 000 Euro",
+          "status": "modeled",
+          "premises": [
+            "Die Einstufung als Bauauftrag nach § 5 ist eine Fallfeststellung."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "assessment",
+              "range",
+              "thresholds"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.assess_certain_ober_sound",
+              "AustrianLegalLean.BVergG2018.assess_certain_unter_sound",
+              "AustrianLegalLean.BVergG2018.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.candidates_nonempty",
+              "AustrianLegalLean.BVergG2018.cases_checked",
+              "AustrianLegalLean.BVergG2018.cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.cases_mixed",
+              "AustrianLegalLean.BVergG2018.central_2019",
+              "AustrianLegalLean.BVergG2018.central_2020",
+              "AustrianLegalLean.BVergG2018.central_2025",
+              "AustrianLegalLean.BVergG2018.central_2026",
+              "AustrianLegalLean.BVergG2018.central_le_other",
+              "AustrianLegalLean.BVergG2018.kundmachungen_ascending",
+              "AustrianLegalLean.BVergG2018.lookup_all_eligible",
+              "AustrianLegalLean.BVergG2018.lookup_ineligible",
+              "AustrianLegalLean.BVergG2018.lookup_later_entry",
+              "AustrianLegalLean.BVergG2018.lookup_later_not_yet",
+              "AustrianLegalLean.BVergG2018.other_2024",
+              "AustrianLegalLean.BVergG2018.other_2026",
+              "AustrianLegalLean.BVergG2018.range_at_threshold",
+              "AustrianLegalLean.BVergG2018.range_decides",
+              "AustrianLegalLean.BVergG2018.range_exclusive",
+              "AustrianLegalLean.BVergG2018.range_monotone",
+              "AustrianLegalLean.BVergG2018.range_ober_iff",
+              "AustrianLegalLean.BVergG2018.range_one_below",
+              "AustrianLegalLean.BVergG2018.range_unter_iff",
+              "AustrianLegalLean.BVergG2018.works_2024",
+              "AustrianLegalLean.BVergG2018.works_2026"
+            ],
+            "caseIds": [
+              "B-2024-5538k",
+              "B-2026-5300-5400k",
+              "B-2026-5403999",
+              "B-2026-5404k",
+              "L-B-2026",
+              "L-B-2026-below",
+              "L-B-2026-limit",
+              "L-B-2026-toomuch",
+              "L-L-2026",
+              "L-L-2026-below",
+              "L-L-2026-toomuch",
+              "L-L?-2026",
+              "L-L?-2026-mid"
+            ]
+          }
+        },
+        {
+          "id": "bvergg2018.12.2.z1.competitions-central-threshold",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": "1",
+          "excerpt": "bei von in Anhang III genannten öffentlichen Auftraggebern durchgeführten Wettbewerben mindestens 144 000 Euro",
+          "status": "documented",
+          "premises": [
+            "Nicht modelliert: Wettbewerbe nach Abs. 2 sind nicht Teil der Auswertung."
+          ],
+          "formalizationLinks": {
+            "leanRules": [],
+            "leanTheorems": [],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.12.2.z2.competitions-other-threshold",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": "2",
+          "excerpt": "bei von anderen als in Anhang III genannten öffentlichen Auftraggebern durchgeführten Wettbewerben mindestens 221 000 Euro",
+          "status": "documented",
+          "premises": [
+            "Nicht modelliert: Wettbewerbe nach Abs. 2 sind nicht Teil der Auswertung."
+          ],
+          "formalizationLinks": {
+            "leanRules": [],
+            "leanTheorems": [],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.12.3.below-threshold-is-unter",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verfahren von öffentlichen Auftraggebern zur Vergabe von Aufträgen erfolgen im Unterschwellenbereich, wenn der geschätzte Auftragswert die in Abs. 1 genannten Beträge nicht erreicht.",
+          "status": "modeled",
+          "premises": [],
+          "formalizationLinks": {
+            "leanRules": [
+              "assessment",
+              "range"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.assess_certain_ober_sound",
+              "AustrianLegalLean.BVergG2018.assess_certain_unter_sound",
+              "AustrianLegalLean.BVergG2018.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.candidates_nonempty",
+              "AustrianLegalLean.BVergG2018.cases_checked",
+              "AustrianLegalLean.BVergG2018.cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.cases_mixed",
+              "AustrianLegalLean.BVergG2018.range_at_threshold",
+              "AustrianLegalLean.BVergG2018.range_decides",
+              "AustrianLegalLean.BVergG2018.range_exclusive",
+              "AustrianLegalLean.BVergG2018.range_monotone",
+              "AustrianLegalLean.BVergG2018.range_ober_iff",
+              "AustrianLegalLean.BVergG2018.range_one_below",
+              "AustrianLegalLean.BVergG2018.range_unter_iff"
+            ],
+            "caseIds": [
+              "B-2024-5538k",
+              "B-2026-5300-5400k",
+              "B-2026-5403999",
+              "B-2026-5404k",
+              "D?-2026-150k",
+              "S-2026-749999",
+              "S-2026-750k",
+              "S?-2026-800k",
+              "Z!-2026-150k",
+              "Z1-2019-143500",
+              "Z1-2019-144k",
+              "Z1-2024-141k",
+              "Z1-2025-143k",
+              "Z1-2026-135-145k",
+              "Z1-2026-139999",
+              "Z1-2026-140k",
+              "Z1-2026-141k",
+              "Z1-2026-143k",
+              "Z1-2026-150-160k",
+              "Z1-2026-150k",
+              "Z3-2024-217k",
+              "Z3-2026-215999",
+              "Z3-2026-216k",
+              "Z3-2026-217k",
+              "Z?-2026-100k",
+              "Z?-2026-150k",
+              "Z?-2026-220k"
+            ]
+          }
+        },
+        {
+          "id": "bvergg2018.12.3.2.competitions-below",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Wettbewerbe erfolgen im Unterschwellenbereich, wenn der geschätzte Auftragswert unter Einrechnung der Preisgelder und Zahlungen oder die Summe der Preisgelder und Zahlungen an die Teilnehmer die in Abs. 2 genannten Beträge nicht erreicht.",
+          "status": "documented",
+          "premises": [
+            "Nicht modelliert: Wettbewerbe sind nicht Teil der Auswertung."
+          ],
+          "formalizationLinks": {
+            "leanRules": [],
+            "leanTheorems": [],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.12.fn.anm1-2020",
+          "absatz": "fn",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "Anm. 1: gemäß K, BGBl. II Nr. 358/2019, ab 1.1.2020: 139 000 Euro",
+          "status": "modeled",
+          "premises": [
+            "Die Fußnoten nennen die Beträge ab dem jeweiligen Stichtag. Das Inkrafttreten der Kundmachungen ist nicht gesondert belegt."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "thresholds"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.central_2019",
+              "AustrianLegalLean.BVergG2018.central_2020",
+              "AustrianLegalLean.BVergG2018.central_2025",
+              "AustrianLegalLean.BVergG2018.central_2026",
+              "AustrianLegalLean.BVergG2018.central_le_other",
+              "AustrianLegalLean.BVergG2018.kundmachungen_ascending",
+              "AustrianLegalLean.BVergG2018.lookup_all_eligible",
+              "AustrianLegalLean.BVergG2018.lookup_ineligible",
+              "AustrianLegalLean.BVergG2018.lookup_later_entry",
+              "AustrianLegalLean.BVergG2018.lookup_later_not_yet",
+              "AustrianLegalLean.BVergG2018.other_2024",
+              "AustrianLegalLean.BVergG2018.other_2026",
+              "AustrianLegalLean.BVergG2018.works_2024",
+              "AustrianLegalLean.BVergG2018.works_2026"
+            ],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.12.fn.anm1-2022",
+          "absatz": "fn",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "gemäß K, BGBl. II Nr. 560/2021, ab 1.1.2022: 140 000 Euro",
+          "status": "modeled",
+          "premises": [],
+          "formalizationLinks": {
+            "leanRules": [
+              "thresholds"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.central_2019",
+              "AustrianLegalLean.BVergG2018.central_2020",
+              "AustrianLegalLean.BVergG2018.central_2025",
+              "AustrianLegalLean.BVergG2018.central_2026",
+              "AustrianLegalLean.BVergG2018.central_le_other",
+              "AustrianLegalLean.BVergG2018.kundmachungen_ascending",
+              "AustrianLegalLean.BVergG2018.lookup_all_eligible",
+              "AustrianLegalLean.BVergG2018.lookup_ineligible",
+              "AustrianLegalLean.BVergG2018.lookup_later_entry",
+              "AustrianLegalLean.BVergG2018.lookup_later_not_yet",
+              "AustrianLegalLean.BVergG2018.other_2024",
+              "AustrianLegalLean.BVergG2018.other_2026",
+              "AustrianLegalLean.BVergG2018.works_2024",
+              "AustrianLegalLean.BVergG2018.works_2026"
+            ],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.12.fn.anm1-2024",
+          "absatz": "fn",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "gemäß K, BGBl. II Nr. 374/2023, ab 1.1.2024: 143 000 Euro",
+          "status": "modeled",
+          "premises": [],
+          "formalizationLinks": {
+            "leanRules": [
+              "thresholds"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.central_2019",
+              "AustrianLegalLean.BVergG2018.central_2020",
+              "AustrianLegalLean.BVergG2018.central_2025",
+              "AustrianLegalLean.BVergG2018.central_2026",
+              "AustrianLegalLean.BVergG2018.central_le_other",
+              "AustrianLegalLean.BVergG2018.kundmachungen_ascending",
+              "AustrianLegalLean.BVergG2018.lookup_all_eligible",
+              "AustrianLegalLean.BVergG2018.lookup_ineligible",
+              "AustrianLegalLean.BVergG2018.lookup_later_entry",
+              "AustrianLegalLean.BVergG2018.lookup_later_not_yet",
+              "AustrianLegalLean.BVergG2018.other_2024",
+              "AustrianLegalLean.BVergG2018.other_2026",
+              "AustrianLegalLean.BVergG2018.works_2024",
+              "AustrianLegalLean.BVergG2018.works_2026"
+            ],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.12.fn.anm1-2026",
+          "absatz": "fn",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "gemäß K, BGBl. II Nr. 214/2026, ab 1.1.2026: 140 000 Euro",
+          "status": "modeled",
+          "premises": [],
+          "formalizationLinks": {
+            "leanRules": [
+              "thresholds"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.central_2019",
+              "AustrianLegalLean.BVergG2018.central_2020",
+              "AustrianLegalLean.BVergG2018.central_2025",
+              "AustrianLegalLean.BVergG2018.central_2026",
+              "AustrianLegalLean.BVergG2018.central_le_other",
+              "AustrianLegalLean.BVergG2018.kundmachungen_ascending",
+              "AustrianLegalLean.BVergG2018.lookup_all_eligible",
+              "AustrianLegalLean.BVergG2018.lookup_ineligible",
+              "AustrianLegalLean.BVergG2018.lookup_later_entry",
+              "AustrianLegalLean.BVergG2018.lookup_later_not_yet",
+              "AustrianLegalLean.BVergG2018.other_2024",
+              "AustrianLegalLean.BVergG2018.other_2026",
+              "AustrianLegalLean.BVergG2018.works_2024",
+              "AustrianLegalLean.BVergG2018.works_2026"
+            ],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.12.fn.anm2-2020",
+          "absatz": "fn",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "Anm. 2: ab 1.1.2020: 214 000 Euro",
+          "status": "modeled",
+          "premises": [
+            "Die Fußnoten 2 und 3 nennen die Kundmachungsorgane nicht."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "thresholds"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.central_2019",
+              "AustrianLegalLean.BVergG2018.central_2020",
+              "AustrianLegalLean.BVergG2018.central_2025",
+              "AustrianLegalLean.BVergG2018.central_2026",
+              "AustrianLegalLean.BVergG2018.central_le_other",
+              "AustrianLegalLean.BVergG2018.kundmachungen_ascending",
+              "AustrianLegalLean.BVergG2018.lookup_all_eligible",
+              "AustrianLegalLean.BVergG2018.lookup_ineligible",
+              "AustrianLegalLean.BVergG2018.lookup_later_entry",
+              "AustrianLegalLean.BVergG2018.lookup_later_not_yet",
+              "AustrianLegalLean.BVergG2018.other_2024",
+              "AustrianLegalLean.BVergG2018.other_2026",
+              "AustrianLegalLean.BVergG2018.works_2024",
+              "AustrianLegalLean.BVergG2018.works_2026"
+            ],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.12.fn.anm2-2022",
+          "absatz": "fn",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "ab 1.1.2022: 215 000 Euro",
+          "status": "modeled",
+          "premises": [],
+          "formalizationLinks": {
+            "leanRules": [
+              "thresholds"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.central_2019",
+              "AustrianLegalLean.BVergG2018.central_2020",
+              "AustrianLegalLean.BVergG2018.central_2025",
+              "AustrianLegalLean.BVergG2018.central_2026",
+              "AustrianLegalLean.BVergG2018.central_le_other",
+              "AustrianLegalLean.BVergG2018.kundmachungen_ascending",
+              "AustrianLegalLean.BVergG2018.lookup_all_eligible",
+              "AustrianLegalLean.BVergG2018.lookup_ineligible",
+              "AustrianLegalLean.BVergG2018.lookup_later_entry",
+              "AustrianLegalLean.BVergG2018.lookup_later_not_yet",
+              "AustrianLegalLean.BVergG2018.other_2024",
+              "AustrianLegalLean.BVergG2018.other_2026",
+              "AustrianLegalLean.BVergG2018.works_2024",
+              "AustrianLegalLean.BVergG2018.works_2026"
+            ],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.12.fn.anm2-2024",
+          "absatz": "fn",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "ab 1.1.2024: 221 000 Euro",
+          "status": "modeled",
+          "premises": [],
+          "formalizationLinks": {
+            "leanRules": [
+              "thresholds"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.central_2019",
+              "AustrianLegalLean.BVergG2018.central_2020",
+              "AustrianLegalLean.BVergG2018.central_2025",
+              "AustrianLegalLean.BVergG2018.central_2026",
+              "AustrianLegalLean.BVergG2018.central_le_other",
+              "AustrianLegalLean.BVergG2018.kundmachungen_ascending",
+              "AustrianLegalLean.BVergG2018.lookup_all_eligible",
+              "AustrianLegalLean.BVergG2018.lookup_ineligible",
+              "AustrianLegalLean.BVergG2018.lookup_later_entry",
+              "AustrianLegalLean.BVergG2018.lookup_later_not_yet",
+              "AustrianLegalLean.BVergG2018.other_2024",
+              "AustrianLegalLean.BVergG2018.other_2026",
+              "AustrianLegalLean.BVergG2018.works_2024",
+              "AustrianLegalLean.BVergG2018.works_2026"
+            ],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.12.fn.anm2-2026",
+          "absatz": "fn",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "ab 1.1.2026: 216 000 Euro",
+          "status": "modeled",
+          "premises": [],
+          "formalizationLinks": {
+            "leanRules": [
+              "thresholds"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.central_2019",
+              "AustrianLegalLean.BVergG2018.central_2020",
+              "AustrianLegalLean.BVergG2018.central_2025",
+              "AustrianLegalLean.BVergG2018.central_2026",
+              "AustrianLegalLean.BVergG2018.central_le_other",
+              "AustrianLegalLean.BVergG2018.kundmachungen_ascending",
+              "AustrianLegalLean.BVergG2018.lookup_all_eligible",
+              "AustrianLegalLean.BVergG2018.lookup_ineligible",
+              "AustrianLegalLean.BVergG2018.lookup_later_entry",
+              "AustrianLegalLean.BVergG2018.lookup_later_not_yet",
+              "AustrianLegalLean.BVergG2018.other_2024",
+              "AustrianLegalLean.BVergG2018.other_2026",
+              "AustrianLegalLean.BVergG2018.works_2024",
+              "AustrianLegalLean.BVergG2018.works_2026"
+            ],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.12.fn.anm3-2020",
+          "absatz": "fn",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "Anm. 3: ab 1.1.2020: 5 350 000 Euro",
+          "status": "modeled",
+          "premises": [
+            "Die Fußnoten 2 und 3 nennen die Kundmachungsorgane nicht."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "thresholds"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.central_2019",
+              "AustrianLegalLean.BVergG2018.central_2020",
+              "AustrianLegalLean.BVergG2018.central_2025",
+              "AustrianLegalLean.BVergG2018.central_2026",
+              "AustrianLegalLean.BVergG2018.central_le_other",
+              "AustrianLegalLean.BVergG2018.kundmachungen_ascending",
+              "AustrianLegalLean.BVergG2018.lookup_all_eligible",
+              "AustrianLegalLean.BVergG2018.lookup_ineligible",
+              "AustrianLegalLean.BVergG2018.lookup_later_entry",
+              "AustrianLegalLean.BVergG2018.lookup_later_not_yet",
+              "AustrianLegalLean.BVergG2018.other_2024",
+              "AustrianLegalLean.BVergG2018.other_2026",
+              "AustrianLegalLean.BVergG2018.works_2024",
+              "AustrianLegalLean.BVergG2018.works_2026"
+            ],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.12.fn.anm3-2022",
+          "absatz": "fn",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "ab 1.1.2022: 5 382 000 Euro",
+          "status": "modeled",
+          "premises": [],
+          "formalizationLinks": {
+            "leanRules": [
+              "thresholds"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.central_2019",
+              "AustrianLegalLean.BVergG2018.central_2020",
+              "AustrianLegalLean.BVergG2018.central_2025",
+              "AustrianLegalLean.BVergG2018.central_2026",
+              "AustrianLegalLean.BVergG2018.central_le_other",
+              "AustrianLegalLean.BVergG2018.kundmachungen_ascending",
+              "AustrianLegalLean.BVergG2018.lookup_all_eligible",
+              "AustrianLegalLean.BVergG2018.lookup_ineligible",
+              "AustrianLegalLean.BVergG2018.lookup_later_entry",
+              "AustrianLegalLean.BVergG2018.lookup_later_not_yet",
+              "AustrianLegalLean.BVergG2018.other_2024",
+              "AustrianLegalLean.BVergG2018.other_2026",
+              "AustrianLegalLean.BVergG2018.works_2024",
+              "AustrianLegalLean.BVergG2018.works_2026"
+            ],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.12.fn.anm3-2024",
+          "absatz": "fn",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "ab 1.1.2024: 5 538 000 Euro",
+          "status": "modeled",
+          "premises": [],
+          "formalizationLinks": {
+            "leanRules": [
+              "thresholds"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.central_2019",
+              "AustrianLegalLean.BVergG2018.central_2020",
+              "AustrianLegalLean.BVergG2018.central_2025",
+              "AustrianLegalLean.BVergG2018.central_2026",
+              "AustrianLegalLean.BVergG2018.central_le_other",
+              "AustrianLegalLean.BVergG2018.kundmachungen_ascending",
+              "AustrianLegalLean.BVergG2018.lookup_all_eligible",
+              "AustrianLegalLean.BVergG2018.lookup_ineligible",
+              "AustrianLegalLean.BVergG2018.lookup_later_entry",
+              "AustrianLegalLean.BVergG2018.lookup_later_not_yet",
+              "AustrianLegalLean.BVergG2018.other_2024",
+              "AustrianLegalLean.BVergG2018.other_2026",
+              "AustrianLegalLean.BVergG2018.works_2024",
+              "AustrianLegalLean.BVergG2018.works_2026"
+            ],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.12.fn.anm3-2026",
+          "absatz": "fn",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "ab 1.1.2026: 5 404 000 Euro",
+          "status": "modeled",
+          "premises": [],
+          "formalizationLinks": {
+            "leanRules": [
+              "thresholds"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.central_2019",
+              "AustrianLegalLean.BVergG2018.central_2020",
+              "AustrianLegalLean.BVergG2018.central_2025",
+              "AustrianLegalLean.BVergG2018.central_2026",
+              "AustrianLegalLean.BVergG2018.central_le_other",
+              "AustrianLegalLean.BVergG2018.kundmachungen_ascending",
+              "AustrianLegalLean.BVergG2018.lookup_all_eligible",
+              "AustrianLegalLean.BVergG2018.lookup_ineligible",
+              "AustrianLegalLean.BVergG2018.lookup_later_entry",
+              "AustrianLegalLean.BVergG2018.lookup_later_not_yet",
+              "AustrianLegalLean.BVergG2018.other_2024",
+              "AustrianLegalLean.BVergG2018.other_2026",
+              "AustrianLegalLean.BVergG2018.works_2024",
+              "AustrianLegalLean.BVergG2018.works_2026"
+            ],
+            "caseIds": []
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "ris-brkons-bvergg2018-20261210",
+      "paragraph": "13",
+      "documentId": "NOR40206714",
+      "fileSha256": "ba0d020cabce34ee77522c6e43eb6c6cebee40582765ca774429392a8c3ba63d",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.13.1.total-without-vat",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "der Gesamtwert ohne Umsatzsteuer, der vom öffentlichen Auftraggeber voraussichtlich zu zahlen ist",
+          "status": "modeled",
+          "premises": [
+            "Beträge sind Nettobeträge; die Umsatzsteuer wird nicht berechnet."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "estimation"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.central_at_relevant_date",
+              "AustrianLegalLean.BVergG2018.relevantDate_with_notice",
+              "AustrianLegalLean.BVergG2018.relevantDate_without_notice",
+              "AustrianLegalLean.BVergG2018.rental_open_ended",
+              "AustrianLegalLean.BVergG2018.rental_residual",
+              "AustrianLegalLean.BVergG2018.rental_thirteen_months",
+              "AustrianLegalLean.BVergG2018.rental_twelve_months",
+              "AustrianLegalLean.BVergG2018.rental_without_residual_iff",
+              "AustrianLegalLean.BVergG2018.service_term_value",
+              "AustrianLegalLean.BVergG2018.service_term_value_iff"
+            ],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.13.1.options-and-extensions",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "einschließlich aller Optionen und etwaiger Vertragsverlängerungen, die in der Ausschreibung ausdrücklich vorgesehen werden sollen, zu berücksichtigen",
+          "status": "modeled",
+          "premises": [
+            "Die ausdrückliche Voraussicht in der Ausschreibung ist eine Fallfeststellung."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "estimation"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.central_at_relevant_date",
+              "AustrianLegalLean.BVergG2018.relevantDate_with_notice",
+              "AustrianLegalLean.BVergG2018.relevantDate_without_notice",
+              "AustrianLegalLean.BVergG2018.rental_open_ended",
+              "AustrianLegalLean.BVergG2018.rental_residual",
+              "AustrianLegalLean.BVergG2018.rental_thirteen_months",
+              "AustrianLegalLean.BVergG2018.rental_twelve_months",
+              "AustrianLegalLean.BVergG2018.rental_without_residual_iff",
+              "AustrianLegalLean.BVergG2018.service_term_value",
+              "AustrianLegalLean.BVergG2018.service_term_value_iff"
+            ],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.13.2.prizes-and-payments",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Sieht der öffentliche Auftraggeber Prämien oder Zahlungen an Bewerber oder Bieter vor, so hat er diese bei der Berechnung des geschätzten Auftragswertes zu berücksichtigen.",
+          "status": "documented",
+          "premises": [
+            "Nicht modelliert."
+          ],
+          "formalizationLinks": {
+            "leanRules": [],
+            "leanTheorems": [],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.13.3.expert-estimate",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der geschätzte Auftragswert der auszuschreibenden Leistung ohne Umsatzsteuer ist vom öffentlichen Auftraggeber vor der Durchführung des Vergabeverfahrens sachkundig zu ermitteln.",
+          "status": "documented",
+          "premises": [
+            "Die sachkundige Ermittlung ist nicht modelliert."
+          ],
+          "formalizationLinks": {
+            "leanRules": [],
+            "leanTheorems": [],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.13.3.relevant-moment",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Maßgeblicher Zeitpunkt für die Ermittlung ist der Zeitpunkt der Einleitung des Vergabeverfahrens durch den öffentlichen Auftraggeber.",
+          "status": "modeled",
+          "premises": [],
+          "formalizationLinks": {
+            "leanRules": [
+              "estimation"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.central_at_relevant_date",
+              "AustrianLegalLean.BVergG2018.relevantDate_with_notice",
+              "AustrianLegalLean.BVergG2018.relevantDate_without_notice",
+              "AustrianLegalLean.BVergG2018.rental_open_ended",
+              "AustrianLegalLean.BVergG2018.rental_residual",
+              "AustrianLegalLean.BVergG2018.rental_thirteen_months",
+              "AustrianLegalLean.BVergG2018.rental_twelve_months",
+              "AustrianLegalLean.BVergG2018.rental_without_residual_iff",
+              "AustrianLegalLean.BVergG2018.service_term_value",
+              "AustrianLegalLean.BVergG2018.service_term_value_iff"
+            ],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.13.3.prior-notice",
+          "absatz": "3",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Bei Vergabeverfahren mit vorheriger Bekanntmachung ist dies der Zeitpunkt der Absendung der Bekanntmachung",
+          "status": "modeled",
+          "premises": [
+            "Der Zeitpunkt der Absendung ist eine Fallfeststellung."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "estimation"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.central_at_relevant_date",
+              "AustrianLegalLean.BVergG2018.relevantDate_with_notice",
+              "AustrianLegalLean.BVergG2018.relevantDate_without_notice",
+              "AustrianLegalLean.BVergG2018.rental_open_ended",
+              "AustrianLegalLean.BVergG2018.rental_residual",
+              "AustrianLegalLean.BVergG2018.rental_thirteen_months",
+              "AustrianLegalLean.BVergG2018.rental_twelve_months",
+              "AustrianLegalLean.BVergG2018.rental_without_residual_iff",
+              "AustrianLegalLean.BVergG2018.service_term_value",
+              "AustrianLegalLean.BVergG2018.service_term_value_iff"
+            ],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.13.3.no-prior-notice",
+          "absatz": "3",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "bei Vergabeverfahren ohne vorherige Bekanntmachung die erste nach außen in Erscheinung tretende Entscheidung",
+          "status": "modeled",
+          "premises": [
+            "Die erste nach außen in Erscheinung tretende Entscheidung ist eine Fallfeststellung."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "estimation"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.central_at_relevant_date",
+              "AustrianLegalLean.BVergG2018.relevantDate_with_notice",
+              "AustrianLegalLean.BVergG2018.relevantDate_without_notice",
+              "AustrianLegalLean.BVergG2018.rental_open_ended",
+              "AustrianLegalLean.BVergG2018.rental_residual",
+              "AustrianLegalLean.BVergG2018.rental_thirteen_months",
+              "AustrianLegalLean.BVergG2018.rental_twelve_months",
+              "AustrianLegalLean.BVergG2018.rental_without_residual_iff",
+              "AustrianLegalLean.BVergG2018.service_term_value",
+              "AustrianLegalLean.BVergG2018.service_term_value_iff"
+            ],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.13.4.organisation-units",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Besteht der öffentliche Auftraggeber aus mehreren eigenständigen Organisationseinheiten, so ist der geschätzte Auftragswert für alle Organisationseinheiten zu berücksichtigen.",
+          "status": "documented",
+          "premises": [
+            "Nicht modelliert."
+          ],
+          "formalizationLinks": {
+            "leanRules": [],
+            "leanTheorems": [],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.13.4.2.unit-level-estimate",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Abweichend davon kann der Auftragswert auf der Ebene einer eigenständigen Organisationseinheit geschätzt werden, wenn die betreffende Einheit selbständig für ihre Auftragsvergaben oder bestimmte Kategorien von Auftragsvergaben zuständig ist.",
+          "status": "documented",
+          "premises": [
+            "Nicht modelliert."
+          ],
+          "formalizationLinks": {
+            "leanRules": [],
+            "leanTheorems": [],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.13.5.1.no-circumvention",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Wahl der angewandten Berechnungsmethode darf nicht den Zweck verfolgen, die Anwendung der Vorschriften dieses Bundesgesetzes zu umgehen.",
+          "status": "documented",
+          "premises": [
+            "Nicht modelliert."
+          ],
+          "formalizationLinks": {
+            "leanRules": [],
+            "leanTheorems": [],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.13.5.2.no-avoidance-splitting",
+          "absatz": "5",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Sofern nicht sachliche Gründe vorliegen, darf ein Auftrag nicht so unterteilt werden, dass er nicht den Vorschriften dieses Bundesgesetzes für den Oberschwellenbereich unterliegt.",
+          "status": "documented",
+          "premises": [
+            "Nicht modelliert."
+          ],
+          "formalizationLinks": {
+            "leanRules": [],
+            "leanTheorems": [],
+            "caseIds": []
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "ris-brkons-bvergg2018-20261210",
+      "paragraph": "14",
+      "documentId": "NOR40206715",
+      "fileSha256": "6b0ec5de240cedf9af6e57a17e7e6dab11d784de52980844e0afc7555ebf0e4d",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.14.1.1.works-lots-total",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Besteht ein Bauvorhaben aus mehreren Losen, für die jeweils ein gesonderter Auftrag vergeben wird, so ist als geschätzter Auftragswert der geschätzte Gesamtwert aller dieser Lose anzusetzen.",
+          "status": "documented",
+          "premises": [
+            "Die Bildung der Lose ist eine Fallfeststellung; ihre Bewertung folgt aus den Absätzen 3 und 4."
+          ],
+          "formalizationLinks": {
+            "leanRules": [],
+            "leanTheorems": [],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.14.3.works-lots-above",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Erreicht oder übersteigt der kumulierte Wert der Lose den in § 12 Abs. 1 Z 4 genannten Schwellenwert, so gelten die Bestimmungen dieses Bundesgesetzes für die Vergabe von Bauaufträgen im Oberschwellenbereich für die Vergabe aller Lose.",
+          "status": "modeled",
+          "premises": [],
+          "formalizationLinks": {
+            "leanRules": [
+              "lots"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.lotFinding_sound",
+              "AustrianLegalLean.BVergG2018.lotRange_at_limit_not_excepted",
+              "AustrianLegalLean.BVergG2018.lotRange_below_threshold",
+              "AustrianLegalLean.BVergG2018.lotRange_excepted",
+              "AustrianLegalLean.BVergG2018.lotRange_reaches_threshold",
+              "AustrianLegalLean.BVergG2018.lotRange_reaches_threshold_ober",
+              "AustrianLegalLean.BVergG2018.lotRange_selection_too_large",
+              "AustrianLegalLean.BVergG2018.lotRange_unselected",
+              "AustrianLegalLean.BVergG2018.lot_cases_checked",
+              "AustrianLegalLean.BVergG2018.lot_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.lot_cases_mixed",
+              "AustrianLegalLean.BVergG2018.selectedTotal_ignores_limit",
+              "AustrianLegalLean.BVergG2018.selectionAdmissible_at_twenty_percent"
+            ],
+            "caseIds": [
+              "L-B-2026",
+              "L-B-2026-below",
+              "L-B-2026-limit",
+              "L-B-2026-toomuch",
+              "L-L-2026",
+              "L-L-2026-below",
+              "L-L-2026-toomuch",
+              "L-L?-2026",
+              "L-L?-2026-mid"
+            ]
+          }
+        },
+        {
+          "id": "bvergg2018.14.3.works-small-lot-exception",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dies gilt nicht für jene Lose, deren geschätzter Auftragswert weniger als 1 Million Euro beträgt, sofern der kumulierte Wert der vom öffentlichen Auftraggeber ausgewählten Lose 20% des kumulierten Wertes aller Lose nicht übersteigt.",
+          "status": "modeled",
+          "premises": [
+            "Die Auswahl durch den Auftraggeber ist eine Fallfeststellung. Lose in Höhe der Grenze sind nicht unter der Grenze. Die 20-%-Grenze wird ohne Rundung gerechnet."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "lots"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.lotFinding_sound",
+              "AustrianLegalLean.BVergG2018.lotRange_at_limit_not_excepted",
+              "AustrianLegalLean.BVergG2018.lotRange_below_threshold",
+              "AustrianLegalLean.BVergG2018.lotRange_excepted",
+              "AustrianLegalLean.BVergG2018.lotRange_reaches_threshold",
+              "AustrianLegalLean.BVergG2018.lotRange_reaches_threshold_ober",
+              "AustrianLegalLean.BVergG2018.lotRange_selection_too_large",
+              "AustrianLegalLean.BVergG2018.lotRange_unselected",
+              "AustrianLegalLean.BVergG2018.lot_cases_checked",
+              "AustrianLegalLean.BVergG2018.lot_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.lot_cases_mixed",
+              "AustrianLegalLean.BVergG2018.selectedTotal_ignores_limit",
+              "AustrianLegalLean.BVergG2018.selectionAdmissible_at_twenty_percent"
+            ],
+            "caseIds": [
+              "L-B-2026",
+              "L-B-2026-below",
+              "L-B-2026-limit",
+              "L-B-2026-toomuch",
+              "L-L-2026",
+              "L-L-2026-below",
+              "L-L-2026-toomuch",
+              "L-L?-2026",
+              "L-L?-2026-mid"
+            ]
+          }
+        },
+        {
+          "id": "bvergg2018.14.3.works-small-lot-unter",
+          "absatz": "3",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Für die Vergabe dieser Lose gelten die Bestimmungen dieses Bundesgesetzes für die Vergabe von Bauaufträgen im Unterschwellenbereich",
+          "status": "modeled",
+          "premises": [],
+          "formalizationLinks": {
+            "leanRules": [
+              "lots"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.lotFinding_sound",
+              "AustrianLegalLean.BVergG2018.lotRange_at_limit_not_excepted",
+              "AustrianLegalLean.BVergG2018.lotRange_below_threshold",
+              "AustrianLegalLean.BVergG2018.lotRange_excepted",
+              "AustrianLegalLean.BVergG2018.lotRange_reaches_threshold",
+              "AustrianLegalLean.BVergG2018.lotRange_reaches_threshold_ober",
+              "AustrianLegalLean.BVergG2018.lotRange_selection_too_large",
+              "AustrianLegalLean.BVergG2018.lotRange_unselected",
+              "AustrianLegalLean.BVergG2018.lot_cases_checked",
+              "AustrianLegalLean.BVergG2018.lot_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.lot_cases_mixed",
+              "AustrianLegalLean.BVergG2018.selectedTotal_ignores_limit",
+              "AustrianLegalLean.BVergG2018.selectionAdmissible_at_twenty_percent"
+            ],
+            "caseIds": [
+              "L-B-2026",
+              "L-B-2026-below",
+              "L-B-2026-limit",
+              "L-B-2026-toomuch",
+              "L-L-2026",
+              "L-L-2026-below",
+              "L-L-2026-toomuch",
+              "L-L?-2026",
+              "L-L?-2026-mid"
+            ]
+          }
+        },
+        {
+          "id": "bvergg2018.14.3.works-procedure-value",
+          "absatz": "3",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "für die Wahl des Verfahrens gilt als geschätzter Auftragswert der Wert des einzelnen Loses",
+          "status": "documented",
+          "premises": [
+            "Die Wahl des Vergabeverfahrens ist nicht Teil des Modells."
+          ],
+          "formalizationLinks": {
+            "leanRules": [],
+            "leanTheorems": [],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.14.4.works-lots-below",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Erreicht oder übersteigt der kumulierte Wert der Lose den in § 12 Abs. 1 Z 4 genannten Schwellenwert nicht, so gelten die Bestimmungen dieses Bundesgesetzes für die Vergabe von Bauaufträgen im Unterschwellenbereich für die Vergabe aller Lose.",
+          "status": "modeled",
+          "premises": [],
+          "formalizationLinks": {
+            "leanRules": [
+              "lots"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.lotFinding_sound",
+              "AustrianLegalLean.BVergG2018.lotRange_at_limit_not_excepted",
+              "AustrianLegalLean.BVergG2018.lotRange_below_threshold",
+              "AustrianLegalLean.BVergG2018.lotRange_excepted",
+              "AustrianLegalLean.BVergG2018.lotRange_reaches_threshold",
+              "AustrianLegalLean.BVergG2018.lotRange_reaches_threshold_ober",
+              "AustrianLegalLean.BVergG2018.lotRange_selection_too_large",
+              "AustrianLegalLean.BVergG2018.lotRange_unselected",
+              "AustrianLegalLean.BVergG2018.lot_cases_checked",
+              "AustrianLegalLean.BVergG2018.lot_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.lot_cases_mixed",
+              "AustrianLegalLean.BVergG2018.selectedTotal_ignores_limit",
+              "AustrianLegalLean.BVergG2018.selectionAdmissible_at_twenty_percent"
+            ],
+            "caseIds": [
+              "L-B-2026",
+              "L-B-2026-below",
+              "L-B-2026-limit",
+              "L-B-2026-toomuch",
+              "L-L-2026",
+              "L-L-2026-below",
+              "L-L-2026-toomuch",
+              "L-L?-2026",
+              "L-L?-2026-mid"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "ris-brkons-bvergg2018-20261210",
+      "paragraph": "15",
+      "documentId": "NOR40276039",
+      "fileSha256": "dba1d8c79898555dcc84294c8c8628efa550cbced8689a37e71865a53b0087cb",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.15.1.z1.short-term",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": "1",
+          "excerpt": "bei befristeten Aufträgen mit einer Laufzeit von höchstens zwölf Monaten der geschätzte Gesamtbetrag der während der Vertragsdauer voraussichtlich zu leistenden Entgelte",
+          "status": "modeled",
+          "premises": [
+            "Leasing, Miete, Pacht oder Ratenkauf und die Laufzeit sind Fallfeststellungen."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "estimation"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.central_at_relevant_date",
+              "AustrianLegalLean.BVergG2018.relevantDate_with_notice",
+              "AustrianLegalLean.BVergG2018.relevantDate_without_notice",
+              "AustrianLegalLean.BVergG2018.rental_open_ended",
+              "AustrianLegalLean.BVergG2018.rental_residual",
+              "AustrianLegalLean.BVergG2018.rental_thirteen_months",
+              "AustrianLegalLean.BVergG2018.rental_twelve_months",
+              "AustrianLegalLean.BVergG2018.rental_without_residual_iff",
+              "AustrianLegalLean.BVergG2018.service_term_value",
+              "AustrianLegalLean.BVergG2018.service_term_value_iff"
+            ],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.15.1.z2.long-term",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": "2",
+          "excerpt": "bei befristeten Aufträgen mit einer Laufzeit von mehr als zwölf Monaten der geschätzte Gesamtbetrag der während der Vertragsdauer voraussichtlich zu leistenden Entgelte einschließlich des geschätzten Restwertes",
+          "status": "modeled",
+          "premises": [],
+          "formalizationLinks": {
+            "leanRules": [
+              "estimation"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.central_at_relevant_date",
+              "AustrianLegalLean.BVergG2018.relevantDate_with_notice",
+              "AustrianLegalLean.BVergG2018.relevantDate_without_notice",
+              "AustrianLegalLean.BVergG2018.rental_open_ended",
+              "AustrianLegalLean.BVergG2018.rental_residual",
+              "AustrianLegalLean.BVergG2018.rental_thirteen_months",
+              "AustrianLegalLean.BVergG2018.rental_twelve_months",
+              "AustrianLegalLean.BVergG2018.rental_without_residual_iff",
+              "AustrianLegalLean.BVergG2018.service_term_value",
+              "AustrianLegalLean.BVergG2018.service_term_value_iff"
+            ],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.15.1.z3.open-ended",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": "3",
+          "excerpt": "bei unbefristeten Aufträgen oder bei unklarer Vertragsdauer das 48fache des voraussichtlich zu leistenden Monatsentgeltes",
+          "status": "modeled",
+          "premises": [],
+          "formalizationLinks": {
+            "leanRules": [
+              "estimation"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.central_at_relevant_date",
+              "AustrianLegalLean.BVergG2018.relevantDate_with_notice",
+              "AustrianLegalLean.BVergG2018.relevantDate_without_notice",
+              "AustrianLegalLean.BVergG2018.rental_open_ended",
+              "AustrianLegalLean.BVergG2018.rental_residual",
+              "AustrianLegalLean.BVergG2018.rental_thirteen_months",
+              "AustrianLegalLean.BVergG2018.rental_twelve_months",
+              "AustrianLegalLean.BVergG2018.rental_without_residual_iff",
+              "AustrianLegalLean.BVergG2018.service_term_value",
+              "AustrianLegalLean.BVergG2018.service_term_value_iff"
+            ],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.15.2.recurring-supplies",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei regelmäßig wiederkehrenden Lieferaufträgen sowie bei Lieferaufträgen, die innerhalb eines bestimmten Zeitraumes verlängert werden sollen, ist als geschätzter Auftragswert anzusetzen entweder",
+          "status": "documented",
+          "premises": [
+            "Nicht modelliert."
+          ],
+          "formalizationLinks": {
+            "leanRules": [],
+            "leanTheorems": [],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.15.3.supply-lots-total",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Besteht eine Lieferung aus der Beschaffung gleichartiger Lieferleistungen in mehreren Losen, für die jeweils ein gesonderter Auftrag vergeben wird, so ist als geschätzter Auftragswert der geschätzte Gesamtwert aller dieser Lose anzusetzen.",
+          "status": "documented",
+          "premises": [
+            "Nicht modelliert."
+          ],
+          "formalizationLinks": {
+            "leanRules": [],
+            "leanTheorems": [],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.15.4.supply-lots-above",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Erreicht oder übersteigt der kumulierte Wert der Lose die in § 12 Abs. 1 Z 1 oder 3 genannten Schwellenwerte, so gelten die Bestimmungen dieses Bundesgesetzes für die Vergabe von Lieferaufträgen im Oberschwellenbereich für die Vergabe aller Lose.",
+          "status": "modeled",
+          "premises": [
+            "Bei ungeklärter Auftraggeberkategorie bleiben beide Schwellenwerte in Betracht."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "lots"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.lotFinding_sound",
+              "AustrianLegalLean.BVergG2018.lotRange_at_limit_not_excepted",
+              "AustrianLegalLean.BVergG2018.lotRange_below_threshold",
+              "AustrianLegalLean.BVergG2018.lotRange_excepted",
+              "AustrianLegalLean.BVergG2018.lotRange_reaches_threshold",
+              "AustrianLegalLean.BVergG2018.lotRange_reaches_threshold_ober",
+              "AustrianLegalLean.BVergG2018.lotRange_selection_too_large",
+              "AustrianLegalLean.BVergG2018.lotRange_unselected",
+              "AustrianLegalLean.BVergG2018.lot_cases_checked",
+              "AustrianLegalLean.BVergG2018.lot_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.lot_cases_mixed",
+              "AustrianLegalLean.BVergG2018.selectedTotal_ignores_limit",
+              "AustrianLegalLean.BVergG2018.selectionAdmissible_at_twenty_percent"
+            ],
+            "caseIds": [
+              "L-B-2026",
+              "L-B-2026-below",
+              "L-B-2026-limit",
+              "L-B-2026-toomuch",
+              "L-L-2026",
+              "L-L-2026-below",
+              "L-L-2026-toomuch",
+              "L-L?-2026",
+              "L-L?-2026-mid"
+            ]
+          }
+        },
+        {
+          "id": "bvergg2018.15.4.supply-small-lot-exception",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dies gilt nicht für jene Lose, deren geschätzter Auftragswert weniger als 80 000 Euro beträgt, sofern der kumulierte Wert der vom öffentlichen Auftraggeber ausgewählten Lose 20% des kumulierten Wertes aller Lose nicht übersteigt.",
+          "status": "modeled",
+          "premises": [],
+          "formalizationLinks": {
+            "leanRules": [
+              "lots"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.lotFinding_sound",
+              "AustrianLegalLean.BVergG2018.lotRange_at_limit_not_excepted",
+              "AustrianLegalLean.BVergG2018.lotRange_below_threshold",
+              "AustrianLegalLean.BVergG2018.lotRange_excepted",
+              "AustrianLegalLean.BVergG2018.lotRange_reaches_threshold",
+              "AustrianLegalLean.BVergG2018.lotRange_reaches_threshold_ober",
+              "AustrianLegalLean.BVergG2018.lotRange_selection_too_large",
+              "AustrianLegalLean.BVergG2018.lotRange_unselected",
+              "AustrianLegalLean.BVergG2018.lot_cases_checked",
+              "AustrianLegalLean.BVergG2018.lot_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.lot_cases_mixed",
+              "AustrianLegalLean.BVergG2018.selectedTotal_ignores_limit",
+              "AustrianLegalLean.BVergG2018.selectionAdmissible_at_twenty_percent"
+            ],
+            "caseIds": [
+              "L-B-2026",
+              "L-B-2026-below",
+              "L-B-2026-limit",
+              "L-B-2026-toomuch",
+              "L-L-2026",
+              "L-L-2026-below",
+              "L-L-2026-toomuch",
+              "L-L?-2026",
+              "L-L?-2026-mid"
+            ]
+          }
+        },
+        {
+          "id": "bvergg2018.15.4.supply-small-lot-unter",
+          "absatz": "4",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Für die Vergabe dieser Lose gelten die Bestimmungen dieses Bundesgesetzes für die Vergabe von Lieferaufträgen im Unterschwellenbereich",
+          "status": "modeled",
+          "premises": [],
+          "formalizationLinks": {
+            "leanRules": [
+              "lots"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.lotFinding_sound",
+              "AustrianLegalLean.BVergG2018.lotRange_at_limit_not_excepted",
+              "AustrianLegalLean.BVergG2018.lotRange_below_threshold",
+              "AustrianLegalLean.BVergG2018.lotRange_excepted",
+              "AustrianLegalLean.BVergG2018.lotRange_reaches_threshold",
+              "AustrianLegalLean.BVergG2018.lotRange_reaches_threshold_ober",
+              "AustrianLegalLean.BVergG2018.lotRange_selection_too_large",
+              "AustrianLegalLean.BVergG2018.lotRange_unselected",
+              "AustrianLegalLean.BVergG2018.lot_cases_checked",
+              "AustrianLegalLean.BVergG2018.lot_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.lot_cases_mixed",
+              "AustrianLegalLean.BVergG2018.selectedTotal_ignores_limit",
+              "AustrianLegalLean.BVergG2018.selectionAdmissible_at_twenty_percent"
+            ],
+            "caseIds": [
+              "L-B-2026",
+              "L-B-2026-below",
+              "L-B-2026-limit",
+              "L-B-2026-toomuch",
+              "L-L-2026",
+              "L-L-2026-below",
+              "L-L-2026-toomuch",
+              "L-L?-2026",
+              "L-L?-2026-mid"
+            ]
+          }
+        },
+        {
+          "id": "bvergg2018.15.5.supply-lots-below",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Erreicht oder übersteigt der kumulierte Wert der Lose die in § 12 Abs. 1 Z 1 oder 3 genannten Schwellenwerte nicht, so gelten die Bestimmungen dieses Bundesgesetzes für die Vergabe von Lieferaufträgen im Unterschwellenbereich für die Vergabe aller Lose.",
+          "status": "modeled",
+          "premises": [],
+          "formalizationLinks": {
+            "leanRules": [
+              "lots"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.lotFinding_sound",
+              "AustrianLegalLean.BVergG2018.lotRange_at_limit_not_excepted",
+              "AustrianLegalLean.BVergG2018.lotRange_below_threshold",
+              "AustrianLegalLean.BVergG2018.lotRange_excepted",
+              "AustrianLegalLean.BVergG2018.lotRange_reaches_threshold",
+              "AustrianLegalLean.BVergG2018.lotRange_reaches_threshold_ober",
+              "AustrianLegalLean.BVergG2018.lotRange_selection_too_large",
+              "AustrianLegalLean.BVergG2018.lotRange_unselected",
+              "AustrianLegalLean.BVergG2018.lot_cases_checked",
+              "AustrianLegalLean.BVergG2018.lot_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.lot_cases_mixed",
+              "AustrianLegalLean.BVergG2018.selectedTotal_ignores_limit",
+              "AustrianLegalLean.BVergG2018.selectionAdmissible_at_twenty_percent"
+            ],
+            "caseIds": [
+              "L-B-2026",
+              "L-B-2026-below",
+              "L-B-2026-limit",
+              "L-B-2026-toomuch",
+              "L-L-2026",
+              "L-L-2026-below",
+              "L-L-2026-toomuch",
+              "L-L?-2026",
+              "L-L?-2026-mid"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "ris-brkons-bvergg2018-20261210",
+      "paragraph": "16",
+      "documentId": "NOR40276040",
+      "fileSha256": "80dd9e63d76f462e99c4a368dd8c315f8ba878e49b633233132b977ae1f4c160",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.16.1.services-with-special-basis",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei Aufträgen über die folgenden Dienstleistungen ist als geschätzter Auftragswert anzusetzen",
+          "status": "documented",
+          "premises": [
+            "Nicht modelliert: Versicherungs-, Finanz- und Planungsleistungen."
+          ],
+          "formalizationLinks": {
+            "leanRules": [],
+            "leanTheorems": [],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.16.2.z1.short-term",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": "1",
+          "excerpt": "bei befristeten Aufträgen mit einer Laufzeit von höchstens 48 Monaten der geschätzte Gesamtwert für die Laufzeit des Vertrages",
+          "status": "modeled",
+          "premises": [
+            "Dass kein Gesamtpreis angegeben wird, ist eine Fallfeststellung."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "estimation"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.central_at_relevant_date",
+              "AustrianLegalLean.BVergG2018.relevantDate_with_notice",
+              "AustrianLegalLean.BVergG2018.relevantDate_without_notice",
+              "AustrianLegalLean.BVergG2018.rental_open_ended",
+              "AustrianLegalLean.BVergG2018.rental_residual",
+              "AustrianLegalLean.BVergG2018.rental_thirteen_months",
+              "AustrianLegalLean.BVergG2018.rental_twelve_months",
+              "AustrianLegalLean.BVergG2018.rental_without_residual_iff",
+              "AustrianLegalLean.BVergG2018.service_term_value",
+              "AustrianLegalLean.BVergG2018.service_term_value_iff"
+            ],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.16.2.z2.long-term",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": "2",
+          "excerpt": "bei unbefristeten Aufträgen oder Aufträgen mit einer Laufzeit von mehr als 48 Monaten das 48fache des zu leistenden Monatsentgeltes",
+          "status": "modeled",
+          "premises": [],
+          "formalizationLinks": {
+            "leanRules": [
+              "estimation"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.central_at_relevant_date",
+              "AustrianLegalLean.BVergG2018.relevantDate_with_notice",
+              "AustrianLegalLean.BVergG2018.relevantDate_without_notice",
+              "AustrianLegalLean.BVergG2018.rental_open_ended",
+              "AustrianLegalLean.BVergG2018.rental_residual",
+              "AustrianLegalLean.BVergG2018.rental_thirteen_months",
+              "AustrianLegalLean.BVergG2018.rental_twelve_months",
+              "AustrianLegalLean.BVergG2018.rental_without_residual_iff",
+              "AustrianLegalLean.BVergG2018.service_term_value",
+              "AustrianLegalLean.BVergG2018.service_term_value_iff"
+            ],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.16.3.recurring-services",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei regelmäßig wiederkehrenden Dienstleistungsaufträgen sowie bei Dienstleistungsaufträgen, die innerhalb eines bestimmten Zeitraumes verlängert werden sollen, ist als geschätzter Auftragswert anzusetzen entweder",
+          "status": "documented",
+          "premises": [
+            "Nicht modelliert."
+          ],
+          "formalizationLinks": {
+            "leanRules": [],
+            "leanTheorems": [],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.16.5.service-lots-above",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Erreicht oder übersteigt der kumulierte Wert der Lose die in § 12 Abs. 1 Z 1 bis 3 genannten Schwellenwerte, so gelten die Bestimmungen dieses Bundesgesetzes für die Vergabe von Dienstleistungsaufträgen im Oberschwellenbereich für die Vergabe aller Lose.",
+          "status": "modeled",
+          "premises": [],
+          "formalizationLinks": {
+            "leanRules": [
+              "lots"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.lotFinding_sound",
+              "AustrianLegalLean.BVergG2018.lotRange_at_limit_not_excepted",
+              "AustrianLegalLean.BVergG2018.lotRange_below_threshold",
+              "AustrianLegalLean.BVergG2018.lotRange_excepted",
+              "AustrianLegalLean.BVergG2018.lotRange_reaches_threshold",
+              "AustrianLegalLean.BVergG2018.lotRange_reaches_threshold_ober",
+              "AustrianLegalLean.BVergG2018.lotRange_selection_too_large",
+              "AustrianLegalLean.BVergG2018.lotRange_unselected",
+              "AustrianLegalLean.BVergG2018.lot_cases_checked",
+              "AustrianLegalLean.BVergG2018.lot_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.lot_cases_mixed",
+              "AustrianLegalLean.BVergG2018.selectedTotal_ignores_limit",
+              "AustrianLegalLean.BVergG2018.selectionAdmissible_at_twenty_percent"
+            ],
+            "caseIds": [
+              "L-B-2026",
+              "L-B-2026-below",
+              "L-B-2026-limit",
+              "L-B-2026-toomuch",
+              "L-L-2026",
+              "L-L-2026-below",
+              "L-L-2026-toomuch",
+              "L-L?-2026",
+              "L-L?-2026-mid"
+            ]
+          }
+        },
+        {
+          "id": "bvergg2018.16.5.service-small-lot-exception",
+          "absatz": "5",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dies gilt nicht für jene Lose, deren geschätzter Auftragswert weniger als 80 000 Euro beträgt, sofern der kumulierte Wert der vom öffentlichen Auftraggeber ausgewählten Lose 20% des kumulierten Wertes aller Lose nicht übersteigt.",
+          "status": "modeled",
+          "premises": [],
+          "formalizationLinks": {
+            "leanRules": [
+              "lots"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.lotFinding_sound",
+              "AustrianLegalLean.BVergG2018.lotRange_at_limit_not_excepted",
+              "AustrianLegalLean.BVergG2018.lotRange_below_threshold",
+              "AustrianLegalLean.BVergG2018.lotRange_excepted",
+              "AustrianLegalLean.BVergG2018.lotRange_reaches_threshold",
+              "AustrianLegalLean.BVergG2018.lotRange_reaches_threshold_ober",
+              "AustrianLegalLean.BVergG2018.lotRange_selection_too_large",
+              "AustrianLegalLean.BVergG2018.lotRange_unselected",
+              "AustrianLegalLean.BVergG2018.lot_cases_checked",
+              "AustrianLegalLean.BVergG2018.lot_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.lot_cases_mixed",
+              "AustrianLegalLean.BVergG2018.selectedTotal_ignores_limit",
+              "AustrianLegalLean.BVergG2018.selectionAdmissible_at_twenty_percent"
+            ],
+            "caseIds": [
+              "L-B-2026",
+              "L-B-2026-below",
+              "L-B-2026-limit",
+              "L-B-2026-toomuch",
+              "L-L-2026",
+              "L-L-2026-below",
+              "L-L-2026-toomuch",
+              "L-L?-2026",
+              "L-L?-2026-mid"
+            ]
+          }
+        },
+        {
+          "id": "bvergg2018.16.6.service-lots-below",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Erreicht oder übersteigt der kumulierte Wert der Lose die in § 12 Abs. 1 Z 1 bis 3 genannten Schwellenwerte nicht, so gelten die Bestimmungen dieses Bundesgesetzes für die Vergabe von Dienstleistungsaufträgen im Unterschwellenbereich für die Vergabe aller Lose.",
+          "status": "modeled",
+          "premises": [],
+          "formalizationLinks": {
+            "leanRules": [
+              "lots"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.lotFinding_sound",
+              "AustrianLegalLean.BVergG2018.lotRange_at_limit_not_excepted",
+              "AustrianLegalLean.BVergG2018.lotRange_below_threshold",
+              "AustrianLegalLean.BVergG2018.lotRange_excepted",
+              "AustrianLegalLean.BVergG2018.lotRange_reaches_threshold",
+              "AustrianLegalLean.BVergG2018.lotRange_reaches_threshold_ober",
+              "AustrianLegalLean.BVergG2018.lotRange_selection_too_large",
+              "AustrianLegalLean.BVergG2018.lotRange_unselected",
+              "AustrianLegalLean.BVergG2018.lot_cases_checked",
+              "AustrianLegalLean.BVergG2018.lot_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.lot_cases_mixed",
+              "AustrianLegalLean.BVergG2018.selectedTotal_ignores_limit",
+              "AustrianLegalLean.BVergG2018.selectionAdmissible_at_twenty_percent"
+            ],
+            "caseIds": [
+              "L-B-2026",
+              "L-B-2026-below",
+              "L-B-2026-limit",
+              "L-B-2026-toomuch",
+              "L-L-2026",
+              "L-L-2026-below",
+              "L-L-2026-toomuch",
+              "L-L?-2026",
+              "L-L?-2026-mid"
+            ]
+          }
+        }
+      ]
+    }
   ]
 }

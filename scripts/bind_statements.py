@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""Aussagen einer Abschnittsdatei an das Manifest binden.
+
+Die Abschnittsdatei nennt Kennung, Fundstelle und Quellausschnitt jeder
+Aussage. Dieses Werkzeug löst die RIS-Dokumentnummer und die Dateiprüfsumme
+auf, prüft jeden Ausschnitt gegen das archivierte XML und übernimmt die Regel-,
+Theorem- und Fallbezüge aus dem JSON-Bericht der Lean-Auswertung.
+"""
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+import ris_xml
+import statements
+from fetch_sources import MANIFEST, ROOT, load_capture
+
+
+def bind(section_file, demo_path):
+    definitions = json.loads(section_file.read_text(encoding="utf-8"))
+    demo = json.loads(demo_path.read_text(encoding="utf-8"))
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    source = next(item for item in manifest["sources"] if item["id"] == definitions["sourceId"])
+    records = {record["id"]: record for record in load_capture(source)["records"]
+               if record["inFassung"]}
+    by_paragraph = {record["paragraph"]: record for record in records.values()}
+    rules, theorems, cases = statements.demo_links(demo)
+    sections = []
+    for definition in definitions["sections"]:
+        label = f'§ {definition["paragraph"]}'
+        if label not in by_paragraph:
+            raise ValueError(f'{label} gehört nicht zur Fassung {source["id"]}.')
+        record = by_paragraph[label]
+        document = ris_xml.parse((ROOT / record["path"]).read_bytes())
+        bound = []
+        for statement in definition["statements"]:
+            if not ris_xml.matches_excerpt(document, statement):
+                raise ValueError(f'Quellausschnitt fehlt für {statement["id"]}.')
+            links = {
+                "leanRules": sorted(rules[statement["id"]]),
+                "leanTheorems": sorted(theorems[statement["id"]]),
+                "caseIds": sorted(cases[statement["id"]]),
+            }
+            if statement["status"] == "modeled" and not links["leanRules"]:
+                raise ValueError(f'Für die modellierte Aussage {statement["id"]} zitiert keine Regel eine Quelle.')
+            bound.append({key: value for key, value in statement.items()} | {"formalizationLinks": links})
+        sections.append({
+            "sourceId": source["id"],
+            "paragraph": definition["paragraph"],
+            "documentId": record["id"],
+            "fileSha256": record["sha256"],
+            "role": definition["role"],
+            "statements": bound,
+        })
+    others = [section for section in manifest.get("sections", [])
+              if section["sourceId"] != definitions["sourceId"]
+              or section["paragraph"] not in {s["paragraph"] for s in sections}]
+    manifest["sections"] = others + sections
+    MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    statements.check_statements(manifest, demo)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("sections", type=Path)
+    parser.add_argument("demo", type=Path, help="JSON-Bericht der Lean-Auswertung")
+    args = parser.parse_args()
+    try:
+        bind(args.sections, args.demo)
+    except (OSError, ValueError, KeyError, StopIteration) as error:
+        print(str(error), file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -445,6 +445,7 @@ def main():
     capture_command.add_argument("--kundmachungsorgan", required=True, help="Stammfassung, z. B. JGS Nr. 946/1811")
     capture_command.add_argument("--destination", type=Path, default=ROOT / "sources/originals")
     verify_command = commands.add_parser("verify", help="Prüfsummen, Dokumentnummern und Metadaten im Offline-Archiv prüfen")
+    verify_command.add_argument("--demo", type=Path, help="JSON-Bericht der Auswertung; prüft zusätzlich Regel- und Fallbezüge")
     args = parser.parse_args()
     try:
         if args.command == "capture":
@@ -462,7 +463,12 @@ def main():
         elif args.command == "evidence":
             register_evidence(args)
         else:
-            verify(json.loads(MANIFEST.read_text(encoding="utf-8")))
+            manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+            verify(manifest)
+            if manifest.get("sections"):
+                import statements
+                demo = None if args.demo is None else json.loads(args.demo.read_text(encoding="utf-8"))
+                statements.check_statements(manifest, demo)
     except (OSError, ValueError, KeyError, ET.ParseError) as error:
         print(str(error), file=sys.stderr)
         return 1

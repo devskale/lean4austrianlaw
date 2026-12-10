@@ -30,6 +30,7 @@ namespace Statement
   def z2Social := "bvergg2018.12.1.z2.social-services-threshold"
   def z3Other := "bvergg2018.12.1.z3.other-supply-and-service-threshold"
   def z4Works := "bvergg2018.12.1.z4.works-threshold"
+  def above := "bvergg2018.12.1.1.above-threshold-is-ober"
   def below := "bvergg2018.12.3.below-threshold-is-unter"
   def anm1_2020 := "bvergg2018.12.fn.anm1-2020"
   def anm1_2022 := "bvergg2018.12.fn.anm1-2022"
@@ -64,10 +65,13 @@ namespace Statement
   def serviceLotsAbove := "bvergg2018.16.5.service-lots-above"
   def serviceLotException := "bvergg2018.16.5.service-small-lot-exception"
   def serviceLotsBelow := "bvergg2018.16.6.service-lots-below"
+  def worksSmallUnter := "bvergg2018.14.3.works-small-lot-unter"
+  def supplySmallUnter := "bvergg2018.15.4.supply-small-lot-unter"
 
   def lotSources : List String :=
-    [worksLotsAbove, worksLotException, worksLotsBelow, supplyLotsAbove, supplyLotException,
-      supplyLotsBelow, serviceLotsAbove, serviceLotException, serviceLotsBelow]
+    [worksLotsAbove, worksLotException, worksSmallUnter, worksLotsBelow, supplyLotsAbove,
+      supplyLotException, supplySmallUnter, supplyLotsBelow, serviceLotsAbove, serviceLotException,
+      serviceLotsBelow]
 
   def footnoteSources : List String :=
     [anm1_2020, anm1_2022, anm1_2024, anm1_2026, anm2_2020, anm2_2022, anm2_2024, anm2_2026,

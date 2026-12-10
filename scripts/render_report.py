@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+"""Markdown-Bericht der Fallauswertung aus dem JSON-Bericht ergänzen."""
+
+import json
+import sys
+from pathlib import Path
+
+
+def render(demo, text_output):
+    decided = [case for case in demo["cases"] if case["finding"]["status"] == "certain"]
+    open_cases = [case for case in demo["cases"] if case["finding"]["status"] == "open"]
+    lots = [lot for case in demo["lotCases"] for lot in case["lots"]]
+    lot_open = [lot for lot in lots if lot["finding"]["status"] == "open"]
+    source = demo["source"]
+    lines = [
+        "# Schwellenwerte und Bereiche nach §§ 12 bis 16 BVergG 2018",
+        "",
+        f"Quelle: `{source['sourceId']}`, Fassung vom {source['fassungVom']}, "
+        f"Sammelhash `{source['fassungAggregateSha256']}`.",
+        "",
+        demo["scope"],
+        "",
+        "## Ergebnisse",
+        "",
+        f"- {len(demo['cases'])} Fälle, davon {len(decided)} sicher entschieden und {len(open_cases)} offen.",
+        f"- {len(demo['lotCases'])} Losfälle mit {len(lots)} Losen, davon {len(lot_open)} offen.",
+        f"- {len(demo['thresholds'])} Einträge der Schwellenwert-Tabelle, jeder Betrag im Wortlaut nachgewiesen.",
+        f"- {len(demo['rules'])} Regeln mit {sum(len(rule['theorems']) for rule in demo['rules'])} geprüften Nachweisen.",
+        "",
+        "## Offene Ergebnisse",
+        "",
+    ]
+    lines += [f"- **{case['id']}**: {'; '.join(case['finding']['reasons'])}." for case in open_cases]
+    lines += [
+        "",
+        "## Schwellenwerte nach Stichtag",
+        "",
+        "| Auftragsart | ab | Betrag | Quelle |",
+        "|---|---|---|---|",
+    ]
+    names = {"central": "Liefer- und Dienstleistungsaufträge, in Anhang III genannte Auftraggeber (Z 1)",
+             "other": "übrige Liefer- und Dienstleistungsaufträge (Z 3)", "works": "Bauaufträge (Z 4)",
+             "socialServices": "Dienstleistungsaufträge gemäß Anhang XVI (Z 2)"}
+    for fact in sorted(demo["thresholds"], key=lambda f: (f["name"], f["validFrom"])):
+        lines.append(f"| {names[fact['name']]} | {fact['validFrom']} | {fact['text']} | `{fact['source']}` |")
+    lines += ["", "## Fälle", "", "```", text_output.rstrip(), "```", ""]
+    return "\n".join(lines)
+
+
+def main():
+    demo = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+    Path(sys.argv[2]).write_text(render(demo, Path(sys.argv[2]).read_text(encoding="utf-8")), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
