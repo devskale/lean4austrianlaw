@@ -1,0 +1,62 @@
+# AustrianLegalLean
+
+AustrianLegalLean formalisiert österreichisches Bundesrecht in Lean 4 und bindet jede Aussage an den im RIS archivierten Gesetzestext. Erster Gegenstand ist das **Vergaberecht 2018**: Schwellenwerte und Bereichsbestimmung nach §§ 12 bis 16 BVergG 2018. Als allgemeines Zivilrecht ist daneben das ABGB archiviert und inventarisiert.
+
+Die Quellen sind öffentlich zugänglich über die OGD-RIS API des Rechtsinformationssystems des Bundes (Bundesrecht konsolidiert). Jede Datei ist über SHA-256 im Manifest gebunden, jeder Quellausschnitt wird gegen das archivierte XML geprüft, und jede Rechtsfolge ist ein von Lean bewiesener Satz. Unbekannte oder strittige Tatsachen bleiben als "offen" sichtbar.
+
+## Ausführen
+
+Vorausgesetzt sind Lean und Lake aus der stabilen Toolchain **Lean 4.19.0** (Datei `lean-toolchain`, beispielsweise über Elan) sowie Python 3 mit Standardbibliothek. Der Build hat keine Fremdabhängigkeiten; mit den gespeicherten Quellen läuft alles offline.
+
+```bash
+lake build
+lake exe legal-demo                       # alle Fälle als Text
+lake exe legal-demo --case Z?-2026-150k   # ein Fall
+lake exe legal-demo --los L-L?-2026-mid   # ein Losfall
+lake exe legal-demo --json                # Bericht als JSON
+bash scripts/verify.sh                    # Gesamtlauf: Build, Axiome, Quellen, Inventare, Berichte
+bash scripts/check_normsets.sh            # nur Inventare
+python3 scripts/fetch_sources.py verify --demo reports/demo.json   # nur Quellen und Quellenbindung
+```
+
+## Was geprüft ist
+
+| Gegenstand | Stand |
+|---|---|
+| Quellen | ABGB, BVergG 2018, BVergGKonz 2018, BVergGVS 2012: Fassung vom 10.12.2026 und Fassungsverlauf, 3.623 RIS-XML-Dokumente, Sammelhash je Normenstand |
+| Inventare | Alle vier Gesetze in Lean geprüft: Schlüssel, Reihenfolge, lückenlose Paragraphennummern, Status |
+| Aussagen | 55 Aussagen in §§ 12–16 BVergG 2018, davon 39 modelliert und 16 nur dokumentiert; jeder Quellausschnitt am XML geprüft |
+| Schwellenwerte | § 12 Abs. 1 mit den Fußnoten Anm. 1 bis 3: 16 Einträge, jeder Betrag im Wortlaut nachgewiesen, Stichtagsabhängigkeit bewiesen |
+| Bereich | § 12 Abs. 1 und 3: Ober- und Unterschwellenbereich, erschöpfend und ausschließend, Grenzfälle "mindestens" und "nicht erreicht" |
+| Schätzung | § 13 Abs. 1 und 3, § 15 Abs. 1, § 16 Abs. 2: Wert ohne Umsatzsteuer, Stichtag der Schätzung, 12- und 48-Monats-Grenzen |
+| Lose | §§ 14 Abs. 3–4, 15 Abs. 4–5, 16 Abs. 5–6: Kumulierung, Losgrenzen, 20-%-Grenze ohne Rundung |
+| Fälle | 27 Fälle (23 sicher, 4 offen) und 9 Losfälle mit 30 Losen (28 sicher, 2 offen), Ergebnisse per `decide` geprüft |
+| Nachweise | 65 Theoreme im Axiomaudit, nur `propext`, `Quot.sound` und `Classical.choice` |
+
+Berichte: [Fallbericht](reports/demo.md) · [JSON](reports/demo.json) · [Axiomprotokoll](reports/axioms.txt) · [Inventar BVergG 2018](reports/inventar-bvergg2018.md) · [Inventar ABGB](reports/inventar-abgb.md)
+
+## Aufbau
+
+- `AustrianLegalLean/Core.lean`: Belege, Kalenderdatum, Wertintervalle, Ergebnisse "sicher" oder "offen"
+- `AustrianLegalLean/Statutes/BVergG2018/`: Schwellenwerte (`Thresholds`), Bereich (`Scope`), Schätzung (`Estimation`), Lose (`Lots`), Fälle (`Cases`, `LotCases`)
+- `AustrianLegalLean/Statutes/Inventory.lean`: Inventarprüfung eines Normenstands
+- `AustrianLegalLean/Analysis/Report.lean`: Text- und JSON-Bericht mit Regelkatalog
+- `AustrianLegalLean/Verification/Trust.lean`: Axiomprüfung aller Nachweise
+- `scripts/fetch_sources.py`: Abruf und Offline-Prüfung der RIS-Quellen
+- `scripts/ris_xml.py`: Parser für Normtext, Aufzählungen, Fußnoten und Quellausschnitte
+- `scripts/normset_inventory.py`, `scripts/bind_statements.py`, `scripts/statements.py`: Inventar, Quellenbindung, Prüfung
+- `sources/manifest.json`, `sources/sections/`: Quellen, Aussagen und ihre Regelbindung
+- [Quellen](docs/quellen.md) · [Modell und Grenzen](docs/modell.md) · [Arbeitsstand](STATUS.md)
+
+## Weitere Vorschriften erfassen
+
+Jedes im RIS konsolidierte Bundesrecht lässt sich über seine Gesetzesnummer archivieren; danach kann es inventarisiert und mit Aussagen gebunden werden:
+
+```bash
+python3 scripts/fetch_sources.py capture --gesetz 20010295 --abkuerzung "BVergG 2018" \
+  --fassung-vom 2026-12-10 --kundmachungsorgan "BGBl. I Nr. 65/2018"
+```
+
+## Grenzen
+
+Die Auftragsart, die Einstufung als Dienstleistung nach Anhang XVI, die Auftraggeberkategorie und der geschätzte Auftragswert sind Fallprämissen. Wettbewerbe (§ 12 Abs. 2), die Einschränkung für das Bundesministerium für Landesverteidigung, die Wahl des Vergabeverfahrens und das Übergangsrecht der Novellen sind nicht Teil des Modells. Die konsolidierte Fassung im RIS dient der Information und ist rechtlich unverbindlich; die fachjuristische Prüfung bleibt eigene Aufgabe.
