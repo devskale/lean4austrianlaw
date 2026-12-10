@@ -60,7 +60,7 @@ watch_list = "".join(
         ("lean4germanlaw", "https://github.com/lukaskawerau/lean4germanlaw",
          "Schwesterprojekt für das deutsche BGB, Vorbild für Quellenbindung, Inventur und Axiomprüfung."),
         ("lexifina.com", "https://lexifina.com/",
-         "Legal-AI-Produkt; \"Global law\" hält Rechtsvorschriften mit Änderungsgeschichte in Git, darunter ein Österreich-Ordner mit Bundesrecht und Rechtsprechung aus dem RIS; Blog zu formalen Methoden im Recht."),
+         "Legal-AI-Produkt; \"Global law\" hält Rechtsvorschriften mit Änderungsgeschichte in Git, darunter ein Österreich-Ordner mit Bundesrecht und Rechtsprechung aus dem RIS; dazu Lean-Fassungen des US-Bundesrechts und anderer Rechte (CC0)."),
     ])
 
 evidence_text = {"yes": "in Anhang III genannt", "no": "übriger Auftraggeber",
