@@ -16,14 +16,14 @@ Neun Vorschriften aus dem RIS (Bundesrecht konsolidiert, OGD-RIS API v2.6), Fass
 
 ## Nachweise
 
-`bash scripts/verify.sh` baut, prüft die Axiomabhängigkeiten von 65 Theoremen (51 davon im Regelkatalog; nur `propext`, `Quot.sound`, `Classical.choice`), prüft Quellen und Quellenbindung, führt die Inventare und schreibt die Berichte.
+`bash scripts/verify.sh` baut, prüft die Axiomabhängigkeiten von 102 Theoremen (88 davon im Regelkatalog; nur `propext`, `Quot.sound`, `Classical.choice`), prüft Quellen und Quellenbindung, führt die Inventare aus, vergleicht die erzeugten Querverweis-Dateien mit dem Archiv und schreibt die Berichte.
 
 35 Fälle: 31 sicher (21 Oberschwellenbereich, 10 Unterschwellenbereich), 4 offen (zweimal ungeklärte, einmal strittige Auftraggeberkategorie, einmal Intervall). Jeder Fall nennt die Fußnote, auf der sein Schwellenwert am Stichtag beruht; jeder der zwölf Kundmachungseinträge hat mindestens einen Fall am Stichtag seiner Kundmachung. 9 Losfälle mit 30 Losen: 28 sicher, 2 offen (Gesamtwert zwischen den beiden Schwellenwerten bei ungeklärter Kategorie).
 
 ## Befunde
 
 - Die Kundmachung BGBl. II Nr. 215/2026 führt im RIS nur § 3. Die Inventarprüfung lehnt sie erwartungsgemäß ab (Bericht `reports/inventar-kschw2026b.md`).
-- Im ABGB verweisen § 870 auf den 1938 aufgehobenen § 55 und § 904 auf den aufgehobenen § 704. Die Prüfung der inneren Verweise ist für die drei Vergabegesetze bewiesen; für das ABGB steht sie aus, weil der Beweisprüfer mit Zeichenketten als Schlüsseln zu langsam ist.
+- Im ABGB verweisen § 870 auf den 1938 aufgehobenen § 55 und § 904 auf den aufgehobenen § 704. Das ist bewiesen: Von 1.748 inneren Verweisen des ABGB lösen sich alle auf bis auf diese zwei; im BVergG 2018 (1.107), im BVergGKonz 2018 (327) und im BVergGVS 2012 (470) löst sich jeder auf. Das Skript sammelt und ordnet die Verweise (3.652 innerliche, dazu 635 äußere, 72 zeitlich bestimmte und 509 in Änderungsanweisungen, gelesen); Lean prüft an einem Suchbaum über die Schlüsselzahlen, dass er sortiert ist, genau die geltenden Stellen trägt und jeder innere Verweis sein Ziel findet oder in der bewiesenen Liste ohne Ziel steht.
 
 ## Nicht Bestandteil
 

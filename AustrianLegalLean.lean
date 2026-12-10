@@ -10,3 +10,6 @@ import AustrianLegalLean.Analysis.Report
 import AustrianLegalLean.Verification.Trust
 import AustrianLegalLean.Statutes.References
 import AustrianLegalLean.Statutes.Generated.BVergG2018References
+import AustrianLegalLean.Statutes.Generated.BVergGKonz2018References
+import AustrianLegalLean.Statutes.Generated.BVergGVS2012References
+import AustrianLegalLean.Statutes.Generated.ABGBReferences

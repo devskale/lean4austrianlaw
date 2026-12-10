@@ -32,7 +32,7 @@ Zwei Glieder sind Interpretation: die Aussage (was gehört zur Regel) und die De
 | 2 Inventar | Schlüssel eindeutig, Nummern aufsteigend und lückenlos, Status stimmig | Dieselben 4 Gesetze: 2.080 geltende, 583 außer Kraft getretene Stellen | Skript liest das XML, Lean prüft die Struktur; der Prüfer hat eigene Sätze und Gegenproben | Struktur, nicht Inhalt |
 | 3 Aussagen | Jede Aussage steht wörtlich an ihrer Stelle; Betrag und Stichtag jedes Tabelleneintrags stehen im Text | 77 Aussagen in §§ 12–16 BVergG 2018 und in den Schwellenwert-Kundmachungen | Skript: Ausschnitt im XML; Regel-, Theorem- und Fallbezug gegen den Lean-Bericht | Die Auswahl der Aussagen ist Lesung |
 | 4 Modell | Fälle rechnen richtig; die Regeln haben bewiesene Eigenschaften | 35 Fälle, 30 Lose, 65 Sätze | Kernel rechnet die Fälle; allgemeine Sätze sind bewiesen; Axiomaudit; verbotene Konstrukte werden abgewiesen | Gilt unter der Lesart |
-| 5 Querverweise | Jeder innerer Verweis nennt eine geltende Stelle desselben Gesetzes | 1.904 innere Verweise der drei Vergabegesetze, bewiesen; 1.748 im ABGB in Arbeit | Skript sammelt und ordnet; Lean prüft die Auflösung | Die Einordnung als innerer Verweis ist Lesung |
+| 5 Querverweise | Jeder innerer Verweis nennt eine geltende Stelle desselben Gesetzes | 3.652 innere Verweise in vier Gesetzen, bewiesen; zwei ohne Ziel im ABGB (§ 870 → § 55, § 904 → § 704) | Skript sammelt und ordnet und setzt die Schlüssel der geltenden Stellen als Zahlen in einen Suchbaum; Lean beweist, dass der Baum sortiert ist und genau diese Stellen trägt, dass die Zahlen die Schlüssel unterscheiden und dass jeder Verweis sein Ziel findet oder in der bewiesenen Liste ohne Ziel steht | Die Einordnung als innerer Verweis ist Lesung; die äußeren, zeitlich bestimmten und Änderungsanweisungen zählt nur das Skript |
 
 ## 4. Korpus: warum diese vier Gesetze
 
@@ -173,7 +173,6 @@ lean4germanlaw, Lexifinas `lean-us-law` und offenesrecht.at halten dieselbe Grun
 
 ## 10. Offene Fragen
 
-- Beschleunigung der Querverweisprüfung für das ABGB durch Zahlen statt Zeichenketten als Schlüssel (erster Versuch: fünfmal schneller).
 - Gerüstwerkzeug, Satzkatalog und Arbeitsanleitung für die Delegation.
 - Herleitung der Schwellenwert-Tabelle aus dem Fußnotentext innerhalb von Lean, damit der Kernel die Übernahme prüft und nicht nur das Skript.
 - Ein Gleichheitssatz für die Auswertung, der "sicher" und "eindeutig" in beide Richtungen verbindet.
@@ -187,6 +186,7 @@ lean4germanlaw, Lexifinas `lean-us-law` und offenesrecht.at halten dieselbe Grun
 |---|---|
 | 10.12.2026 | Methodikseite angelegt: Vertrauenskette, fünf Ebenen, Korpusregeln für Gesetze und Paragraphen |
 | 10.12.2026 | Querverweisprüfung als Ebene 5 aufgenommen: drei Vergabegesetze bewiesen, ABGB in Arbeit |
+| 10.12.2026 | Querverweisprüfung für alle vier Gesetze bewiesen: Suchbaum über Schlüsselzahlen statt Listenvergleich (der Kernel durchläuft Listen zu langsam), Schlüsselzahlen als injektiv nachgewiesen; 102 Theoreme im Axiomaudit, erzeugte Dateien werden im Gesamtlauf mit dem Archiv verglichen |
 | 10.12.2026 | Verbotene Konstrukte werden im Gesamtlauf abgewiesen |
 | 10.12.2026 | Korpus nach dem RIS-Index "Öffentliches Auftragswesen" gezählt: 15 Vorschriften, drei bei uns; "Vergabekontrollgesetz 2018" gestrichen, es gibt es auf Bundesebene nicht; Schwellenwert-Kundmachungen als nächster Abruf |
 | 10.12.2026 | Abschnitt zur Delegation an schwächere Modelle ergänzt |

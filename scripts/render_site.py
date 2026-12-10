@@ -438,6 +438,26 @@ def statements_section(manifest):
     return "".join(blocks)
 
 
+def references_section(demo):
+    """Querverweise: das Skript sammelt und ordnet ein, Lean prüft die inneren Verweise."""
+    rows = []
+    for audit in demo.get("references", []):
+        report = ROOT / "reports" / f"verweise-{audit['law'].lower().replace(' ', '')}.json"
+        kinds = json.loads(report.read_text(encoding="utf-8")).get("kinds", {}) if report.exists() else {}
+        dangling = audit["dangling"]
+        if dangling:
+            cell = "<br>".join(f'<span title="{e(ref["quote"])}">{e(ref["source"])} → § {e(ref["target"])}</span>'
+                               for ref in dangling)
+        else:
+            cell = "keine"
+        law, statement = audit["proof"].removeprefix("AustrianLegalLean.Refs.").split(".")
+        rows.append((e(audit["law"]), str(audit["inForce"]), str(audit["references"]),
+                     f"{kinds.get('external', 0)} / {kinds.get('historic', 0)} / {kinds.get('instruction', 0)}",
+                     cell, f"<code>{e(law)}.<wbr>{e(statement)}</code>"))
+    return table(["Vorschrift", "geltende Stellen", "innere Verweise", "äußere / zeitliche / Änderung",
+                  "ohne Ziel", "Nachweis"], rows, numeric=(1, 2, 3))
+
+
 def proofs_section(demo, axioms):
     """Nachweise mit Axiomabhängigkeit, geordnet nach Regelkatalog."""
     found = re.findall(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", axioms)
@@ -663,6 +683,7 @@ Erster Gegenstand: <strong>Schwellenwerte und Bereichsbestimmung nach §§ 12 bi
 <nav class="toc" aria-label="Inhalt"><div class="wrap">
 <a href="methodik.html">Methodik</a><a href="#stand">Stand</a><a href="#pruefung">Was geprüft ist</a><a href="#schwellenwerte">Schwellenwerte</a>
 <a href="#faelle">Fälle</a><a href="#lose">Lose</a><a href="#schaetzung">Schätzung</a><a href="#quellen">Quellen</a>
+<a href="#querverweise">Querverweise</a>
 <a href="#grenzen">Grenzen</a><a href="#aussagen">Aussagen</a><a href="#nachweise">Nachweise</a>
 <a href="#verlauf">Fassungsverlauf</a><a href="#beobachten">Beobachten</a>
 </div></nav>
@@ -695,6 +716,7 @@ Alles dazu in der <a href="methodik.html">Methodik</a>: Vertrauenskette, Korpusr
  ("Schätzung", "§ 13 Abs. 1 und 3, § 15 Abs. 1, § 16 Abs. 2: Wert ohne Umsatzsteuer, Stichtag der Schätzung, 12- und 48-Monats-Grenzen."),
  ("Lose", "§ 14 Abs. 3 und 4, § 15 Abs. 4 und 5, § 16 Abs. 5 und 6: Kumulierung, Losgrenzen, 20-%-Grenze ohne Rundung."),
  ("Fälle", f"{len(cases)} Fälle: {len(certain)} sicher ({len(ober)} Ober-, {len(unter)} Unterschwellenbereich), {len(open_cases)} offen. {len(lot_cases)} Losfälle mit {len(lots)} Losen: {len(lots) - len(lot_open)} sicher, {len(lot_open)} offen. Alle Ergebnisse per <code>decide</code> geprüft."),
+ ("Querverweise", f"{sum(audit['references'] for audit in demo.get('references', []))} innere Verweise in {len(demo.get('references', []))} Vorschriften gegen {sum(audit['inForce'] for audit in demo.get('references', []))} geltende Stellen geprüft; {sum(len(audit['dangling']) for audit in demo.get('references', []))} ohne geltendes Ziel, als Befund ausgewiesen."),
  ("Nachweise", f"{audited} Theoreme im Axiomaudit, nur <code>propext</code>, <code>Quot.sound</code> und <code>Classical.choice</code>; {len(theorems)} davon im Regelkatalog."),
 ])}
 
@@ -737,6 +759,16 @@ bash scripts/update_sources.sh --stichtag 2027-01-01 # Fassung zu einem spätere
 bash scripts/update_sources.sh --only "BVergG 2018"  # nur ein Gesetz</code></pre>
 <p class="reason">Skripte: <a href="../../scripts/update_sources.sh">update_sources.sh</a> · <a href="../../scripts/fetch_sources.py">fetch_sources.py</a> ·
 Erläuterung in {link("docs/quellen.md", "docs/quellen.md, Abschnitt Aktualisieren")}.</p>
+
+<h2 id="querverweise">Querverweise</h2>
+<p class="lede-text">Ein Gesetz nennt andere seiner Stellen: „§ 12 Abs. 1“, „§§ 14 und 15“, „Anhang I“. Ein Skript sammelt die Hinweise aus dem Text und ordnet sie:
+innerlich (Ziel in derselben Vorschrift), äußere (Ziel in einem anderen Gesetz), zeitlich bestimmt („in der Fassung …“) oder Teil einer Änderungsanweisung.
+Nur die innerlichen Verweise werden geprüft: Ihre Ziele werden als Zahlen in einem Suchbaum gesammelt, Lean beweist, dass der Baum sortiert ist und genau die geltenden Stellen trägt,
+dass die Zahlen die Schlüssel unterscheiden, und dass jeder innere Verweis sein Ziel findet oder in der Liste ohne Ziel steht.</p>
+{references_section(demo)}
+<p class="reason">Die Spalte „äußere / zeitliche / Änderung“ zählt das Skript (gelesen, nicht bewiesen); geltende Stellen und Verweise ohne Ziel stehen in
+<code>reports/demo.json</code> und sind Teil der bewiesenen Sätze. Der ABGB-Befund: § 870 verweist auf den 1938 außer Kraft getretenen § 55, § 904 auf den außer Kraft getretenen § 704;
+das RIS führt beide nur im Fassungsverlauf. Details: {link("docs/methodik.md", "Methodik, Prüfebene Querverweise")} und {link("docs/lean-nachweise.md")}.</p>
 
 <h2 id="grenzen">Grenzen</h2>
 <p class="lede-text">{e(demo["scope"])}</p>

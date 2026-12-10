@@ -60,6 +60,21 @@ python3 scripts/fetch_sources.py verify --demo "$scratch_dir/demo.json"
 # Inventare aller Normenstände in Lean.
 bash scripts/check_normsets.sh
 
+# Erzeugte Querverweis-Dateien stimmen mit dem Archiv überein (Skript läuft am Quellenarchiv).
+for generated in AustrianLegalLean/Statutes/Generated/*References.lean; do
+    source_id="$(sed -n 's/^ERZEUGT durch scripts\/references.py aus \([^ ]*\) .*/\1/p' "$generated")"
+    if [[ -z "$source_id" ]]; then
+        printf 'Keine Quellen-ID in %s\n' "$generated" >&2
+        exit 1
+    fi
+    python3 scripts/references.py "$source_id" "$scratch_dir/$(basename "$generated")"
+    if ! cmp -s "$generated" "$scratch_dir/$(basename "$generated")"; then
+        printf '%s\n' "Erzeugte Datei veraltet: $generated (python3 scripts/references.py $source_id $generated)" >&2
+        exit 1
+    fi
+done
+printf '%s\n' "Querverweis-Dateien: mit dem Quellenarchiv im Einklang."
+
 # Berichte.
 lake exe legal-demo > "$scratch_dir/demo.md"
 python3 scripts/render_report.py "$scratch_dir/demo.json" "$scratch_dir/demo.md"

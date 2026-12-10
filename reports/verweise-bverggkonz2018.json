@@ -1,0 +1,17 @@
+{
+ "plain": 327,
+ "inForce": 124,
+ "targets": 123,
+ "danglingTargets": [],
+ "danglingReferences": [],
+ "kinds": {
+  "plain": 327,
+  "external": 78,
+  "instruction": 17,
+  "historic": 2
+ },
+ "total": 424,
+ "sourceId": "ris-brkons-bverggkonz2018-20261210",
+ "abbreviation": "BVergGKonz 2018",
+ "note": "Sammlung und Einordnung der Verweise trifft das Skript; die Auflösung der inneren Verweise prüft Lean (siehe die erzeugte Datei)."
+}

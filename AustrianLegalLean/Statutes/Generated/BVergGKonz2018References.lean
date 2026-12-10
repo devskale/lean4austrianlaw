@@ -3,15 +3,22 @@ import AustrianLegalLean.Statutes.References
 /-!
 ERZEUGT durch scripts/references.py aus ris-brkons-bverggkonz2018-20261210 – nicht von Hand ändern.
 Innere Verweise (327), geprüft gegen die 124 geltenden Stellen der Fassung.
-Die Auswahl der Verweise und ihre Einordnung als innerlich trifft das Skript.
+Die Auswahl der Verweise und ihre Einordnung als innerlich trifft das Skript; die
+Zahlen und den Baum setzt das Skript, die Prüfungen trifft Lean.
 -/
 namespace AustrianLegalLean.Refs.BVergGKonz2018
 
 open AustrianLegalLean.Refs
 
+set_option maxRecDepth 65536
+set_option maxHeartbeats 4000000
+
 /-- Geltende Paragraphen der Fassung nach Schlüssel. -/
-def inForce : List String :=
+def inForceKeys : List String :=
   ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "56a", "57", "58", "59", "60", "61", "62", "63", "64", "65", "66", "67", "68", "69", "70", "71", "72", "73", "74", "75", "76", "77", "78", "79", "80", "81", "82", "83", "84", "85", "86", "87", "88", "89", "90", "91", "92", "93", "94", "95", "96", "97", "98", "99", "100", "101", "102", "103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115", "116", "117", "118", "119", "120", "121", "122", "123"]
+
+/-- Ihre Zahlen als Suchbaum. -/
+def inForceTree : Tree := (Tree.node (Tree.node (Tree.node (Tree.node (Tree.node (Tree.node (Tree.node Tree.leaf 1048576 Tree.leaf) 2097152 (Tree.node Tree.leaf 3145728 Tree.leaf)) 4194304 (Tree.node (Tree.node Tree.leaf 5242880 Tree.leaf) 6291456 (Tree.node Tree.leaf 7340032 Tree.leaf))) 8388608 (Tree.node (Tree.node (Tree.node Tree.leaf 9437184 Tree.leaf) 10485760 (Tree.node Tree.leaf 11534336 Tree.leaf)) 12582912 (Tree.node (Tree.node Tree.leaf 13631488 Tree.leaf) 14680064 (Tree.node Tree.leaf 15728640 Tree.leaf)))) 16777216 (Tree.node (Tree.node (Tree.node (Tree.node Tree.leaf 17825792 Tree.leaf) 18874368 (Tree.node Tree.leaf 19922944 Tree.leaf)) 20971520 (Tree.node (Tree.node Tree.leaf 22020096 Tree.leaf) 23068672 (Tree.node Tree.leaf 24117248 Tree.leaf))) 25165824 (Tree.node (Tree.node (Tree.node Tree.leaf 26214400 Tree.leaf) 27262976 (Tree.node Tree.leaf 28311552 Tree.leaf)) 29360128 (Tree.node (Tree.node Tree.leaf 30408704 Tree.leaf) 31457280 (Tree.node Tree.leaf 32505856 Tree.leaf))))) 33554432 (Tree.node (Tree.node (Tree.node (Tree.node (Tree.node Tree.leaf 34603008 Tree.leaf) 35651584 (Tree.node Tree.leaf 36700160 Tree.leaf)) 37748736 (Tree.node (Tree.node Tree.leaf 38797312 Tree.leaf) 39845888 (Tree.node Tree.leaf 40894464 Tree.leaf))) 41943040 (Tree.node (Tree.node (Tree.node Tree.leaf 42991616 Tree.leaf) 44040192 (Tree.node Tree.leaf 45088768 Tree.leaf)) 46137344 (Tree.node (Tree.node Tree.leaf 47185920 Tree.leaf) 48234496 (Tree.node Tree.leaf 49283072 Tree.leaf)))) 50331648 (Tree.node (Tree.node (Tree.node (Tree.node Tree.leaf 51380224 Tree.leaf) 52428800 (Tree.node Tree.leaf 53477376 Tree.leaf)) 54525952 (Tree.node (Tree.node Tree.leaf 55574528 Tree.leaf) 56623104 (Tree.node Tree.leaf 57671680 Tree.leaf))) 58720256 (Tree.node (Tree.node (Tree.node Tree.leaf 58720257 Tree.leaf) 59768832 (Tree.node Tree.leaf 60817408 Tree.leaf)) 61865984 (Tree.node (Tree.node Tree.leaf 62914560 Tree.leaf) 63963136 Tree.leaf))))) 65011712 (Tree.node (Tree.node (Tree.node (Tree.node (Tree.node (Tree.node Tree.leaf 66060288 Tree.leaf) 67108864 (Tree.node Tree.leaf 68157440 Tree.leaf)) 69206016 (Tree.node (Tree.node Tree.leaf 70254592 Tree.leaf) 71303168 (Tree.node Tree.leaf 72351744 Tree.leaf))) 73400320 (Tree.node (Tree.node (Tree.node Tree.leaf 74448896 Tree.leaf) 75497472 (Tree.node Tree.leaf 76546048 Tree.leaf)) 77594624 (Tree.node (Tree.node Tree.leaf 78643200 Tree.leaf) 79691776 (Tree.node Tree.leaf 80740352 Tree.leaf)))) 81788928 (Tree.node (Tree.node (Tree.node (Tree.node Tree.leaf 82837504 Tree.leaf) 83886080 (Tree.node Tree.leaf 84934656 Tree.leaf)) 85983232 (Tree.node (Tree.node Tree.leaf 87031808 Tree.leaf) 88080384 (Tree.node Tree.leaf 89128960 Tree.leaf))) 90177536 (Tree.node (Tree.node (Tree.node Tree.leaf 91226112 Tree.leaf) 92274688 (Tree.node Tree.leaf 93323264 Tree.leaf)) 94371840 (Tree.node (Tree.node Tree.leaf 95420416 Tree.leaf) 96468992 Tree.leaf)))) 97517568 (Tree.node (Tree.node (Tree.node (Tree.node (Tree.node Tree.leaf 98566144 Tree.leaf) 99614720 (Tree.node Tree.leaf 100663296 Tree.leaf)) 101711872 (Tree.node (Tree.node Tree.leaf 102760448 Tree.leaf) 103809024 (Tree.node Tree.leaf 104857600 Tree.leaf))) 105906176 (Tree.node (Tree.node (Tree.node Tree.leaf 106954752 Tree.leaf) 108003328 (Tree.node Tree.leaf 109051904 Tree.leaf)) 110100480 (Tree.node (Tree.node Tree.leaf 111149056 Tree.leaf) 112197632 (Tree.node Tree.leaf 113246208 Tree.leaf)))) 114294784 (Tree.node (Tree.node (Tree.node (Tree.node Tree.leaf 115343360 Tree.leaf) 116391936 (Tree.node Tree.leaf 117440512 Tree.leaf)) 118489088 (Tree.node (Tree.node Tree.leaf 119537664 Tree.leaf) 120586240 (Tree.node Tree.leaf 121634816 Tree.leaf))) 122683392 (Tree.node (Tree.node (Tree.node Tree.leaf 123731968 Tree.leaf) 124780544 (Tree.node Tree.leaf 125829120 Tree.leaf)) 126877696 (Tree.node (Tree.node Tree.leaf 127926272 Tree.leaf) 128974848 Tree.leaf))))))
 
 /-- Innere Verweise: Quelle, Ziel und Fundstelle. -/
 def references : List Ref :=
@@ -343,10 +350,36 @@ def references : List Ref :=
 ⟨"Anl. 6", "35", "T-161 Bekanntmachung – Wert“. Bei Kerndaten, die aus den in §§ 35 Abs. 3 bzw. § 37 Abs. 3 angeführten Grü"⟩,
 ⟨"Anl. 6", "37", "ng – Wert“. Bei Kerndaten, die aus den in §§ 35 Abs. 3 bzw. § 37 Abs. 3 angeführten Gründen zunächst nic"⟩]
 
-set_option maxRecDepth 65536
-set_option maxHeartbeats 4000000
+/-- Der Baum ist sortiert. -/
+theorem inForce_sorted : inForceTree.ok none none = true := by decide
+
+/-- Er trägt genau die Zahlen der geltenden Schlüssel, aufsteigend. -/
+theorem inForce_keys : inForceTree.toList = inForceKeys.map keyOf := by
+  rw [← Tree.keys_eq]
+  decide
+
+/-- Die Zahlen unterscheiden die geltenden Schlüssel und die Ziele der Verweise. -/
+theorem keys_distinct : (inForceKeys ++ references.map Ref.target).all (fun key => decide (nameOf (keyOf key) = key)) = true := by decide
+
+/-- Die Verweise ohne geltendes Ziel, in der Reihenfolge ihres Auftretens. -/
+def danglingRefs : List Ref := []
+
+/-- Der Suchweg findet genau diese Verweise nicht. -/
+theorem dangling_refs : references.filter (fun r => !inForceTree.contains (keyOf r.target)) = danglingRefs := by
+  decide
+
+/-- Dieselben Verweise: ihre Ziele. -/
+theorem dangling_targets : (references.filter fun r => !inForceTree.contains (keyOf r.target)).map Ref.target = [] := by
+  rw [dangling_refs]
+  rfl
+
+/-- Dieselben Verweise: ihre Quellen. -/
+theorem dangling_sources : (references.filter fun r => !inForceTree.contains (keyOf r.target)).map Ref.source = [] := by
+  rw [dangling_refs]
+  rfl
 
 /-- Jeder innere Verweis nennt eine geltende Stelle derselben Vorschrift. -/
-theorem allResolve : references.all (Ref.ok inForce) = true := by decide
+theorem allResolve : ∀ ref ∈ references, ref.target ∈ inForceKeys :=
+  all_resolve references inForceTree inForceKeys inForce_sorted inForce_keys keys_distinct dangling_targets
 
 end AustrianLegalLean.Refs.BVergGKonz2018

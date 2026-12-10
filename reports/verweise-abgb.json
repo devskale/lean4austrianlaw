@@ -1,0 +1,31 @@
+{
+ "plain": 1748,
+ "inForce": 1333,
+ "targets": 1320,
+ "danglingTargets": [
+  "55",
+  "704"
+ ],
+ "danglingReferences": [
+  {
+   "source": "§ 870",
+   "target": "55",
+   "quote": "ile durch List oder durch ungerechte und gegründete Furcht (§ 55) zu einem Vertrage veranlaßt worden, is"
+  },
+  {
+   "source": "§ 904",
+   "target": "704",
+   "quote": "rochen hat. Uebrigens müssen die Vorschriften, welche oben (§§ 704 – 706) in Rücksicht der den letzten Ano"
+  }
+ ],
+ "kinds": {
+  "plain": 1748,
+  "external": 257,
+  "historic": 64,
+  "instruction": 426
+ },
+ "total": 2495,
+ "sourceId": "ris-brkons-abgb-20261210",
+ "abbreviation": "ABGB",
+ "note": "Sammlung und Einordnung der Verweise trifft das Skript; die Auflösung der inneren Verweise prüft Lean (siehe die erzeugte Datei)."
+}

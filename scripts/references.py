@@ -141,38 +141,107 @@ def lean_string(text):
     return json.dumps(text, ensure_ascii=False)
 
 
+def dedup_first(keys):
+    """Verschiedene Schlüssel in der Reihenfolge ihres ersten Auftretens."""
+    seen, out = set(), []
+    for key in keys:
+        if key not in seen:
+            seen.add(key)
+            out.append(key)
+    return out
+
+
+def key_number(key):
+    stem, suffix = re.fullmatch(r"(\d+)([a-z]*)", key).groups()
+    code = 0
+    for letter in suffix:
+        code = code * 27 + (ord(letter) - 96)
+    return int(stem) * 1048576 + code
+
+
+def balanced_tree(numbers):
+    """Aus aufsteigenden Zahlen einen möglichst ausgeglichenen Suchbaum als Lean-Literal.
+    Der Kernel geht Listen nur langsam durch; im Baum braucht jede Suche einen Weg von der Wurzel."""
+    if not numbers:
+        return "Tree.leaf"
+    middle = len(numbers) // 2
+    return f"(Tree.node {balanced_tree(numbers[:middle])} {numbers[middle]} {balanced_tree(numbers[middle + 1:])})"
+
+
 def write_lean(source, references, in_force, target):
-    """Lean-Datei mit den inneren Verweisen, den geltenden Stellen und dem Prüfsatz schreiben."""
+    """Lean-Datei mit den inneren Verweisen, den geltenden Stellen und den Prüfsätzen schreiben.
+    Das Skript sammelt die Verweise, setzt die Zahlen der geltenden Stellen in einen Suchbaum
+    und nennt die Verweise ohne Ziel; Lean prüft: Der Baum ist sortiert und trägt genau die
+    Schlüssel der Fassung, die Zahlen unterscheiden die Schlüssel, und jeder Verweis findet
+    sein Ziel im Baum oder steht in der Liste ohne Ziel."""
     plain = [reference for reference in references if reference["kind"] == "plain"]
-    dangling = sorted({(r["source"], r["target"]) for r in plain if r["target"] not in in_force},
-                      key=lambda pair: (int(re.sub(r"\D", "", pair[0]) or 0), pair[0], int(re.sub(r"\D", "", pair[1]) or 0), pair[1]))
+    keys = sorted(in_force, key=lambda key: (int(re.sub(r"\D", "", key)), key))
+    numbers = sorted({key_number(key) for key in keys})
+    dangling_refs = [reference for reference in plain if reference["target"] not in in_force]
     namespace = "AustrianLegalLean.Refs." + source["abbreviation"].replace(" ", "")
     lines = ["import AustrianLegalLean.Statutes.References", "", "/-!",
              f"ERZEUGT durch scripts/references.py aus {source['id']} – nicht von Hand ändern.",
-             f"Innere Verweise ({len(plain)}), geprüft gegen die {len(in_force)} geltenden Stellen der Fassung.",
-             "Die Auswahl der Verweise und ihre Einordnung als innerlich trifft das Skript.", "-/",
+             f"Innere Verweise ({len(plain)}), geprüft gegen die {len(keys)} geltenden Stellen der Fassung.",
+             "Die Auswahl der Verweise und ihre Einordnung als innerlich trifft das Skript; die",
+             "Zahlen und den Baum setzt das Skript, die Prüfungen trifft Lean.", "-/",
              f"namespace {namespace}", "", "open AustrianLegalLean.Refs", "",
+             "set_option maxRecDepth 65536", "set_option maxHeartbeats 4000000", "",
              "/-- Geltende Paragraphen der Fassung nach Schlüssel. -/",
-             "def inForce : List String :="]
-    keys = sorted(in_force, key=lambda key: (int(re.sub(r"\D", "", key)), key))
-    lines += ["  [" + ", ".join(lean_string(key) for key in keys) + "]", "",
-              "/-- Innere Verweise: Quelle, Ziel und Fundstelle. -/", "def references : List Ref :="]
+             "def inForceKeys : List String :=", "  [" + ", ".join(lean_string(key) for key in keys) + "]", "",
+             "/-- Ihre Zahlen als Suchbaum. -/",
+             "def inForceTree : Tree := " + balanced_tree(numbers), "",
+             "/-- Innere Verweise: Quelle, Ziel und Fundstelle. -/", "def references : List Ref :="]
     for index, reference in enumerate(plain):
         head = "  [" if index == 0 else ""
         tail = "," if index < len(plain) - 1 else "]"
         lines.append(f"{head}⟨{lean_string(reference['source'])}, {lean_string(reference['target'])}, "
                      f"{lean_string(reference['quote'])}⟩{tail}")
-    lines += ["", "set_option maxRecDepth 65536", "set_option maxHeartbeats 4000000", ""]
-    if not dangling:
+    lines += ["",
+              "/-- Der Baum ist sortiert. -/",
+              "theorem inForce_sorted : inForceTree.ok none none = true := by decide", "",
+              "/-- Er trägt genau die Zahlen der geltenden Schlüssel, aufsteigend. -/",
+              "theorem inForce_keys : inForceTree.toList = inForceKeys.map keyOf := by",
+              "  rw [← Tree.keys_eq]",
+              "  decide", "",
+              "/-- Die Zahlen unterscheiden die geltenden Schlüssel und die Ziele der Verweise. -/",
+              "theorem keys_distinct : (inForceKeys ++ references.map Ref.target).all (fun key => "
+              "decide (nameOf (keyOf key) = key)) = true := by decide", "",
+              "/-- Die Verweise ohne geltendes Ziel, in der Reihenfolge ihres Auftretens. -/",
+              "def danglingRefs : List Ref := ["
+              + ", ".join(f"⟨{lean_string(reference['source'])}, {lean_string(reference['target'])}, "
+                          f"{lean_string(reference['quote'])}⟩" for reference in dangling_refs) + "]", "",
+              "/-- Der Suchweg findet genau diese Verweise nicht. -/",
+              "theorem dangling_refs : references.filter (fun r => !inForceTree.contains (keyOf r.target)) = danglingRefs := by",
+              "  decide", "",
+              "/-- Dieselben Verweise: ihre Ziele. -/",
+              "theorem dangling_targets : (references.filter fun r => !inForceTree.contains (keyOf r.target)).map Ref.target = ["
+              + ", ".join(lean_string(reference["target"]) for reference in dangling_refs) + "] := by",
+              "  rw [dangling_refs]",
+              "  rfl", "",
+              "/-- Dieselben Verweise: ihre Quellen. -/",
+              "theorem dangling_sources : (references.filter fun r => !inForceTree.contains (keyOf r.target)).map Ref.source = ["
+              + ", ".join(lean_string(reference["source"]) for reference in dangling_refs) + "] := by",
+              "  rw [dangling_refs]",
+              "  rfl", ""]
+    targets = ", ".join(lean_string(reference["target"]) for reference in dangling_refs)
+    if not dangling_refs:
         lines += ["/-- Jeder innere Verweis nennt eine geltende Stelle derselben Vorschrift. -/",
-                  "theorem allResolve : references.all (Ref.ok inForce) = true := by decide", ""]
+                  "theorem allResolve : ∀ ref ∈ references, ref.target ∈ inForceKeys :=",
+                  "  all_resolve references inForceTree inForceKeys inForce_sorted inForce_keys keys_distinct dangling_targets",
+                  ""]
     else:
-        lines += ["/-- Die inneren Verweise ohne geltendes Ziel, bewiesen durch Rechnung. -/",
-                  "theorem dangling : (references.filter fun r => !(Ref.ok inForce r)).map Ref.target =",
-                  "  [" + ", ".join(lean_string(target) for _, target in dangling) + "] := by decide", ""]
+        lines += ["/-- Jeder innere Verweis nennt eine geltende Stelle oder ein Ziel aus der bewiesenen Liste ohne Ziel. -/",
+                  f"theorem everyReference : ∀ ref ∈ references, ref.target ∈ inForceKeys ∨ ref.target ∈ [{targets}] :=",
+                  "  every_reference references _ inForceTree inForceKeys inForce_sorted inForce_keys keys_distinct dangling_targets",
+                  ""]
     lines += ["end " + namespace, ""]
     Path(target).write_text("\n".join(lines), encoding="utf-8")
-    return plain, dangling
+    return {"plain": len(plain), "inForce": len(keys),
+            "targets": len({key_number(reference["target"]) for reference in plain}),
+            "danglingTargets": dedup_first([reference["target"] for reference in dangling_refs]),
+            "danglingReferences": [{"source": reference["source"], "target": reference["target"],
+                                    "quote": reference["quote"]} for reference in dangling_refs],
+            "kinds": dict(Counter(reference["kind"] for reference in references)), "total": len(references)}
 
 
 def main():
@@ -183,11 +252,18 @@ def main():
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     source = next(item for item in manifest["sources"] if item["id"] == args.source)
     references, in_force = collect(source)
-    plain, dangling = write_lean(source, references, in_force, args.lean)
-    counts = Counter(reference["kind"] for reference in references)
-    print(f"{source['abbreviation']}: {len(references)} Einzelverweise, davon {counts.get('external', 0)} äußere, "
-          f"{counts.get('historic', 0)} zeitlich bestimmte, {counts.get('instruction', 0)} in Änderungsanweisungen, "
-          f"{len(plain)} innerliche; davon {len(dangling)} ohne geltendes Ziel.")
+    summary = write_lean(source, references, in_force, args.lean)
+    summary.update({"sourceId": source["id"], "abbreviation": source["abbreviation"],
+                    "note": "Sammlung und Einordnung der Verweise trifft das Skript; die Auflösung der inneren "
+                            "Verweise prüft Lean (siehe die erzeugte Datei)."})
+    dangling = [reference["target"] for reference in summary["danglingReferences"]]
+    report = Path("reports") / f"verweise-{source['abbreviation'].lower().replace(' ', '')}.json"
+    report.write_text(json.dumps(summary, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    kinds = summary["kinds"]
+    print(f"{source['abbreviation']}: {summary['total']} Einzelverweise, davon {kinds.get('external', 0)} äußere, "
+          f"{kinds.get('historic', 0)} zeitlich bestimmte, {kinds.get('instruction', 0)} in Änderungsanweisungen, "
+          f"{summary['plain']} innerliche mit {summary['targets']} verschiedenen Zielen; "
+          f"davon {len(summary['danglingReferences'])} ohne geltendes Ziel.")
 
 
 if __name__ == "__main__":

@@ -9,7 +9,7 @@ Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach §§ 12 bis 1
 - 35 Fälle, davon 31 sicher entschieden und 4 offen.
 - 9 Losfälle mit 30 Losen, davon 2 offen.
 - 16 Einträge der Schwellenwert-Tabelle, jeder gestützt auf Fußnote, Betrag und Anwendungstag der Kundmachung.
-- 5 Regeln mit 51 geprüften Nachweisen.
+- 6 Regeln mit 88 geprüften Nachweisen.
 
 ## Offene Ergebnisse
 
@@ -48,6 +48,11 @@ Normenstand ris-brkons-bvergg2018-20261210, Fassung vom 2026-12-10
 9 Losfälle mit 30 Losen
 Fall-IDs: Z1-2026-150k, Z1-2026-139999, Z1-2026-140k, Z3-2026-216k, Z3-2026-215999, B-2026-5404k, B-2026-5403999, S-2026-750k, S-2026-749999, Z1-2024-141k, Z1-2026-141k, Z3-2024-217k, Z3-2026-217k, Z1-2019-143500, Z1-2019-144k, Z1-2025-143k, Z1-2026-143k, Z?-2026-150k, Z?-2026-220k, Z?-2026-100k, Z!-2026-150k, Z1-2026-135-145k, Z1-2026-150-160k, B-2024-5538k, B-2026-5300-5400k, S?-2026-800k, D?-2026-150k, Z1-2020-139k, Z3-2020-214k, B-2020-5350k, Z1-2021-139500, Z1-2022-140k, Z1-2022-139500, Z3-2022-215k, B-2022-5382k
 Losfall-IDs: L-B-2026, L-B-2026-toomuch, L-B-2026-limit, L-B-2026-below, L-L-2026, L-L-2026-toomuch, L-L-2026-below, L-L?-2026, L-L?-2026-mid
+Querverweise (innere Verweise, vom Skript gesammelt, von Lean geprüft):
+  BVergG 2018: 1107 innere Verweise gegen 380 geltende Stellen, alle lösen sich auf.
+  BVergGKonz 2018: 327 innere Verweise gegen 124 geltende Stellen, alle lösen sich auf.
+  BVergGVS 2012: 470 innere Verweise gegen 155 geltende Stellen, alle lösen sich auf.
+  ABGB: 1748 innere Verweise gegen 1333 geltende Stellen, § 870 → § 55 ohne geltende Stelle; § 904 → § 704 ohne geltende Stelle.
 
 Z1-2026-150k · Lieferauftrag · in Anhang III genannt · Stichtag 10.12.2026 · 150 000 Euro
   Lieferauftrag eines in Anhang III genannten Auftraggebers, geschätzter Wert 150 000 Euro, Stichtag 10.12.2026.

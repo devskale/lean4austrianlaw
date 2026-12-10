@@ -1,4 +1,8 @@
 import AustrianLegalLean.Statutes.BVergG2018.LotCases
+import AustrianLegalLean.Statutes.Generated.BVergG2018References
+import AustrianLegalLean.Statutes.Generated.BVergGKonz2018References
+import AustrianLegalLean.Statutes.Generated.BVergGVS2012References
+import AustrianLegalLean.Statutes.Generated.ABGBReferences
 
 /-!
 Bericht der Fallauswertung als Text und JSON. Die Rechtsfolgen stammen aus
@@ -294,7 +298,63 @@ def rules : List Rule :=
         "AustrianLegalLean.BVergG2018.service_term_value", "AustrianLegalLean.BVergG2018.service_term_value_iff",
         "AustrianLegalLean.BVergG2018.relevantDate_with_notice",
         "AustrianLegalLean.BVergG2018.relevantDate_without_notice",
-        "AustrianLegalLean.BVergG2018.central_at_relevant_date"] } ]
+        "AustrianLegalLean.BVergG2018.central_at_relevant_date"] },
+    { ruleId := "references", sources := [],
+      theorems := ["AustrianLegalLean.Refs.Tree.ok_lt", "AustrianLegalLean.Refs.Tree.ok_gt",
+        "AustrianLegalLean.Refs.Tree.contains_iff", "AustrianLegalLean.Refs.Tree.keys_eq",
+        "AustrianLegalLean.Refs.keyOf_injective_on", "AustrianLegalLean.Refs.resolved_of_contains",
+        "AustrianLegalLean.Refs.dangling_of_filter", "AustrianLegalLean.Refs.every_reference",
+        "AustrianLegalLean.Refs.all_resolve",
+        "AustrianLegalLean.Refs.BVergG2018.inForce_sorted", "AustrianLegalLean.Refs.BVergG2018.inForce_keys",
+        "AustrianLegalLean.Refs.BVergG2018.keys_distinct", "AustrianLegalLean.Refs.BVergG2018.dangling_refs",
+        "AustrianLegalLean.Refs.BVergG2018.dangling_targets", "AustrianLegalLean.Refs.BVergG2018.dangling_sources",
+        "AustrianLegalLean.Refs.BVergG2018.allResolve",
+        "AustrianLegalLean.Refs.BVergGKonz2018.inForce_sorted", "AustrianLegalLean.Refs.BVergGKonz2018.inForce_keys",
+        "AustrianLegalLean.Refs.BVergGKonz2018.keys_distinct", "AustrianLegalLean.Refs.BVergGKonz2018.dangling_refs",
+        "AustrianLegalLean.Refs.BVergGKonz2018.dangling_targets", "AustrianLegalLean.Refs.BVergGKonz2018.dangling_sources",
+        "AustrianLegalLean.Refs.BVergGKonz2018.allResolve",
+        "AustrianLegalLean.Refs.BVergGVS2012.inForce_sorted", "AustrianLegalLean.Refs.BVergGVS2012.inForce_keys",
+        "AustrianLegalLean.Refs.BVergGVS2012.keys_distinct", "AustrianLegalLean.Refs.BVergGVS2012.dangling_refs",
+        "AustrianLegalLean.Refs.BVergGVS2012.dangling_targets", "AustrianLegalLean.Refs.BVergGVS2012.dangling_sources",
+        "AustrianLegalLean.Refs.BVergGVS2012.allResolve",
+        "AustrianLegalLean.Refs.ABGB.inForce_sorted", "AustrianLegalLean.Refs.ABGB.inForce_keys",
+        "AustrianLegalLean.Refs.ABGB.keys_distinct", "AustrianLegalLean.Refs.ABGB.dangling_refs",
+        "AustrianLegalLean.Refs.ABGB.dangling_targets", "AustrianLegalLean.Refs.ABGB.dangling_sources",
+        "AustrianLegalLean.Refs.ABGB.everyReference"] } ]
+
+/-! ### Querverweise -/
+
+/-- Querverweisprüfung einer Vorschrift: Die Zahlen und die Liste ohne Ziel stammen aus
+    der erzeugten Datei, der Nachweis ist der Satz, der die Auflösung aller inneren
+    Verweise bindet. -/
+structure ReferenceAudit where
+  law : String
+  sourceId : String
+  inForce : Nat
+  references : Nat
+  dangling : List Refs.Ref
+  proof : String
+
+/-- Die Prüfungen der vier Vorschriften in der Reihenfolge des Manifests. -/
+def referenceAudits : List ReferenceAudit :=
+  [ { law := "BVergG 2018", sourceId := "ris-brkons-bvergg2018-20261210",
+      inForce := Refs.BVergG2018.inForceKeys.length, references := Refs.BVergG2018.references.length,
+      dangling := Refs.BVergG2018.danglingRefs, proof := "AustrianLegalLean.Refs.BVergG2018.allResolve" },
+    { law := "BVergGKonz 2018", sourceId := "ris-brkons-bverggkonz2018-20261210",
+      inForce := Refs.BVergGKonz2018.inForceKeys.length, references := Refs.BVergGKonz2018.references.length,
+      dangling := Refs.BVergGKonz2018.danglingRefs, proof := "AustrianLegalLean.Refs.BVergGKonz2018.allResolve" },
+    { law := "BVergGVS 2012", sourceId := "ris-brkons-bverggvs2012-20261210",
+      inForce := Refs.BVergGVS2012.inForceKeys.length, references := Refs.BVergGVS2012.references.length,
+      dangling := Refs.BVergGVS2012.danglingRefs, proof := "AustrianLegalLean.Refs.BVergGVS2012.allResolve" },
+    { law := "ABGB", sourceId := "ris-brkons-abgb-20261210",
+      inForce := Refs.ABGB.inForceKeys.length, references := Refs.ABGB.references.length,
+      dangling := Refs.ABGB.danglingRefs, proof := "AustrianLegalLean.Refs.ABGB.everyReference" } ]
+
+/-- Eine Zeile je Vorschrift: innere Verweise, geltende Stellen, Verweise ohne Ziel. -/
+def referenceText (audit : ReferenceAudit) : String :=
+  s!"{audit.law}: {audit.references} innere Verweise gegen {audit.inForce} geltende Stellen, " ++
+  (if audit.dangling.isEmpty then "alle lösen sich auf."
+  else String.intercalate "; " (audit.dangling.map fun ref => s!"{ref.source} → § {ref.target} ohne geltende Stelle") ++ ".")
 
 structure Estimation where
   id : String
@@ -321,6 +381,14 @@ def estimationJson (e : Estimation) : String :=
   obj [("id", str e.id), ("description", str e.description), ("value", num e.value),
     ("text", str (euro e.value ++ " Euro")), ("sources", strings e.sources)]
 
+def refJson (ref : Refs.Ref) : String :=
+  obj [("source", str ref.source), ("target", str ref.target), ("quote", str ref.quote)]
+
+def referenceAuditJson (audit : ReferenceAudit) : String :=
+  obj [("law", str audit.law), ("sourceId", str audit.sourceId), ("inForce", num audit.inForce),
+    ("references", num audit.references), ("dangling", arrayOf refJson audit.dangling),
+    ("proof", str audit.proof)]
+
 def ruleJson (rule : Rule) : String :=
   obj [("ruleId", str rule.ruleId), ("sources", strings rule.sources),
     ("theorems", strings rule.theorems)]
@@ -345,6 +413,7 @@ def demoJson : String :=
     ("cases", arrayOf caseJson cases),
     ("lotCases", arrayOf lotCaseJson lotCases),
     ("estimations", arrayOf estimationJson estimations),
+    ("references", arrayOf referenceAuditJson referenceAudits),
     ("rules", arrayOf ruleJson rules)]
 
 def caseText (c : Case) : String :=
@@ -380,6 +449,8 @@ def summary : String :=
       s!"{cases.length} Fälle: {decided.length} sicher entschieden, {(outcomes.filter Finding.isOpen).length} offen",
       s!"{lotCases.length} Losfälle mit {(lotCases.flatMap fun c => c.lots).length} Losen",
       "Fall-IDs: " ++ String.intercalate ", " (cases.map (·.id)),
-      "Losfall-IDs: " ++ String.intercalate ", " (lotCases.map (·.id)) ]
+      "Losfall-IDs: " ++ String.intercalate ", " (lotCases.map (·.id)),
+      "Querverweise (innere Verweise, vom Skript gesammelt, von Lean geprüft):",
+      "  " ++ String.intercalate "\n  " (referenceAudits.map referenceText) ]
 
 end AustrianLegalLean.Report

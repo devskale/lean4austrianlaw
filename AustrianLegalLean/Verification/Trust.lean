@@ -2,8 +2,8 @@ import AustrianLegalLean.Analysis.Report
 import AustrianLegalLean.Statutes.Inventory
 
 /-!
-Axiomprüfung aller Nachweise der Schwellenwert-Auswertung. Zulässig sind nur
-die Standardaxiome `propext`, `Quot.sound` und `Classical.choice`.
+Axiomprüfung aller Nachweise: Schwellenwert-Auswertung, Inventar und Querverweise.
+Zulässig sind nur die Standardaxiome `propext`, `Quot.sound` und `Classical.choice`.
 -/
 
 open AustrianLegalLean AustrianLegalLean.BVergG2018
@@ -73,3 +73,41 @@ open AustrianLegalLean AustrianLegalLean.BVergG2018
 #print axioms AustrianLegalLean.Inventory.provisionLabel_examples
 #print axioms AustrianLegalLean.Inventory.boundParagraphHasText
 #print axioms AustrianLegalLean.Inventory.lapsedParagraphHasLeftForce
+-- Querverweise: Suchbaum, Schlüssel und Übertragung auf die Verweise, dann je Vorschrift.
+#print axioms AustrianLegalLean.Refs.Tree.ok_lt
+#print axioms AustrianLegalLean.Refs.Tree.ok_gt
+#print axioms AustrianLegalLean.Refs.Tree.contains_iff
+#print axioms AustrianLegalLean.Refs.Tree.keys_eq
+#print axioms AustrianLegalLean.Refs.keyOf_injective_on
+#print axioms AustrianLegalLean.Refs.resolved_of_contains
+#print axioms AustrianLegalLean.Refs.dangling_of_filter
+#print axioms AustrianLegalLean.Refs.every_reference
+#print axioms AustrianLegalLean.Refs.all_resolve
+#print axioms AustrianLegalLean.Refs.BVergG2018.inForce_sorted
+#print axioms AustrianLegalLean.Refs.BVergG2018.inForce_keys
+#print axioms AustrianLegalLean.Refs.BVergG2018.keys_distinct
+#print axioms AustrianLegalLean.Refs.BVergG2018.dangling_refs
+#print axioms AustrianLegalLean.Refs.BVergG2018.dangling_targets
+#print axioms AustrianLegalLean.Refs.BVergG2018.dangling_sources
+#print axioms AustrianLegalLean.Refs.BVergG2018.allResolve
+#print axioms AustrianLegalLean.Refs.BVergGKonz2018.inForce_sorted
+#print axioms AustrianLegalLean.Refs.BVergGKonz2018.inForce_keys
+#print axioms AustrianLegalLean.Refs.BVergGKonz2018.keys_distinct
+#print axioms AustrianLegalLean.Refs.BVergGKonz2018.dangling_refs
+#print axioms AustrianLegalLean.Refs.BVergGKonz2018.dangling_targets
+#print axioms AustrianLegalLean.Refs.BVergGKonz2018.dangling_sources
+#print axioms AustrianLegalLean.Refs.BVergGKonz2018.allResolve
+#print axioms AustrianLegalLean.Refs.BVergGVS2012.inForce_sorted
+#print axioms AustrianLegalLean.Refs.BVergGVS2012.inForce_keys
+#print axioms AustrianLegalLean.Refs.BVergGVS2012.keys_distinct
+#print axioms AustrianLegalLean.Refs.BVergGVS2012.dangling_refs
+#print axioms AustrianLegalLean.Refs.BVergGVS2012.dangling_targets
+#print axioms AustrianLegalLean.Refs.BVergGVS2012.dangling_sources
+#print axioms AustrianLegalLean.Refs.BVergGVS2012.allResolve
+#print axioms AustrianLegalLean.Refs.ABGB.inForce_sorted
+#print axioms AustrianLegalLean.Refs.ABGB.inForce_keys
+#print axioms AustrianLegalLean.Refs.ABGB.keys_distinct
+#print axioms AustrianLegalLean.Refs.ABGB.dangling_refs
+#print axioms AustrianLegalLean.Refs.ABGB.dangling_targets
+#print axioms AustrianLegalLean.Refs.ABGB.dangling_sources
+#print axioms AustrianLegalLean.Refs.ABGB.everyReference
