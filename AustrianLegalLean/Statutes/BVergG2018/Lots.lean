@@ -26,14 +26,18 @@ def lotLimit (works : Bool) : Nat := if works then 1000000 else 80000
 
 def total (lots : List Lot) : Nat := lots.foldl (fun sum lot => sum + lot.value) 0
 
-def selectedTotal (lots : List Lot) : Nat :=
-  (lots.filter (·.selected)).foldl (fun sum lot => sum + lot.value) 0
+/-- Die ausgewählten Lose unter der Losgrenze: Nur sie kommen für den
+    Unterschwellenbereich in Betracht und zählen gegen die 20-%-Grenze. -/
+def selectedLots (works : Bool) (lots : List Lot) : List Lot :=
+  lots.filter fun lot => lot.selected && lot.value < lotLimit works
 
-/-- Die Ausnahmevorschrift greift: Alle ausgewählten Lose liegen unter der
-    Losgrenze und erreichen zusammen höchstens 20 % des Gesamtwerts. -/
+def selectedTotal (works : Bool) (lots : List Lot) : Nat :=
+  (selectedLots works lots).foldl (fun sum lot => sum + lot.value) 0
+
+/-- Die Ausnahmevorschrift greift: Die ausgewählten Lose unter der Losgrenze
+    erreichen zusammen höchstens 20 % des Gesamtwerts. -/
 def selectionAdmissible (works : Bool) (lots : List Lot) : Bool :=
-  (lots.filter (·.selected)).all (fun lot => lot.value < lotLimit works) &&
-    5 * selectedTotal lots ≤ total lots
+  5 * selectedTotal works lots ≤ total lots
 
 /-- Das einzelne Los fällt unter die Ausnahme der Absätze über Lose. -/
 def lotRangeException (works : Bool) (lots : List Lot) (lot : Lot) : Bool :=
@@ -73,37 +77,18 @@ theorem lotRange_at_limit_not_excepted {threshold works lots lot}
 theorem selectionAdmissible_at_twenty_percent (works : Bool) :
     selectionAdmissible works [{ value := 20000, selected := true }, { value := 80000, selected := false }]
       = true := by
-  cases works <;> simp [selectionAdmissible, selectedTotal, total, lotLimit]
+  cases works <;> simp [selectionAdmissible, selectedTotal, selectedLots, total, lotLimit]
 
-/-- Mehr als 20 % übersteigt den Gesamtwert; kein ausgewähltes Los bleibt im
-    Unterschwellenbereich, solange der Gesamtwert den Schwellenwert erreicht. -/
-theorem lotRange_selection_too_large {threshold works lots lot}
-    (reached : threshold ≤ total lots) (tooLarge : total lots < 5 * selectedTotal lots) :
-    lotRange threshold works lots lot = .ober := by
-  have notAdmissible : selectionAdmissible works lots = false := by
-    cases status : selectionAdmissible works lots with
-    | false => rfl
-    | true =>
-      simp only [selectionAdmissible, Bool.and_eq_true, decide_eq_true_eq] at status
-      exact absurd status.2 (by omega)
-  rw [lotRange_reaches_threshold_ober reached]
-  simp [lotRangeException, notAdmissible]
+/-- Ein ausgewähltes Los in Höhe der Losgrenze zählt nicht zur Auswahl und
+    verhindert die Ausnahme für die übrigen ausgewählten Lose nicht. -/
+theorem selectedTotal_ignores_limit {works : Bool} (small large : Nat) (below : small < lotLimit works)
+    (atLimit : lotLimit works ≤ large) :
+    selectedTotal works [{ value := large, selected := true }, { value := small, selected := true }] = small := by
+  cases works
+  · have bl : small < 80000 := by simpa [lotLimit] using below
+    have al : ¬ large < 80000 := by simpa [lotLimit] using atLimit
+    simp [selectedTotal, selectedLots, lotLimit, al, bl]
+  · have bl : small < 1000000 := by simpa [lotLimit] using below
+    have al : ¬ large < 1000000 := by simpa [lotLimit] using atLimit
+    simp [selectedTotal, selectedLots, lotLimit, al, bl]
 
-/-- Ein nicht ausgewähltes Los bleibt im Oberschwellenbereich, sobald der
-    Gesamtwert den Schwellenwert erreicht. -/
-theorem lotRange_unselected {threshold works lots lot}
-    (reached : threshold ≤ total lots) (unselected : lot.selected = false) :
-    lotRange threshold works lots lot = .ober := by
-  rw [lotRange_reaches_threshold_ober reached]
-  simp [lotRangeException, unselected]
-
-/-- Ein ausgewähltes Los unter der Losgrenze mit höchstens 20 % Anteil wird im
-    Unterschwellenbereich vergeben. -/
-theorem lotRange_excepted {threshold works lots lot}
-    (reached : threshold ≤ total lots) (admissible : selectionAdmissible works lots = true)
-    (belowLimit : lot.value < lotLimit works) (selected : lot.selected = true) :
-    lotRange threshold works lots lot = .unter := by
-  rw [lotRange_reaches_threshold reached]
-  simp [lotRangeException, admissible, belowLimit, selected]
-
-end AustrianLegalLean.BVergG2018

@@ -4,3 +4,5 @@ import AustrianLegalLean.Statutes.BVergG2018.Thresholds
 import AustrianLegalLean.Statutes.BVergG2018.Scope
 import AustrianLegalLean.Statutes.BVergG2018.Estimation
 import AustrianLegalLean.Statutes.BVergG2018.Lots
+import AustrianLegalLean.Statutes.BVergG2018.Cases
+import AustrianLegalLean.Statutes.BVergG2018.LotCases

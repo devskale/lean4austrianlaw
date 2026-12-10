@@ -104,4 +104,10 @@ def Finding.isOpen (f : Finding α) : Bool :=
   | .open _ => true
   | .certain _ => false
 
+/-- Ersetzt die Benennung einer offenen Stelle durch einen leeren Text. -/
+def Finding.replaceOpen [BEq α] (f : Finding α) : Finding α :=
+  match f with
+  | .open _ => .open ""
+  | .certain outcome => .certain outcome
+
 end AustrianLegalLean
