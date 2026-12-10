@@ -329,47 +329,103 @@ def render(demo, manifest, inventories, axioms, generated):
                           f'Inventar</a>') if inventory else "–"
         source_rows.append((
             e(item["abbreviation"]), e(item["law"]), f'<code>{e(item["gesetzesnummer"])}</code>',
-            f'{item["fassungDocuments"]:,}'.replace(",", "\u00a0"), f'{item["documents"]:,}'.replace(",", "\u00a0"),
-            e(item["fassungVom"]), e(f"bis § {last}" if last else "–"),
+            f'{item["fassungDocuments"]:,}'.replace(",", "\u00a0") + " / " + f'{item["documents"]:,}'.replace(",", "\u00a0"),
+            e(day(item["fassungVom"])), e(f"bis § {last}" if last else "–"),
             e(str(lapsed) if lapsed is not None else "–"), inventory_link,
         ))
 
     css = """
-:root { --ink:#1b1f23; --muted:#59626b; --line:#d9dee3; --soft:#f5f7f9; --accent:#0b5cad;
-  --ober:#9a3412; --unter:#166534; --open:#7a5c00; }
+:root {
+  --bg:#fbfcfd; --panel:#ffffff; --ink:#15202b; --muted:#5b6773; --line:#dde3e8; --soft:#eef2f5;
+  --accent:#0b5cad; --accent-2:#0e7c86; --hero:#0f2233; --hero-ink:#eaf2f8; --hero-muted:#9fb3c2;
+  --ober-bg:#fde6df; --ober:#9a3412; --unter-bg:#dcf3e6; --unter:#166534; --open-bg:#fff2c2; --open:#7a5600;
+  --doc-bg:#e7ecf0; --focus:#8bbcf5; color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#0e1419; --panel:#151d24; --ink:#e6edf2; --muted:#9aa8b4; --line:#27333d; --soft:#1a242d;
+    --accent:#74b5ff; --accent-2:#5fd3dd; --hero:#0a131a; --hero-ink:#eaf2f8; --hero-muted:#8fa3b3;
+    --ober-bg:#4a2418; --ober:#ffb59d; --unter-bg:#143a26; --unter:#8ee2b4; --open-bg:#4a3b0a; --open:#ffd97a;
+    --doc-bg:#26323c; --focus:#74b5ff;
+  }
+}
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  color:var(--ink); background:#fff; line-height:1.55; }
-header, nav, main, footer { max-width: 72rem; margin: 0 auto; padding: 0 1.25rem; }
-header { padding-top: 2rem; }
-h1 { margin: 0 0 .25rem; font-size: 1.9rem; }
-p.lede { font-size: 1.05rem; max-width: 46rem; }
-nav { margin: 1rem 0 0; display:flex; flex-wrap:wrap; gap: .25rem 1.25rem; }
-h2 { margin-top: 2.5rem; padding-top: .75rem; border-top: 1px solid var(--line); font-size: 1.3rem; }
-h3 { margin: 1.75rem 0 .25rem; font-size: 1.05rem; }
-.cards { display:grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .75rem; margin: 1.25rem 0; }
-.card { background:var(--soft); border:1px solid var(--line); border-radius:.5rem; padding:.75rem 1rem; }
-.card .n { font-size: 1.7rem; font-weight: 650; line-height: 1.2; }
-.card .l { color:var(--muted); font-size: .95rem; }
-table { border-collapse: collapse; width:100%; font-size:.95rem; margin:.75rem 0; }
-th, td { border:1px solid var(--line); padding:.35rem .6rem; text-align:left; vertical-align:top; }
-th { background:var(--soft); }
-th.num, td.num { text-align:right; white-space:nowrap; }
-code { background:var(--soft); padding:.05rem .3rem; border-radius:.25rem; font-size:.9em; }
-.badge { display:inline-block; padding:.05rem .5rem; border-radius:.8rem; font-size:.85rem; font-weight:600; white-space:nowrap; }
-.badge.ober { background:#fde8e2; color:var(--ober); }
-.badge.unter { background:#dcf5e7; color:var(--unter); }
-.badge.open { background:#fff4c2; color:var(--open); }
-.badge.documented { background:#e9edf1; color:var(--muted); }
-.reason { color:var(--muted); font-size:.9rem; margin-top:.2rem; }
-.scroll { overflow-x:auto; }
-tr.explain td { background:#fffaf0; color:var(--muted); font-size:.9rem; }
-.note { background:var(--soft); border-left: 4px solid var(--accent); padding: .6rem .9rem; margin: .75rem 0; }
-a { color: var(--accent); }
-li { margin: .2rem 0; }
-footer { color:var(--muted); font-size:.9rem; padding: 2rem 1.25rem 3rem; }
-@media print { nav { display:none; } h2 { break-after: avoid; } }
+  color:var(--ink); background:var(--bg); line-height:1.6; font-size:16px; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.wrap { max-width: 74rem; margin: 0 auto; padding: 0 1.25rem; }
+.skip { position:absolute; left:-999px; top: 0; background: var(--accent); color:#fff; padding:.5rem 1rem; z-index: 20; }
+.skip:focus { left: 1rem; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: .9em;
+  background: var(--soft); padding: .08rem .35rem; border-radius: .3rem; }
+pre { background: var(--soft); border: 1px solid var(--line); border-radius: .6rem; padding: .8rem 1rem; overflow-x: auto;
+  font-size: .9rem; line-height: 1.5; }
+pre code { background: none; padding: 0; }
+
+.hero { background: linear-gradient(135deg, var(--hero) 0%, #16374f 60%, #1b4a5a 100%); color: var(--hero-ink); padding: 3.25rem 0 2.5rem; }
+@media (prefers-color-scheme: dark) { .hero { background: linear-gradient(135deg, var(--hero) 0%, #102b3d 60%, #123f4a 100%); } }
+.eyebrow { margin: 0 0 .75rem; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--hero-muted); font-weight: 600; }
+.hero h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; letter-spacing: -.01em; font-weight: 750; }
+.hero .lede { margin: 1rem 0 0; max-width: 46rem; font-size: 1.1rem; color: var(--hero-ink); }
+.hero .lede strong { color: #fff; }
+.chips { list-style: none; margin: 1.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.chips li { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); color: var(--hero-ink);
+  padding: .3rem .8rem; border-radius: 999px; font-size: .92rem; }
+.chips li b { color: #fff; font-weight: 650; }
+.hero-links { margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.button { display: inline-block; padding: .5rem 1rem; border-radius: .5rem; background: #fff; color: #0f2233; font-weight: 600; text-decoration: none; }
+.button:hover { background: #eaf2f8; }
+.button.ghost { background: transparent; color: var(--hero-ink); border: 1px solid rgba(255,255,255,.45); }
+.button.ghost:hover { background: rgba(255,255,255,.1); }
+
+.toc { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.toc .wrap { display: flex; flex-wrap: wrap; gap: .1rem 1.1rem; padding-top: .6rem; padding-bottom: .6rem; }
+.toc a { font-size: .93rem; text-decoration: none; color: var(--ink); padding: .15rem 0; border-bottom: 2px solid transparent; }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+main { padding-bottom: 2rem; }
+h2 { margin: 3rem 0 .75rem; font-size: 1.45rem; line-height: 1.25; letter-spacing: -.005em; display: flex; align-items: center; gap: .6rem;
+  scroll-margin-top: 4rem; }
+h2::before { content: ""; width: .9rem; height: .9rem; border-radius: .25rem; background: linear-gradient(135deg, var(--accent), var(--accent-2)); flex: none; }
+h3 { margin: 2rem 0 .4rem; font-size: 1.08rem; scroll-margin-top: 4rem; }
+p { max-width: 48rem; }
+.lede-text { font-size: 1.05rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .8rem; margin: 1.25rem 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: .75rem; padding: .9rem 1.1rem;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04); position: relative; overflow: hidden; }
+.card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, var(--accent), var(--accent-2)); }
+.card .n { font-size: 1.85rem; font-weight: 700; line-height: 1.15; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.card .l { color: var(--muted); font-size: .95rem; margin-top: .15rem; }
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: .6rem; background: var(--panel); margin: .9rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: .94rem; }
+th, td { border-bottom: 1px solid var(--line); border-collapse: separate; padding: .45rem .7rem; text-align: left; vertical-align: top; }
+th { background: var(--soft); font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 650;
+  position: sticky; top: 0; }
+tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--soft) 45%, transparent); }
+tbody tr:hover td { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+tr:last-child td { border-bottom: 0; }
+th.num, td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; padding: .1rem .6rem; border-radius: 999px; font-size: .84rem; font-weight: 600; white-space: nowrap; }
+.badge.ober { background: var(--ober-bg); color: var(--ober); }
+.badge.unter { background: var(--unter-bg); color: var(--unter); }
+.badge.open { background: var(--open-bg); color: var(--open); }
+.badge.documented { background: var(--doc-bg); color: var(--muted); }
+.reason { color: var(--muted); font-size: .9rem; margin-top: .2rem; }
+tr.explain td { background: color-mix(in srgb, var(--open-bg) 45%, transparent) !important; color: var(--ink); font-size: .92rem; }
+.note { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: .6rem; padding: .7rem 1rem; margin: 1rem 0; max-width: 48rem; }
+li { margin: .25rem 0; }
+details { border: 1px solid var(--line); border-radius: .6rem; padding: .4rem .9rem; margin: .6rem 0; background: var(--panel); }
+details[open] { padding-bottom: .6rem; }
+summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+details > .scroll { border: 0; margin-bottom: 0; }
+footer { color: var(--muted); font-size: .92rem; border-top: 1px solid var(--line); margin-top: 2rem; padding: 1.5rem 0 3rem; }
+@media (max-width: 640px) { .hero { padding: 2.25rem 0 1.75rem; } .cards { grid-template-columns: repeat(2, 1fr); } h2 { font-size: 1.3rem; } }
+@media print { .toc, .hero-links, .skip { display: none; } .hero { background: #fff; color: #000; padding: 1rem 0; } .hero .lede, .chips li { color: #000; }
+  h2 { break-after: avoid; } .scroll { overflow: visible; border: 0; } tbody tr:nth-child(even) td { background: #fff; } }
 """
 
     document = f"""<!doctype html>
@@ -379,21 +435,38 @@ footer { color:var(--muted); font-size:.9rem; padding: 2rem 1.25rem 3rem; }
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AustrianLegalLean – Österreichisches Recht in Lean 4 geprüft</title>
 <meta name="description" content="Schwellenwerte und Bereiche nach §§ 12 bis 16 BVergG 2018, an das RIS gebunden und in Lean 4 bewiesen.">
+<meta name="color-scheme" content="light dark">
 <style>{css}</style>
 </head>
 <body>
-<header>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="hero">
+<div class="wrap">
+<p class="eyebrow">Law as Code · Lean 4 · Rechtsinformationssystem des Bundes</p>
 <h1>AustrianLegalLean</h1>
 <p class="lede">Österreichisches Bundesrecht, an den im RIS archivierten Gesetzestext gebunden und in Lean 4 bewiesen.
-Erster Gegenstand: Schwellenwerte und Bereichsbestimmung nach §§ 12 bis 16 BVergG 2018 (Fassung vom {e(day(source["fassungVom"]))}).</p>
+Erster Gegenstand: <strong>Schwellenwerte und Bereichsbestimmung nach §§ 12 bis 16 BVergG 2018</strong>.</p>
+<ul class="chips">
+<li>Fassung vom <b>{e(day(source["fassungVom"]))}</b></li>
+<li><b>{len(norm_sets)}</b> Gesetze aus dem RIS</li>
+<li><b>{len(modeled)}</b> modellierte Aussagen</li>
+<li><b>{len(theorems)}</b> Nachweise im Regelkatalog</li>
+<li><b>{len(certain)}</b> von {len(cases)} Fällen sicher entschieden</li>
+</ul>
+<p class="hero-links">
+<a class="button" href="https://github.com/devskale/lean4austrianlaw">Quellcode auf GitHub</a>
+<a class="button ghost" href="#stand">Was geprüft ist</a>
+<a class="button ghost" href="#faelle">Fälle</a>
+</p>
+</div>
 </header>
-<nav aria-label="Inhalt">
+<nav class="toc" aria-label="Inhalt"><div class="wrap">
 <a href="#stand">Stand</a><a href="#pruefung">Was geprüft ist</a><a href="#schwellenwerte">Schwellenwerte</a>
 <a href="#faelle">Fälle</a><a href="#lose">Lose</a><a href="#schaetzung">Schätzung</a><a href="#quellen">Quellen</a>
 <a href="#grenzen">Grenzen</a><a href="#aussagen">Aussagen</a><a href="#nachweise">Nachweise</a>
 <a href="#verlauf">Fassungsverlauf</a><a href="#beobachten">Beobachten</a>
-</nav>
-<main>
+</div></nav>
+<main id="main" class="wrap">
 
 <h2 id="stand">Stand</h2>
 <div class="cards">
@@ -404,7 +477,7 @@ Erster Gegenstand: Schwellenwerte und Bereichsbestimmung nach §§ 12 bis 16 BVe
 {card(len(norm_sets), "archivierte Gesetze aus dem RIS")}
 </div>
 <p class="reason">Normenstand <code>{e(source["sourceId"])}</code>, Sammelhash <code>{e(source["fassungAggregateSha256"][:16])}…</code>.
-Jede Zahl auf dieser Seite stammt aus {link("reports/demo.json")}; die Rechtsfolgen sind von Lean bewiesen.</p>
+Jede Zahl auf dieser Seite stammt aus <a href="../../reports/demo.json">reports/demo.json</a>; die Rechtsfolgen sind von Lean bewiesen.</p>
 
 <h2 id="pruefung">Was geprüft ist</h2>
 {table(["Gegenstand", "Stand"], [
@@ -420,20 +493,20 @@ Jede Zahl auf dieser Seite stammt aus {link("reports/demo.json")}; die Rechtsfol
 ])}
 
 <h2 id="schwellenwerte">Schwellenwerte nach Stichtag</h2>
-<p>Der Gesetzestext von 2018 nennt 144 000, 221 000 und 5 548 000 Euro. Die Fußnoten zu § 12 Abs. 1 führen die geänderten Beträge mit Stichtag an.
+<p class="lede-text">Der Gesetzestext von 2018 nennt 144 000, 221 000 und 5 548 000 Euro. Die Fußnoten zu § 12 Abs. 1 führen die geänderten Beträge mit Stichtag an.
 Welcher Betrag gilt, hängt daher vom Stichtag ab: Am Stichtag einer Kundmachung gilt bereits der neue Betrag, am Tag davor noch der alte.</p>
 {table(["Auftragsart", "ab", "Betrag", "Quelle im Manifest"], threshold_rows, numeric=(1, 2))}
 <p class="reason">Die Fußnoten 2 und 3 nennen ihre Kundmachungsorgane nicht. Die Kundmachungen im Bundesgesetzblatt II sind nicht archiviert.</p>
 
 <h2 id="faelle">Fälle</h2>
-<p>Ein Fall nennt Auftragsart, Auftraggeberkategorie mit Beleglage, Stichtag und geschätzten Auftragswert. Das Ergebnis ist nur sicher, wenn es für
+<p class="lede-text">Ein Fall nennt Auftragsart, Auftraggeberkategorie mit Beleglage, Stichtag und geschätzten Auftragswert. Das Ergebnis ist nur sicher, wenn es für
 jeden in Betracht kommenden Schwellenwert und jeden Wert des Intervalls gleich lautet; sonst bleibt es offen, und die Lücken werden benannt.</p>
 {case_rows_html}
-<p class="reason">Die Bezeichnungen Z 1, Z 3 und S beziehen sich auf Liefer- und Dienstleistungsaufträge (Z 1, Z 3) und Dienstleistungen nach Anhang XVI (S).
+<p class="reason">Z 1 und Z 3 bezeichnen Liefer- und Dienstleistungsaufträge nach der Auftraggeberkategorie, S Dienstleistungen nach Anhang XVI.
 „?“ kennzeichnet eine ungeklärte, „!“ eine strittige Auftraggeberkategorie.</p>
 
 <h2 id="lose">Lose</h2>
-<p>Erreicht der kumulierte Wert aller Lose den Schwellenwert, gelten alle Lose als im Oberschwellenbereich, außer den vom Auftraggeber ausgewählten
+<p class="lede-text">Erreicht der kumulierte Wert aller Lose den Schwellenwert, gelten alle Lose als im Oberschwellenbereich, außer den vom Auftraggeber ausgewählten
 Losen unter der Losgrenze (Bauaufträge 1 000 000 Euro, sonst 80 000 Euro), sofern ihr Wert 20 % des Gesamtwerts nicht übersteigt.</p>
 {''.join(lot_sections)}
 
@@ -441,14 +514,24 @@ Losen unter der Losgrenze (Bauaufträge 1 000 000 Euro, sonst 80 000 Euro), sofe
 {table(["Beispiel", "Angaben", "Geschätzter Wert"], estimation_rows, numeric=(2,))}
 
 <h2 id="quellen">Quellen</h2>
-<p>Alle Normtexte stammen aus dem Rechtsinformationssystem des Bundes, abgerufen über die OGD-RIS API v2.6 (Applikation <code>BrKons</code>).
+<p class="lede-text">Alle Normtexte stammen aus dem Rechtsinformationssystem des Bundes, abgerufen über die OGD-RIS API v2.6 (Applikation <code>BrKons</code>).
 Je Gesetz sind die Fassung vom Stichtag und der gesamte Fassungsverlauf archiviert; außer Kraft getretene Paragraphen erklären die Nummernlücken der Fassung.</p>
-{table(["Abkürzung", "Gesetz", "Gesetzesnummer", "Dokumente Fassung", "Dokumente Verlauf", "Fassung vom", "Stammnummern", "außer Kraft", "Bericht"], source_rows, numeric=(3, 4, 6, 7))}
+{table(["Abkürzung", "Gesetz", "Gesetzesnummer", "Dokumente Fassung / Verlauf", "Fassung vom", "Stammnummern", "außer Kraft", "Bericht"], source_rows, numeric=(3, 4, 6))}
 <p class="reason">Die konsolidierte Fassung im RIS dient der Information und ist rechtlich nicht verbindlich.
 Details: {link("docs/quellen.md")} und {link("sources/manifest.json")}.</p>
+<h3>Quellenarchiv aktualisieren</h3>
+<p class="lede-text">Das Quellenarchiv ist nicht Teil dieser Website; es liegt im Repository. Dieses Skript ruft die Fassung aller Gesetze am heutigen Stichtag erneut ab,
+vergleicht sie mit dem Archiv und archiviert eine neuere Fassung als eigenen Abruf, ohne den Normenstand des Modells zu ändern:</p>
+<pre><code>git clone https://github.com/devskale/lean4austrianlaw
+cd lean4austrianlaw
+bash scripts/update_sources.sh                        # alle Gesetze am heutigen Stichtag
+bash scripts/update_sources.sh --stichtag 2027-01-01 # Fassung zu einem späteren Stichtag
+bash scripts/update_sources.sh --only "BVergG 2018"  # nur ein Gesetz</code></pre>
+<p class="reason">Skripte: <a href="../../scripts/update_sources.sh">update_sources.sh</a> · <a href="../../scripts/fetch_sources.py">fetch_sources.py</a> ·
+Erläuterung in {link("docs/quellen.md", "docs/quellen.md, Abschnitt Aktualisieren")}.</p>
 
 <h2 id="grenzen">Grenzen</h2>
-<p>{e(demo["scope"])}</p>
+<p class="lede-text">{e(demo["scope"])}</p>
 <div class="note">Die Auftragsart, die Einstufung nach Anhang XVI, die Auftraggeberkategorie und der geschätzte Auftragswert sind Fallprämissen.
 Die fachjuristische Prüfung bleibt eigene Aufgabe.</div>
 <ul>
@@ -460,17 +543,17 @@ Die fachjuristische Prüfung bleibt eigene Aufgabe.</div>
 <p class="reason">Mehr in {link("docs/modell.md")}; wie wir Lean einsetzen, verglichen mit lean4germanlaw, Lexifina und offenesrecht.at: {link("docs/lean-nachweise.md", "docs/lean-nachweise.md")}.</p>
 
 <h2 id="aussagen">Aussagen</h2>
-<p>Jede Aussage ist an eine Fundstelle im archivierten RIS-Dokument gebunden. Das Zitat steht wörtlich an dieser Stelle; ein Skript prüft das beim Gesamtlauf.
+<p class="lede-text">Jede Aussage ist an eine Fundstelle im archivierten RIS-Dokument gebunden. Das Zitat steht wörtlich an dieser Stelle; ein Skript prüft das beim Gesamtlauf.
 Modellierte Aussagen tragen eine Regel in Lean; nur dokumentierte Aussagen markieren die Grenze des Modells.</p>
 {statements_section(manifest)}
 
 <h2 id="nachweise">Nachweise</h2>
-<p>Die Axiomabhängigkeit jedes Satzes steht im {link("reports/axioms.txt", "Axiomprotokoll")}. Zulässig sind nur <code>propext</code>,
+<p class="lede-text">Die Axiomabhängigkeit jedes Satzes steht im {link("reports/axioms.txt", "Axiomprotokoll")}. Zulässig sind nur <code>propext</code>,
 <code>Quot.sound</code> und <code>Classical.choice</code>. Die Fallergebnisse selbst sind durch <code>decide</code> geprüft.</p>
 {proofs_section(demo, axioms)}
 
 <h2 id="verlauf">Fassungsverlauf</h2>
-<p>Für jedes Gesetz ist der gesamte Fassungsverlauf aus dem RIS archiviert: jede Fassung eines Paragraphen mit Inkrafttreten, Außerkrafttreten und der Novelle.
+<p class="lede-text">Für jedes Gesetz ist der gesamte Fassungsverlauf aus dem RIS archiviert: jede Fassung eines Paragraphen mit Inkrafttreten, Außerkrafttreten und der Novelle.
 Die Tabellen zeigen die gebundenen Paragraphen, die durch die Novelle BGBl. I Nr. 8/2026 entfallenen §§ 94 und 182 BVergG 2018 sowie Beispiele aus dem ABGB.</p>
 {history_section(manifest)}
 
@@ -487,10 +570,10 @@ Die Tabellen zeigen die gebundenen Paragraphen, die durch die Novelle BGBl. I Nr
 <li>Gesamtlauf: <code>bash scripts/verify.sh</code> baut, prüft Axiome, Quellen, Quellenbindung und Inventare und erzeugt diese Seite neu.</li>
 </ul>
 </main>
-<footer>
+<footer><div class="wrap">
 Erzeugt am {e(generated)} durch <code>scripts/render_site.py</code> aus den Berichten im Repository.
 Ohne JavaScript und ohne Fremdressourcen. Quellcode: <a href="https://github.com/devskale/lean4austrianlaw">github.com/devskale/lean4austrianlaw</a>.
-</footer>
+</div></footer>
 </body>
 </html>
 """
