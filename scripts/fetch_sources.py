@@ -77,31 +77,45 @@ def query_url(path, **parameters):
     return f"{API}/{path}?{urlencode(parameters)}"
 
 
+def in_force_on(document, day):
+    """Rechtliche Zeitgrenzen eines Dokuments (Inkrafttreten, Außerkrafttreten)."""
+    if document["inKraftVon"] and document["inKraftVon"] > day:
+        return False
+    if document["inKraftBis"] and document["inKraftBis"] <= day:
+        return False
+    return True
+
+
 def capture_list(gesetzesnummer, fassung_vom, target):
-    """Die paginierte Dokumentliste einer Fassung vollständig abrufen."""
+    """Die paginierte Dokumentliste abrufen: einer Fassung oder dem gesamten Fassungsverlauf."""
+    parameters = {"Applikation": "BrKons", "Gesetzesnummer": gesetzesnummer,
+                  "DokumenteProSeite": PAGE_SIZE}
+    if fassung_vom:
+        parameters["Fassung.FassungVom"] = fassung_vom
     documents = []
     pages = []
     page = 1
     while True:
-        url = query_url("Bundesrecht", Applikation="BrKons", Gesetzesnummer=gesetzesnummer,
-                        **{"Fassung.FassungVom": fassung_vom}, DokumenteProSeite=PAGE_SIZE,
-                        Seitennummer=page)
+        url = query_url("Bundesrecht", Seitennummer=page, **parameters)
         data, headers = fetch(url)
-        path = target / f"api/list-{page:02d}.json"
+        path = target / f"list-{page:02d}.json"
         path.write_bytes(data)
         result = json.loads(data)["OgdSearchResult"]["OgdDocumentResults"]
         hits = int(result["Hits"]["#text"])
         references = result["OgdDocumentReference"]
         pages.append({"path": path.relative_to(ROOT).as_posix(), "url": url, "sha256": sha256(data),
-                      "bytes": len(data), "retrievedAt": now(), "date": headers["date"],
+                      "bytes": len(data), "retrievedAt": now(), "httpDate": headers["date"],
                       "documents": len(references), "hits": hits})
-        documents.extend(references)
+        documents.extend(document_metadata(reference) for reference in references)
         log(f"  Seite {page}: {len(references)} Dokumente (von {hits})")
         if len(documents) >= hits or not references:
             break
         page += 1
     if len(documents) != hits:
         raise ValueError(f"Die Dokumentliste ist unvollständig: {len(documents)} von {hits}.")
+    identifiers = [document["id"] for document in documents]
+    if len(set(identifiers)) != len(identifiers):
+        raise ValueError("Die Dokumentliste enthält eine Dokumentnummer mehrfach.")
     return documents, pages
 
 
@@ -177,26 +191,39 @@ def aggregate_digest(records):
 
 
 def capture(gesetzesnummer, abkuerzung, fassung_vom, destination, kundmachungsorgan):
+    """Gesamten Fassungsverlauf sowie die Dokumentliste der Fassung vom Stichtag abrufen."""
     version_data, _ = fetch(f"{API}/version")
     (destination / "api").mkdir(parents=True, exist_ok=False)
     (destination / "api/version.json").write_bytes(version_data)
     log("  API-Version gespeichert")
-    references, pages = capture_list(gesetzesnummer, fassung_vom, destination)
-    documents = [document_metadata(reference) for reference in references]
-    numbers = {document["gesetzesnummer"] for document in documents}
+    (destination / "fassung").mkdir()
+    (destination / "historie").mkdir()
+    current, current_pages = capture_list(gesetzesnummer, fassung_vom, destination / "fassung")
+    history, history_pages = capture_list(gesetzesnummer, None, destination / "historie")
+    numbers = {document["gesetzesnummer"] for document in history}
     if numbers != {gesetzesnummer}:
         raise ValueError(f"Die Dokumentliste enthält fremde Gesetzesnummern: {sorted(numbers)}")
-    records = capture_documents(documents, destination)
+    history_ids = {document["id"] for document in history}
+    current_ids = {document["id"] for document in current}
+    if not current_ids <= history_ids:
+        raise ValueError("Die Fassung enthält Dokumente, die im Fassungsverlauf fehlen.")
+    dated = {document["id"] for document in history if in_force_on(document, fassung_vom)}
+    if dated != current_ids:
+        raise ValueError("Die Zeitgrenzen des Fassungsverlaufs bilden die Fassung vom Stichtag nicht ab: "
+                         f"nur Zeitgrenzen {sorted(dated - current_ids)[:5]}, nur Fassung {sorted(current_ids - dated)[:5]}")
+    for document in history:
+        document["inFassung"] = document["id"] in current_ids
+    records = capture_documents(history, destination)
     # Eingefügte Paragraphen nennen das Kundmachungsorgan ihrer Einführungsnovelle,
     # nicht die Stammfassung. Die Verteilung wird festgehalten und nicht erzwungen.
     organs = {}
-    for document in documents:
+    for document in history:
         organ = document["kundmachungsorgan"].split(" zuletzt geändert")[0]
         organs[organ] = organs.get(organ, 0) + 1
     if organs.get(kundmachungsorgan, 0) == 0:
         raise ValueError(f"Die Stammfassung {kundmachungsorgan} fehlt in der Dokumentliste.")
     capture_record = {
-        "schemaVersion": 1,
+        "schemaVersion": 2,
         "provider": "RIS – Rechtsinformationssystem des Bundes, OGD-RIS API",
         "application": "BrKons",
         "apiVersion": json.loads(version_data)["OgdSearchResult"]["Version"],
@@ -205,10 +232,13 @@ def capture(gesetzesnummer, abkuerzung, fassung_vom, destination, kundmachungsor
         "fassungVom": fassung_vom,
         "kundmachungsorgan": kundmachungsorgan,
         "kundmachungsorgane": dict(sorted(organs.items())),
-        "kurztitel": records[0]["kurztitel"] if records else "",
+        "kurztitel": current[0]["kurztitel"] if current else "",
         "documents": len(records),
+        "fassungDocuments": len(current),
+        "fassungAggregateSha256": aggregate_digest([record for record in records if record["inFassung"]]),
         "aggregateSha256": aggregate_digest(records),
-        "pages": pages,
+        "fassungPages": current_pages,
+        "historyPages": history_pages,
         "version": {"path": (destination / "api/version.json").relative_to(ROOT).as_posix(),
                     "url": f"{API}/version", "sha256": sha256(version_data), "bytes": len(version_data)},
         "records": records,
@@ -227,25 +257,35 @@ def write_manifest_entry(capture_record):
     if any(source["id"] == source_id for source in manifest["sources"]):
         raise ValueError(f"Der Abruf {source_id} ist bereits im Manifest verzeichnet.")
     capture_path = destination / "capture.json"
+    records = capture_record["records"]
+    in_force = [record for record in records if record["inFassung"]]
+    organs = {}
+    for record in in_force:
+        organ = record["kundmachungsorgan"].split(" zuletzt geändert")[0]
+        organs[organ] = organs.get(organ, 0) + 1
     entry = {
         "id": source_id,
         "role": "normative_source",
         "provider": capture_record["provider"],
         "application": "Bundesrecht konsolidiert (BrKons)",
+        "apiVersion": capture_record["apiVersion"],
         "law": capture_record["kurztitel"],
         "abbreviation": capture_record["abkuerzung"],
         "gesetzesnummer": capture_record["gesetzesnummer"],
-        "kundmachungsorgan": capture_record["kundmachungsorgan"],
+        "stammfassung": capture_record["kundmachungsorgan"],
+        "kundmachungsorganeDerFassung": dict(sorted(organs.items())),
         "fassungVom": capture_record["fassungVom"],
-        "consolidation": "rechtlich unverbindliche konsolidierte Fassung (Information)",
+        "consolidation": "rechtlich unverbindliche konsolidierte Fassung; Information, nicht rechtlich verbindlich",
         "documents": capture_record["documents"],
+        "fassungDocuments": capture_record["fassungDocuments"],
         "aggregateSha256": capture_record["aggregateSha256"],
+        "fassungAggregateSha256": capture_record["fassungAggregateSha256"],
         "path": capture_path.relative_to(ROOT).as_posix(),
         "sha256": sha256(capture_path.read_bytes()),
-        "retrievedAt": capture_record["records"][0]["retrievedAt"],
-        "apiVersion": capture_record["apiVersion"],
+        "retrievedAt": records[0]["retrievedAt"],
         "directory": destination.relative_to(ROOT).as_posix(),
-        "temporalApplicability": f"geltende Fassung vom {capture_record['fassungVom']}",
+        "temporalApplicability": f"Dokumente mit Inkrafttreten bis {capture_record['fassungVom']} "
+                                 "und ohne Außerkrafttreten bis dahin; Übergangsrecht bleibt Einzelfallfrage",
         "documentationSourceId": "ogd-ris-api-handbuch-v2_6",
     }
     manifest["sources"].append(entry)
@@ -279,18 +319,35 @@ def verify(manifest):
             raise ValueError(f'Dokumentanzahl weicht für {source_id} ab.')
         if aggregate_digest(records) != source["aggregateSha256"]:
             raise ValueError(f'Der Sammelhash weicht für {source_id} ab.')
+        in_force = [record for record in records if record["inFassung"]]
+        if (len(in_force) != source["fassungDocuments"]
+                or aggregate_digest(in_force) != source["fassungAggregateSha256"]):
+            raise ValueError(f'Der Sammelhash der Fassung weicht für {source_id} ab.')
         directory = ROOT / source["directory"]
         listed = [Path(record["path"]).name for record in records]
         stored = sorted(path.name for path in directory.glob("*.xml"))
         if stored != sorted(listed):
             raise ValueError(f'Die archivierten XML-Dateien weichen von der Dokumentliste ab ({source_id}).')
-        for page in capture_record["pages"]:
-            data = (ROOT / page["path"]).read_bytes()
-            if sha256(data) != page["sha256"]:
-                raise ValueError(f'Abweichende Prüfsumme der Dokumentliste {page["path"]}.')
-            result = json.loads(data)["OgdSearchResult"]["OgdDocumentResults"]
-            if len(result["OgdDocumentReference"]) != page["documents"]:
-                raise ValueError(f'Dokumentzahl der Seite weicht ab: {page["path"]}.')
+        listed_ids = set()
+        for group, expected in (("fassungPages", source["fassungDocuments"]),
+                                ("historyPages", source["documents"])):
+            group_ids = []
+            for page in capture_record[group]:
+                data = (ROOT / page["path"]).read_bytes()
+                if sha256(data) != page["sha256"]:
+                    raise ValueError(f'Abweichende Prüfsumme der Dokumentliste {page["path"]}.')
+                result = json.loads(data)["OgdSearchResult"]["OgdDocumentResults"]
+                references = result["OgdDocumentReference"]
+                if len(references) != page["documents"]:
+                    raise ValueError(f'Dokumentzahl der Seite weicht ab: {page["path"]}.')
+                group_ids.extend(reference["Data"]["Metadaten"]["Technisch"]["ID"] for reference in references)
+            if len(group_ids) != expected or len(set(group_ids)) != expected:
+                raise ValueError(f'Die Dokumentliste {group} ist für {source_id} unvollständig.')
+            if group == "fassungPages":
+                listed_ids = set(group_ids)
+        dated_ids = {record["id"] for record in records if in_force_on(record, source["fassungVom"])}
+        if listed_ids != dated_ids or listed_ids != {record["id"] for record in in_force}:
+            raise ValueError(f'Die Fassungsliste weicht von den Zeitgrenzen des Fassungsverlaufs ab ({source_id}).')
         version = capture_record["version"]
         if sha256((ROOT / version["path"]).read_bytes()) != version["sha256"]:
             raise ValueError(f'Abweichende Prüfsumme der API-Versionsantwort ({source_id}).')
@@ -309,8 +366,9 @@ def verify(manifest):
             for field, expected in (("doknr", record["id"]), ("gesnr", source["gesetzesnummer"])):
                 if field in fields and fields[field] != expected:
                     raise ValueError(f'{field} im XML weicht ab: {record["id"]}.')
-        print(f'{source_id}: {len(records)} RIS-XML-Dokumente, {len(capture_record["pages"])} '
-              f'Dokumentlisten und der Sammelhash geprüft.')
+        print(f'{source_id}: {len(records)} RIS-XML-Dokumente, davon {len(in_force)} in der Fassung vom '
+              f'{source["fassungVom"]}, {len(capture_record["fassungPages"])} Fassungslisten und '
+              f'{len(capture_record["historyPages"])} Verlaufslisten geprüft.')
     print(f"{checked} archivierte Dateien geprüft.")
 
 
@@ -328,9 +386,47 @@ def normalized(element):
     return " ".join("".join(element.itertext()).split())
 
 
+def register_evidence(args):
+    """Eine weitere archivierte Datei (Dokumentation, Verkündungsoriginal) im Manifest verzeichnen."""
+    path = args.file.resolve()
+    if not path.is_relative_to(ROOT):
+        raise ValueError("Die Datei liegt außerhalb des Projekts.")
+    data = path.read_bytes()
+    if args.url:
+        online, _ = fetch(args.url)
+        if online != data:
+            raise ValueError("Die Datei weicht vom aktuellen Abruf der angegebenen Adresse ab.")
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else {
+        "schemaVersion": 1, "normSet": "", "sources": []}
+    if any(source["id"] == args.id for source in manifest["sources"]):
+        raise ValueError(f"Die Quelle {args.id} ist bereits verzeichnet.")
+    manifest["sources"].append({
+        "id": args.id,
+        "role": args.role,
+        "title": args.title,
+        "url": args.url,
+        "path": path.relative_to(ROOT).as_posix(),
+        "retrievedAt": args.retrieved_at or now(),
+        "sha256": sha256(data),
+        "bytes": len(data),
+        "mediaType": args.media_type,
+        "purpose": args.purpose,
+    })
+    MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
+    evidence_command = commands.add_parser("evidence", help="Eine weitere archivierte Datei im Manifest verzeichnen")
+    evidence_command.add_argument("--id", required=True)
+    evidence_command.add_argument("--role", required=True, help="z. B. origin_evidence, gazette_original")
+    evidence_command.add_argument("--title", required=True)
+    evidence_command.add_argument("--file", type=Path, required=True)
+    evidence_command.add_argument("--url", help="Adresse, deren aktueller Abruf bytegleich sein muss")
+    evidence_command.add_argument("--retrieved-at", help="Abrufzeitpunkt JJJJ-MM-TTThh:mm:ssZ")
+    evidence_command.add_argument("--media-type", required=True)
+    evidence_command.add_argument("--purpose", required=True)
     capture_command = commands.add_parser("capture", help="Eine Fassung über die OGD-RIS API neu archivieren")
     capture_command.add_argument("--gesetz", required=True, help="Gesetzesnummer im RIS")
     capture_command.add_argument("--abkuerzung", required=True)
@@ -352,6 +448,8 @@ def main():
             entry = write_manifest_entry(capture_record)
             print(f"{entry['id']}: {entry['documents']} Dokumente archiviert, "
                   f"Sammelhash {entry['aggregateSha256']}.")
+        elif args.command == "evidence":
+            register_evidence(args)
         else:
             verify(json.loads(MANIFEST.read_text(encoding="utf-8")))
     except (OSError, ValueError, KeyError, ET.ParseError) as error:
