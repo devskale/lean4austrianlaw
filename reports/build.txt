@@ -1,22 +1,4 @@
-✔ [2/25] Built AustrianLegalLean.Core
-✔ [3/25] Built AustrianLegalLean.Core:c.o
-✔ [4/25] Built AustrianLegalLean.Statutes.BVergG2018.Thresholds
-✔ [5/25] Built AustrianLegalLean.Statutes.BVergG2018.Thresholds:c.o
-✔ [6/25] Built AustrianLegalLean.Statutes.BVergG2018.Scope
-✔ [7/25] Built AustrianLegalLean.Statutes.Inventory
-✔ [8/25] Built AustrianLegalLean.Statutes.BVergG2018.Estimation
-✔ [9/25] Built AustrianLegalLean.Statutes.BVergG2018.Scope:c.o
-✔ [10/25] Built AustrianLegalLean.Statutes.BVergG2018.Estimation:c.o
-✔ [11/25] Built AustrianLegalLean.Statutes.BVergG2018.Lots
-✔ [12/25] Built AustrianLegalLean.Statutes.BVergG2018.Lots:c.o
-✔ [13/25] Built AustrianLegalLean.Statutes.BVergG2018.Cases
-✔ [14/25] Built AustrianLegalLean.Statutes.BVergG2018.Cases:c.o
-✔ [15/25] Built AustrianLegalLean.Statutes.BVergG2018.LotCases
-✔ [16/25] Built AustrianLegalLean.Statutes.Inventory:c.o
-✔ [17/25] Built AustrianLegalLean.Statutes.BVergG2018.LotCases:c.o
-✔ [18/25] Built AustrianLegalLean.Analysis.Report
-✔ [19/25] Built Main
-ℹ [20/25] Built AustrianLegalLean.Verification.Trust
+ℹ [11/25] Replayed AustrianLegalLean.Verification.Trust
 info: ././././AustrianLegalLean/Verification/Trust.lean:11:0: 'AustrianLegalLean.Date.le_refl' depends on axioms: [propext]
 info: ././././AustrianLegalLean/Verification/Trust.lean:12:0: 'AustrianLegalLean.Date.le_antisymm' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././AustrianLegalLean/Verification/Trust.lean:13:0: 'AustrianLegalLean.Date.le_trans' depends on axioms: [propext]
@@ -82,8 +64,4 @@ info: ././././AustrianLegalLean/Verification/Trust.lean:72:0: 'AustrianLegalLean
 info: ././././AustrianLegalLean/Verification/Trust.lean:73:0: 'AustrianLegalLean.Inventory.provisionLabel_examples' depends on axioms: [propext]
 info: ././././AustrianLegalLean/Verification/Trust.lean:74:0: 'AustrianLegalLean.Inventory.boundParagraphHasText' depends on axioms: [propext]
 info: ././././AustrianLegalLean/Verification/Trust.lean:75:0: 'AustrianLegalLean.Inventory.lapsedParagraphHasLeftForce' depends on axioms: [propext]
-✔ [21/25] Built AustrianLegalLean
-✔ [23/25] Built AustrianLegalLean.Analysis.Report:c.o
-✔ [24/25] Built Main:c.o
-✔ [25/25] Built «legal-demo»
 Build completed successfully.

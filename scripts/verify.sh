@@ -57,4 +57,7 @@ python3 scripts/render_report.py "$scratch_dir/demo.json" "$scratch_dir/demo.md"
 mv "$scratch_dir/axioms.txt" reports/axioms.txt
 mv "$scratch_dir/demo.json" reports/demo.json
 mv "$scratch_dir/demo.md" reports/demo.md
-printf '%s\n' 'Berichte in reports/ aktualisiert.'
+
+# Website aus den Berichten erzeugen.
+python3 scripts/render_site.py
+printf '%s\n' 'Berichte in reports/ und Website in docs/site/ aktualisiert.'

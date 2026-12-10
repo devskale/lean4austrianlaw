@@ -14,7 +14,7 @@ lake exe legal-demo                       # alle Fälle als Text
 lake exe legal-demo --case Z?-2026-150k   # ein Fall
 lake exe legal-demo --los L-L?-2026-mid   # ein Losfall
 lake exe legal-demo --json                # Bericht als JSON
-bash scripts/verify.sh                    # Gesamtlauf: Build, Axiome, Quellen, Inventare, Berichte
+bash scripts/verify.sh                    # Gesamtlauf: Build, Axiome, Quellen, Inventare, Berichte, Website
 bash scripts/check_normsets.sh            # nur Inventare
 python3 scripts/fetch_sources.py verify --demo reports/demo.json   # nur Quellen und Quellenbindung
 ```
@@ -35,6 +35,14 @@ python3 scripts/fetch_sources.py verify --demo reports/demo.json   # nur Quellen
 
 Berichte: [Fallbericht](reports/demo.md) · [JSON](reports/demo.json) · [Axiomprotokoll](reports/axioms.txt) · [Inventar BVergG 2018](reports/inventar-bvergg2018.md) · [Inventar ABGB](reports/inventar-abgb.md)
 
+## Website
+
+Die begleitende Website ist eine einzelne, statische Seite ohne JavaScript und ohne Fremdressourcen: [docs/site/index.html](docs/site/index.html). Sie wird bei jedem Gesamtlauf aus den Berichten neu erzeugt.
+
+```bash
+python3 -m http.server 8000   # im Wurzelverzeichnis, dann http://localhost:8000/docs/site/ öffnen
+```
+
 ## Aufbau
 
 - `AustrianLegalLean/Core.lean`: Belege, Kalenderdatum, Wertintervalle, Ergebnisse "sicher" oder "offen"
@@ -46,7 +54,7 @@ Berichte: [Fallbericht](reports/demo.md) · [JSON](reports/demo.json) · [Axiomp
 - `scripts/ris_xml.py`: Parser für Normtext, Aufzählungen, Fußnoten und Quellausschnitte
 - `scripts/normset_inventory.py`, `scripts/bind_statements.py`, `scripts/statements.py`: Inventar, Quellenbindung, Prüfung
 - `sources/manifest.json`, `sources/sections/`: Quellen, Aussagen und ihre Regelbindung
-- [Quellen](docs/quellen.md) · [Modell und Grenzen](docs/modell.md) · [Arbeitsstand](STATUS.md)
+- [Quellen](docs/quellen.md) · [Modell und Grenzen](docs/modell.md) · [Arbeitsstand](STATUS.md) · [Beobachten](NOTES.md)
 
 ## Weitere Vorschriften erfassen
 
