@@ -231,8 +231,10 @@ def inline_markdown(text, base):
         else:
             escaped = e(token)
             escaped = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", escaped)
+            # Label und Ziel sind schon maskiert; resolve_link maskiert genau einmal.
             escaped = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)",
-                             lambda match: resolve_link(match.group(1), match.group(2), base), escaped)
+                             lambda match: resolve_link(html.unescape(match.group(1)), html.unescape(match.group(2)),
+                                                        base), escaped)
             out += escaped
     return out
 

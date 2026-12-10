@@ -2,13 +2,13 @@
 
 ## Worum es geht
 
-Gesetze sind Text. Wir übersetzen einzelne Vorschriften so in eine Form, dass ein Computer sie streng nachrechnen kann. Die Sprache dafür heißt Lean 4. Sie ist ein Programm mit einem eingebauten Beweisprüfer: Er akzeptiert nur, was wirklich stimmt.
+Gesetze sind Text. Wir übersetzen einzelne Vorschriften so in eine Form, dass ein Computer sie streng nachrechnen kann. Die Sprache dafür heißt [Lean 4](https://lean-lang.org/). Sie ist ein Programm mit einem eingebauten [Beweisprüfer](https://de.wikipedia.org/wiki/Lean_%28Beweisassistent%29): Er akzeptiert nur, was wirklich stimmt.
 
-Unser erstes Beispiel ist das Vergaberecht: § 12 BVergG 2018 sagt, ab welchem Auftragswert eine Vergabe im „Oberschwellenbereich" liegt. Etwa: Liegt ein Lieferauftrag einer zentralen Bundesbehörde am 10.12.2026 bei 139 999 €, bleibt er unter der Schwelle von 140 000 €, also Unterschwellenbereich.
+Unser erstes Beispiel ist das Vergaberecht: [§ 12 BVergG 2018](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20010295) sagt, ab welchem Auftragswert eine Vergabe im „Oberschwellenbereich" liegt. Etwa: Liegt ein Lieferauftrag einer zentralen Bundesbehörde am 10.12.2026 bei 139 999 €, bleibt er unter der Schwelle von 140 000 €, also Unterschwellenbereich.
 
 ## Woher der Text kommt
 
-Aus dem RIS, dem öffentlichen Rechtsinformationssystem des Bundes. Wir speichern die Gesetzestexte mit einer Prüfsumme (SHA-256), damit nachprüfbar ist, welche Fassung wir verwendet haben: vier Gesetze und die fünf Kundmachungen zu den Schwellenwerten, Fassung vom 10.12.2026 samt Fassungsverlauf.
+Aus dem [RIS](https://www.ris.bka.gv.at/), dem öffentlichen Rechtsinformationssystem des Bundes. Wir speichern die Gesetzestexte mit einer Prüfsumme ([SHA-256](https://de.wikipedia.org/wiki/SHA-2)), damit nachprüfbar ist, welche Fassung wir verwendet haben: vier Gesetze und die fünf [Kundmachungen zu den Schwellenwerten](https://www.ris.bka.gv.at/eli/bgbl/II/2026/214), Fassung vom 10.12.2026 samt Fassungsverlauf.
 
 ## Was wir beweisen
 
@@ -17,7 +17,7 @@ Aus dem RIS, dem öffentlichen Rechtsinformationssystem des Bundes. Wir speicher
    - Sagt das Programm „sicher", ist das Ergebnis unter jeder denkbaren Bewertung der ungeklärten Punkte gleich.
    - Sagt es „offen", gibt es wirklich einen Grund dafür.
    - Am Tag, an dem eine Änderung in Kraft tritt, gilt bereits der neue Wert, am Tag davor noch der alte.
-3. **Struktur des Gesetzes.** Vom ganzen Gesetz wird geprüft, ob jeder Paragraph da ist und keine Nummer fehlt. Und ob jeder Verweis innerhalb des Gesetzes eine geltende Stelle nennt. Im ABGB sind zwei Verweise ohne Ziel: § 870 verweist auf den 1938 aufgehobenen § 55, § 904 auf den aufgehobenen § 704.
+3. **Struktur des Gesetzes.** Vom ganzen Gesetz wird geprüft, ob jeder Paragraph da ist und keine Nummer fehlt. Und ob jeder Verweis innerhalb des Gesetzes eine geltende Stelle nennt. Im [ABGB](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001622) sind zwei Verweise ohne Ziel: § 870 verweist auf den 1938 aufgehobenen § 55, § 904 auf den aufgehobenen § 704.
 
 ## Wie wir vorgehen
 
@@ -34,4 +34,4 @@ Der Beweis zeigt, dass unser Modell fehlerfrei rechnet. Er zeigt nicht, dass wir
 
 ## Stand
 
-Archiviert und strukturell geprüft sind vier Gesetze (BVergG 2018, BVergGKonz 2018, BVergGVS 2012, ABGB) und fünf Kundmachungen. Inhaltlich bearbeitet sind die §§ 12 bis 16 BVergG 2018, fünf von 382 Paragraphen. Was auf jeder der fünf Ebenen geprüft wird, wo die Grenzen sind und warum diese Gesetze, steht in der [Methodik](methodik.md); die Zahlen und Nachweise auf der [Startseite](https://devskale.github.io/lean4austrianlaw/docs/site/).
+Archiviert und strukturell geprüft sind vier Gesetze ([BVergG 2018](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20010295), [BVergGKonz 2018](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20010294), [BVergGVS 2012](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20007693), [ABGB](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001622) und fünf Kundmachungen. Inhaltlich bearbeitet sind die §§ 12 bis 16 BVergG 2018, fünf von 382 Paragraphen. Was auf jeder der fünf Ebenen geprüft wird, wo die Grenzen sind und warum diese Gesetze, steht in der [Methodik](methodik.md); die Zahlen und Nachweise auf der [Startseite](https://devskale.github.io/lean4austrianlaw/docs/site/).
