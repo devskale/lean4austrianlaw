@@ -14,7 +14,7 @@ lake exe legal-demo                       # alle Fälle als Text
 lake exe legal-demo --case Z?-2026-150k   # ein Fall
 lake exe legal-demo --los L-L?-2026-mid   # ein Losfall
 lake exe legal-demo --json                # Bericht als JSON
-bash scripts/verify.sh                    # Gesamtlauf: Build, Axiome, Quellen, Inventare, Berichte, Website
+bash scripts/verify.sh                    # Gesamtlauf: Build, verbotene Konstrukte, Axiome, Quellen, Inventare, Berichte, Website
 bash scripts/check_normsets.sh            # nur Inventare
 python3 scripts/fetch_sources.py verify --demo reports/demo.json   # nur Quellen und Quellenbindung
 ```
@@ -58,7 +58,7 @@ Markdown-Verweise der Website öffnen auf GitHub, damit sie gerendert werden; Da
 - `scripts/ris_xml.py`: Parser für Normtext, Aufzählungen, Fußnoten und Quellausschnitte
 - `scripts/normset_inventory.py`, `scripts/bind_statements.py`, `scripts/statements.py`: Inventar, Quellenbindung, Prüfung
 - `sources/manifest.json`, `sources/sections/`: Quellen, Aussagen und ihre Regelbindung
-- [Quellen](docs/quellen.md) · [Modell und Grenzen](docs/modell.md) · [Arbeitsstand](STATUS.md) · [Beobachten](NOTES.md)
+- [Quellen](docs/quellen.md) · [Modell und Grenzen](docs/modell.md) · [Lean-Nachweise im Vergleich](docs/lean-nachweise.md) · [Arbeitsstand](STATUS.md) · [Beobachten](NOTES.md)
 
 ## Weitere Vorschriften erfassen
 

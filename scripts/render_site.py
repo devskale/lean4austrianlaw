@@ -457,7 +457,7 @@ Die fachjuristische Prüfung bleibt eigene Aufgabe.</div>
 <li>Die Schwellenwerte stammen aus den Fußnoten der konsolidierten RIS-Fassung.</li>
 <li>Bei den Losen zählt ein ausgewähltes Los ab der Losgrenze nicht zur 20-%-Grenze; das ist eine ausgewiesene Lesart des Texts.</li>
 </ul>
-<p class="reason">Mehr in {link("docs/modell.md")}.</p>
+<p class="reason">Mehr in {link("docs/modell.md")}; wie wir Lean einsetzen, verglichen mit lean4germanlaw, Lexifina und offenesrecht.at: {link("docs/lean-nachweise.md", "docs/lean-nachweise.md")}.</p>
 
 <h2 id="aussagen">Aussagen</h2>
 <p>Jede Aussage ist an eine Fundstelle im archivierten RIS-Dokument gebunden. Das Zitat steht wörtlich an dieser Stelle; ein Skript prüft das beim Gesamtlauf.

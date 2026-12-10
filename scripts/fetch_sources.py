@@ -11,8 +11,10 @@ wird bytegenau gespeichert und über SHA-256 im Manifest nachgewiesen.
 import argparse
 import hashlib
 import json
+import os
 import re
 import sys
+import tempfile
 import threading
 import time
 import xml.etree.ElementTree as ET
@@ -198,6 +200,14 @@ def capture_id(abkuerzung, fassung_vom):
     return f"ris-brkons-{compact}-{fassung_vom.replace('-', '')}"
 
 
+def relative(path, base=ROOT):
+    """Pfad relativ zum Projekt; Abrufe außerhalb des Projekts bleiben erkennbar."""
+    try:
+        return path.relative_to(base).as_posix()
+    except ValueError:
+        return os.path.relpath(path, base)
+
+
 def capture(gesetzesnummer, abkuerzung, fassung_vom, destination, kundmachungsorgan):
     """Gesamten Fassungsverlauf sowie die Dokumentliste der Fassung vom Stichtag abrufen."""
     version_data, _ = fetch(f"{API}/version")
@@ -247,7 +257,7 @@ def capture(gesetzesnummer, abkuerzung, fassung_vom, destination, kundmachungsor
         "aggregateSha256": aggregate_digest(records),
         "fassungPages": current_pages,
         "historyPages": history_pages,
-        "version": {"path": (destination / "api/version.json").relative_to(ROOT).as_posix(),
+        "version": {"path": relative(destination / "api/version.json"),
                     "url": f"{API}/version", "sha256": sha256(version_data), "bytes": len(version_data)},
         "records": records,
     }
@@ -397,6 +407,98 @@ def normalized(element):
     return " ".join("".join(element.itertext()).split())
 
 
+def compare_snapshots(old_records, new_records):
+    """Fassungen zweier Abrufe je Paragraph vergleichen; dazu neue Einträge im Verlauf."""
+    old = {record["paragraph"]: record for record in old_records if record["inFassung"]}
+    new = {record["paragraph"]: record for record in new_records if record["inFassung"]}
+    old_ids = {record["id"] for record in old_records}
+    return {
+        "oldTotal": len(old), "newTotal": len(new),
+        "same": len([label for label in new if label in old and old[label]["sha256"] == new[label]["sha256"]]),
+        "changed": sorted(label for label in new if label in old and old[label]["sha256"] != new[label]["sha256"]),
+        "added": sorted(label for label in new if label not in old),
+        "removed": sorted(label for label in old if label not in new),
+        "newVersions": sorted((record["paragraph"], record["id"], record["inKraftVon"])
+                              for record in new_records if record["id"] not in old_ids),
+    }
+
+
+def render_labels(labels, limit=60):
+    shown = sorted(labels, key=lambda label: (len(label), label))[:limit]
+    return ", ".join(shown) + (" …" if len(labels) > limit else "")
+
+
+def refresh(manifest, stichtag, only, report_path):
+    """Quellenarchiv aktualisieren: am Stichtag neu abrufen, mit der gespeicherten Fassung vergleichen
+    und eine neuere Fassung als eigenen Abruf archivieren. Der Normenstand des Modells bleibt unverändert."""
+    needle = only.lower().replace(" ", "") if only else None
+    sources = [item for item in manifest["sources"]
+               if item["role"] == "normative_source" and (needle is None or item["id"] == only
+                                                          or item["abbreviation"].lower().replace(" ", "") == needle)]
+    if not sources:
+        raise ValueError("Keine normative Quelle ausgewählt.")
+    lines = [f"# Quellenabgleich vom {stichtag}", "",
+             "Abruf über die OGD-RIS API (BrKons) am Stichtag, verglichen mit der gespeicherten Fassung. "
+             "Der Normenstand des Modells wird dadurch nicht geändert.", ""]
+    changed_any = False
+    for source in sources:
+        lines += [f"## {source['abbreviation']} ({source['id']})", ""]
+        if source["fassungVom"] == stichtag:
+            lines += [f"Die gespeicherte Fassung trägt bereits den Stichtag {stichtag}. "
+                      "Erneuter Abruf aller Dokumente der Fassung zum Vergleich.", ""]
+            with tempfile.TemporaryDirectory() as scratch:
+                record = capture(source["gesetzesnummer"], source["abbreviation"], stichtag,
+                                 Path(scratch), source.get("stammfassung", source.get("kundmachungsorgan", "")))
+                stored = load_capture(source)["records"]
+                result = compare_snapshots(stored, record["records"])
+            byte_equal = (not result["changed"] and not result["added"] and not result["removed"]
+                          and result["same"] == result["newTotal"] == result["oldTotal"])
+            lines += [f"- {result['newTotal']} Dokumente der Fassung abgerufen: {result['same']} bytegleich, "
+                      f"{len(result['changed'])} abweichend, {len(result['added'])} neu, {len(result['removed'])} entfernt.",
+                      f"- Neue Einträge im Fassungsverlauf: {len(result['newVersions'])}."]
+            for key, title in (("changed", "Abweichend"), ("added", "Neu in der Fassung"), ("removed", "Nicht mehr in der Fassung")):
+                if result[key]:
+                    lines.append(f"- {title}: {render_labels(result[key])}")
+            if result["newVersions"]:
+                lines.append("- Neue Fassungen im Verlauf: " + "; ".join(
+                    f"{label} ab {day}" for label, _, day in result["newVersions"][:30]))
+            lines += ["", ("**Ergebnis:** Der gespeicherte Abruf ist mit dem RIS bytegleich." if byte_equal
+                           else "**Ergebnis:** Der Abruf weicht vom gespeicherten Stand ab; der gespeicherte Abruf bleibt maßgeblich, "
+                                "die Abweichung ist zu prüfen."), ""]
+            changed_any = changed_any or not byte_equal
+            continue
+        if stichtag < source["fassungVom"]:
+            lines += [f"Der Stichtag {stichtag} liegt vor der gespeicherten Fassung vom {source['fassungVom']}; kein Abruf.", ""]
+            continue
+        new_id = capture_id(source["abbreviation"], stichtag)
+        destination = ROOT / "sources/originals" / new_id
+        if destination.exists() or any(item["id"] == new_id for item in manifest["sources"]):
+            lines += [f"Ein Abruf {new_id} existiert bereits; kein erneuter Abruf.", ""]
+            continue
+        destination.mkdir(parents=True)
+        record = capture(source["gesetzesnummer"], source["abbreviation"], stichtag, destination,
+                         source.get("stammfassung", source.get("kundmachungsorgan", "")))
+        entry = write_manifest_entry(record)
+        entry["replacesForReview"] = source["id"]
+        manifest["sources"] = [item for item in manifest["sources"] if item["id"] != entry["id"]] + [entry]
+        MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        result = compare_snapshots(load_capture(source)["records"], record["records"])
+        lines += [f"Neuer Abruf {new_id} archiviert und im Manifest verzeichnet; der Normenstand des Modells bleibt "
+                  f"{manifest['normSet']}.", "",
+                  f"- Dokumente der Fassung: {result['oldTotal']} (alt) gegenüber {result['newTotal']} (neu), "
+                  f"{result['same']} bytegleich.",
+                  f"- Abweichend: {render_labels(result['changed']) if result['changed'] else 'keine'}",
+                  f"- Neu in der Fassung: {render_labels(result['added']) if result['added'] else 'keine'}",
+                  f"- Nicht mehr in der Fassung: {render_labels(result['removed']) if result['removed'] else 'keine'}",
+                  f"- Neue Fassungen im Verlauf: {len(result['newVersions'])}", ""]
+        changed_any = changed_any or bool(result["changed"] or result["added"] or result["removed"])
+    text = "\n".join(lines)
+    if report_path is not None:
+        Path(report_path).write_text(text + "\n", encoding="utf-8")
+    print(text)
+    return 1 if changed_any else 0
+
+
 def register_evidence(args):
     """Eine weitere archivierte Datei (Dokumentation, Verkündungsoriginal) im Manifest verzeichnen."""
     path = args.file.resolve()
@@ -446,6 +548,10 @@ def main():
     capture_command.add_argument("--destination", type=Path, default=ROOT / "sources/originals")
     verify_command = commands.add_parser("verify", help="Prüfsummen, Dokumentnummern und Metadaten im Offline-Archiv prüfen")
     verify_command.add_argument("--demo", type=Path, help="JSON-Bericht der Auswertung; prüft zusätzlich Regel- und Fallbezüge")
+    refresh_command = commands.add_parser("refresh", help="Quellenarchiv aktualisieren: RIS erneut abrufen und mit der Fassung vergleichen")
+    refresh_command.add_argument("--stichtag", help="Tag der abzurufenden Fassung JJJJ-MM-TT; heute, wenn nicht angegeben")
+    refresh_command.add_argument("--only", help="Abkürzung oder Kennung einer normativen Quelle")
+    refresh_command.add_argument("--report", type=Path, help="Vergleichsbericht als Markdown")
     args = parser.parse_args()
     try:
         if args.command == "capture":
@@ -462,6 +568,12 @@ def main():
                   f"Sammelhash {entry['aggregateSha256']}.")
         elif args.command == "evidence":
             register_evidence(args)
+        elif args.command == "refresh":
+            manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+            stichtag = args.stichtag or datetime.now(timezone.utc).date().isoformat()
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", stichtag):
+                raise ValueError("Der Stichtag hat die Form JJJJ-MM-TT.")
+            return refresh(manifest, stichtag, args.only, args.report)
         else:
             manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
             verify(manifest)

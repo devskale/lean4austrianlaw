@@ -16,6 +16,15 @@ mkdir -p reports
 scratch_dir="$(mktemp -d reports/.verify.XXXXXX)"
 trap 'rm -rf -- "$scratch_dir"' EXIT
 
+# Keine verbotenen Konstrukte: sie könnten den Kernel-Aussagen die Basis entziehen oder das
+# kompilierte Programm vom bewiesenen Term trennen.
+if grep -rnE '\bsorry\b|native_decide|^[[:space:]]*axiom[[:space:]]|implemented_by|@\[extern|^[[:space:]]*(unsafe|partial)[[:space:]]+def|#eval|#reduce|run_cmd' \
+    --include='*.lean' AustrianLegalLean Main.lean; then
+  printf '%s\n' 'Verbotenes Konstrukt in einer Lean-Datei.' >&2
+  exit 1
+fi
+printf '%s\n' 'Kein sorry, native_decide, axiom, implemented_by, extern, unsafe, partial oder #eval in den Lean-Dateien.'
+
 # Axiomprüfung: jeder im Regelkatalog verzeichnete Nachweis genau einmal, nur Standardaxiome.
 lake env lean AustrianLegalLean/Verification/Trust.lean > "$scratch_dir/axioms.txt" 2>&1
 lake exe legal-demo --json > "$scratch_dir/demo.json"
