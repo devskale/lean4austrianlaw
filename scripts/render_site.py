@@ -40,6 +40,13 @@ def table(headers, rows, numeric=()):
     return f'<div class="scroll"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
+def fold(summary, body, opened=False, hint=""):
+    """Aufklappbarer Block ohne JavaScript; `summary` ist bereits HTML."""
+    hint_html = f'<span class="fold-hint">{e(hint)}</span>' if hint else ""
+    return (f'<details class="fold"{" open" if opened else ""}><summary><span class="fold-title">{summary}</span>'
+            f'{hint_html}</summary>{body}</details>')
+
+
 def case_table(cases, category, basis):
     """Falltabelle in sechs Spalten; offene Gründe stehen in einer eigenen Zeile."""
     rows = []
@@ -151,7 +158,37 @@ pre code { background: none; padding: 0; }
 
 .toc { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-.toc .wrap { display: flex; flex-wrap: wrap; gap: .1rem 1.1rem; padding-top: .6rem; padding-bottom: .6rem; }
+.toc .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem 1.1rem; padding-top: .55rem; padding-bottom: .55rem; }
+.toc .group { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.toc .break { flex-basis: 100%; height: 0; }
+@media (max-width: 860px) { .toc .wrap { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; white-space: nowrap;
+  -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); padding-right: 2.5rem; }
+  .toc .wrap::-webkit-scrollbar { display: none; } .toc .break { display: none; } .toc .group { margin-left: .4rem; } }
+.totop { position: fixed; right: 1rem; bottom: 1rem; z-index: 11; width: 2.6rem; height: 2.6rem; display: grid; place-items: center;
+  border-radius: 50%; background: var(--panel); border: 1px solid var(--line); color: var(--accent); text-decoration: none; font-size: 1.2rem;
+  box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+.totop:hover { background: var(--accent); color: #fff; }
+.card h3 { margin: 0 0 .4rem; } .card ul { margin: 0; padding-left: 1.1rem; }
+.divider { display: flex; align-items: center; gap: 1rem; margin: 3.5rem 0 0; color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+details.fold { padding: 0; margin: .7rem 0; overflow: hidden; }
+details.fold > summary { list-style: none; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; padding: .65rem .95rem; color: var(--ink); }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary::before { content: "▸"; color: var(--accent); width: 1em; transition: transform .15s; }
+details.fold[open] > summary::before { transform: rotate(90deg); }
+details.fold > summary:hover { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+details.fold > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+details.fold[open] > summary { border-bottom: 1px solid var(--line); }
+.fold-title { font-weight: 650; } .fold-title code { font-weight: 500; }
+.fold-hint { margin-left: auto; color: var(--muted); font-size: .88rem; font-weight: 400; display: flex; gap: .35rem; flex-wrap: wrap; align-items: center; }
+details.fold > .scroll { border: 0; border-radius: 0; margin: 0; }
+details.fold > p, details.fold > pre, details.fold > details { margin-left: .95rem; margin-right: .95rem; }
+.lotgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin: 1rem 0; align-items: start; }
+.lotgrid .panel { margin: 0; padding: .85rem 1rem .4rem; }
+.lotgrid h3 { margin: 0 0 .3rem; font-size: 1rem; }
+.lotgrid p { margin: .3rem 0; font-size: .95rem; }
+.lotgrid .scroll { margin: .6rem -1rem 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
+@media (max-width: 860px) { .lotgrid { grid-template-columns: 1fr; } }
 .toc a { font-size: .93rem; text-decoration: none; color: var(--ink); padding: .15rem 0; border-bottom: 2px solid transparent; }
 .toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
@@ -554,11 +591,13 @@ def statements_section(manifest):
                 badge_status(statement["status"]) + premises,
                 e(", ".join(links.get("leanRules", []))) or "–", cases_cell,
             ))
-        blocks.append(
-            f'<h3>§ {e(section["paragraph"])} {e(law)} · Dokument <code>{e(section["documentId"])}</code> · '
-            f'{len(rows)} Aussagen</h3>'
+        modeled = sum(1 for statement in section["statements"] if statement["status"] == "modeled")
+        blocks.append(fold(
+            f'§ {e(section["paragraph"])} {e(law)}',
+            f'<p class="reason">Dokument <code>{e(section["documentId"])}</code></p>'
             + table(["Aussage", "Fundstelle", "Zitat aus dem RIS-XML", "Status und Prämissen", "Regeln", "Fälle"],
-                    rows, numeric=(5,)))
+                    rows, numeric=(5,)),
+            hint=f"{len(rows)} Aussagen · {modeled} modelliert"))
     return "".join(blocks)
 
 
@@ -602,13 +641,13 @@ def proofs_section(demo, axioms):
     blocks = []
     for rule in demo["rules"]:
         rows = [(f"<code>{e(short(name))}</code>", axioms_cell(name)) for name in rule["theorems"]]
-        blocks.append(f'<h3>Regel <code>{e(rule["ruleId"])}</code> · {len(rows)} Nachweise</h3>'
-                      + table(["Nachweis", "Axiome"], rows))
+        blocks.append(fold(f'Regel <code>{e(rule["ruleId"])}</code>', table(["Nachweis", "Axiome"], rows),
+                           hint=f"{len(rows)} Nachweise"))
     rest = sorted((name for name in axioms_of if name not in listed_rules),
                   key=lambda name: (0 if ".Inventory." in name else 1 if "Date." in name else 2, name))
     rows = [(f"<code>{e(short(name))}</code>", axioms_cell(name)) for name in rest]
-    blocks.append(f"<h3>Grundlagen und Inventarprüfung · {len(rows)} Nachweise</h3>"
-                  + table(["Nachweis", "Axiome"], rows))
+    blocks.append(fold("Grundlagen und Inventarprüfung", table(["Nachweis", "Axiome"], rows),
+                       hint=f"{len(rows)} Nachweise"))
     return "".join(blocks)
 
 
@@ -736,7 +775,13 @@ def render(demo, manifest, inventories, axioms, generated):
             return "Gesetzestext 2018"
         return ", ".join(f"Anm. {note.split('anm')[1][0]} ab {note.rsplit('-', 1)[1]}" for note in notes)
 
-    case_rows_html = case_table(cases, category, basis)
+    def case_fold(label, tone, subset, opened):
+        return fold(f'<span class="badge {tone}">{label}</span> {len(subset)} Fälle', case_table(subset, category, basis),
+                    opened=opened, hint="" if opened else "aufklappen")
+    case_rows_html = (
+        case_fold("offen", "open", [c for c in cases if c["finding"]["status"] == "open"], True)
+        + case_fold("Oberschwellenbereich", "ober", [c for c in cases if c["finding"]["status"] != "open" and c["finding"].get("range") == "ober"], False)
+        + case_fold("Unterschwellenbereich", "unter", [c for c in cases if c["finding"]["status"] != "open" and c["finding"].get("range") == "unter"], False))
     lot_ober = [lot for lot in lots if lot["finding"]["range"] == "ober"]
     lot_unter = [lot for lot in lots if lot["finding"]["range"] == "unter"]
     outcome_figure = ('<figure><div class="split">'
@@ -792,9 +837,9 @@ def render(demo, manifest, inventories, axioms, generated):
         rows = [(euro(lot["value"]) + " Euro", "ja" if lot["selected"] else "nein",
                  badge(lot["finding"]) + reasons(lot["finding"])) for lot in case["lots"]]
         lot_sections.append(
-            f'<h3><code>{e(case["id"])}</code> · {e(kind)} · Stichtag {e(day(case["on"]))}</h3>'
-            f'<p>{e(case["description"])}</p><p class="reason">{e(facts_line)}</p>'
-            + table(["Los", "ausgewählt", "Bereich"], rows, numeric=(0,)))
+            f'<div class="panel"><h3><code>{e(case["id"])}</code> · {e(kind)}</h3>'
+            f'<p>{e(case["description"])}</p><p class="reason">Stichtag {e(day(case["on"]))} · {e(facts_line)}</p>'
+            + table(["Los", "ausgewählt", "Bereich"], rows, numeric=(0,)) + "</div>")
 
     estimation_rows = [(f'<code>{e(item["id"])}</code>', e(item["description"]),
                         euro(item["value"]) + " Euro") for item in demo["estimations"]]
@@ -826,7 +871,7 @@ def render(demo, manifest, inventories, axioms, generated):
 <meta name="color-scheme" content="light dark">
 <style>{css}</style>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">Zum Inhalt springen</a>
 <header class="hero">
 <div class="wrap">
@@ -851,12 +896,14 @@ Erster Gegenstand: <strong>Schwellenwerte und Bereichsbestimmung nach §§ 12 bi
 </div>
 </header>
 <nav class="toc" aria-label="Inhalt"><div class="wrap">
-<a href="methodik.html">Methodik</a><a href="#stand">Stand</a><a href="#pruefung">Was geprüft ist</a><a href="#schwellenwerte">Schwellenwerte</a>
-<a href="#faelle">Fälle</a><a href="#lose">Lose</a><a href="#schaetzung">Schätzung</a><a href="#quellen">Quellen</a>
-<a href="#querverweise">Querverweise</a><a href="#befunde">Befunde</a>
-<a href="#grenzen">Grenzen</a><a href="#vergleich">Vergleich</a><a href="#ausblick">Ausblick</a><a href="#aussagen">Aussagen</a><a href="#nachweise">Nachweise</a>
-<a href="#verlauf">Fassungsverlauf</a><a href="#beobachten">Beobachten</a>
+<span class="group">Ergebnisse</span><a href="#stand">Stand</a><a href="#schwellenwerte">Schwellenwerte</a><a href="#faelle">Fälle</a><a href="#lose">Lose</a>
+<a href="#befunde">Befunde</a><a href="#grenzen">Grenzen</a><a href="#vergleich">Vergleich</a><a href="#ausblick">Ausblick</a>
+<span class="break"></span>
+<span class="group">Belege</span><a href="#pruefung">Was geprüft ist</a><a href="#schaetzung">Schätzung</a><a href="#quellen">Quellen</a>
+<a href="#querverweise">Querverweise</a><a href="#aussagen">Aussagen</a><a href="#nachweise">Nachweise</a>
+<a href="#verlauf">Fassungsverlauf</a><a href="#beobachten">Beobachten</a><a href="methodik.html">Methodik</a>
 </div></nav>
+<a class="totop" href="#top" aria-label="Nach oben" title="Nach oben">↑</a>
 <main id="main" class="wrap">
 
 <h2 id="stand">Stand</h2>
@@ -880,25 +927,11 @@ Fünf Ebenen prüfen das Archiv, das Inventar, die Aussagen, das Modell und die 
 Der Korpus folgt Regeln: die drei Vergabegesetze als Paket, das ABGB als Grundlage und Maßstab, weitere Vorschriften nur, wenn eine Frage sie verlangt.
 Kurz und ohne Vorwissen: das <a href="intro.html">Intro</a>. Alles dazu in der <a href="methodik.html">Methodik</a>: Vertrauenskette, Korpusregeln und das, was ein schwächeres Modell übernehmen darf.</p>
 
-<h2 id="pruefung">Was geprüft ist</h2>
-{table(["Gegenstand", "Stand"], [
- ("Quellen", f"{len(laws)} Gesetze und {len(notices) + len(ordinances)} weitere Vorschriften aus dem RIS (Bundesrecht konsolidiert, OGD-RIS API), Fassung vom {e(source['fassungVom'])} und Fassungsverlauf; jede Datei per SHA-256 gebunden, offline geprüft."),
- ("Inventare", "Alle Gesetze in Lean geprüft: eindeutige Schlüssel, aufsteigende und lückenlose Paragraphennummern, Status."),
- ("Aussagen", f"{len(statements)} Aussagen in §§ {', '.join(paragraphs[:-1])} und {paragraphs[-1] if len(paragraphs) > 1 else paragraphs[0]} BVergG 2018 und in den Schwellenwert-Kundmachungen mit Fundstelle und Quellausschnitt; {len(modeled)} an Regeln gebunden, {len(statements) - len(modeled)} nur dokumentiert."),
- ("Schwellenwerte", f"§ 12 Abs. 1 mit den Fußnoten Anm. 1 bis 3: {checked_facts} Einträge, jeder Betrag im Wortlaut nachgewiesen; Stichtagsabhängigkeit bewiesen."),
- ("Bereich", "§ 12 Abs. 1 und 3: Ober- und Unterschwellenbereich, erschöpfend und gegenseitig ausschließend, Grenzfälle „mindestens“ und „nicht erreicht“."),
- ("Schätzung", "§ 13 Abs. 1 und 3, § 15 Abs. 1, § 16 Abs. 2: Wert ohne Umsatzsteuer, Stichtag der Schätzung, 12- und 48-Monats-Grenzen."),
- ("Lose", "§ 14 Abs. 3 und 4, § 15 Abs. 4 und 5, § 16 Abs. 5 und 6: Kumulierung, Losgrenzen, 20-%-Grenze ohne Rundung."),
- ("Fälle", f"{len(cases)} Fälle: {len(certain)} sicher ({len(ober)} Ober-, {len(unter)} Unterschwellenbereich), {len(open_cases)} offen. {len(lot_cases)} Losfälle mit {len(lots)} Losen: {len(lots) - len(lot_open)} sicher, {len(lot_open)} offen. Alle Ergebnisse per <code>decide</code> geprüft."),
- ("Querverweise", f"{sum(audit['references'] for audit in demo.get('references', []))} innere Verweise in {len(demo.get('references', []))} Vorschriften gegen {sum(audit['inForce'] for audit in demo.get('references', []))} geltende Stellen geprüft; {sum(len(audit['dangling']) for audit in demo.get('references', []))} ohne geltendes Ziel, als Befund ausgewiesen."),
- ("Nachweise", f"{audited} Theoreme im Axiomaudit, nur <code>propext</code>, <code>Quot.sound</code> und <code>Classical.choice</code>; {len(theorems)} davon im Regelkatalog."),
-])}
-
 <h2 id="schwellenwerte">Schwellenwerte nach Stichtag</h2>
 <p class="lede-text">Der Gesetzestext von 2018 nennt 144 000, 221 000 und 5 548 000 Euro. Die Fußnoten zu § 12 Abs. 1 führen die geänderten Beträge mit Stichtag an.
 Welcher Betrag gilt, hängt daher vom Stichtag ab: Am Stichtag einer Kundmachung gilt bereits der neue Betrag, am Tag davor noch der alte.</p>
 {step_figure}
-{table(["Auftragsart", "ab", "Betrag", "Quelle im Manifest"], threshold_rows, numeric=(1, 2))}
+{fold(f"Alle {len(threshold_rows)} Einträge mit Betrag, Stichtag und Quellen", table(["Auftragsart", "ab", "Betrag", "Quelle im Manifest"], threshold_rows, numeric=(1, 2)), hint="Tabelle aufklappen")}
 <p class="reason">Jeder Eintrag beruht auf drei Quellen: der Fußnote in § 12, dem Betrag in der Kundmachung und ihrem Anwendungstag („ab 1. Jänner … anzuwenden“).
 Die Fußnoten 2 und 3 nennen ihre Kundmachungsorgane nicht; die fünf Schwellenwert-Kundmachungen (BGBl. II Nr. 358/2019, 560/2021, 374/2023, 214/2026, 215/2026) sind seit dem 10.12.2026 selbst archiviert.
 Ihr Inkrafttreten im RIS (30.11.2019, 18.12.2021, 14.12.2023, 21.7.2026) ist der Tag der Kundmachung; die Anwendung beginnt nach ihrem Wortlaut jeweils am 1. Jänner.</p>
@@ -913,37 +946,7 @@ jeden in Betracht kommenden Schwellenwert und jeden Wert des Intervalls gleich l
 <h2 id="lose">Lose</h2>
 <p class="lede-text">Erreicht der kumulierte Wert aller Lose den Schwellenwert, gelten alle Lose als im Oberschwellenbereich, außer den vom Auftraggeber ausgewählten
 Losen unter der Losgrenze (Bauaufträge 1 000 000 Euro, sonst 80 000 Euro), sofern ihr Wert 20 % des Gesamtwerts nicht übersteigt.</p>
-{''.join(lot_sections)}
-
-<h2 id="schaetzung">Geschätzter Auftragswert</h2>
-{table(["Beispiel", "Angaben", "Geschätzter Wert"], estimation_rows, numeric=(2,))}
-
-<h2 id="quellen">Quellen</h2>
-<p class="lede-text">Alle Normtexte stammen aus dem Rechtsinformationssystem des Bundes, abgerufen über die OGD-RIS API v2.6 (Applikation <code>BrKons</code>).
-Je Gesetz sind die Fassung vom Stichtag und der gesamte Fassungsverlauf archiviert; außer Kraft getretene Paragraphen erklären die Nummernlücken der Fassung.</p>
-{table(["Abkürzung", "Art", "Vorschrift", "Gesetzesnummer", "Dokumente Fassung / Verlauf", "Fassung vom", "Stammnummern", "außer Kraft", "Bericht"], source_rows, numeric=(3, 4, 6))}
-<p class="reason">Die konsolidierte Fassung im RIS dient der Information und ist rechtlich nicht verbindlich.
-Details: {link("docs/quellen.md")} und {link("sources/manifest.json")}.</p>
-<h3>Quellenarchiv aktualisieren</h3>
-<p class="lede-text">Das Quellenarchiv ist nicht Teil dieser Website; es liegt im Repository. Dieses Skript ruft die Fassung aller Gesetze am heutigen Stichtag erneut ab,
-vergleicht sie mit dem Archiv und archiviert eine neuere Fassung als eigenen Abruf, ohne den Normenstand des Modells zu ändern:</p>
-<pre><code>git clone https://github.com/devskale/lean4austrianlaw
-cd lean4austrianlaw
-bash scripts/update_sources.sh                        # alle Gesetze am heutigen Stichtag
-bash scripts/update_sources.sh --stichtag 2027-01-01 # Fassung zu einem späteren Stichtag
-bash scripts/update_sources.sh --only "BVergG 2018"  # nur ein Gesetz</code></pre>
-<p class="reason">Skripte: <a href="../../scripts/update_sources.sh">update_sources.sh</a> · <a href="../../scripts/fetch_sources.py">fetch_sources.py</a> ·
-Erläuterung in {link("docs/quellen.md", "docs/quellen.md, Abschnitt Aktualisieren")}.</p>
-
-<h2 id="querverweise">Querverweise</h2>
-<p class="lede-text">Ein Gesetz nennt andere seiner Stellen: „§ 12 Abs. 1“, „§§ 14 und 15“, „Anhang I“. Ein Skript sammelt die Hinweise aus dem Text und ordnet sie:
-innerlich (Ziel in derselben Vorschrift), äußere (Ziel in einem anderen Gesetz), zeitlich bestimmt („in der Fassung …“) oder Teil einer Änderungsanweisung.
-Nur die innerlichen Verweise werden geprüft: Ihre Ziele werden als Zahlen in einem Suchbaum gesammelt, Lean beweist, dass der Baum sortiert ist und genau die geltenden Stellen trägt,
-dass die Zahlen die Schlüssel unterscheiden, und dass jeder innere Verweis sein Ziel findet oder in der Liste ohne Ziel steht.</p>
-{references_section(demo)}
-<p class="reason">Die Spalte „äußere / zeitliche / Änderung“ zählt das Skript (gelesen, nicht bewiesen); geltende Stellen und Verweise ohne Ziel stehen in
-<code>reports/demo.json</code> und sind Teil der bewiesenen Sätze. Der ABGB-Befund: § 870 verweist auf den 1938 außer Kraft getretenen § 55, § 904 auf den außer Kraft getretenen § 704;
-das RIS führt beide nur im Fassungsverlauf. Details: {link("docs/methodik.md", "Methodik, Prüfebene Querverweise")} und {link("docs/lean-nachweise.md")}.</p>
+<div class="lotgrid">{''.join(lot_sections)}</div>
 
 <h2 id="befunde">Befunde</h2>
 <p class="lede-text">Auffälligkeiten in den Quellen, jeweils mit ihrer Grundlage: <b>bewiesen</b> durch den Lean-Kernel, <b>mechanisch</b> durch ein Skript festgestellt
@@ -995,6 +998,53 @@ Bei Ehrlichkeit und Nachvollziehbarkeit sind wir gleichauf oder besser, bei Umfa
 </div>
 <p class="reason">Vollständig in {link("STATUS.md", "Arbeitsstand und Ausblick")}.</p>
 
+<p class="divider"><span>Belege und Einzelheiten</span></p>
+
+<h2 id="pruefung">Was geprüft ist</h2>
+{table(["Gegenstand", "Stand"], [
+ ("Quellen", f"{len(laws)} Gesetze und {len(notices) + len(ordinances)} weitere Vorschriften aus dem RIS (Bundesrecht konsolidiert, OGD-RIS API), Fassung vom {e(source['fassungVom'])} und Fassungsverlauf; jede Datei per SHA-256 gebunden, offline geprüft."),
+ ("Inventare", "Alle Gesetze in Lean geprüft: eindeutige Schlüssel, aufsteigende und lückenlose Paragraphennummern, Status."),
+ ("Aussagen", f"{len(statements)} Aussagen in §§ {', '.join(paragraphs[:-1])} und {paragraphs[-1] if len(paragraphs) > 1 else paragraphs[0]} BVergG 2018 und in den Schwellenwert-Kundmachungen mit Fundstelle und Quellausschnitt; {len(modeled)} an Regeln gebunden, {len(statements) - len(modeled)} nur dokumentiert."),
+ ("Schwellenwerte", f"§ 12 Abs. 1 mit den Fußnoten Anm. 1 bis 3: {checked_facts} Einträge, jeder Betrag im Wortlaut nachgewiesen; Stichtagsabhängigkeit bewiesen."),
+ ("Bereich", "§ 12 Abs. 1 und 3: Ober- und Unterschwellenbereich, erschöpfend und gegenseitig ausschließend, Grenzfälle „mindestens“ und „nicht erreicht“."),
+ ("Schätzung", "§ 13 Abs. 1 und 3, § 15 Abs. 1, § 16 Abs. 2: Wert ohne Umsatzsteuer, Stichtag der Schätzung, 12- und 48-Monats-Grenzen."),
+ ("Lose", "§ 14 Abs. 3 und 4, § 15 Abs. 4 und 5, § 16 Abs. 5 und 6: Kumulierung, Losgrenzen, 20-%-Grenze ohne Rundung."),
+ ("Fälle", f"{len(cases)} Fälle: {len(certain)} sicher ({len(ober)} Ober-, {len(unter)} Unterschwellenbereich), {len(open_cases)} offen. {len(lot_cases)} Losfälle mit {len(lots)} Losen: {len(lots) - len(lot_open)} sicher, {len(lot_open)} offen. Alle Ergebnisse per <code>decide</code> geprüft."),
+ ("Querverweise", f"{sum(audit['references'] for audit in demo.get('references', []))} innere Verweise in {len(demo.get('references', []))} Vorschriften gegen {sum(audit['inForce'] for audit in demo.get('references', []))} geltende Stellen geprüft; {sum(len(audit['dangling']) for audit in demo.get('references', []))} ohne geltendes Ziel, als Befund ausgewiesen."),
+ ("Nachweise", f"{audited} Theoreme im Axiomaudit, nur <code>propext</code>, <code>Quot.sound</code> und <code>Classical.choice</code>; {len(theorems)} davon im Regelkatalog."),
+])}
+
+<h2 id="schaetzung">Geschätzter Auftragswert</h2>
+{table(["Beispiel", "Angaben", "Geschätzter Wert"], estimation_rows, numeric=(2,))}
+
+<h2 id="quellen">Quellen</h2>
+<p class="lede-text">Alle Normtexte stammen aus dem Rechtsinformationssystem des Bundes, abgerufen über die OGD-RIS API v2.6 (Applikation <code>BrKons</code>).
+Je Gesetz sind die Fassung vom Stichtag und der gesamte Fassungsverlauf archiviert; außer Kraft getretene Paragraphen erklären die Nummernlücken der Fassung.</p>
+{table(["Abkürzung", "Art", "Vorschrift", "Gesetzesnummer", "Dokumente Fassung / Verlauf", "Fassung vom", "Stammnummern", "außer Kraft", "Bericht"], source_rows, numeric=(3, 4, 6))}
+<p class="reason">Die konsolidierte Fassung im RIS dient der Information und ist rechtlich nicht verbindlich.
+Details: {link("docs/quellen.md")} und {link("sources/manifest.json")}.</p>
+<details class="fold"><summary><span class="fold-title">Quellenarchiv aktualisieren</span><span class="fold-hint">Anleitung aufklappen</span></summary>
+<p class="lede-text">Das Quellenarchiv ist nicht Teil dieser Website; es liegt im Repository. Dieses Skript ruft die Fassung aller Gesetze am heutigen Stichtag erneut ab,
+vergleicht sie mit dem Archiv und archiviert eine neuere Fassung als eigenen Abruf, ohne den Normenstand des Modells zu ändern:</p>
+<pre><code>git clone https://github.com/devskale/lean4austrianlaw
+cd lean4austrianlaw
+bash scripts/update_sources.sh                        # alle Gesetze am heutigen Stichtag
+bash scripts/update_sources.sh --stichtag 2027-01-01 # Fassung zu einem späteren Stichtag
+bash scripts/update_sources.sh --only "BVergG 2018"  # nur ein Gesetz</code></pre>
+<p class="reason">Skripte: <a href="../../scripts/update_sources.sh">update_sources.sh</a> · <a href="../../scripts/fetch_sources.py">fetch_sources.py</a> ·
+Erläuterung in {link("docs/quellen.md", "docs/quellen.md, Abschnitt Aktualisieren")}.</p>
+</details>
+
+<h2 id="querverweise">Querverweise</h2>
+<p class="lede-text">Ein Gesetz nennt andere seiner Stellen: „§ 12 Abs. 1“, „§§ 14 und 15“, „Anhang I“. Ein Skript sammelt die Hinweise aus dem Text und ordnet sie:
+innerlich (Ziel in derselben Vorschrift), äußere (Ziel in einem anderen Gesetz), zeitlich bestimmt („in der Fassung …“) oder Teil einer Änderungsanweisung.
+Nur die innerlichen Verweise werden geprüft: Ihre Ziele werden als Zahlen in einem Suchbaum gesammelt, Lean beweist, dass der Baum sortiert ist und genau die geltenden Stellen trägt,
+dass die Zahlen die Schlüssel unterscheiden, und dass jeder innere Verweis sein Ziel findet oder in der Liste ohne Ziel steht.</p>
+{references_section(demo)}
+<p class="reason">Die Spalte „äußere / zeitliche / Änderung“ zählt das Skript (gelesen, nicht bewiesen); geltende Stellen und Verweise ohne Ziel stehen in
+<code>reports/demo.json</code> und sind Teil der bewiesenen Sätze. Der ABGB-Befund: § 870 verweist auf den 1938 außer Kraft getretenen § 55, § 904 auf den außer Kraft getretenen § 704;
+das RIS führt beide nur im Fassungsverlauf. Details: {link("docs/methodik.md", "Methodik, Prüfebene Querverweise")} und {link("docs/lean-nachweise.md")}.</p>
+
 <h2 id="aussagen">Aussagen</h2>
 <p class="lede-text">Jede Aussage ist an eine Fundstelle im archivierten RIS-Dokument gebunden. Das Zitat steht wörtlich an dieser Stelle; ein Skript prüft das beim Gesamtlauf.
 Modellierte Aussagen tragen eine Regel in Lean; nur dokumentierte Aussagen markieren die Grenze des Modells.</p>
@@ -1022,6 +1072,7 @@ Die Tabellen zeigen die gebundenen Paragraphen, die durch die Novelle BGBl. I Nr
 <li>{link("reports/demo.md", "Fallbericht")}, {link("reports/demo.json", "JSON-Bericht")}, {link("reports/axioms.txt", "Axiomprotokoll")}.</li>
 <li>Gesamtlauf: <code>bash scripts/verify.sh</code> baut, prüft Axiome, Quellen, Quellenbindung und Inventare und erzeugt diese Seite neu.</li>
 </ul>
+
 </main>
 <footer><div class="wrap">
 Erzeugt am {e(generated)} durch <code>scripts/render_site.py</code> aus den Berichten im Repository.
