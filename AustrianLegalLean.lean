@@ -1,6 +1,7 @@
 import AustrianLegalLean.Core
 import AustrianLegalLean.Statutes.Inventory
 import AustrianLegalLean.Statutes.BVergG2018.Thresholds
+import AustrianLegalLean.Statutes.BVergG2018.Wortlaut
 import AustrianLegalLean.Statutes.BVergG2018.Scope
 import AustrianLegalLean.Statutes.BVergG2018.Estimation
 import AustrianLegalLean.Statutes.BVergG2018.Lots

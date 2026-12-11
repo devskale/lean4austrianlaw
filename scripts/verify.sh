@@ -69,6 +69,9 @@ python3 scripts/fetch_sources.py verify --demo "$scratch_dir/demo.json"
 # Gesetzestext neben den Lean-Definitionen und im Review-Bogen stimmt mit dem Manifest überein.
 python3 scripts/check_wortlaut.py
 
+# Gegenprobe: Tabelle, Fälle und Lose unabhängig von Lean aus dem Manifest nachgerechnet.
+python3 scripts/gegenprobe.py "$scratch_dir/demo.json"
+
 # Inventare aller Normenstände in Lean.
 bash scripts/check_normsets.sh
 

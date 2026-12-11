@@ -31,7 +31,7 @@ Zwei Glieder sind Interpretation: die Aussage (was gehört zur Regel) und die De
 | 1 Archiv | Jede Datei ist der abgerufene Stand; die Stichtagsliste passt zu den Zeitangaben | 4 Gesetze und 5 Kundmachungen, 3.641 XML-Dateien | SHA-256 je Datei, Sammelhash, Dokumentlisten, Kopfdaten; offline | Prüft Integrität, nicht rechtliche Verbindlichkeit |
 | 2 Inventar | Schlüssel eindeutig, Nummern aufsteigend und lückenlos, Status stimmig | Dieselben 4 Gesetze: 2.080 geltende, 583 außer Kraft getretene Stellen | Skript liest das XML, Lean prüft die Struktur; der Prüfer hat eigene Sätze und Gegenproben | Struktur, nicht Inhalt |
 | 3 Aussagen | Jede Aussage steht wörtlich an ihrer Stelle; Betrag und Stichtag jedes Tabelleneintrags stehen im Text | 77 Aussagen in §§ 12–16 BVergG 2018 und in den Schwellenwert-Kundmachungen | Skript: Ausschnitt im XML; Regel-, Theorem- und Fallbezug gegen den Lean-Bericht | Die Auswahl der Aussagen ist Lesung |
-| 4 Modell | Fälle rechnen richtig; die Regeln haben bewiesene Eigenschaften | 36 Fälle, 33 Lose, 116 Sätze im Axiomaudit | Kernel rechnet die Fälle; allgemeine Sätze sind bewiesen; Axiomaudit; verbotene Konstrukte werden abgewiesen | Gilt unter der Lesart |
+| 4 Modell | Fälle rechnen richtig; die Regeln haben bewiesene Eigenschaften | 36 Fälle, 33 Lose, 124 Sätze im Axiomaudit | Kernel rechnet die Fälle; allgemeine Sätze sind bewiesen; Axiomaudit; verbotene Konstrukte werden abgewiesen | Gilt unter der Lesart |
 | 5 Querverweise | Jeder innerer Verweis nennt eine geltende Stelle desselben Gesetzes | 3.652 innere Verweise in vier Gesetzen, bewiesen; zwei ohne Ziel im ABGB (§ 870 → § 55, § 904 → § 704) | Skript sammelt und ordnet und setzt die Schlüssel der geltenden Stellen als Zahlen in einen Suchbaum; Lean beweist, dass der Baum sortiert ist und genau diese Stellen trägt, dass die Zahlen die Schlüssel unterscheiden und dass jeder Verweis sein Ziel findet oder in der bewiesenen Liste ohne Ziel steht | Die Einordnung als innerer Verweis ist Lesung; die äußeren, zeitlich bestimmten und Änderungsanweisungen zählt nur das Skript |
 
 ## 4. Korpus: warum diese vier Gesetze
@@ -138,7 +138,8 @@ Die Regel für die nächsten Paragraphen ist dieselbe wie für Gesetze: zuerst s
 - **Verbotene Konstrukte:** Der Gesamtlauf weist `sorry`, `native_decide`, `axiom`, `implemented_by`, `extern`, `unsafe`, `partial` und `#eval` in den Lean-Dateien ab. Sie könnten die kompilierte Ausgabe vom bewiesenen Term trennen.
 - **Quellenbindung:** Wird eine Zahl im Bericht, ein Zitat in der Abschnittsdatei oder eine Regelbindung im Manifest geändert, schlägt die Prüfung fehl. Das ist mit drei Gegenproben belegt.
 - **Inventarprüfer:** Neun Gegenproben an einer Beispieldatei zeigen, dass doppelte Schlüssel, Lücken, falsche Reihenfolge und unstimmige Status abgelehnt werden.
-- **Was fehlt:** Eine unabhängige Gegenprobe durch eine zweite Person oder ein zweites, anders geschriebenes Modell. Die Erwartungen der Fälle stammen von derselben Hand wie die Implementierung. Siehe [Lean-Nachweise im Vergleich](lean-nachweise.md).
+- **Zweite Umsetzung:** `scripts/gegenprobe.py` liest Beträge und Stichtage aus den Quellausschnitten des Manifests und rechnet Tabelle, Fälle und Lose unabhängig von Lean nach. In Lean stimmt eine zweite, nach dem Jahr des Stichtags geschriebene Schwellenwert-Funktion für jeden gültigen Tag mit der ersten überein. Ein geändertes Ergebnis, ein geänderter Betrag und eine geänderte Zeichenkette in `Wortlaut.lean` werden abgelehnt; das ist mit vier Gegenproben belegt.
+- **Was fehlt:** Eine Gegenprobe durch eine zweite Person. Modell, zweite Umsetzung und Erwartungen stammen von derselben Hand; eine gemeinsame falsche Lesart bleibt unentdeckt. Siehe [Lean-Nachweise im Vergleich](lean-nachweise.md).
 
 ## 8. Ablauf und Werkzeuge
 
@@ -163,7 +164,7 @@ Ziel: Auch ein weniger mächtiges Sprachmodell soll die Arbeit ausführen könne
 | Archiv und Inventar | nicht nötig | Prüfsummen, Inventarsätze | – |
 | Aussagen vorschlagen | ja, aus vom Skript vorbereiteten Absätzen und Ziffern | Zitat steht an der Stelle; Schema stimmt | Abgrenzung streitiger Aussagen |
 | Regel definieren | ja, nach Mustern für Schwellenwert, Frist, Aufzählung, Betrag | Build, Axiomaudit, verbotene Konstrukte | neue Muster; Mehrdeutigkeiten als zwei Lesarten |
-| Fälle und Erwartungen | ja, in Tabellenform | Kernel rechnet die Fälle | unabhängige Herleitung der Erwartungen |
+| Fälle und Erwartungen | ja, in Tabellenform | Kernel rechnet die Fälle; die zweite Umsetzung rechnet nach | Herleitung der Erwartungen durch eine zweite Person |
 | Sätze | ja, aus einem Katalog wiederverwendbarer Sätze | Build, Axiomaudit | neue Beweismuster |
 | Bericht, Website, Doku | ja | Skripte | – |
 | Gegenproben | ja, nach Liste | Prüfungen müssen anschlagen | neue Angriffe |
@@ -176,7 +177,7 @@ Was dafür noch fehlt: ein Gerüstwerkzeug, das zu einem Paragraphen die Absätz
 
 lean4germanlaw, Lexifinas `lean-us-law` und offenesrecht.at halten dieselbe Grundregel ein: nur Lean-Kern, keine eigenen Axiome, kleine Kerne mit Sätzen, Fälle per Kernel, Trennung von Bewiesenem und Gelesenem. Unterschiede und übernehmbare Ideen stehen in [Lean-Nachweise im Vergleich](lean-nachweise.md), die beobachteten Quellen in [NOTES.md](../NOTES.md).
 
-Kurz gefasst: Bei Ehrlichkeit und Nachvollziehbarkeit sind wir gleichauf oder besser, bei Umfang und Werkzeugen klar dahinter. Die anderen decken ganze Gesetzbücher oder Rechtsordnungen ab und bieten Suche, API oder Datenformate; wir bearbeiten fünf Paragraphen inhaltlich, führen dafür aber jeden Fall bis zur Fundstelle. Eine unabhängige Gegenprüfung haben alle drei, wir nicht. Die Tabelle dazu steht in [Lean-Nachweise, Darstellung und Zugang](lean-nachweise.md), die Folgerungen im [Arbeitsausblick](../STATUS.md).
+Kurz gefasst: Bei Ehrlichkeit und Nachvollziehbarkeit sind wir gleichauf oder besser, bei Umfang und Werkzeugen klar dahinter. Die anderen decken ganze Gesetzbücher oder Rechtsordnungen ab und bieten Suche, API oder Datenformate; wir bearbeiten fünf Paragraphen inhaltlich, führen dafür aber jeden Fall bis zur Fundstelle. Eine Gegenprüfung durch eine zweite Stelle haben alle drei; wir haben seit 11.12.2026 eine zweite Umsetzung, aber von derselben Hand. Die Tabelle dazu steht in [Lean-Nachweise, Darstellung und Zugang](lean-nachweise.md), die Folgerungen im [Arbeitsausblick](../STATUS.md).
 
 ## 9a. Abgleich mit etablierter Praxis
 
@@ -194,8 +195,8 @@ Geprüft am 11.12.2026 gegen das Schrifttum zu "Rules as Code" und zur Formalisi
 | 8 | Unbestimmte Begriffe dem Menschen überlassen | Bench-Capon/Coenen | erfüllt | Auftragsart, Kategorie und Wert sind Eingaben; "sachkundig" und "sachliche Gründe" sind nicht modelliert. |
 | 9 | Juristin oder Jurist arbeitet mit | Catala; OECD | offen | Keine dokumentierte juristische Durchsicht. Der [Review-Bogen](review-bogen.md) bereitet sie vor. |
 | 10 | Prüfung durch Lesen der Regeln, nicht nur durch Tests | Bench-Capon/Coenen | offen | Die Definitionen sind kurz und lesbar; ein Prüfprotokoll einer zweiten Person gibt es nicht. |
-| 11 | Testfälle unabhängig hergeleitet | Catala; OpenFisca | offen | Erwartungen und Modell stammen von derselben Hand. Grenzwerte sind abgedeckt. |
-| 12 | Abgleich mit einer zweiten Umsetzung | Catala | offen | Keine zweite Schwellenwert-Funktion, kein Abgleich mit einer amtlichen Tabelle. |
+| 11 | Testfälle unabhängig hergeleitet | Catala; OpenFisca | teilweise | Eine zweite Umsetzung in Python rechnet jeden Fall und jedes Los aus dem Manifest nach. Sie stammt von derselben Hand wie das Modell. Grenzwerte sind abgedeckt. |
+| 12 | Abgleich mit einer zweiten Umsetzung | Catala | erfüllt | Zweite Schwellenwert-Funktion in Lean mit Übereinstimmungssatz; zweite Umsetzung der Regeln in Python; die Tabelle ist in Lean aus dem Wortlaut der Fußnoten und der Kundmachungen gelesen, und beide Quellen stimmen überein (`footnotes_agree_with_notices`). |
 | 13 | Axiomaudit; keine native Auswertung | Lean-Referenz | erfüllt | Je Satz geprüft, nur die drei Standardaxiome; der Gesamtlauf bricht sonst ab. Ein zweiter Kernel-Lauf (`lean4checker`) fehlt. |
 | 14 | Aussage der Sätze prüfen: bewiesen ist nicht dasselbe wie gemeint | Lean-Referenz; Pollack | teilweise | Die Trennung steht in Intro, Methodik und Website. Bei der Durchsicht fiel ein Satz auf, der nur die Definition wiederholt (`central_at_relevant_date`). |
 | 15 | Schutz vor leeren Beweisen; Gegenproben | Catala | teilweise | Fälle sind Zeugen; Gegenproben gibt es für Skripte und Inventarprüfer, nicht systematisch für die Lean-Definitionen. |
@@ -203,14 +204,13 @@ Geprüft am 11.12.2026 gegen das Schrifttum zu "Rules as Code" und zur Formalisi
 | 17 | Geltungsbereich nennen; Weg, Fehler zu melden | OECD | teilweise | Der Bereich ist genannt. Fehler nimmt das [Issue-Verzeichnis](https://github.com/devskale/lean4austrianlaw/issues) entgegen. |
 | 18 | Ehrliche Darstellung für Laien; Ergebnis nennt seine Stellen | OECD; Catala | erfüllt | Intro, Grenzen, Befunde mit Grundlage; jeder Fall nennt seine Quellen. |
 
-Acht von achtzehn Punkten sind erfüllt, sechs teilweise, vier offen (Stand nach den Nacharbeiten vom 11.12.2026; zuvor fünf, acht und fünf). Die offenen betreffen alle dasselbe: Die Lesart hat bisher niemand außer uns geprüft. Das Schrifttum hält genau das für den schwächsten Punkt solcher Projekte: Ein Lean-Beweis gilt nur, soweit die Codierung das Gesetz trifft, und Tests aus derselben Hand finden die eigenen Lesefehler nicht.
+Neun von achtzehn Punkten sind erfüllt, sieben teilweise, zwei offen (Stand nach den Nacharbeiten vom 11.12.2026; zuvor fünf, acht und fünf). Die offenen betreffen beide dasselbe: Die Lesart hat bisher niemand außer uns geprüft. Das Schrifttum hält genau das für den schwächsten Punkt solcher Projekte: Ein Lean-Beweis gilt nur, soweit die Codierung das Gesetz trifft, und Tests aus derselben Hand finden die eigenen Lesefehler nicht.
 
 ## 10. Offene Fragen
 
 - Juristische Durchsicht der Lesarten mit Protokoll, anhand des [Review-Bogens](review-bogen.md); Begründung der Lesarten aus Kommentar und Rechtsprechung.
 - Gerüstwerkzeug, Satzkatalog und Arbeitsanleitung für die Delegation.
-- Herleitung der Schwellenwert-Tabelle aus dem Fußnotentext innerhalb von Lean, damit der Kernel die Übernahme prüft und nicht nur das Skript.
-- Unabhängige Gegenprobe.
+- Gegenprobe durch eine zweite Person; die zweite Umsetzung stammt von derselben Hand.
 - Ob der Gesamtkorpus für die Ebenen 1 und 2 vollständig archiviert werden soll.
 
 ## 11. Änderungsprotokoll
@@ -223,6 +223,7 @@ Acht von achtzehn Punkten sind erfüllt, sechs teilweise, vier offen (Stand nach
 | 10.12.2026 | Verbotene Konstrukte werden im Gesamtlauf abgewiesen |
 | 10.12.2026 | Korpus nach dem RIS-Index "Öffentliches Auftragswesen" gezählt: 15 Vorschriften, drei bei uns; "Vergabekontrollgesetz 2018" gestrichen, es gibt es auf Bundesebene nicht; Schwellenwert-Kundmachungen als nächster Abruf |
 | 10.12.2026 | Abschnitt zur Delegation an schwächere Modelle ergänzt |
+| 11.12.2026 | Schwellenwert-Tabelle in Lean aus dem Wortlaut gelesen (`Wortlaut.lean`); zweite Schwellenwert-Funktion mit Übereinstimmungssatz; `scripts/gegenprobe.py` rechnet Tabelle, Fälle und Lose nach. 124 Sätze im Axiomaudit. Stand des Abgleichs: neun erfüllt, sieben teilweise, zwei offen. |
 | 11.12.2026 | Wortlaut neben den Lean-Definitionen (55 Zitate, geprüft); Befunde maschinenlesbar im JSON-Bericht; [Review-Bogen](review-bogen.md) für die juristische Durchsicht. Stand des Abgleichs: acht erfüllt, sechs teilweise, vier offen. |
 | 11.12.2026 | Nacharbeiten aus dem Abgleich: Gesamtlauf in der CI; zweite Lesart der 20-%-Grenze codiert (`lotRangeStrict`, `lot_readings_differ`); Vollständigkeit der Auswertung bewiesen (`assess_certain_ober_iff`, `assess_certain_unter_iff`). Stand des Abgleichs: sieben erfüllt, sieben teilweise, vier offen. |
 | 11.12.2026 | Abgleich mit etablierter Praxis (Abschnitt 9a): fünf Punkte erfüllt, acht teilweise, fünf offen. Website mit Diagrammen zu Ergebnissen, Abdeckung, Vertrauenskette und Schwellenwerten, dazu ein Befundverzeichnis |
