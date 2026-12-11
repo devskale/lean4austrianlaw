@@ -31,7 +31,7 @@ Zwei Glieder sind Interpretation: die Aussage (was gehört zur Regel) und die De
 | 1 Archiv | Jede Datei ist der abgerufene Stand; die Stichtagsliste passt zu den Zeitangaben | 4 Gesetze und 5 Kundmachungen, 3.641 XML-Dateien | SHA-256 je Datei, Sammelhash, Dokumentlisten, Kopfdaten; offline | Prüft Integrität, nicht rechtliche Verbindlichkeit |
 | 2 Inventar | Schlüssel eindeutig, Nummern aufsteigend und lückenlos, Status stimmig | Dieselben 4 Gesetze: 2.080 geltende, 583 außer Kraft getretene Stellen | Skript liest das XML, Lean prüft die Struktur; der Prüfer hat eigene Sätze und Gegenproben | Struktur, nicht Inhalt |
 | 3 Aussagen | Jede Aussage steht wörtlich an ihrer Stelle; Betrag und Stichtag jedes Tabelleneintrags stehen im Text | 77 Aussagen in §§ 12–16 BVergG 2018 und in den Schwellenwert-Kundmachungen | Skript: Ausschnitt im XML; Regel-, Theorem- und Fallbezug gegen den Lean-Bericht | Die Auswahl der Aussagen ist Lesung |
-| 4 Modell | Fälle rechnen richtig; die Regeln haben bewiesene Eigenschaften | 36 Fälle, 33 Lose, 109 Sätze im Axiomaudit | Kernel rechnet die Fälle; allgemeine Sätze sind bewiesen; Axiomaudit; verbotene Konstrukte werden abgewiesen | Gilt unter der Lesart |
+| 4 Modell | Fälle rechnen richtig; die Regeln haben bewiesene Eigenschaften | 36 Fälle, 33 Lose, 116 Sätze im Axiomaudit | Kernel rechnet die Fälle; allgemeine Sätze sind bewiesen; Axiomaudit; verbotene Konstrukte werden abgewiesen | Gilt unter der Lesart |
 | 5 Querverweise | Jeder innerer Verweis nennt eine geltende Stelle desselben Gesetzes | 3.652 innere Verweise in vier Gesetzen, bewiesen; zwei ohne Ziel im ABGB (§ 870 → § 55, § 904 → § 704) | Skript sammelt und ordnet und setzt die Schlüssel der geltenden Stellen als Zahlen in einen Suchbaum; Lean beweist, dass der Baum sortiert ist und genau diese Stellen trägt, dass die Zahlen die Schlüssel unterscheiden und dass jeder Verweis sein Ziel findet oder in der bewiesenen Liste ohne Ziel steht | Die Einordnung als innerer Verweis ist Lesung; die äußeren, zeitlich bestimmten und Änderungsanweisungen zählt nur das Skript |
 
 ## 4. Korpus: warum diese vier Gesetze
@@ -190,7 +190,7 @@ Geprüft am 11.12.2026 gegen das Schrifttum zu "Rules as Code" und zur Formalisi
 | 4 | Dauerhafte Kennung der Quelle mit Fassung und Prüfsumme | Akoma Ntoso; ELI | erfüllt | RIS-Dokumentnummer, Fassungstag, SHA-256 je Datei, Sammelhash. |
 | 5 | Recht nach Stichtag; jeder Wert mit Fundstelle | OpenFisca; Akoma Ntoso | teilweise | Schwellenwerte nach Stichtag mit Grenztagen und drei Quellen je Wert. Los- und Schätzregeln sind undatiert; Übergangsrecht ist ausdrücklich ausgenommen. |
 | 6 | Auslegung sichtbar machen | OECD | teilweise | Lesarten und Annahmen sind aufgelistet (Abschnitt 6). Es fehlt die Begründung aus Kommentar oder Rechtsprechung. |
-| 7 | Strittige Stellen in mehreren Lesarten codieren | LegalRuleML | offen | Die zweite Lesart der 20-%-Grenze ist benannt, aber nicht codiert. |
+| 7 | Strittige Stellen in mehreren Lesarten codieren | LegalRuleML | erfüllt | Die einzige bisher erkannte Mehrdeutigkeit, die 20-%-Grenze bei Losen, ist in beiden Lesarten codiert; ein Satz zeigt den Grenzfall, an dem sie abweichen (`lot_readings_differ`). |
 | 8 | Unbestimmte Begriffe dem Menschen überlassen | Bench-Capon/Coenen | erfüllt | Auftragsart, Kategorie und Wert sind Eingaben; "sachkundig" und "sachliche Gründe" sind nicht modelliert. |
 | 9 | Juristin oder Jurist arbeitet mit | Catala; OECD | offen | Keine dokumentierte juristische Durchsicht. |
 | 10 | Prüfung durch Lesen der Regeln, nicht nur durch Tests | Bench-Capon/Coenen | offen | Die Definitionen sind kurz und lesbar; ein Prüfprotokoll einer zweiten Person gibt es nicht. |
@@ -199,21 +199,18 @@ Geprüft am 11.12.2026 gegen das Schrifttum zu "Rules as Code" und zur Formalisi
 | 13 | Axiomaudit; keine native Auswertung | Lean-Referenz | erfüllt | Je Satz geprüft, nur die drei Standardaxiome; der Gesamtlauf bricht sonst ab. Ein zweiter Kernel-Lauf (`lean4checker`) fehlt. |
 | 14 | Aussage der Sätze prüfen: bewiesen ist nicht dasselbe wie gemeint | Lean-Referenz; Pollack | teilweise | Die Trennung steht in Intro, Methodik und Website. Bei der Durchsicht fiel ein Satz auf, der nur die Definition wiederholt (`central_at_relevant_date`). |
 | 15 | Schutz vor leeren Beweisen; Gegenproben | Catala | teilweise | Fälle sind Zeugen; Gegenproben gibt es für Skripte und Inventarprüfer, nicht systematisch für die Lean-Definitionen. |
-| 16 | Reproduzierbar: feste Toolchain, Prüfsummen, Lauf in der CI | Lean-Referenz | teilweise | Toolchain und Quellen sind fixiert, der Gesamtlauf arbeitet offline. Die CI liefert nur die Website aus und führt den Gesamtlauf nicht aus. |
+| 16 | Reproduzierbar: feste Toolchain, Prüfsummen, Lauf in der CI | Lean-Referenz | erfüllt | Toolchain und Quellen sind fixiert, der Gesamtlauf arbeitet offline. Die CI führt ihn bei jedem Push aus und liefert die Website nur aus, wenn er durchläuft. |
 | 17 | Geltungsbereich nennen; Weg, Fehler zu melden | OECD | teilweise | Der Bereich ist genannt. Fehler nimmt das [Issue-Verzeichnis](https://github.com/devskale/lean4austrianlaw/issues) entgegen. |
 | 18 | Ehrliche Darstellung für Laien; Ergebnis nennt seine Stellen | OECD; Catala | erfüllt | Intro, Grenzen, Befunde mit Grundlage; jeder Fall nennt seine Quellen. |
 
-Fünf von achtzehn Punkten sind erfüllt, acht teilweise, fünf offen. Die offenen betreffen alle dasselbe: Die Lesart hat bisher niemand außer uns geprüft. Das Schrifttum hält genau das für den schwächsten Punkt solcher Projekte: Ein Lean-Beweis gilt nur, soweit die Codierung das Gesetz trifft, und Tests aus derselben Hand finden die eigenen Lesefehler nicht.
+Sieben von achtzehn Punkten sind erfüllt, sieben teilweise, vier offen (Stand nach den Nacharbeiten vom 11.12.2026; zuvor fünf, acht und fünf). Die offenen betreffen alle dasselbe: Die Lesart hat bisher niemand außer uns geprüft. Das Schrifttum hält genau das für den schwächsten Punkt solcher Projekte: Ein Lean-Beweis gilt nur, soweit die Codierung das Gesetz trifft, und Tests aus derselben Hand finden die eigenen Lesefehler nicht.
 
 ## 10. Offene Fragen
 
 - Juristische Durchsicht der Lesarten mit Protokoll; Begründung der Lesarten aus Kommentar und Rechtsprechung.
-- Gesamtlauf in der CI ausführen, nicht nur die Website ausliefern.
 - Gesetzestext als Kommentar neben jede Lean-Definition setzen.
 - Gerüstwerkzeug, Satzkatalog und Arbeitsanleitung für die Delegation.
 - Herleitung der Schwellenwert-Tabelle aus dem Fußnotentext innerhalb von Lean, damit der Kernel die Übernahme prüft und nicht nur das Skript.
-- Ein Gleichheitssatz für die Auswertung, der "sicher" und "eindeutig" in beide Richtungen verbindet.
-- Zweitlesart der 20-%-Grenze bei Losen als eigener Satz.
 - Unabhängige Gegenprobe.
 - Ob der Gesamtkorpus für die Ebenen 1 und 2 vollständig archiviert werden soll.
 
@@ -227,6 +224,7 @@ Fünf von achtzehn Punkten sind erfüllt, acht teilweise, fünf offen. Die offen
 | 10.12.2026 | Verbotene Konstrukte werden im Gesamtlauf abgewiesen |
 | 10.12.2026 | Korpus nach dem RIS-Index "Öffentliches Auftragswesen" gezählt: 15 Vorschriften, drei bei uns; "Vergabekontrollgesetz 2018" gestrichen, es gibt es auf Bundesebene nicht; Schwellenwert-Kundmachungen als nächster Abruf |
 | 10.12.2026 | Abschnitt zur Delegation an schwächere Modelle ergänzt |
+| 11.12.2026 | Nacharbeiten aus dem Abgleich: Gesamtlauf in der CI; zweite Lesart der 20-%-Grenze codiert (`lotRangeStrict`, `lot_readings_differ`); Vollständigkeit der Auswertung bewiesen (`assess_certain_ober_iff`, `assess_certain_unter_iff`). Stand des Abgleichs: sieben erfüllt, sieben teilweise, vier offen. |
 | 11.12.2026 | Abgleich mit etablierter Praxis (Abschnitt 9a): fünf Punkte erfüllt, acht teilweise, fünf offen. Website mit Diagrammen zu Ergebnissen, Abdeckung, Vertrauenskette und Schwellenwerten, dazu ein Befundverzeichnis |
 | 11.12.2026 | Durchsicht der Annahmen: Losfälle unterscheiden Dienstleistungen gemäß Anhang XVI (§ 16 Abs. 5: Z 1 bis 3), neuer Losfall und Satz `lotCandidates_social`; die Einstufung nach Anhang XVI kann ungeklärt oder strittig geführt werden (neuer Fall); Stichtag und Intervall werden geprüft, ein nicht auswertbarer Fall bleibt offen; Losfälle nennen nur noch die Aussagen ihrer eigenen Auftragsart; Liste der Annahmen um Auftraggeberregime, Stichtag des Schwellenwerts, Anwendungstag der Kundmachungen und feste Prämissen ergänzt |
 | 10.12.2026 | Fünf Schwellenwert-Kundmachungen archiviert; jeder Eintrag der Schwellenwert-Tabelle stützt sich jetzt auf Fußnote, Betrag und Anwendungstag der Kundmachung. Befund: BGBl. II Nr. 215/2026 führt im RIS nur § 3; die Inventarprüfung lehnt sie erwartungsgemäß ab |

@@ -1,6 +1,7 @@
 name: Website
 
-# Liefert die begleitende Website mit den Berichten aus, ohne den Quellarchiv.
+# Führt den Gesamtlauf aus und liefert danach die Website mit den Berichten aus.
+# Schlägt der Gesamtlauf fehl, wird nichts ausgeliefert.
 on:
   push:
     branches: [main]
@@ -20,6 +21,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Lean einrichten
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Gesamtlauf (Build, Axiome, Quellen, Inventare, Querverweise)
+        run: bash scripts/verify.sh
       - name: Website und Berichte zusammenstellen
         run: |
           mkdir -p _site/docs/site _site/sources

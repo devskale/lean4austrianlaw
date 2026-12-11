@@ -769,11 +769,12 @@ def render(demo, manifest, inventories, axioms, generated):
         ("Grenzen ausdrücklich genannt", "ja", "ja", "ja", "im Leitfaden für Bots"),
         ("Weg vom Ergebnis zur Quelle", "je Fall und je Aussage", "Quellenakte je Paragraph", "wörtliches Zitat je Befund", "Schlüssel je Stelle"),
         ("Umfang", "5 Paragraphen inhaltlich, 4 Gesetze strukturell", "BGB §§ 1–2385 inventarisiert, 631 Normpakete", "3 235 128 Vorschriften", "114 geprüfte Paragraphen"),
-        ("Befundverzeichnis", "5 Einträge mit Grundlage", "eigene Berichte", "65 233 Befunde in fünf Familien", "Befundarten mit Schweregrad"),
+        ("Befundverzeichnis", "6 Einträge mit Grundlage", "eigene Berichte", "65 233 Befunde in fünf Familien", "Befundarten mit Schweregrad"),
         ("Suche, API, Datenformate", "nein; JSON-Bericht", "JSON-Berichte", "CSV, JSON, SQLite, MCP", "API und MCP"),
         ("Unabhängige Gegenprüfung", "nein", "dokumentiert", "zweites Lesen", "Prüf-Bot"),
     ]
     finding_rows = [
+        ("Die 20-%-Grenze bei Losen (§ 14 Abs. 3, § 15 Abs. 4, § 16 Abs. 5) lässt zwei Lesarten zu: ob ein ausgewähltes Los ab der Losgrenze mitzählt. Sie führen an einem Grenzfall zu verschiedenen Ergebnissen.", '<span class="tag">bewiesen</span>', 'Beide Lesarten in Lean; Satz lot_readings_differ'),
         ("ABGB § 870 verweist auf § 55, der 1938 außer Kraft getreten ist.", '<span class="tag">bewiesen</span>', 'Querverweisprüfung in Lean'),
         ("ABGB § 904 verweist auf § 704, der außer Kraft getreten ist.", '<span class="tag">bewiesen</span>', 'Querverweisprüfung in Lean'),
         ("BGBl. II Nr. 215/2026 führt im RIS nur § 3; §§ 1 und 2 wurden nicht vergeben.", '<span class="tag mech">mechanisch</span>', 'Inventarprüfung lehnt die Nummernfolge erwartungsgemäß ab'),
@@ -961,7 +962,7 @@ Die fachjuristische Prüfung bleibt eigene Aufgabe.</div>
 <li>Wettbewerbe (§ 12 Abs. 2 und 3) und die Einschränkung für das Bundesministerium für Landesverteidigung sind nicht modelliert.</li>
 <li>Die Wahl des Vergabeverfahrens und das Übergangsrecht der Novellen sind nicht Teil des Modells.</li>
 <li>Die Schwellenwerte stammen aus den Fußnoten der konsolidierten RIS-Fassung.</li>
-<li>Bei den Losen zählt ein ausgewähltes Los ab der Losgrenze nicht zur 20-%-Grenze; das ist eine ausgewiesene Lesart des Texts.</li>
+<li>Bei den Losen zählt ein ausgewähltes Los ab der Losgrenze nicht zur 20-%-Grenze; das ist eine ausgewiesene Lesart des Texts. Die strengere Lesart ist ebenfalls codiert, und ein Satz zeigt den Grenzfall, an dem beide abweichen.</li>
 </ul>
 <p class="reason">Mehr in {link("docs/modell.md")}; wie wir Lean einsetzen, verglichen mit lean4germanlaw, Lexifina und offenesrecht.at: {link("docs/lean-nachweise.md", "docs/lean-nachweise.md")}.</p>
 
@@ -976,11 +977,9 @@ Bei Ehrlichkeit und Nachvollziehbarkeit sind wir gleichauf oder besser, bei Umfa
 <p class="lede-text">Zuerst kommt, was die Aussagekraft des Vorhandenen erhöht, dann der Ausbau. Die Reihenfolge folgt dem Abgleich mit der etablierten Praxis und dem Vergleich oben.</p>
 <div class="cards">
 <div class="card"><h3>Als Nächstes</h3><ul>
-<li>Gesamtlauf in der CI ausführen</li>
-<li>Zweite Lesart der 20-%-Grenze als eigener Satz</li>
-<li>Gleichheitssatz: sicher genau dann, wenn eindeutig</li>
 <li>Gesetzestext neben jeder Lean-Definition</li>
 <li>Befunde maschinenlesbar</li>
+<li>Review-Bogen der Lesarten für die juristische Durchsicht</li>
 </ul></div>
 <div class="card"><h3>Danach</h3><ul>
 <li>Unabhängige Gegenprobe mit zweiter Schwellenwert-Funktion</li>
