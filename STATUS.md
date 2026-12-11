@@ -16,7 +16,7 @@ Neun Vorschriften aus dem RIS (Bundesrecht konsolidiert, OGD-RIS API v2.6), Fass
 
 ## Nachweise
 
-`bash scripts/verify.sh` baut, prüft die Axiomabhängigkeiten von 116 Theoremen (100 davon im Regelkatalog; nur `propext`, `Quot.sound`, `Classical.choice`), prüft Quellen und Quellenbindung, führt die Inventare aus, vergleicht die erzeugten Querverweis-Dateien mit dem Archiv und schreibt die Berichte.
+`bash scripts/verify.sh` baut, prüft die Axiomabhängigkeiten von 124 Theoremen (108 davon im Regelkatalog; nur `propext`, `Quot.sound`, `Classical.choice`), prüft Quellen und Quellenbindung, rechnet Tabelle, Fälle und Lose in einer zweiten Umsetzung nach (`scripts/gegenprobe.py`), führt die Inventare aus, vergleicht die erzeugten Querverweis-Dateien mit dem Archiv und schreibt die Berichte.
 
 36 Fälle: 31 sicher (21 Oberschwellenbereich, 10 Unterschwellenbereich), 5 offen (zweimal ungeklärte, einmal strittige Auftraggeberkategorie, einmal Intervall, einmal ungeklärte Einstufung nach Anhang XVI). Ein Fall oder Losfall mit einem Stichtag, den es im Kalender nicht gibt oder der vor dem 21.8.2018 liegt, oder mit einem Intervall, dessen Untergrenze über der Obergrenze liegt, bleibt offen und nennt den Mangel (`assess_certain_wellFormed`, `lotFinding_wellFormed`). Jeder Fall nennt die Fußnote, auf der sein Schwellenwert am Stichtag beruht; jeder der zwölf Kundmachungseinträge hat mindestens einen Fall am Stichtag seiner Kundmachung. 10 Losfälle mit 33 Losen: 31 sicher, 2 offen (Gesamtwert zwischen den beiden Schwellenwerten bei ungeklärter Kategorie).
 
@@ -42,10 +42,11 @@ Die Reihenfolge folgt dem Abgleich mit der etablierten Praxis ([Methodik, Abschn
 5. Erledigt am 11.12.2026: Die Befunde stehen unter `findings` in `reports/demo.json`, mit Grundlage und, wenn bewiesen, den Sätzen; der Gesamtlauf prüft, dass diese im Axiomaudit stehen.
 6. Erledigt am 11.12.2026: [Review-Bogen](docs/review-bogen.md) mit 13 Lesarten und Annahmen, jeweils mit Wortlaut, anderer Lesart, Auswirkung und Frage. Die Durchsicht selbst steht aus.
 
+7. Erledigt am 11.12.2026: Gegenprobe. In Lean steht eine zweite Schwellenwert-Funktion, die nur auf das Jahr des Stichtags sieht; `central_eq_byYear`, `other_eq_byYear` und `works_eq_byYear` zeigen die Übereinstimmung für jeden gültigen Tag. `scripts/gegenprobe.py` liest die Beträge aus dem Manifest und rechnet 16 Tabellenzeilen, 36 Fälle und 33 Lose unabhängig von Lean nach. Beide Fassungen stammen von derselben Hand; einen gemeinsamen Lesefehler findet die Gegenprobe nicht.
+8. Erledigt am 11.12.2026: `Wortlaut.lean` führt den Wortlaut der Fußnoten, der Kundmachungen und der Ziffern des § 12 Abs. 1 als Zeichenketten und liest Stichtag und Betrag daraus. `kundmachungen_from_footnotes`, `kundmachungen_from_notices` und `statutory_from_text` zeigen, dass die Tabelle den gelesenen Zeilen gleicht. Die Zuordnung einer Fußnote zu ihrer Ziffer bleibt Lesart.
+
 ### Danach (mittel)
 
-7. Unabhängige Gegenprobe: eine zweite, nach dem Wortlaut der Fußnoten geschriebene Schwellenwert-Funktion mit Übereinstimmungssatz, und getrennt hergeleitete Erwartungen für die Fälle.
-8. Schwellenwert-Tabelle innerhalb von Lean aus dem Fußnotentext herleiten, damit der Kernel die Übernahme prüft.
 9. Auftragsart als ungeklärte oder strittige Tatsache zulassen; Sektorenauftraggeber (§ 185) und Konzessionen als eigene Regime.
 10. Website: einen Fall selbst ausprobieren (vorberechnete Auswahl ohne JavaScript oder Befehlszeile), englische Kurzfassung.
 11. Gerüstwerkzeug, Satzkatalog und Arbeitsanleitung für weitere Paragraphen.

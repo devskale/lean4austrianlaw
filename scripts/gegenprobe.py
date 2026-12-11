@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""Gegenprobe: rechnet Schwellenwerte, Fälle und Lose unabhängig von Lean nach.
+
+Die Beträge und Stichtage werden hier aus den Quellausschnitten des Manifests gelesen,
+nicht aus dem Lean-Bericht. Aus dem Bericht stammen nur die Tatsachen der Fälle
+(Auftragsart, Beleglage, Stichtag, Werte, Lose). Die Regeln der §§ 12, 14 bis 16 sind
+hier ein zweites Mal geschrieben, in anderer Form als in Lean. Verglichen wird mit
+den Ergebnissen, die Lean für dieselben Fälle ausgibt.
+
+Die Gegenprobe findet Fehler beim Abschreiben und beim Rechnen. Sie findet keinen
+Fehler, den beide Fassungen teilen, etwa eine falsche Lesart des Gesetzes.
+
+Verwendung: python3 scripts/gegenprobe.py [demo.json]
+"""
+import datetime
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+INKRAFTTRETEN = datetime.date(2018, 8, 21)
+FUSSNOTE = re.compile(r"ab (\d{1,2})\.(\d{1,2})\.(\d{4}): ([\d ]+) Euro$")
+BETRAG = re.compile(r"mindestens ([\d ]+) Euro")
+ZIFFERN = {
+    "central": ("bvergg2018.12.1.z1.central-supply-and-service-threshold", "anm1"),
+    "other": ("bvergg2018.12.1.z3.other-supply-and-service-threshold", "anm2"),
+    "works": ("bvergg2018.12.1.z4.works-threshold", "anm3"),
+}
+SOZIAL = "bvergg2018.12.1.z2.social-services-threshold"
+
+
+def euro(text):
+    return int(text.replace(" ", ""))
+
+
+def read_manifest():
+    """Beträge des Gesetzestextes und der Fußnoten, je Ziffer nach Stichtag geordnet."""
+    manifest = json.loads((ROOT / "sources/manifest.json").read_text())
+    excerpts = {s["id"]: " ".join(s["excerpt"].split())
+                for section in manifest["sections"] for s in section["statements"]}
+    table = {}
+    for name, (statute_id, note) in ZIFFERN.items():
+        steps = [(INKRAFTTRETEN, euro(BETRAG.search(excerpts[statute_id]).group(1)), True)]
+        for statement_id, text in excerpts.items():
+            if statement_id.startswith(f"bvergg2018.12.fn.{note}-"):
+                day, month, year, amount = FUSSNOTE.search(text).groups()
+                steps.append((datetime.date(int(year), int(month), int(day)), euro(amount), False))
+        table[name] = sorted(steps)
+    social = euro(BETRAG.search(excerpts[SOZIAL]).group(1))
+    return table, social
+
+
+def threshold(table, name, on):
+    """Der letzte am Stichtag geltende Betrag."""
+    return [amount for since, amount, _ in table[name] if since <= on][-1]
+
+
+def candidates(table, social, kind, annex_xvi, annex_iii, on):
+    if kind == "works":
+        return {threshold(table, "works", on)}
+    by_authority = set()
+    if annex_iii != "no":
+        by_authority.add(threshold(table, "central", on))
+    if annex_iii != "yes":
+        by_authority.add(threshold(table, "other", on))
+    if kind == "supplies" or annex_xvi == "no":
+        return by_authority
+    if annex_xvi == "yes":
+        return {social}
+    return by_authority | {social}
+
+
+def usable_date(text):
+    try:
+        on = datetime.date.fromisoformat(text)
+    except ValueError:
+        return None
+    return on if on >= INKRAFTTRETEN else None
+
+
+def expect_case(table, social, case):
+    on = usable_date(case["on"])
+    low, high = case["valueLow"], case["valueHigh"]
+    if on is None or low > high:
+        return None, None
+    amounts = candidates(table, social, case["kind"], case["annexXVI"], case["annexIII"], on)
+    if low >= max(amounts):
+        return amounts, "ober"
+    if high < min(amounts):
+        return amounts, "unter"
+    return amounts, None
+
+
+def expect_lot(amounts, works, lots, lot):
+    """Bereich eines Loses, wenn er für jeden in Betracht kommenden Schwellenwert gleich ist."""
+    limit = 1_000_000 if works else 80_000
+    total = sum(item["value"] for item in lots)
+    chosen = sum(item["value"] for item in lots if item["selected"] and item["value"] < limit)
+    excepted = lot["selected"] and lot["value"] < limit and chosen * 5 <= total
+    results = {"unter" if total < amount or excepted else "ober" for amount in amounts}
+    return (results.pop() if len(results) == 1 else None), total, chosen, limit
+
+
+def outcome(finding):
+    return finding["range"] if finding["status"] == "certain" else None
+
+
+def main():
+    demo_path = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "reports/demo.json"
+    demo = json.loads(demo_path.read_text())
+    table, social = read_manifest()
+    errors = []
+
+    reported = {(row["name"], row["validFrom"]): row["amount"] for row in demo["thresholds"]}
+    expected = {(name, since.isoformat()): amount for name, steps in table.items() for since, amount, _ in steps}
+    expected[("socialServices", INKRAFTTRETEN.isoformat())] = social
+    if reported != expected:
+        errors.append(f"Schwellenwert-Tabelle weicht ab: {sorted(set(reported.items()) ^ set(expected.items()))}")
+
+    for case in demo["cases"]:
+        amounts, result = expect_case(table, social, case)
+        if amounts is not None and amounts != {c["amount"] for c in case["candidates"]}:
+            errors.append(f"Fall {case['id']}: Schwellenwerte {sorted(amounts)} erwartet")
+        if result != outcome(case["finding"]):
+            errors.append(f"Fall {case['id']}: {result or 'offen'} erwartet, Lean meldet {outcome(case['finding']) or 'offen'}")
+
+    lots_checked = 0
+    for case in demo["lotCases"]:
+        on = usable_date(case["on"])
+        kind = "works" if case["works"] else "services"
+        amounts = candidates(table, social, kind, case["annexXVI"], case["annexIII"], on) if on else None
+        if amounts is not None and amounts != {c["amount"] for c in case["candidates"]}:
+            errors.append(f"Losfall {case['id']}: Schwellenwerte {sorted(amounts)} erwartet")
+        for index, lot in enumerate(case["lots"], start=1):
+            lots_checked += 1
+            if amounts is None:
+                result = None
+            else:
+                result, total, chosen, limit = expect_lot(amounts, case["works"], case["lots"], lot)
+                if (total, chosen, limit) != (lot["total"], lot["selectedTotal"], lot["limit"]):
+                    errors.append(f"Losfall {case['id']}, Los {index}: Summen weichen ab")
+            if result != outcome(lot["finding"]):
+                errors.append(f"Losfall {case['id']}, Los {index}: {result or 'offen'} erwartet, "
+                              f"Lean meldet {outcome(lot['finding']) or 'offen'}")
+
+    if errors:
+        print("\n".join(errors), file=sys.stderr)
+        raise SystemExit(1)
+    print(f"Gegenprobe: {len(expected)} Tabellenzeilen, {len(demo['cases'])} Fälle und {lots_checked} Lose "
+          "unabhängig nachgerechnet, alle Ergebnisse stimmen mit Lean überein.")
+
+
+if __name__ == "__main__":
+    main()

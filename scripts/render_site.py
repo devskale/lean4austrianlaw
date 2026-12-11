@@ -469,7 +469,7 @@ evidence_text = {"yes": "in Anhang III genannt", "no": "übriger Auftraggeber",
 CHAIN = [
     ("Quelle", "Maschine prüft", False, "RIS-Dokument als XML, mit SHA-256 archiviert. Ein Skript prüft Prüfsumme, Sammelhash und Zeitgrenzen."),
     ("Aussage", "Lesart", True, "Fundstelle und wörtliches Zitat. Dass das Zitat an der Stelle steht, prüft ein Skript; die Auswahl ist Lesung."),
-    ("Definition", "Lesart", True, "Zahlen und Regeln in Lean, von Menschen geschrieben. Niemand beweist sie; sie ist nachlesbar."),
+    ("Definition", "Lesart", True, "Zahlen und Regeln in Lean, von Menschen geschrieben. Die Beträge liest Lean zusätzlich aus dem Wortlaut; die Regeln beweist niemand, sie sind nachlesbar."),
     ("Satz", "Lean-Kernel", False, "Eigenschaft der Definition für alle Eingaben, nur mit den drei Standardaxiomen."),
     ("Fall", "Lean-Kernel", False, "Konkrete Eingabe und Ergebnis, vom Kernel durchgerechnet."),
 ]
@@ -817,7 +817,7 @@ def render(demo, manifest, inventories, axioms, generated):
         ("Umfang", "5 Paragraphen inhaltlich, 4 Gesetze strukturell", "BGB §§ 1–2385 inventarisiert, 631 Normpakete", "3 235 128 Vorschriften", "114 geprüfte Paragraphen"),
         ("Befundverzeichnis", f"{len(demo.get('findings', []))} Einträge mit Grundlage", "eigene Berichte", "65 233 Befunde in fünf Familien", "Befundarten mit Schweregrad"),
         ("Suche, API, Datenformate", "nein; JSON-Bericht", "JSON-Berichte", "CSV, JSON, SQLite, MCP", "API und MCP"),
-        ("Unabhängige Gegenprüfung", "nein", "dokumentiert", "zweites Lesen", "Prüf-Bot"),
+        ("Unabhängige Gegenprüfung", "zweite Umsetzung, dieselbe Hand", "dokumentiert", "zweites Lesen", "Prüf-Bot"),
     ]
     basis_tag = {"proved": '<span class="tag">bewiesen</span>', "mechanical": '<span class="tag mech">mechanisch</span>',
                  "read": '<span class="tag read">gelesen</span>'}
@@ -977,12 +977,12 @@ Bei Ehrlichkeit und Nachvollziehbarkeit sind wir gleichauf oder besser, bei Umfa
 <p class="lede-text">Zuerst kommt, was die Aussagekraft des Vorhandenen erhöht, dann der Ausbau. Die Reihenfolge folgt dem Abgleich mit der etablierten Praxis und dem Vergleich oben.</p>
 <div class="cards">
 <div class="card"><h3>Als Nächstes</h3><ul>
-<li>Unabhängige Gegenprobe mit zweiter Schwellenwert-Funktion</li>
-<li>Schwellenwert-Tabelle in Lean aus dem Fußnotentext herleiten</li>
-</ul></div>
-<div class="card"><h3>Danach</h3><ul>
 <li>Auftragsart als ungeklärte Tatsache; Sektorenauftraggeber und Konzessionen</li>
 <li>Einen Fall selbst ausprobieren; englische Kurzfassung</li>
+</ul></div>
+<div class="card"><h3>Danach</h3><ul>
+<li>Gerüstwerkzeug, Satzkatalog und Arbeitsanleitung für weitere Paragraphen</li>
+<li>Verhältnis der Novelle BGBl. I Nr. 8/2026 zur Vergabeverordnung klären</li>
 </ul></div>
 <div class="card"><h3>Größer</h3><ul>
 <li>Juristische Durchsicht der Lesarten durch eine zweite Person; der <a href="review-bogen.html">Review-Bogen</a> liegt vor</li>
@@ -999,7 +999,8 @@ Bei Ehrlichkeit und Nachvollziehbarkeit sind wir gleichauf oder besser, bei Umfa
  ("Quellen", f"{len(laws)} Gesetze und {len(notices) + len(ordinances)} weitere Vorschriften aus dem RIS (Bundesrecht konsolidiert, OGD-RIS API), Fassung vom {e(source['fassungVom'])} und Fassungsverlauf; jede Datei per SHA-256 gebunden, offline geprüft."),
  ("Inventare", "Alle Gesetze in Lean geprüft: eindeutige Schlüssel, aufsteigende und lückenlose Paragraphennummern, Status."),
  ("Aussagen", f"{len(statements)} Aussagen in §§ {', '.join(paragraphs[:-1])} und {paragraphs[-1] if len(paragraphs) > 1 else paragraphs[0]} BVergG 2018 und in den Schwellenwert-Kundmachungen mit Fundstelle und Quellausschnitt; {len(modeled)} an Regeln gebunden, {len(statements) - len(modeled)} nur dokumentiert."),
- ("Schwellenwerte", f"§ 12 Abs. 1 mit den Fußnoten Anm. 1 bis 3: {checked_facts} Einträge, jeder Betrag im Wortlaut nachgewiesen; Stichtagsabhängigkeit bewiesen."),
+ ("Schwellenwerte", f"§ 12 Abs. 1 mit den Fußnoten Anm. 1 bis 3: {checked_facts} Einträge, jeder Betrag im Wortlaut nachgewiesen; Stichtagsabhängigkeit bewiesen. Lean liest Stichtag und Betrag selbst aus dem Wortlaut der Fußnoten und der Kundmachungen; ein Satz zeigt, dass die Tabelle dem Gelesenen gleicht."),
+ ("Gegenprobe", f"Zweite Schwellenwert-Funktion in Lean, für jeden gültigen Tag gleich der ersten (bewiesen). Ein Python-Skript liest die Beträge aus dem Quellenmanifest und rechnet {len(demo['thresholds'])} Tabellenzeilen, {len(cases)} Fälle und {len(lots)} Lose unabhängig von Lean nach; alle Ergebnisse stimmen überein. Beide Fassungen stammen von derselben Hand."),
  ("Bereich", "§ 12 Abs. 1 und 3: Ober- und Unterschwellenbereich, erschöpfend und gegenseitig ausschließend, Grenzfälle „mindestens“ und „nicht erreicht“."),
  ("Schätzung", "§ 13 Abs. 1 und 3, § 15 Abs. 1, § 16 Abs. 2: Wert ohne Umsatzsteuer, Stichtag der Schätzung, 12- und 48-Monats-Grenzen."),
  ("Lose", "§ 14 Abs. 3 und 4, § 15 Abs. 4 und 5, § 16 Abs. 5 und 6: Kumulierung, Losgrenzen, 20-%-Grenze ohne Rundung."),
