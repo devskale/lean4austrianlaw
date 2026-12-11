@@ -1,0 +1,241 @@
+# Review-Bogen: Lesarten für die juristische Durchsicht
+
+Stand: 11. Dezember 2026. Dieser Bogen listet jede Stelle, an der das Modell den Gesetzestext auslegt oder eine Annahme trifft. Er ist die Vorlage für eine Durchsicht durch eine Juristin oder einen Juristen; eine solche Durchsicht hat bisher nicht stattgefunden.
+
+**So ist der Bogen zu lesen:** Der Wortlaut ist wörtlich aus dem archivierten RIS-Dokument übernommen; ein Skript prüft bei jedem Gesamtlauf, dass er mit dem Quellenmanifest übereinstimmt. Unter jedem Punkt steht, was das Modell daraus macht, welche andere Lesart wir sehen, und was davon abhängt. Der Lean-Beweis sichert nur, dass das Modell unter der angegebenen Lesart richtig rechnet.
+
+**Was wir erbitten:** je Punkt ein Ergebnis (zutreffend, anders zu lesen, strittig), möglichst mit Beleg aus Kommentar oder Rechtsprechung. Rückmeldungen nimmt das [Issue-Verzeichnis](https://github.com/devskale/lean4austrianlaw/issues) entgegen.
+
+Die 13 Punkte sind nach Gewicht geordnet: L2, L3, L5 und L6 entscheiden Fälle; L9 bis L11 betreffen nur die Beispiele zur Schätzung.
+
+## L1. „mindestens“ und „nicht erreicht“
+
+§ 12 BVergG 2018 Abs. 1 Satz 1, RIS-Dokument `NOR40206713`:
+
+Wortlaut [bvergg2018.12.1.1.above-threshold-is-ober]: „Verfahren von öffentlichen Auftraggebern zur Vergabe von Aufträgen erfolgen im Oberschwellenbereich, wenn der geschätzte Auftragswert“
+
+§ 12 BVergG 2018 Abs. 1 Z 4, RIS-Dokument `NOR40206713`:
+
+Wortlaut [bvergg2018.12.1.z4.works-threshold]: „bei Bauaufträgen mindestens 5 548 000 Euro“
+
+§ 12 BVergG 2018 Abs. 3 Satz 1, RIS-Dokument `NOR40206713`:
+
+Wortlaut [bvergg2018.12.3.below-threshold-is-unter]: „Verfahren von öffentlichen Auftraggebern zur Vergabe von Aufträgen erfolgen im Unterschwellenbereich, wenn der geschätzte Auftragswert die in Abs. 1 genannten Beträge nicht erreicht.“
+
+- **Unsere Lesart:** Ein Auftragswert genau in Höhe des Schwellenwerts liegt im Oberschwellenbereich; ein Euro darunter im Unterschwellenbereich. Beide Bereiche schließen einander aus und decken jeden Wert ab.
+- **Andere mögliche Lesart:** Keine ersichtlich.
+- **Auswirkung:** Betrifft jeden Fall an der Grenze.
+- **In Lean:** `range`, `range_at_threshold`, `range_one_below`, `range_exclusive`.
+- **Frage an die Durchsicht:** Ist das Verhältnis von Abs. 1 und Abs. 3 damit vollständig beschrieben?
+
+Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
+
+## L2. Geltender Betrag aus Fußnote und Kundmachung
+
+§ 12 BVergG 2018 Abs. 1 Z 1, RIS-Dokument `NOR40206713`:
+
+Wortlaut [bvergg2018.12.1.z1.central-supply-and-service-threshold]: „bei Liefer- und Dienstleistungsaufträgen, die von in Anhang III genannten öffentlichen Auftraggebern vergeben werden, mindestens 144 000 Euro“
+
+§ 12 BVergG 2018 Fußnote, RIS-Dokument `NOR40206713`:
+
+Wortlaut [bvergg2018.12.fn.anm1-2026]: „gemäß K, BGBl. II Nr. 214/2026, ab 1.1.2026: 140 000 Euro“
+
+§ 1 KSchw 2026 Abs. 1 Satz 1, RIS-Dokument `NOR40279933`:
+
+Wortlaut [kschw2026.1.1.z1-amount]: „140 000 Euro“
+
+- **Unsere Lesart:** Der Gesetzestext nennt den Betrag von 2018. Maßgeblich ist der Betrag der letzten am Stichtag anzuwendenden Kundmachung; vor dem 1.1.2020 gilt der Betrag des Gesetzestextes.
+- **Andere mögliche Lesart:** Der Betrag im Gesetzestext gilt, bis das Gesetz selbst geändert wird; die Kundmachung hätte dann nur mitteilenden Charakter.
+- **Auswirkung:** Alle Schwellenwerte ab 2020. Mit der anderen Lesart wären sämtliche Fälle ab 2020 mit 144 000, 221 000 und 5 548 000 Euro zu rechnen.
+- **In Lean:** `kundmachungen`, `lookup`, `centralThreshold`; Grenztage in `central_2019` bis `works_2026`.
+- **Frage an die Durchsicht:** Auf welcher Rechtsgrundlage ersetzen die kundgemachten Beträge jene des Gesetzestextes, und ist die Fußnote der konsolidierten Fassung dafür eine taugliche Quelle?
+
+Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
+
+## L3. Anwendungstag der Kundmachung, nicht ihr Kundmachungstag
+
+§ 1 KSchw 2026 Abs. 2 Satz 1, RIS-Dokument `NOR40279933`:
+
+Wortlaut [kschw2026.1.2.applicable-from]: „ab 1. Jänner 2026 anzuwenden“
+
+- **Unsere Lesart:** Die Beträge gelten ab dem Tag, den die Kundmachung nennt. BGBl. II Nr. 214/2026 ist am 21.7.2026 kundgemacht und nach ihrem Wortlaut ab 1.1.2026 anzuwenden; das Modell rechnet ab 1.1.2026 mit 140 000 Euro statt 143 000 Euro.
+- **Andere mögliche Lesart:** Für Verfahren, die zwischen 1.1.2026 und 21.7.2026 eingeleitet wurden, gilt noch der alte Betrag, weil der neue nicht kundgemacht war.
+- **Auswirkung:** Liefer- und Dienstleistungsaufträge der in Anhang III genannten Auftraggeber zwischen 140 000 und 142 999 Euro mit Stichtag in diesem Zeitraum: nach dem Modell Oberschwellenbereich, nach der anderen Lesart Unterschwellenbereich. Entsprechend bei Z 3 und Z 4.
+- **In Lean:** `kundmachungen` (Eintrag 1.1.2026), Fall `Z1-2026-143k`.
+- **Frage an die Durchsicht:** Welcher Betrag galt für Verfahren, die im ersten Halbjahr 2026 eingeleitet wurden? Die Angaben zu Kundmachungs- und Anwendungstag haben wir dem RIS-Dokument entnommen; bitte auch diese prüfen.
+
+Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
+
+## L4. Stichtag des Schwellenwerts
+
+§ 13 BVergG 2018 Abs. 3 Satz 2, RIS-Dokument `NOR40206714`:
+
+Wortlaut [bvergg2018.13.3.relevant-moment]: „Maßgeblicher Zeitpunkt für die Ermittlung ist der Zeitpunkt der Einleitung des Vergabeverfahrens durch den öffentlichen Auftraggeber.“
+
+§ 13 BVergG 2018 Abs. 3 Satz 3, RIS-Dokument `NOR40206714`:
+
+Wortlaut [bvergg2018.13.3.prior-notice]: „Bei Vergabeverfahren mit vorheriger Bekanntmachung ist dies der Zeitpunkt der Absendung der Bekanntmachung“
+
+§ 13 BVergG 2018 Abs. 3 Satz 3, RIS-Dokument `NOR40206714`:
+
+Wortlaut [bvergg2018.13.3.no-prior-notice]: „bei Vergabeverfahren ohne vorherige Bekanntmachung die erste nach außen in Erscheinung tretende Entscheidung“
+
+- **Unsere Lesart:** Der Schwellenwert wird zu demselben Zeitpunkt bestimmt wie der geschätzte Auftragswert: bei Einleitung des Verfahrens.
+- **Andere mögliche Lesart:** § 13 Abs. 3 regelt nur den Zeitpunkt der Wertermittlung; der Schwellenwert könnte sich nach einem anderen Zeitpunkt richten, etwa nach Übergangsrecht.
+- **Auswirkung:** Verfahren, die über einen Jahreswechsel mit Betragsänderung laufen.
+- **In Lean:** `relevantDate`; der Stichtag `on` eines Falls.
+- **Frage an die Durchsicht:** Ist der Zeitpunkt nach § 13 Abs. 3 auch für den anzuwendenden Schwellenwert maßgeblich?
+
+Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
+
+## L5. Dienstleistungen gemäß Anhang XVI
+
+§ 12 BVergG 2018 Abs. 1 Z 2, RIS-Dokument `NOR40206713`:
+
+Wortlaut [bvergg2018.12.1.z2.social-services-threshold]: „bei Dienstleistungsaufträgen gemäß Anhang XVI mindestens 750 000 Euro beträgt“
+
+§ 12 BVergG 2018 Abs. 1 Z 3, RIS-Dokument `NOR40206713`:
+
+Wortlaut [bvergg2018.12.1.z3.other-supply-and-service-threshold]: „bei allen übrigen Liefer- und Dienstleistungsaufträgen mindestens 221 000 Euro“
+
+- **Unsere Lesart:** Für Dienstleistungen gemäß Anhang XVI gilt allein der Betrag der Z 2, unabhängig davon, ob der Auftraggeber in Anhang III genannt ist. Der Betrag von 750 000 Euro ändert sich nicht mit den Kundmachungen.
+- **Andere mögliche Lesart:** Z 1 gilt für in Anhang III genannte Auftraggeber auch bei Dienstleistungen gemäß Anhang XVI.
+- **Auswirkung:** Dienstleistungen gemäß Anhang XVI zwischen 140 000 und 749 999 Euro bei in Anhang III genannten Auftraggebern.
+- **In Lean:** `serviceCandidates`, `socialServicesThreshold`; Fälle `S-2026-750k`, `SXVI?-2026-300k`.
+- **Frage an die Durchsicht:** Geht Z 2 der Z 1 vor, und ist der Betrag der Z 2 tatsächlich von den Kundmachungen unberührt?
+
+Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
+
+## L6. 20-%-Grenze bei Losen: welche Lose zählen
+
+§ 14 BVergG 2018 Abs. 3 Satz 2, RIS-Dokument `NOR40206715`:
+
+Wortlaut [bvergg2018.14.3.works-small-lot-exception]: „Dies gilt nicht für jene Lose, deren geschätzter Auftragswert weniger als 1 Million Euro beträgt, sofern der kumulierte Wert der vom öffentlichen Auftraggeber ausgewählten Lose 20% des kumulierten Wertes aller Lose nicht übersteigt.“
+
+- **Unsere Lesart:** Gegen die 20-%-Grenze zählen nur die ausgewählten Lose unter der Losgrenze. Ein ausgewähltes Los in Höhe oder über der Losgrenze zählt nicht mit und hindert die Ausnahme für die kleinen Lose nicht.
+- **Andere mögliche Lesart:** Jedes vom Auftraggeber ausgewählte Los zählt, auch eines über der Losgrenze (strenge Lesart).
+- **Auswirkung:** Bewiesen: Die Lesarten weichen nur ab, wenn ein ausgewähltes Los die Losgrenze erreicht, und nur in eine Richtung (die strenge Lesart führt häufiger in den Oberschwellenbereich). Grenzfall: ausgewählte Lose von 100 000 und 50 000 Euro neben einem nicht ausgewählten von 350 000 Euro.
+- **In Lean:** `selectedTotal` (Modell), `lotRangeStrict` (strenge Lesart), `lot_readings_differ`, `lotRange_unter_of_strict`, `selectedTotal_eq_strict`.
+- **Frage an die Durchsicht:** Welche Lesart trifft zu? Gilt dasselbe für § 15 Abs. 4 und § 16 Abs. 5?
+
+Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
+
+## L7. „20% … nicht übersteigt“ und „weniger als“
+
+§ 15 BVergG 2018 Abs. 4 Satz 2, RIS-Dokument `NOR40276039`:
+
+Wortlaut [bvergg2018.15.4.supply-small-lot-exception]: „Dies gilt nicht für jene Lose, deren geschätzter Auftragswert weniger als 80 000 Euro beträgt, sofern der kumulierte Wert der vom öffentlichen Auftraggeber ausgewählten Lose 20% des kumulierten Wertes aller Lose nicht übersteigt.“
+
+- **Unsere Lesart:** Genau 20 % sind zulässig; gerechnet wird ohne Rundung (fünffacher ausgewählter Wert höchstens gleich dem Gesamtwert). Ein Los genau in Höhe der Losgrenze (80 000 Euro, bei Bauaufträgen 1 Million Euro) ist nicht begünstigt.
+- **Andere mögliche Lesart:** Keine ersichtlich.
+- **Auswirkung:** Grenzfälle der Losregel.
+- **In Lean:** `selectionAdmissible`, `lotLimit`, `selectionAdmissible_at_twenty_percent`, `lotRange_at_limit_not_excepted`; Losfälle `L-L-2026`, `L-B-2026-limit`.
+- **Frage an die Durchsicht:** Ist der Bezugswert der 20 % der kumulierte Wert aller Lose einschließlich der ausgewählten?
+
+Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
+
+## L8. Lose bei ungeklärter Auftraggeberkategorie und bei Anhang XVI
+
+§ 15 BVergG 2018 Abs. 4 Satz 1, RIS-Dokument `NOR40276039`:
+
+Wortlaut [bvergg2018.15.4.supply-lots-above]: „Erreicht oder übersteigt der kumulierte Wert der Lose die in § 12 Abs. 1 Z 1 oder 3 genannten Schwellenwerte, so gelten die Bestimmungen dieses Bundesgesetzes für die Vergabe von Lieferaufträgen im Oberschwellenbereich für die Vergabe aller Lose.“
+
+§ 16 BVergG 2018 Abs. 5 Satz 1, RIS-Dokument `NOR40276040`:
+
+Wortlaut [bvergg2018.16.5.service-lots-above]: „Erreicht oder übersteigt der kumulierte Wert der Lose die in § 12 Abs. 1 Z 1 bis 3 genannten Schwellenwerte, so gelten die Bestimmungen dieses Bundesgesetzes für die Vergabe von Dienstleistungsaufträgen im Oberschwellenbereich für die Vergabe aller Lose.“
+
+- **Unsere Lesart:** Maßgeblich ist der Schwellenwert, der für den Gesamtauftrag gilt. Ist die Auftraggeberkategorie oder die Einstufung nach Anhang XVI ungeklärt, bleibt ein Los offen, sobald die in Betracht kommenden Schwellenwerte zu verschiedenen Ergebnissen führen.
+- **Andere mögliche Lesart:** „die in § 12 Abs. 1 Z 1 oder 3 genannten Schwellenwerte“ könnte als der jeweils niedrigere Wert gelesen werden.
+- **Auswirkung:** Losfälle mit Gesamtwert zwischen den Schwellenwerten.
+- **In Lean:** `lotCandidates`, `lotFinding`, `lotFinding_sound`; Losfälle `L-L?-2026`, `L-L?-2026-mid`, `L-S-2026`.
+- **Frage an die Durchsicht:** Ist mit „Z 1 oder 3“ und „Z 1 bis 3“ der im Einzelfall einschlägige Schwellenwert gemeint?
+
+Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
+
+## L9. Leasing, Miete, Pacht, Ratenkauf
+
+§ 15 BVergG 2018 Abs. 1 Z 1, RIS-Dokument `NOR40276039`:
+
+Wortlaut [bvergg2018.15.1.z1.short-term]: „bei befristeten Aufträgen mit einer Laufzeit von höchstens zwölf Monaten der geschätzte Gesamtbetrag der während der Vertragsdauer voraussichtlich zu leistenden Entgelte“
+
+§ 15 BVergG 2018 Abs. 1 Z 2, RIS-Dokument `NOR40276039`:
+
+Wortlaut [bvergg2018.15.1.z2.long-term]: „bei befristeten Aufträgen mit einer Laufzeit von mehr als zwölf Monaten der geschätzte Gesamtbetrag der während der Vertragsdauer voraussichtlich zu leistenden Entgelte einschließlich des geschätzten Restwertes“
+
+§ 15 BVergG 2018 Abs. 1 Z 3, RIS-Dokument `NOR40276039`:
+
+Wortlaut [bvergg2018.15.1.z3.open-ended]: „bei unbefristeten Aufträgen oder bei unklarer Vertragsdauer das 48fache des voraussichtlich zu leistenden Monatsentgeltes“
+
+- **Unsere Lesart:** Bis einschließlich zwölf Monaten zählen die Entgelte; ab mehr als zwölf Monaten zusätzlich der Restwert; unbefristet oder bei unklarer Dauer das 48-Fache des Monatsentgelts.
+- **Andere mögliche Lesart:** Keine ersichtlich.
+- **Auswirkung:** Nur die Beispiele zur Schätzung; die Schätzregeln fließen nicht in die Fallwerte ein.
+- **In Lean:** `rentalValue`, `rental_residual`.
+- **Frage an die Durchsicht:** Ist die Abgrenzung bei genau zwölf Monaten richtig gesetzt?
+
+Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
+
+## L10. Dienstleistungen ohne Gesamtpreis
+
+§ 16 BVergG 2018 Abs. 2 Z 1, RIS-Dokument `NOR40276040`:
+
+Wortlaut [bvergg2018.16.2.z1.short-term]: „bei befristeten Aufträgen mit einer Laufzeit von höchstens 48 Monaten der geschätzte Gesamtwert für die Laufzeit des Vertrages“
+
+§ 16 BVergG 2018 Abs. 2 Z 2, RIS-Dokument `NOR40276040`:
+
+Wortlaut [bvergg2018.16.2.z2.long-term]: „bei unbefristeten Aufträgen oder Aufträgen mit einer Laufzeit von mehr als 48 Monaten das 48fache des zu leistenden Monatsentgeltes“
+
+- **Unsere Lesart:** Bis einschließlich 48 Monaten zählt der Gesamtwert der Laufzeit; darüber und unbefristet das 48-Fache des Monatsentgelts.
+- **Andere mögliche Lesart:** Keine ersichtlich.
+- **Auswirkung:** Nur die Beispiele zur Schätzung.
+- **In Lean:** `serviceValue`, `service_term_value`.
+- **Frage an die Durchsicht:** Ist die Abgrenzung bei genau 48 Monaten richtig gesetzt?
+
+Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
+
+## L11. Optionen und Vertragsverlängerungen
+
+§ 13 BVergG 2018 Abs. 1 Satz 1, RIS-Dokument `NOR40206714`:
+
+Wortlaut [bvergg2018.13.1.total-without-vat]: „der Gesamtwert ohne Umsatzsteuer, der vom öffentlichen Auftraggeber voraussichtlich zu zahlen ist“
+
+§ 13 BVergG 2018 Abs. 1 Satz 2, RIS-Dokument `NOR40206714`:
+
+Wortlaut [bvergg2018.13.1.options-and-extensions]: „einschließlich aller Optionen und etwaiger Vertragsverlängerungen, die in der Ausschreibung ausdrücklich vorgesehen werden sollen, zu berücksichtigen“
+
+- **Unsere Lesart:** Der geschätzte Auftragswert ist die Summe aus Grundwert, Optionen und ausdrücklich vorgesehenen Verlängerungen, jeweils ohne Umsatzsteuer.
+- **Andere mögliche Lesart:** Keine ersichtlich.
+- **Auswirkung:** Nur das Beispiel `total`.
+- **In Lean:** `estimatedTotal`.
+- **Frage an die Durchsicht:** Fehlt ein Bestandteil, der stets einzurechnen ist (etwa Prämien nach § 13 Abs. 2, die wir nur dokumentiert haben)?
+
+Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
+
+## L12. Anwendungsbereich: öffentlicher Auftraggeber nach dem 2. Teil
+
+Kein einzelnes Zitat; es geht um den Anwendungsbereich des Modells.
+
+- **Unsere Lesart:** Das Modell setzt einen öffentlichen Auftraggeber im klassischen Bereich voraus. Sektorenauftraggeber (§ 185), Konzessionen (BVergGKonz 2018), Aufträge nach dem BVergGVS 2012, Wettbewerbe (§ 12 Abs. 2) und die Einschränkung für das Bundesministerium für Landesverteidigung sind nicht modelliert.
+- **Andere mögliche Lesart:** Entfällt; es ist eine Abgrenzung, keine Auslegung.
+- **Auswirkung:** Für diese Bereiche liefert das Modell keine Aussage; es prüft die Voraussetzung nicht selbst.
+- **In Lean:** Als Annahme in `Report.scope`, nicht als Eingabe des Falls.
+- **Frage an die Durchsicht:** Gibt es weitere Ausnahmen oder Sonderregime, die bei der Frage Ober- oder Unterschwellenbereich vorab zu prüfen sind?
+
+Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
+
+## L13. Umgang mit ungeklärten Tatsachen
+
+Kein einzelnes Zitat; es geht um den Anwendungsbereich des Modells.
+
+- **Unsere Lesart:** Ist die Auftraggeberkategorie oder die Einstufung nach Anhang XVI ungeklärt oder strittig, oder ist der Wert nur als Spanne bekannt, gilt ein Ergebnis nur dann als sicher, wenn es für jede Möglichkeit gleich lautet. Sonst bleibt es offen und nennt die Lücke.
+- **Andere mögliche Lesart:** Im Zweifel den strengeren Bereich (Oberschwellenbereich) annehmen.
+- **Auswirkung:** Fünf der 36 Fälle und zwei der 33 Lose bleiben offen.
+- **In Lean:** `assess`, `assess_certain_ober_iff`, `assess_certain_unter_iff`, `assess_open_witness`.
+- **Frage an die Durchsicht:** Ist „offen“ die richtige Auskunft, oder verlangt die Praxis eine Vermutungsregel?
+
+Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
+
+## Protokoll
+
+| Datum | Wer | Punkte | Ergebnis |
+|---|---|---|---|
+| – | – | – | Noch keine Durchsicht. |

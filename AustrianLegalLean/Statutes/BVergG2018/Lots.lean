@@ -39,11 +39,55 @@ def selectedTotal (works : Bool) (lots : List Lot) : Nat :=
 def selectionAdmissible (works : Bool) (lots : List Lot) : Bool :=
   5 * selectedTotal works lots ≤ total lots
 
-/-- Das einzelne Los fällt unter die Ausnahme der Absätze über Lose. -/
+/-- Das einzelne Los fällt unter die Ausnahme der Absätze über Lose. 
+
+    Wortlaut [bvergg2018.14.3.works-small-lot-exception]: „Dies gilt nicht für jene Lose, deren
+      geschätzter Auftragswert weniger als 1 Million Euro beträgt, sofern der kumulierte Wert
+      der vom öffentlichen Auftraggeber ausgewählten Lose 20% des kumulierten Wertes aller Lose
+      nicht übersteigt.“
+    Wortlaut [bvergg2018.15.4.supply-small-lot-exception]: „Dies gilt nicht für jene Lose, deren
+      geschätzter Auftragswert weniger als 80 000 Euro beträgt, sofern der kumulierte Wert der
+      vom öffentlichen Auftraggeber ausgewählten Lose 20% des kumulierten Wertes aller Lose
+      nicht übersteigt.“
+    Wortlaut [bvergg2018.16.5.service-small-lot-exception]: „Dies gilt nicht für jene Lose,
+      deren geschätzter Auftragswert weniger als 80 000 Euro beträgt, sofern der kumulierte Wert
+      der vom öffentlichen Auftraggeber ausgewählten Lose 20% des kumulierten Wertes aller Lose
+      nicht übersteigt.“ -/
 def lotRangeException (works : Bool) (lots : List Lot) (lot : Lot) : Bool :=
   lot.selected && lot.value < lotLimit works && selectionAdmissible works lots
 
-/-- Vergaberechtlicher Bereich eines einzelnen Loses nach den Absätzen über Lose. -/
+/-- Vergaberechtlicher Bereich eines einzelnen Loses nach den Absätzen über Lose. 
+
+    Wortlaut [bvergg2018.14.3.works-lots-above]: „Erreicht oder übersteigt der kumulierte Wert
+      der Lose den in § 12 Abs. 1 Z 4 genannten Schwellenwert, so gelten die Bestimmungen dieses
+      Bundesgesetzes für die Vergabe von Bauaufträgen im Oberschwellenbereich für die Vergabe
+      aller Lose.“
+    Wortlaut [bvergg2018.15.4.supply-lots-above]: „Erreicht oder übersteigt der kumulierte Wert
+      der Lose die in § 12 Abs. 1 Z 1 oder 3 genannten Schwellenwerte, so gelten die
+      Bestimmungen dieses Bundesgesetzes für die Vergabe von Lieferaufträgen im
+      Oberschwellenbereich für die Vergabe aller Lose.“
+    Wortlaut [bvergg2018.16.5.service-lots-above]: „Erreicht oder übersteigt der kumulierte Wert
+      der Lose die in § 12 Abs. 1 Z 1 bis 3 genannten Schwellenwerte, so gelten die Bestimmungen
+      dieses Bundesgesetzes für die Vergabe von Dienstleistungsaufträgen im Oberschwellenbereich
+      für die Vergabe aller Lose.“
+    Wortlaut [bvergg2018.14.3.works-small-lot-unter]: „Für die Vergabe dieser Lose gelten die
+      Bestimmungen dieses Bundesgesetzes für die Vergabe von Bauaufträgen im
+      Unterschwellenbereich“
+    Wortlaut [bvergg2018.15.4.supply-small-lot-unter]: „Für die Vergabe dieser Lose gelten die
+      Bestimmungen dieses Bundesgesetzes für die Vergabe von Lieferaufträgen im
+      Unterschwellenbereich“
+    Wortlaut [bvergg2018.14.4.works-lots-below]: „Erreicht oder übersteigt der kumulierte Wert
+      der Lose den in § 12 Abs. 1 Z 4 genannten Schwellenwert nicht, so gelten die Bestimmungen
+      dieses Bundesgesetzes für die Vergabe von Bauaufträgen im Unterschwellenbereich für die
+      Vergabe aller Lose.“
+    Wortlaut [bvergg2018.15.5.supply-lots-below]: „Erreicht oder übersteigt der kumulierte Wert
+      der Lose die in § 12 Abs. 1 Z 1 oder 3 genannten Schwellenwerte nicht, so gelten die
+      Bestimmungen dieses Bundesgesetzes für die Vergabe von Lieferaufträgen im
+      Unterschwellenbereich für die Vergabe aller Lose.“
+    Wortlaut [bvergg2018.16.6.service-lots-below]: „Erreicht oder übersteigt der kumulierte Wert
+      der Lose die in § 12 Abs. 1 Z 1 bis 3 genannten Schwellenwerte nicht, so gelten die
+      Bestimmungen dieses Bundesgesetzes für die Vergabe von Dienstleistungsaufträgen im
+      Unterschwellenbereich für die Vergabe aller Lose.“ -/
 def lotRange (threshold : Nat) (works : Bool) (lots : List Lot) (lot : Lot) : Range :=
   if total lots < threshold then .unter
   else if lotRangeException works lots lot then .unter

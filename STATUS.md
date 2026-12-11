@@ -38,9 +38,9 @@ Die Reihenfolge folgt dem Abgleich mit der etablierten Praxis ([Methodik, Abschn
 1. Erledigt am 11.12.2026: Die CI führt den Gesamtlauf aus und liefert die Website nur aus, wenn er durchläuft.
 2. Erledigt am 11.12.2026: Die zweite Lesart der 20-%-Grenze ist als `lotRangeStrict` codiert. `lot_readings_differ` zeigt den Grenzfall, an dem die Lesarten abweichen; `lotRange_unter_of_strict` zeigt, dass sie nur in eine Richtung abweichen können.
 3. Erledigt am 11.12.2026: `assess_certain_ober_iff` und `assess_certain_unter_iff` verbinden "sicher" und "eindeutig" in beide Richtungen.
-4. Gesetzestext als Kommentar neben jede Lean-Definition setzen.
-5. Befunde maschinenlesbar in `reports/demo.json` führen, mit Grundlage (bewiesen, mechanisch, gelesen).
-6. Review-Bogen: jede Lesart mit Fundstelle auf einer Seite, als Vorlage für die juristische Durchsicht.
+4. Erledigt am 11.12.2026: Der Wortlaut jeder modellierten Aussage steht als Kommentar neben ihrer Lean-Definition; `scripts/check_wortlaut.py` prüft die 55 Zitate im Gesamtlauf gegen das Manifest.
+5. Erledigt am 11.12.2026: Die Befunde stehen unter `findings` in `reports/demo.json`, mit Grundlage und, wenn bewiesen, den Sätzen; der Gesamtlauf prüft, dass diese im Axiomaudit stehen.
+6. Erledigt am 11.12.2026: [Review-Bogen](docs/review-bogen.md) mit 13 Lesarten und Annahmen, jeweils mit Wortlaut, anderer Lesart, Auswirkung und Frage. Die Durchsicht selbst steht aus.
 
 ### Danach (mittel)
 

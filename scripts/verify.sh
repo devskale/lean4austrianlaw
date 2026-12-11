@@ -51,11 +51,23 @@ for axioms in re.findall(r"depends on axioms: \[([^\]]*)\]", log):
     unexpected = {a.strip() for a in axioms.split(",")} - allowed
     if unexpected:
         raise SystemExit(f"Unzulässige Axiomabhängigkeit: {unexpected}")
+for finding in demo.get("findings", []):
+    if finding["basis"] not in ("proved", "mechanical", "read"):
+        raise SystemExit(f"Befund {finding['id']}: unbekannte Grundlage")
+    if (finding["basis"] == "proved") != bool(finding["theorems"]):
+        raise SystemExit(f"Befund {finding['id']}: 'proved' verlangt Sätze, andere Grundlagen dürfen keine nennen")
+    missing = [name for name in finding["theorems"] if not known(name)]
+    if missing:
+        raise SystemExit(f"Befund {finding['id']} nennt nicht geprüfte Sätze: {missing}")
 print(f"Axiomprüfung: {len(names)} Theoreme, davon {len(expected)} im Regelkatalog")
+print(f"Befunde: {len(demo.get('findings', []))}, bewiesene nennen nur Sätze aus dem Axiomaudit")
 PY
 
 # Quellen, Aussagen, Regel- und Fallbezüge sowie die Schwellenwert-Tabelle.
 python3 scripts/fetch_sources.py verify --demo "$scratch_dir/demo.json"
+
+# Gesetzestext neben den Lean-Definitionen und im Review-Bogen stimmt mit dem Manifest überein.
+python3 scripts/check_wortlaut.py
 
 # Inventare aller Normenstände in Lean.
 bash scripts/check_normsets.sh

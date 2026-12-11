@@ -12,7 +12,13 @@ Beträge sind Euro ohne Umsatzsteuer.
 namespace AustrianLegalLean.BVergG2018
 
 /-- § 13 Abs. 1: Gesamtwert ohne Umsatzsteuer einschließlich der ausdrücklich
-    vorgesehenen Optionen und Vertragsverlängerungen. -/
+    vorgesehenen Optionen und Vertragsverlängerungen. 
+
+    Wortlaut [bvergg2018.13.1.total-without-vat]: „der Gesamtwert ohne Umsatzsteuer, der vom
+      öffentlichen Auftraggeber voraussichtlich zu zahlen ist“
+    Wortlaut [bvergg2018.13.1.options-and-extensions]: „einschließlich aller Optionen und
+      etwaiger Vertragsverlängerungen, die in der Ausschreibung ausdrücklich vorgesehen werden
+      sollen, zu berücksichtigen“ -/
 def estimatedTotal (base options extensions : Nat) : Nat := base + options + extensions
 
 /-- Vertragsdauer nach § 15 Abs. 1 und § 16 Abs. 2. -/
@@ -21,13 +27,27 @@ inductive Term where
   | openEnded
   deriving BEq, DecidableEq, Repr
 
-/-- § 15 Abs. 1: Leasing, Miete, Pacht oder Ratenkauf. -/
+/-- § 15 Abs. 1: Leasing, Miete, Pacht oder Ratenkauf. 
+
+    Wortlaut [bvergg2018.15.1.z1.short-term]: „bei befristeten Aufträgen mit einer Laufzeit von
+      höchstens zwölf Monaten der geschätzte Gesamtbetrag der während der Vertragsdauer
+      voraussichtlich zu leistenden Entgelte“
+    Wortlaut [bvergg2018.15.1.z2.long-term]: „bei befristeten Aufträgen mit einer Laufzeit von
+      mehr als zwölf Monaten der geschätzte Gesamtbetrag der während der Vertragsdauer
+      voraussichtlich zu leistenden Entgelte einschließlich des geschätzten Restwertes“
+    Wortlaut [bvergg2018.15.1.z3.open-ended]: „bei unbefristeten Aufträgen oder bei unklarer
+      Vertragsdauer das 48fache des voraussichtlich zu leistenden Monatsentgeltes“ -/
 def rentalValue (term : Term) (payments residual monthly : Nat) : Nat :=
   match term with
   | .fixed months => if months ≤ 12 then payments else payments + residual
   | .openEnded => 48 * monthly
 
-/-- § 16 Abs. 2: Dienstleistungsaufträge ohne Gesamtpreis. -/
+/-- § 16 Abs. 2: Dienstleistungsaufträge ohne Gesamtpreis. 
+
+    Wortlaut [bvergg2018.16.2.z1.short-term]: „bei befristeten Aufträgen mit einer Laufzeit von
+      höchstens 48 Monaten der geschätzte Gesamtwert für die Laufzeit des Vertrages“
+    Wortlaut [bvergg2018.16.2.z2.long-term]: „bei unbefristeten Aufträgen oder Aufträgen mit
+      einer Laufzeit von mehr als 48 Monaten das 48fache des zu leistenden Monatsentgeltes“ -/
 def serviceValue (term : Term) (termValue monthly : Nat) : Nat :=
   match term with
   | .fixed months => if months ≤ 48 then termValue else 48 * monthly
@@ -81,7 +101,14 @@ theorem service_term_value_iff {months v m : Nat} (differs : v ≠ 48 * m) :
     · intro le
       exact absurd le upper
 
-/-- § 13 Abs. 3: Maßgeblicher Zeitpunkt der Schätzung. -/
+/-- § 13 Abs. 3: Maßgeblicher Zeitpunkt der Schätzung. 
+
+    Wortlaut [bvergg2018.13.3.relevant-moment]: „Maßgeblicher Zeitpunkt für die Ermittlung ist
+      der Zeitpunkt der Einleitung des Vergabeverfahrens durch den öffentlichen Auftraggeber.“
+    Wortlaut [bvergg2018.13.3.prior-notice]: „Bei Vergabeverfahren mit vorheriger Bekanntmachung
+      ist dies der Zeitpunkt der Absendung der Bekanntmachung“
+    Wortlaut [bvergg2018.13.3.no-prior-notice]: „bei Vergabeverfahren ohne vorherige
+      Bekanntmachung die erste nach außen in Erscheinung tretende Entscheidung“ -/
 def relevantDate (priorNotice : Bool) (noticeSent firstVisibleDecision : Date) : Date :=
   if priorNotice then noticeSent else firstVisibleDecision
 
