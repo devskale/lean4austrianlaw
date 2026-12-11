@@ -71,7 +71,7 @@ python3 scripts/fetch_sources.py verify --demo reports/demo.json   # nur Quellen
 | Schätzung | § 13 Abs. 1 und 3, § 15 Abs. 1, § 16 Abs. 2: Wert ohne Umsatzsteuer, Stichtag der Schätzung, 12- und 48-Monats-Grenzen |
 | Lose | §§ 14 Abs. 3–4, 15 Abs. 4–5, 16 Abs. 5–6: Kumulierung, Losgrenzen, 20-%-Grenze ohne Rundung |
 | Fälle | 36 Fälle (31 sicher, 5 offen) und 10 Losfälle mit 33 Losen (31 sicher, 2 offen), Ergebnisse per `decide` geprüft; jeder Tabelleneintrag der Schwellenwerte hat einen Grenzfall am Stichtag seiner Kundmachung |
-| Nachweise | 109 Theoreme im Axiomaudit, nur `propext`, `Quot.sound` und `Classical.choice` |
+| Nachweise | 116 Theoreme im Axiomaudit, nur `propext`, `Quot.sound` und `Classical.choice` |
 | Querverweise | 3.652 innere Verweise in vier Gesetzen geprüft; alle lösen sich auf bis auf zwei im ABGB (§ 870 → § 55, § 904 → § 704), bewiesen |
 
 Berichte: [Fallbericht](reports/demo.md) · [JSON](reports/demo.json) · [Axiomprotokoll](reports/axioms.txt) · [Inventar BVergG 2018](reports/inventar-bvergg2018.md) · [Inventar ABGB](reports/inventar-abgb.md)

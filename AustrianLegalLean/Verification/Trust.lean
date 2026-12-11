@@ -53,6 +53,11 @@ open AustrianLegalLean AustrianLegalLean.BVergG2018
 #print axioms lotRange_selection_too_large
 #print axioms lotRange_unselected
 #print axioms lotRange_excepted
+#print axioms foldl_value_shift
+#print axioms selectedTotal_le_strict
+#print axioms lotRange_unter_of_strict
+#print axioms selectedTotal_eq_strict
+#print axioms lot_readings_differ
 #print axioms candidates_nonempty
 #print axioms exists_not_of_all_false
 #print axioms allBelow_sound
@@ -62,6 +67,8 @@ open AustrianLegalLean AustrianLegalLean.BVergG2018
 #print axioms assess_open_witness
 #print axioms assess_certain_wellFormed
 #print axioms assess_not_wellFormed
+#print axioms assess_certain_ober_iff
+#print axioms assess_certain_unter_iff
 #print axioms cases_wellFormed
 #print axioms cases_checked
 #print axioms cases_mixed

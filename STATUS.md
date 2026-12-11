@@ -16,7 +16,7 @@ Neun Vorschriften aus dem RIS (Bundesrecht konsolidiert, OGD-RIS API v2.6), Fass
 
 ## Nachweise
 
-`bash scripts/verify.sh` baut, prüft die Axiomabhängigkeiten von 109 Theoremen (94 davon im Regelkatalog; nur `propext`, `Quot.sound`, `Classical.choice`), prüft Quellen und Quellenbindung, führt die Inventare aus, vergleicht die erzeugten Querverweis-Dateien mit dem Archiv und schreibt die Berichte.
+`bash scripts/verify.sh` baut, prüft die Axiomabhängigkeiten von 116 Theoremen (100 davon im Regelkatalog; nur `propext`, `Quot.sound`, `Classical.choice`), prüft Quellen und Quellenbindung, führt die Inventare aus, vergleicht die erzeugten Querverweis-Dateien mit dem Archiv und schreibt die Berichte.
 
 36 Fälle: 31 sicher (21 Oberschwellenbereich, 10 Unterschwellenbereich), 5 offen (zweimal ungeklärte, einmal strittige Auftraggeberkategorie, einmal Intervall, einmal ungeklärte Einstufung nach Anhang XVI). Ein Fall oder Losfall mit einem Stichtag, den es im Kalender nicht gibt oder der vor dem 21.8.2018 liegt, oder mit einem Intervall, dessen Untergrenze über der Obergrenze liegt, bleibt offen und nennt den Mangel (`assess_certain_wellFormed`, `lotFinding_wellFormed`). Jeder Fall nennt die Fußnote, auf der sein Schwellenwert am Stichtag beruht; jeder der zwölf Kundmachungseinträge hat mindestens einen Fall am Stichtag seiner Kundmachung. 10 Losfälle mit 33 Losen: 31 sicher, 2 offen (Gesamtwert zwischen den beiden Schwellenwerten bei ungeklärter Kategorie).
 
@@ -35,23 +35,24 @@ Die Reihenfolge folgt dem Abgleich mit der etablierten Praxis ([Methodik, Abschn
 
 ### Als Nächstes (klein)
 
-1. Gesamtlauf in der CI ausführen; bisher liefert sie nur die Website aus.
-2. Zweite Lesart der 20-%-Grenze bei Losen als eigene Definition, mit einem Satz, dass beide Lesarten am Grenzfall abweichen.
-3. Gleichheitssatz für die Auswertung: "sicher" genau dann, wenn das Ergebnis für jeden Kandidaten und jeden Wert eindeutig ist.
+1. Erledigt am 11.12.2026: Die CI führt den Gesamtlauf aus und liefert die Website nur aus, wenn er durchläuft.
+2. Erledigt am 11.12.2026: Die zweite Lesart der 20-%-Grenze ist als `lotRangeStrict` codiert. `lot_readings_differ` zeigt den Grenzfall, an dem die Lesarten abweichen; `lotRange_unter_of_strict` zeigt, dass sie nur in eine Richtung abweichen können.
+3. Erledigt am 11.12.2026: `assess_certain_ober_iff` und `assess_certain_unter_iff` verbinden "sicher" und "eindeutig" in beide Richtungen.
 4. Gesetzestext als Kommentar neben jede Lean-Definition setzen.
 5. Befunde maschinenlesbar in `reports/demo.json` führen, mit Grundlage (bewiesen, mechanisch, gelesen).
+6. Review-Bogen: jede Lesart mit Fundstelle auf einer Seite, als Vorlage für die juristische Durchsicht.
 
 ### Danach (mittel)
 
-6. Unabhängige Gegenprobe: eine zweite, nach dem Wortlaut der Fußnoten geschriebene Schwellenwert-Funktion mit Übereinstimmungssatz, und getrennt hergeleitete Erwartungen für die Fälle.
-7. Schwellenwert-Tabelle innerhalb von Lean aus dem Fußnotentext herleiten, damit der Kernel die Übernahme prüft.
-8. Auftragsart als ungeklärte oder strittige Tatsache zulassen; Sektorenauftraggeber (§ 185) und Konzessionen als eigene Regime.
-9. Website: einen Fall selbst ausprobieren (vorberechnete Auswahl ohne JavaScript oder Befehlszeile), englische Kurzfassung.
-10. Gerüstwerkzeug, Satzkatalog und Arbeitsanleitung für weitere Paragraphen.
+7. Unabhängige Gegenprobe: eine zweite, nach dem Wortlaut der Fußnoten geschriebene Schwellenwert-Funktion mit Übereinstimmungssatz, und getrennt hergeleitete Erwartungen für die Fälle.
+8. Schwellenwert-Tabelle innerhalb von Lean aus dem Fußnotentext herleiten, damit der Kernel die Übernahme prüft.
+9. Auftragsart als ungeklärte oder strittige Tatsache zulassen; Sektorenauftraggeber (§ 185) und Konzessionen als eigene Regime.
+10. Website: einen Fall selbst ausprobieren (vorberechnete Auswahl ohne JavaScript oder Befehlszeile), englische Kurzfassung.
+11. Gerüstwerkzeug, Satzkatalog und Arbeitsanleitung für weitere Paragraphen.
 
 ### Größer
 
-11. Juristische Durchsicht der Lesarten durch eine zweite Person, mit Protokoll. Das ist die schwächste Stelle des Projekts und lässt sich nicht durch Technik ersetzen.
-12. VKG 2018 und das Verhältnis der Novelle BGBl. I Nr. 8/2026 zur Vergabeverordnung 2018 klären und archivieren.
-13. Weitere vergaberechtliche Komplexe: Ausschlussgründe (§§ 78–80), Fristen (§§ 67 ff.), Zuschlag (§§ 142 ff.), Nachprüfungsverfahren (§§ 327 ff.).
-14. Rechtsprechung aus der RIS-Judikatur (VwGH, BVwG) als Anschlussquellen.
+12. Juristische Durchsicht der Lesarten durch eine zweite Person, mit Protokoll. Das ist die schwächste Stelle des Projekts und lässt sich nicht durch Technik ersetzen.
+13. VKG 2018 und das Verhältnis der Novelle BGBl. I Nr. 8/2026 zur Vergabeverordnung 2018 klären und archivieren.
+14. Weitere vergaberechtliche Komplexe: Ausschlussgründe (§§ 78–80), Fristen (§§ 67 ff.), Zuschlag (§§ 142 ff.), Nachprüfungsverfahren (§§ 327 ff.).
+15. Rechtsprechung aus der RIS-Judikatur (VwGH, BVwG) als Anschlussquellen.

@@ -1090,7 +1090,9 @@
               "range"
             ],
             "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.assess_certain_ober_iff",
               "AustrianLegalLean.BVergG2018.assess_certain_ober_sound",
+              "AustrianLegalLean.BVergG2018.assess_certain_unter_iff",
               "AustrianLegalLean.BVergG2018.assess_certain_unter_sound",
               "AustrianLegalLean.BVergG2018.assess_certain_wellFormed",
               "AustrianLegalLean.BVergG2018.assess_not_wellFormed",
@@ -1166,7 +1168,9 @@
               "thresholds"
             ],
             "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.assess_certain_ober_iff",
               "AustrianLegalLean.BVergG2018.assess_certain_ober_sound",
+              "AustrianLegalLean.BVergG2018.assess_certain_unter_iff",
               "AustrianLegalLean.BVergG2018.assess_certain_unter_sound",
               "AustrianLegalLean.BVergG2018.assess_certain_wellFormed",
               "AustrianLegalLean.BVergG2018.assess_not_wellFormed",
@@ -1257,7 +1261,9 @@
               "thresholds"
             ],
             "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.assess_certain_ober_iff",
               "AustrianLegalLean.BVergG2018.assess_certain_ober_sound",
+              "AustrianLegalLean.BVergG2018.assess_certain_unter_iff",
               "AustrianLegalLean.BVergG2018.assess_certain_unter_sound",
               "AustrianLegalLean.BVergG2018.assess_certain_wellFormed",
               "AustrianLegalLean.BVergG2018.assess_not_wellFormed",
@@ -1315,7 +1321,9 @@
               "thresholds"
             ],
             "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.assess_certain_ober_iff",
               "AustrianLegalLean.BVergG2018.assess_certain_ober_sound",
+              "AustrianLegalLean.BVergG2018.assess_certain_unter_iff",
               "AustrianLegalLean.BVergG2018.assess_certain_unter_sound",
               "AustrianLegalLean.BVergG2018.assess_certain_wellFormed",
               "AustrianLegalLean.BVergG2018.assess_not_wellFormed",
@@ -1385,7 +1393,9 @@
               "thresholds"
             ],
             "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.assess_certain_ober_iff",
               "AustrianLegalLean.BVergG2018.assess_certain_ober_sound",
+              "AustrianLegalLean.BVergG2018.assess_certain_unter_iff",
               "AustrianLegalLean.BVergG2018.assess_certain_unter_sound",
               "AustrianLegalLean.BVergG2018.assess_certain_wellFormed",
               "AustrianLegalLean.BVergG2018.assess_not_wellFormed",
@@ -1477,7 +1487,9 @@
               "range"
             ],
             "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.assess_certain_ober_iff",
               "AustrianLegalLean.BVergG2018.assess_certain_ober_sound",
+              "AustrianLegalLean.BVergG2018.assess_certain_unter_iff",
               "AustrianLegalLean.BVergG2018.assess_certain_unter_sound",
               "AustrianLegalLean.BVergG2018.assess_certain_wellFormed",
               "AustrianLegalLean.BVergG2018.assess_not_wellFormed",
@@ -2284,11 +2296,15 @@
               "AustrianLegalLean.BVergG2018.lotRange_reaches_threshold_ober",
               "AustrianLegalLean.BVergG2018.lotRange_selection_too_large",
               "AustrianLegalLean.BVergG2018.lotRange_unselected",
+              "AustrianLegalLean.BVergG2018.lotRange_unter_of_strict",
               "AustrianLegalLean.BVergG2018.lot_cases_checked",
               "AustrianLegalLean.BVergG2018.lot_cases_ids_unique",
               "AustrianLegalLean.BVergG2018.lot_cases_mixed",
               "AustrianLegalLean.BVergG2018.lot_cases_wellFormed",
+              "AustrianLegalLean.BVergG2018.lot_readings_differ",
+              "AustrianLegalLean.BVergG2018.selectedTotal_eq_strict",
               "AustrianLegalLean.BVergG2018.selectedTotal_ignores_limit",
+              "AustrianLegalLean.BVergG2018.selectedTotal_le_strict",
               "AustrianLegalLean.BVergG2018.selectionAdmissible_at_twenty_percent"
             ],
             "caseIds": [
@@ -2324,11 +2340,15 @@
               "AustrianLegalLean.BVergG2018.lotRange_reaches_threshold_ober",
               "AustrianLegalLean.BVergG2018.lotRange_selection_too_large",
               "AustrianLegalLean.BVergG2018.lotRange_unselected",
+              "AustrianLegalLean.BVergG2018.lotRange_unter_of_strict",
               "AustrianLegalLean.BVergG2018.lot_cases_checked",
               "AustrianLegalLean.BVergG2018.lot_cases_ids_unique",
               "AustrianLegalLean.BVergG2018.lot_cases_mixed",
               "AustrianLegalLean.BVergG2018.lot_cases_wellFormed",
+              "AustrianLegalLean.BVergG2018.lot_readings_differ",
+              "AustrianLegalLean.BVergG2018.selectedTotal_eq_strict",
               "AustrianLegalLean.BVergG2018.selectedTotal_ignores_limit",
+              "AustrianLegalLean.BVergG2018.selectedTotal_le_strict",
               "AustrianLegalLean.BVergG2018.selectionAdmissible_at_twenty_percent"
             ],
             "caseIds": [
@@ -2362,11 +2382,15 @@
               "AustrianLegalLean.BVergG2018.lotRange_reaches_threshold_ober",
               "AustrianLegalLean.BVergG2018.lotRange_selection_too_large",
               "AustrianLegalLean.BVergG2018.lotRange_unselected",
+              "AustrianLegalLean.BVergG2018.lotRange_unter_of_strict",
               "AustrianLegalLean.BVergG2018.lot_cases_checked",
               "AustrianLegalLean.BVergG2018.lot_cases_ids_unique",
               "AustrianLegalLean.BVergG2018.lot_cases_mixed",
               "AustrianLegalLean.BVergG2018.lot_cases_wellFormed",
+              "AustrianLegalLean.BVergG2018.lot_readings_differ",
+              "AustrianLegalLean.BVergG2018.selectedTotal_eq_strict",
               "AustrianLegalLean.BVergG2018.selectedTotal_ignores_limit",
+              "AustrianLegalLean.BVergG2018.selectedTotal_le_strict",
               "AustrianLegalLean.BVergG2018.selectionAdmissible_at_twenty_percent"
             ],
             "caseIds": [
@@ -2416,11 +2440,15 @@
               "AustrianLegalLean.BVergG2018.lotRange_reaches_threshold_ober",
               "AustrianLegalLean.BVergG2018.lotRange_selection_too_large",
               "AustrianLegalLean.BVergG2018.lotRange_unselected",
+              "AustrianLegalLean.BVergG2018.lotRange_unter_of_strict",
               "AustrianLegalLean.BVergG2018.lot_cases_checked",
               "AustrianLegalLean.BVergG2018.lot_cases_ids_unique",
               "AustrianLegalLean.BVergG2018.lot_cases_mixed",
               "AustrianLegalLean.BVergG2018.lot_cases_wellFormed",
+              "AustrianLegalLean.BVergG2018.lot_readings_differ",
+              "AustrianLegalLean.BVergG2018.selectedTotal_eq_strict",
               "AustrianLegalLean.BVergG2018.selectedTotal_ignores_limit",
+              "AustrianLegalLean.BVergG2018.selectedTotal_le_strict",
               "AustrianLegalLean.BVergG2018.selectionAdmissible_at_twenty_percent"
             ],
             "caseIds": [
@@ -2580,11 +2608,15 @@
               "AustrianLegalLean.BVergG2018.lotRange_reaches_threshold_ober",
               "AustrianLegalLean.BVergG2018.lotRange_selection_too_large",
               "AustrianLegalLean.BVergG2018.lotRange_unselected",
+              "AustrianLegalLean.BVergG2018.lotRange_unter_of_strict",
               "AustrianLegalLean.BVergG2018.lot_cases_checked",
               "AustrianLegalLean.BVergG2018.lot_cases_ids_unique",
               "AustrianLegalLean.BVergG2018.lot_cases_mixed",
               "AustrianLegalLean.BVergG2018.lot_cases_wellFormed",
+              "AustrianLegalLean.BVergG2018.lot_readings_differ",
+              "AustrianLegalLean.BVergG2018.selectedTotal_eq_strict",
               "AustrianLegalLean.BVergG2018.selectedTotal_ignores_limit",
+              "AustrianLegalLean.BVergG2018.selectedTotal_le_strict",
               "AustrianLegalLean.BVergG2018.selectionAdmissible_at_twenty_percent"
             ],
             "caseIds": [
@@ -2619,11 +2651,15 @@
               "AustrianLegalLean.BVergG2018.lotRange_reaches_threshold_ober",
               "AustrianLegalLean.BVergG2018.lotRange_selection_too_large",
               "AustrianLegalLean.BVergG2018.lotRange_unselected",
+              "AustrianLegalLean.BVergG2018.lotRange_unter_of_strict",
               "AustrianLegalLean.BVergG2018.lot_cases_checked",
               "AustrianLegalLean.BVergG2018.lot_cases_ids_unique",
               "AustrianLegalLean.BVergG2018.lot_cases_mixed",
               "AustrianLegalLean.BVergG2018.lot_cases_wellFormed",
+              "AustrianLegalLean.BVergG2018.lot_readings_differ",
+              "AustrianLegalLean.BVergG2018.selectedTotal_eq_strict",
               "AustrianLegalLean.BVergG2018.selectedTotal_ignores_limit",
+              "AustrianLegalLean.BVergG2018.selectedTotal_le_strict",
               "AustrianLegalLean.BVergG2018.selectionAdmissible_at_twenty_percent"
             ],
             "caseIds": [
@@ -2658,11 +2694,15 @@
               "AustrianLegalLean.BVergG2018.lotRange_reaches_threshold_ober",
               "AustrianLegalLean.BVergG2018.lotRange_selection_too_large",
               "AustrianLegalLean.BVergG2018.lotRange_unselected",
+              "AustrianLegalLean.BVergG2018.lotRange_unter_of_strict",
               "AustrianLegalLean.BVergG2018.lot_cases_checked",
               "AustrianLegalLean.BVergG2018.lot_cases_ids_unique",
               "AustrianLegalLean.BVergG2018.lot_cases_mixed",
               "AustrianLegalLean.BVergG2018.lot_cases_wellFormed",
+              "AustrianLegalLean.BVergG2018.lot_readings_differ",
+              "AustrianLegalLean.BVergG2018.selectedTotal_eq_strict",
               "AustrianLegalLean.BVergG2018.selectedTotal_ignores_limit",
+              "AustrianLegalLean.BVergG2018.selectedTotal_le_strict",
               "AustrianLegalLean.BVergG2018.selectionAdmissible_at_twenty_percent"
             ],
             "caseIds": [
@@ -2697,11 +2737,15 @@
               "AustrianLegalLean.BVergG2018.lotRange_reaches_threshold_ober",
               "AustrianLegalLean.BVergG2018.lotRange_selection_too_large",
               "AustrianLegalLean.BVergG2018.lotRange_unselected",
+              "AustrianLegalLean.BVergG2018.lotRange_unter_of_strict",
               "AustrianLegalLean.BVergG2018.lot_cases_checked",
               "AustrianLegalLean.BVergG2018.lot_cases_ids_unique",
               "AustrianLegalLean.BVergG2018.lot_cases_mixed",
               "AustrianLegalLean.BVergG2018.lot_cases_wellFormed",
+              "AustrianLegalLean.BVergG2018.lot_readings_differ",
+              "AustrianLegalLean.BVergG2018.selectedTotal_eq_strict",
               "AustrianLegalLean.BVergG2018.selectedTotal_ignores_limit",
+              "AustrianLegalLean.BVergG2018.selectedTotal_le_strict",
               "AustrianLegalLean.BVergG2018.selectionAdmissible_at_twenty_percent"
             ],
             "caseIds": [
@@ -2833,11 +2877,15 @@
               "AustrianLegalLean.BVergG2018.lotRange_reaches_threshold_ober",
               "AustrianLegalLean.BVergG2018.lotRange_selection_too_large",
               "AustrianLegalLean.BVergG2018.lotRange_unselected",
+              "AustrianLegalLean.BVergG2018.lotRange_unter_of_strict",
               "AustrianLegalLean.BVergG2018.lot_cases_checked",
               "AustrianLegalLean.BVergG2018.lot_cases_ids_unique",
               "AustrianLegalLean.BVergG2018.lot_cases_mixed",
               "AustrianLegalLean.BVergG2018.lot_cases_wellFormed",
+              "AustrianLegalLean.BVergG2018.lot_readings_differ",
+              "AustrianLegalLean.BVergG2018.selectedTotal_eq_strict",
               "AustrianLegalLean.BVergG2018.selectedTotal_ignores_limit",
+              "AustrianLegalLean.BVergG2018.selectedTotal_le_strict",
               "AustrianLegalLean.BVergG2018.selectionAdmissible_at_twenty_percent"
             ],
             "caseIds": [
@@ -2873,11 +2921,15 @@
               "AustrianLegalLean.BVergG2018.lotRange_reaches_threshold_ober",
               "AustrianLegalLean.BVergG2018.lotRange_selection_too_large",
               "AustrianLegalLean.BVergG2018.lotRange_unselected",
+              "AustrianLegalLean.BVergG2018.lotRange_unter_of_strict",
               "AustrianLegalLean.BVergG2018.lot_cases_checked",
               "AustrianLegalLean.BVergG2018.lot_cases_ids_unique",
               "AustrianLegalLean.BVergG2018.lot_cases_mixed",
               "AustrianLegalLean.BVergG2018.lot_cases_wellFormed",
+              "AustrianLegalLean.BVergG2018.lot_readings_differ",
+              "AustrianLegalLean.BVergG2018.selectedTotal_eq_strict",
               "AustrianLegalLean.BVergG2018.selectedTotal_ignores_limit",
+              "AustrianLegalLean.BVergG2018.selectedTotal_le_strict",
               "AustrianLegalLean.BVergG2018.selectionAdmissible_at_twenty_percent"
             ],
             "caseIds": [
@@ -2913,11 +2965,15 @@
               "AustrianLegalLean.BVergG2018.lotRange_reaches_threshold_ober",
               "AustrianLegalLean.BVergG2018.lotRange_selection_too_large",
               "AustrianLegalLean.BVergG2018.lotRange_unselected",
+              "AustrianLegalLean.BVergG2018.lotRange_unter_of_strict",
               "AustrianLegalLean.BVergG2018.lot_cases_checked",
               "AustrianLegalLean.BVergG2018.lot_cases_ids_unique",
               "AustrianLegalLean.BVergG2018.lot_cases_mixed",
               "AustrianLegalLean.BVergG2018.lot_cases_wellFormed",
+              "AustrianLegalLean.BVergG2018.lot_readings_differ",
+              "AustrianLegalLean.BVergG2018.selectedTotal_eq_strict",
               "AustrianLegalLean.BVergG2018.selectedTotal_ignores_limit",
+              "AustrianLegalLean.BVergG2018.selectedTotal_le_strict",
               "AustrianLegalLean.BVergG2018.selectionAdmissible_at_twenty_percent"
             ],
             "caseIds": [

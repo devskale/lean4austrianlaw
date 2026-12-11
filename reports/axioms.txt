@@ -43,6 +43,11 @@
 'AustrianLegalLean.BVergG2018.lotRange_selection_too_large' depends on axioms: [propext, Quot.sound]
 'AustrianLegalLean.BVergG2018.lotRange_unselected' depends on axioms: [propext]
 'AustrianLegalLean.BVergG2018.lotRange_excepted' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.foldl_value_shift' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.selectedTotal_le_strict' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.lotRange_unter_of_strict' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.selectedTotal_eq_strict' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.lot_readings_differ' does not depend on any axioms
 'AustrianLegalLean.BVergG2018.candidates_nonempty' depends on axioms: [propext]
 'AustrianLegalLean.BVergG2018.exists_not_of_all_false' depends on axioms: [propext]
 'AustrianLegalLean.BVergG2018.allBelow_sound' depends on axioms: [propext, Quot.sound]
@@ -52,6 +57,8 @@
 'AustrianLegalLean.BVergG2018.assess_open_witness' depends on axioms: [propext, Quot.sound]
 'AustrianLegalLean.BVergG2018.assess_certain_wellFormed' depends on axioms: [propext]
 'AustrianLegalLean.BVergG2018.assess_not_wellFormed' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.assess_certain_ober_iff' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.assess_certain_unter_iff' depends on axioms: [propext, Quot.sound]
 'AustrianLegalLean.BVergG2018.cases_wellFormed' does not depend on any axioms
 'AustrianLegalLean.BVergG2018.cases_checked' does not depend on any axioms
 'AustrianLegalLean.BVergG2018.cases_mixed' does not depend on any axioms

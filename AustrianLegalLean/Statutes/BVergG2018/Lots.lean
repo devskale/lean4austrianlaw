@@ -123,4 +123,105 @@ theorem lotRange_excepted {threshold works lots lot}
   rw [lotRange_reaches_threshold reached]
   simp [lotRangeException, admissible, belowLimit, selected]
 
+/-! Zweite Lesart der 20-%-Grenze.
+
+Der Gesetzestext nennt "die vom öffentlichen Auftraggeber ausgewählten Lose",
+ohne die Auswahl auf Lose unter der Losgrenze zu beschränken. Nach der
+strengen Lesart zählt daher jedes ausgewählte Los gegen die 20-%-Grenze, auch
+eines in Höhe oder über der Losgrenze. Das Modell folgt der ersten Lesart
+(`selectedTotal`); die zweite ist hier codiert, damit der Unterschied
+nachweisbar und nicht nur behauptet ist. -/
+
+/-- Strenge Lesart: kumulierter Wert aller ausgewählten Lose. -/
+def selectedTotalStrict (lots : List Lot) : Nat :=
+  (lots.filter fun lot => lot.selected).foldl (fun sum lot => sum + lot.value) 0
+
+def selectionAdmissibleStrict (lots : List Lot) : Bool :=
+  5 * selectedTotalStrict lots ≤ total lots
+
+def lotRangeExceptionStrict (works : Bool) (lots : List Lot) (lot : Lot) : Bool :=
+  lot.selected && lot.value < lotLimit works && selectionAdmissibleStrict lots
+
+/-- Bereich eines Loses nach der strengen Lesart. -/
+def lotRangeStrict (threshold : Nat) (works : Bool) (lots : List Lot) (lot : Lot) : Range :=
+  if total lots < threshold then .unter
+  else if lotRangeExceptionStrict works lots lot then .unter
+  else .ober
+
+theorem foldl_value_shift (lots : List Lot) (start : Nat) :
+    lots.foldl (fun sum lot => sum + lot.value) start
+      = start + lots.foldl (fun sum lot => sum + lot.value) 0 := by
+  induction lots generalizing start with
+  | nil => simp
+  | cons head tail ih =>
+    simp only [List.foldl_cons, Nat.zero_add]
+    rw [ih (start + head.value), ih head.value]
+    omega
+
+/-- Die erste Lesart zählt nie mehr als die strenge. -/
+theorem selectedTotal_le_strict (works : Bool) (lots : List Lot) :
+    selectedTotal works lots ≤ selectedTotalStrict lots := by
+  simp only [selectedTotal, selectedLots, selectedTotalStrict]
+  induction lots with
+  | nil => simp
+  | cons head tail ih =>
+    simp only [List.filter_cons]
+    cases sel : head.selected <;> by_cases small : head.value < lotLimit works <;>
+      simp only [small, decide_true, decide_false, Bool.and_true, Bool.and_false, Bool.false_and,
+        Bool.true_and, if_true, if_false, Bool.false_eq_true, List.foldl_cons, Nat.zero_add]
+    · exact ih
+    · exact ih
+    · rw [foldl_value_shift _ head.value, foldl_value_shift (List.filter _ tail) head.value]
+      omega
+    · rw [foldl_value_shift _ head.value]
+      omega
+
+/-- Was nach der strengen Lesart im Unterschwellenbereich bleibt, bleibt es
+    auch nach der Lesart des Modells. Die Lesarten können nur in eine Richtung
+    abweichen. -/
+theorem lotRange_unter_of_strict {threshold works lots lot}
+    (strict : lotRangeStrict threshold works lots lot = .unter) :
+    lotRange threshold works lots lot = .unter := by
+  by_cases below : total lots < threshold
+  · simp [lotRange, below]
+  · have le := selectedTotal_le_strict works lots
+    simp only [lotRangeStrict, below, if_false, lotRangeExceptionStrict, selectionAdmissibleStrict] at strict
+    simp only [lotRange, below, if_false, lotRangeException, selectionAdmissible]
+    split at strict
+    · rename_i h
+      simp only [Bool.and_eq_true, decide_eq_true_eq] at h
+      have : (lot.selected && decide (lot.value < lotLimit works)
+          && decide (5 * selectedTotal works lots ≤ total lots)) = true := by
+        simp only [Bool.and_eq_true, decide_eq_true_eq]
+        exact ⟨h.1, by omega⟩
+      simp [this]
+    · simp at strict
+
+/-- Ist kein ausgewähltes Los so groß wie die Losgrenze, stimmen beide Lesarten überein. -/
+theorem selectedTotal_eq_strict {works : Bool} {lots : List Lot}
+    (small : ∀ lot ∈ lots, lot.selected = true → lot.value < lotLimit works) :
+    selectedTotal works lots = selectedTotalStrict lots := by
+  simp only [selectedTotal, selectedLots, selectedTotalStrict]
+  congr 1
+  apply List.filter_congr
+  intro lot mem
+  cases sel : lot.selected
+  · simp
+  · simp [small lot mem sel]
+
+/-- Grenzfall, an dem die Lesarten abweichen (Liefer- oder Dienstleistungsauftrag,
+    Schwellenwert 140 000 Euro): Ausgewählt sind ein Los von 100 000 Euro und
+    eines von 50 000 Euro, daneben steht ein nicht ausgewähltes von 350 000 Euro.
+    Nach dem Modell zählt nur das kleine Los (10 % von 500 000 Euro) und bleibt
+    im Unterschwellenbereich; nach der strengen Lesart zählen beide (30 %),
+    und auch das kleine Los fällt in den Oberschwellenbereich. -/
+def readingsExample : List Lot :=
+  [{ value := 100000, selected := true }, { value := 50000, selected := true },
+   { value := 350000, selected := false }]
+
+theorem lot_readings_differ :
+    lotRange 140000 false readingsExample { value := 50000, selected := true } = .unter ∧
+    lotRangeStrict 140000 false readingsExample { value := 50000, selected := true } = .ober := by
+  decide
+
 end AustrianLegalLean.BVergG2018

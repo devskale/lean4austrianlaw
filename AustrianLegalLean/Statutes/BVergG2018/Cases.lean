@@ -267,6 +267,58 @@ theorem assess_certain_wellFormed (c : Case) {r : Range} (assessed : assess c = 
 theorem assess_not_wellFormed (c : Case) (bad : c.wellFormed = false) : (assess c).isOpen = true := by
   simp [assess, bad, Finding.isOpen]
 
+/-- Vollständigkeit der Auswertung, Oberschwellenbereich: "sicher ober" genau
+    dann, wenn der Fall auswertbar ist und jeder in Betracht kommende
+    Schwellenwert von jedem Wert des Intervalls erreicht wird. -/
+theorem assess_certain_ober_iff (c : Case) :
+    assess c = .certain .ober ↔
+      c.wellFormed = true ∧ ∀ t ∈ candidateThresholds c, ∀ v, c.value.low ≤ v → v ≤ c.value.high →
+        range t v = .ober := by
+  constructor
+  · intro assessed
+    exact ⟨assess_certain_wellFormed c assessed,
+      fun t mem v low _ => assess_certain_ober_sound c assessed t mem v low⟩
+  · intro ⟨wf, all⟩
+    have valid : c.value.low ≤ c.value.high := by
+      simp only [Case.wellFormed, Bool.and_eq_true, Interval.valid, decide_eq_true_eq] at wf
+      exact wf.2
+    have below : allBelow (candidateThresholds c) c.value = true := by
+      simp only [allBelow, List.all_eq_true, decide_eq_true_eq]
+      intro t mem
+      exact range_ober_iff.mp (all t mem c.value.low (Nat.le_refl _) valid)
+    simp [assess, wf, candidates_nonempty c, below]
+
+/-- Vollständigkeit der Auswertung, Unterschwellenbereich. -/
+theorem assess_certain_unter_iff (c : Case) :
+    assess c = .certain .unter ↔
+      c.wellFormed = true ∧ ∀ t ∈ candidateThresholds c, ∀ v, c.value.low ≤ v → v ≤ c.value.high →
+        range t v = .unter := by
+  constructor
+  · intro assessed
+    exact ⟨assess_certain_wellFormed c assessed,
+      fun t mem v _ high => assess_certain_unter_sound c assessed t mem v high⟩
+  · intro ⟨wf, all⟩
+    have valid : c.value.low ≤ c.value.high := by
+      simp only [Case.wellFormed, Bool.and_eq_true, Interval.valid, decide_eq_true_eq] at wf
+      exact wf.2
+    have above : allAbove (candidateThresholds c) c.value = true := by
+      simp only [allAbove, List.all_eq_true, decide_eq_true_eq]
+      intro t mem
+      exact range_unter_iff.mp (all t mem c.value.high valid (Nat.le_refl _))
+    have notBelow : allBelow (candidateThresholds c) c.value = false := by
+      cases h : allBelow (candidateThresholds c) c.value with
+      | false => rfl
+      | true =>
+        have nonempty := candidates_nonempty c
+        cases cands : candidateThresholds c with
+        | nil => simp [cands] at nonempty
+        | cons t rest =>
+          have mem : t ∈ candidateThresholds c := by simp [cands]
+          have ober := allBelow_sound h mem (Nat.le_refl c.value.low)
+          have unter := all t mem c.value.low (Nat.le_refl _) valid
+          exact absurd unter (by rw [ober]; decide)
+    simp [assess, wf, candidates_nonempty c, above, notBelow]
+
 /-- Stichtage der Fälle. -/
 def today : Date := ⟨2026, 12, 10⟩
 def mid2024 : Date := ⟨2024, 7, 1⟩
