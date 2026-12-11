@@ -12,7 +12,7 @@ Aus dem [RIS](https://www.ris.bka.gv.at/), dem öffentlichen Rechtsinformationss
 
 ## Was wir beweisen
 
-1. **Einzelne Fälle.** 35 Beispielfälle werden vom Beweisprüfer durchgerechnet. Er bestätigt zum Beispiel: genau 140 000 € ergibt Oberschwellenbereich, 139 999 € ergibt Unterschwellenbereich.
+1. **Einzelne Fälle.** 36 Beispielfälle werden vom Beweisprüfer durchgerechnet. Er bestätigt zum Beispiel: genau 140 000 € ergibt Oberschwellenbereich, 139 999 € ergibt Unterschwellenbereich.
 2. **Eigenschaften der Regeln, für alle möglichen Fälle.** Das ist der eigentliche Kern. Drei Beispiele:
    - Sagt das Programm „sicher", ist das Ergebnis unter jeder denkbaren Bewertung der ungeklärten Punkte gleich.
    - Sagt es „offen", gibt es wirklich einen Grund dafür.

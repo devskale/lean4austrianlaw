@@ -16,6 +16,18 @@ Teil dieses Modells.
 
 namespace AustrianLegalLean.BVergG2018
 
+/-- Tag des Inkrafttretens des BVergG 2018 (BGBl. I Nr. 65/2018). -/
+def entryIntoForce : Date := ⟨2018, 8, 21⟩
+
+/-- Mängel eines Stichtags, die eine Auswertung ausschließen. -/
+def dateDefects (on : Date) : List String :=
+  (if on.calendar then [] else ["Stichtag ist kein Kalendertag"]) ++
+  (if entryIntoForce.le on then []
+    else ["Stichtag liegt vor dem Inkrafttreten des BVergG 2018 am 21.8.2018"])
+
+/-- Der Stichtag ist ein Kalendertag ab dem Inkrafttreten des Gesetzes. -/
+def dateUsable (on : Date) : Bool := on.calendar && entryIntoForce.le on
+
 /-- Eine Fußnote zu § 12 Abs. 1 mit den Beträgen ab einem Stichtag. -/
 structure ThresholdRow where
   validFrom : Date

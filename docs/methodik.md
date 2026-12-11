@@ -31,7 +31,7 @@ Zwei Glieder sind Interpretation: die Aussage (was gehört zur Regel) und die De
 | 1 Archiv | Jede Datei ist der abgerufene Stand; die Stichtagsliste passt zu den Zeitangaben | 4 Gesetze und 5 Kundmachungen, 3.641 XML-Dateien | SHA-256 je Datei, Sammelhash, Dokumentlisten, Kopfdaten; offline | Prüft Integrität, nicht rechtliche Verbindlichkeit |
 | 2 Inventar | Schlüssel eindeutig, Nummern aufsteigend und lückenlos, Status stimmig | Dieselben 4 Gesetze: 2.080 geltende, 583 außer Kraft getretene Stellen | Skript liest das XML, Lean prüft die Struktur; der Prüfer hat eigene Sätze und Gegenproben | Struktur, nicht Inhalt |
 | 3 Aussagen | Jede Aussage steht wörtlich an ihrer Stelle; Betrag und Stichtag jedes Tabelleneintrags stehen im Text | 77 Aussagen in §§ 12–16 BVergG 2018 und in den Schwellenwert-Kundmachungen | Skript: Ausschnitt im XML; Regel-, Theorem- und Fallbezug gegen den Lean-Bericht | Die Auswahl der Aussagen ist Lesung |
-| 4 Modell | Fälle rechnen richtig; die Regeln haben bewiesene Eigenschaften | 35 Fälle, 30 Lose, 65 Sätze | Kernel rechnet die Fälle; allgemeine Sätze sind bewiesen; Axiomaudit; verbotene Konstrukte werden abgewiesen | Gilt unter der Lesart |
+| 4 Modell | Fälle rechnen richtig; die Regeln haben bewiesene Eigenschaften | 36 Fälle, 33 Lose, 109 Sätze im Axiomaudit | Kernel rechnet die Fälle; allgemeine Sätze sind bewiesen; Axiomaudit; verbotene Konstrukte werden abgewiesen | Gilt unter der Lesart |
 | 5 Querverweise | Jeder innerer Verweis nennt eine geltende Stelle desselben Gesetzes | 3.652 innere Verweise in vier Gesetzen, bewiesen; zwei ohne Ziel im ABGB (§ 870 → § 55, § 904 → § 704) | Skript sammelt und ordnet und setzt die Schlüssel der geltenden Stellen als Zahlen in einen Suchbaum; Lean beweist, dass der Baum sortiert ist und genau diese Stellen trägt, dass die Zahlen die Schlüssel unterscheiden und dass jeder Verweis sein Ziel findet oder in der bewiesenen Liste ohne Ziel steht | Die Einordnung als innerer Verweis ist Lesung; die äußeren, zeitlich bestimmten und Änderungsanweisungen zählt nur das Skript |
 
 ## 4. Korpus: warum diese vier Gesetze
@@ -109,11 +109,12 @@ Die Regel für die nächsten Paragraphen ist dieselbe wie für Gesetze: zuerst s
 
 **Bewiesen** (Lean-Kernel, nur `propext`, `Quot.sound`, `Classical.choice`):
 
-- Die 35 Fälle und 30 Lose liefern die hinterlegten Ergebnisse.
+- Die 36 Fälle und 33 Lose liefern die hinterlegten Ergebnisse.
 - Ein als sicher ausgegebenes Ergebnis gilt für jeden in Betracht kommenden Schwellenwert und jeden Wert des Intervalls.
-- Ein offenes Ergebnis hat in jede Richtung einen Zeugen.
+- Ein offenes Ergebnis eines auswertbaren Falls hat in jede Richtung einen Zeugen.
+- Ein sicheres Ergebnis gibt es nur für einen Kalendertag ab dem Inkrafttreten des Gesetzes und ein gültiges Intervall.
 - Die Schwellenwert-Suche hat die zeitliche Semantik: vor der ersten Kundmachung der Gesetzestext, am Stichtag der neue Betrag, am Tag davor der alte.
-- Die Auflösung der inneren Verweise der drei Vergabegesetze.
+- Die Auflösung der inneren Verweise der vier Gesetze, im ABGB bis auf zwei.
 - Die Eigenschaften des Inventarprüfers.
 
 **Gelesen** (Skripte nach Regeln, vom Menschen festgelegt):
@@ -126,6 +127,10 @@ Die Regel für die nächsten Paragraphen ist dieselbe wie für Gesetze: zuerst s
 
 - Auftragsart, Einstufung nach Anhang XVI, Auftraggeberkategorie, geschätzter Auftragswert und Stichtag eines Falls.
 - Dass die konsolidierte RIS-Fassung den Fall richtig wiedergibt; Übergangsrecht ist nicht erfasst.
+- Dass ein öffentlicher Auftraggeber nach dem 2. Teil des BVergG 2018 vergibt: kein Sektorenauftraggeber (§ 185), keine Konzession, kein Auftrag nach dem BVergGVS 2012, keine Ausnahme vom Geltungsbereich.
+- Dass der Schwellenwert zum Zeitpunkt der Schätzung nach § 13 Abs. 3 maßgeblich ist.
+- Dass die Beträge einer Kundmachung ab dem in ihr genannten Anwendungstag gelten, auch wenn sie später kundgemacht wurde (BGBl. II Nr. 214/2026: kundgemacht im Juli 2026, anzuwenden ab 1.1.2026).
+- Unbelegt führbar sind Auftraggeberkategorie, Einstufung nach Anhang XVI und Wert; Auftragsart, Stichtag, Loswerte und Losauswahl gehen als feste Werte ein. Einzelheiten in [Modell und Grenzen](modell.md).
 
 ## 7. Gegenproben und Audits
 
@@ -171,8 +176,40 @@ Was dafür noch fehlt: ein Gerüstwerkzeug, das zu einem Paragraphen die Absätz
 
 lean4germanlaw, Lexifinas `lean-us-law` und offenesrecht.at halten dieselbe Grundregel ein: nur Lean-Kern, keine eigenen Axiome, kleine Kerne mit Sätzen, Fälle per Kernel, Trennung von Bewiesenem und Gelesenem. Unterschiede und übernehmbare Ideen stehen in [Lean-Nachweise im Vergleich](lean-nachweise.md), die beobachteten Quellen in [NOTES.md](../NOTES.md).
 
+Kurz gefasst: Bei Ehrlichkeit und Nachvollziehbarkeit sind wir gleichauf oder besser, bei Umfang und Werkzeugen klar dahinter. Die anderen decken ganze Gesetzbücher oder Rechtsordnungen ab und bieten Suche, API oder Datenformate; wir bearbeiten fünf Paragraphen inhaltlich, führen dafür aber jeden Fall bis zur Fundstelle. Eine unabhängige Gegenprüfung haben alle drei, wir nicht. Die Tabelle dazu steht in [Lean-Nachweise, Darstellung und Zugang](lean-nachweise.md), die Folgerungen im [Arbeitsausblick](../STATUS.md).
+
+## 9a. Abgleich mit etablierter Praxis
+
+Geprüft am 11.12.2026 gegen das Schrifttum zu "Rules as Code" und zur Formalisierung von Recht. Quellen: Merigoux, Chataing und Protzenko, [Catala: A Programming Language for the Law](https://arxiv.org/pdf/2103.03198) (2021); Mohun und Roberts, [Cracking the Code](https://oecd-opsi.org/wp-content/uploads/2022/03/rac-wp.pdf) (OECD 2020); Bench-Capon und Coenen, [Isomorphism and Legal Knowledge Based Systems](https://cgi.csc.liv.ac.uk/~tbc/publications/AILawIsomorphism.pdf) (1992); Lean-Referenz, [Validating a Lean Proof](https://lean-lang.org/doc/reference/latest/ValidatingProofs/); [OpenFisca](https://openfisca.org/doc/coding-the-legislation/legislation_parameters.html); OASIS [LegalRuleML](https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/legalruleml-core-spec-v1.0.html) und [Akoma Ntoso](https://docs.oasis-open.org/legaldocml/akn-core/v1.0/akn-core-v1.0-part1-vocabulary.html); Leith, [The rise and fall of the legal expert system](https://www.ejlt.org/index.php/ejlt/article/view/14/25) (2010).
+
+| Nr. | Praxis | Quelle | Stand | Bei uns |
+|---|---|---|---|---|
+| 1 | Jede formale Einheit stammt aus genau einer Stelle der Quelle (Isomorphie) | Bench-Capon/Coenen; OECD | teilweise | Jede Aussage hat eine Fundstelle. Die Losregel fasst aber § 14, § 15 und § 16 in einer Definition zusammen. |
+| 2 | Gesetzestext steht unmittelbar neben dem Code | Catala | teilweise | Die Zitate stehen im Manifest und werden am XML geprüft, nicht neben der Lean-Definition. |
+| 3 | Ausnahmen als eigene, vorrangige Regeln statt als verschachtelte Bedingung | Catala; LegalRuleML | teilweise | Die Losausnahme ist von Hand als Bedingung geschrieben. Eine Regelmaschine mit Vorrang fehlt. |
+| 4 | Dauerhafte Kennung der Quelle mit Fassung und Prüfsumme | Akoma Ntoso; ELI | erfüllt | RIS-Dokumentnummer, Fassungstag, SHA-256 je Datei, Sammelhash. |
+| 5 | Recht nach Stichtag; jeder Wert mit Fundstelle | OpenFisca; Akoma Ntoso | teilweise | Schwellenwerte nach Stichtag mit Grenztagen und drei Quellen je Wert. Los- und Schätzregeln sind undatiert; Übergangsrecht ist ausdrücklich ausgenommen. |
+| 6 | Auslegung sichtbar machen | OECD | teilweise | Lesarten und Annahmen sind aufgelistet (Abschnitt 6). Es fehlt die Begründung aus Kommentar oder Rechtsprechung. |
+| 7 | Strittige Stellen in mehreren Lesarten codieren | LegalRuleML | offen | Die zweite Lesart der 20-%-Grenze ist benannt, aber nicht codiert. |
+| 8 | Unbestimmte Begriffe dem Menschen überlassen | Bench-Capon/Coenen | erfüllt | Auftragsart, Kategorie und Wert sind Eingaben; "sachkundig" und "sachliche Gründe" sind nicht modelliert. |
+| 9 | Juristin oder Jurist arbeitet mit | Catala; OECD | offen | Keine dokumentierte juristische Durchsicht. |
+| 10 | Prüfung durch Lesen der Regeln, nicht nur durch Tests | Bench-Capon/Coenen | offen | Die Definitionen sind kurz und lesbar; ein Prüfprotokoll einer zweiten Person gibt es nicht. |
+| 11 | Testfälle unabhängig hergeleitet | Catala; OpenFisca | offen | Erwartungen und Modell stammen von derselben Hand. Grenzwerte sind abgedeckt. |
+| 12 | Abgleich mit einer zweiten Umsetzung | Catala | offen | Keine zweite Schwellenwert-Funktion, kein Abgleich mit einer amtlichen Tabelle. |
+| 13 | Axiomaudit; keine native Auswertung | Lean-Referenz | erfüllt | Je Satz geprüft, nur die drei Standardaxiome; der Gesamtlauf bricht sonst ab. Ein zweiter Kernel-Lauf (`lean4checker`) fehlt. |
+| 14 | Aussage der Sätze prüfen: bewiesen ist nicht dasselbe wie gemeint | Lean-Referenz; Pollack | teilweise | Die Trennung steht in Intro, Methodik und Website. Bei der Durchsicht fiel ein Satz auf, der nur die Definition wiederholt (`central_at_relevant_date`). |
+| 15 | Schutz vor leeren Beweisen; Gegenproben | Catala | teilweise | Fälle sind Zeugen; Gegenproben gibt es für Skripte und Inventarprüfer, nicht systematisch für die Lean-Definitionen. |
+| 16 | Reproduzierbar: feste Toolchain, Prüfsummen, Lauf in der CI | Lean-Referenz | teilweise | Toolchain und Quellen sind fixiert, der Gesamtlauf arbeitet offline. Die CI liefert nur die Website aus und führt den Gesamtlauf nicht aus. |
+| 17 | Geltungsbereich nennen; Weg, Fehler zu melden | OECD | teilweise | Der Bereich ist genannt. Fehler nimmt das [Issue-Verzeichnis](https://github.com/devskale/lean4austrianlaw/issues) entgegen. |
+| 18 | Ehrliche Darstellung für Laien; Ergebnis nennt seine Stellen | OECD; Catala | erfüllt | Intro, Grenzen, Befunde mit Grundlage; jeder Fall nennt seine Quellen. |
+
+Fünf von achtzehn Punkten sind erfüllt, acht teilweise, fünf offen. Die offenen betreffen alle dasselbe: Die Lesart hat bisher niemand außer uns geprüft. Das Schrifttum hält genau das für den schwächsten Punkt solcher Projekte: Ein Lean-Beweis gilt nur, soweit die Codierung das Gesetz trifft, und Tests aus derselben Hand finden die eigenen Lesefehler nicht.
+
 ## 10. Offene Fragen
 
+- Juristische Durchsicht der Lesarten mit Protokoll; Begründung der Lesarten aus Kommentar und Rechtsprechung.
+- Gesamtlauf in der CI ausführen, nicht nur die Website ausliefern.
+- Gesetzestext als Kommentar neben jede Lean-Definition setzen.
 - Gerüstwerkzeug, Satzkatalog und Arbeitsanleitung für die Delegation.
 - Herleitung der Schwellenwert-Tabelle aus dem Fußnotentext innerhalb von Lean, damit der Kernel die Übernahme prüft und nicht nur das Skript.
 - Ein Gleichheitssatz für die Auswertung, der "sicher" und "eindeutig" in beide Richtungen verbindet.
@@ -190,4 +227,6 @@ lean4germanlaw, Lexifinas `lean-us-law` und offenesrecht.at halten dieselbe Grun
 | 10.12.2026 | Verbotene Konstrukte werden im Gesamtlauf abgewiesen |
 | 10.12.2026 | Korpus nach dem RIS-Index "Öffentliches Auftragswesen" gezählt: 15 Vorschriften, drei bei uns; "Vergabekontrollgesetz 2018" gestrichen, es gibt es auf Bundesebene nicht; Schwellenwert-Kundmachungen als nächster Abruf |
 | 10.12.2026 | Abschnitt zur Delegation an schwächere Modelle ergänzt |
+| 11.12.2026 | Abgleich mit etablierter Praxis (Abschnitt 9a): fünf Punkte erfüllt, acht teilweise, fünf offen. Website mit Diagrammen zu Ergebnissen, Abdeckung, Vertrauenskette und Schwellenwerten, dazu ein Befundverzeichnis |
+| 11.12.2026 | Durchsicht der Annahmen: Losfälle unterscheiden Dienstleistungen gemäß Anhang XVI (§ 16 Abs. 5: Z 1 bis 3), neuer Losfall und Satz `lotCandidates_social`; die Einstufung nach Anhang XVI kann ungeklärt oder strittig geführt werden (neuer Fall); Stichtag und Intervall werden geprüft, ein nicht auswertbarer Fall bleibt offen; Losfälle nennen nur noch die Aussagen ihrer eigenen Auftragsart; Liste der Annahmen um Auftraggeberregime, Stichtag des Schwellenwerts, Anwendungstag der Kundmachungen und feste Prämissen ergänzt |
 | 10.12.2026 | Fünf Schwellenwert-Kundmachungen archiviert; jeder Eintrag der Schwellenwert-Tabelle stützt sich jetzt auf Fußnote, Betrag und Anwendungstag der Kundmachung. Befund: BGBl. II Nr. 215/2026 führt im RIS nur § 3; die Inventarprüfung lehnt sie erwartungsgemäß ab |

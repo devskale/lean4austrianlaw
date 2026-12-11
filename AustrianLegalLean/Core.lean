@@ -38,6 +38,18 @@ def lt (a b : Date) : Bool := a.le b && a != b
 def valid (a : Date) : Bool :=
   1 ≤ a.month && a.month ≤ 12 && 1 ≤ a.day && a.day ≤ 31
 
+/-- Zahl der Tage eines Monats im gregorianischen Kalender. -/
+def daysInMonth (year month : Nat) : Nat :=
+  if month == 2 then (if year % 4 == 0 && (year % 100 != 0 || year % 400 == 0) then 29 else 28)
+  else if month == 4 || month == 6 || month == 9 || month == 11 then 30 else 31
+
+/-- Ein Tag, den es im Kalender gibt (Monatslängen und Schaltjahre). -/
+def calendar (a : Date) : Bool := a.valid && a.day ≤ daysInMonth a.year a.month
+
+theorem valid_of_calendar {a : Date} (h : a.calendar = true) : a.valid = true := by
+  simp only [calendar, Bool.and_eq_true] at h
+  exact h.1
+
 /-- Tag im Format JJJJ-MM-TT. -/
 def render (a : Date) : String :=
   s!"{a.year}-{if a.month < 10 then "0" else ""}{a.month}-{if a.day < 10 then "0" else ""}{a.day}"

@@ -1,4 +1,4 @@
-# Arbeitsstand vom 10. Dezember 2026
+# Arbeitsstand vom 11. Dezember 2026
 
 Meilenstein 1 "Schwellenwerte und Bereiche nach §§ 12 bis 16 BVergG 2018" ist umgesetzt: Die Quellen sind archiviert und inventarisiert, die Aussagen sind an das Gesetzestext gebunden, die Rechtsfolgen sind bewiesen, und ein Gesamtlauf prüft alles offline.
 
@@ -16,9 +16,9 @@ Neun Vorschriften aus dem RIS (Bundesrecht konsolidiert, OGD-RIS API v2.6), Fass
 
 ## Nachweise
 
-`bash scripts/verify.sh` baut, prüft die Axiomabhängigkeiten von 102 Theoremen (88 davon im Regelkatalog; nur `propext`, `Quot.sound`, `Classical.choice`), prüft Quellen und Quellenbindung, führt die Inventare aus, vergleicht die erzeugten Querverweis-Dateien mit dem Archiv und schreibt die Berichte.
+`bash scripts/verify.sh` baut, prüft die Axiomabhängigkeiten von 109 Theoremen (94 davon im Regelkatalog; nur `propext`, `Quot.sound`, `Classical.choice`), prüft Quellen und Quellenbindung, führt die Inventare aus, vergleicht die erzeugten Querverweis-Dateien mit dem Archiv und schreibt die Berichte.
 
-35 Fälle: 31 sicher (21 Oberschwellenbereich, 10 Unterschwellenbereich), 4 offen (zweimal ungeklärte, einmal strittige Auftraggeberkategorie, einmal Intervall). Jeder Fall nennt die Fußnote, auf der sein Schwellenwert am Stichtag beruht; jeder der zwölf Kundmachungseinträge hat mindestens einen Fall am Stichtag seiner Kundmachung. 9 Losfälle mit 30 Losen: 28 sicher, 2 offen (Gesamtwert zwischen den beiden Schwellenwerten bei ungeklärter Kategorie).
+36 Fälle: 31 sicher (21 Oberschwellenbereich, 10 Unterschwellenbereich), 5 offen (zweimal ungeklärte, einmal strittige Auftraggeberkategorie, einmal Intervall, einmal ungeklärte Einstufung nach Anhang XVI). Ein Fall oder Losfall mit einem Stichtag, den es im Kalender nicht gibt oder der vor dem 21.8.2018 liegt, oder mit einem Intervall, dessen Untergrenze über der Obergrenze liegt, bleibt offen und nennt den Mangel (`assess_certain_wellFormed`, `lotFinding_wellFormed`). Jeder Fall nennt die Fußnote, auf der sein Schwellenwert am Stichtag beruht; jeder der zwölf Kundmachungseinträge hat mindestens einen Fall am Stichtag seiner Kundmachung. 10 Losfälle mit 33 Losen: 31 sicher, 2 offen (Gesamtwert zwischen den beiden Schwellenwerten bei ungeklärter Kategorie).
 
 ## Befunde
 
@@ -27,10 +27,31 @@ Neun Vorschriften aus dem RIS (Bundesrecht konsolidiert, OGD-RIS API v2.6), Fass
 
 ## Nicht Bestandteil
 
-Auftragsart, Anhang-XVI-Einstufung, Auftraggeberkategorie und geschätzter Wert sind Prämissen. Wettbewerbe, die Landesverteidigungseinschränkung, die Wahl des Verfahrens und das Übergangsrecht der Novellen sind nicht modelliert. Die Kundmachungen zu den Schwellenwerten sind nicht im Bundesgesetzblatt archiviert.
+Auftragsart, Stichtag und geschätzter Wert sind Prämissen; Auftraggeberkategorie und Anhang-XVI-Einstufung können ungeklärt oder strittig geführt werden; ebenso, dass ein öffentlicher Auftraggeber nach dem 2. Teil vergibt (keine Sektorenauftraggeber nach § 185, keine Konzession, kein Auftrag nach dem BVergGVS 2012, keine Ausnahme vom Gesetz). Wettbewerbe, die Landesverteidigungseinschränkung, die Wahl des Verfahrens und das Übergangsrecht der Novellen sind nicht modelliert. Die Kundmachungen zu den Schwellenwerten sind nicht im Bundesgesetzblatt archiviert.
 
-## Ausbau
+## Arbeitsausblick
 
-1. VKG 2018 und das Verhältnis der Novelle BGBl. I Nr. 8/2026 zur Vergabeverordnung 2018 klären und archivieren.
-2. Weitere vergaberechtliche Komplexe: Ausschlussgründe (§§ 78–80), Fristen (§§ 67 ff.), Zuschlag (§§ 142 ff.), Nachprüfungsverfahren (§§ 327 ff.).
-3. Rechtsprechung aus der RIS-Judikatur (VwGH, BVwG) als Anschlussquellen.
+Die Reihenfolge folgt dem Abgleich mit der etablierten Praxis ([Methodik, Abschnitt 9a](docs/methodik.md)) und dem Vergleich mit den beobachteten Projekten ([Lean-Nachweise](docs/lean-nachweise.md)). Zuerst kommt, was die Aussagekraft des Vorhandenen erhöht, dann der Ausbau.
+
+### Als Nächstes (klein)
+
+1. Gesamtlauf in der CI ausführen; bisher liefert sie nur die Website aus.
+2. Zweite Lesart der 20-%-Grenze bei Losen als eigene Definition, mit einem Satz, dass beide Lesarten am Grenzfall abweichen.
+3. Gleichheitssatz für die Auswertung: "sicher" genau dann, wenn das Ergebnis für jeden Kandidaten und jeden Wert eindeutig ist.
+4. Gesetzestext als Kommentar neben jede Lean-Definition setzen.
+5. Befunde maschinenlesbar in `reports/demo.json` führen, mit Grundlage (bewiesen, mechanisch, gelesen).
+
+### Danach (mittel)
+
+6. Unabhängige Gegenprobe: eine zweite, nach dem Wortlaut der Fußnoten geschriebene Schwellenwert-Funktion mit Übereinstimmungssatz, und getrennt hergeleitete Erwartungen für die Fälle.
+7. Schwellenwert-Tabelle innerhalb von Lean aus dem Fußnotentext herleiten, damit der Kernel die Übernahme prüft.
+8. Auftragsart als ungeklärte oder strittige Tatsache zulassen; Sektorenauftraggeber (§ 185) und Konzessionen als eigene Regime.
+9. Website: einen Fall selbst ausprobieren (vorberechnete Auswahl ohne JavaScript oder Befehlszeile), englische Kurzfassung.
+10. Gerüstwerkzeug, Satzkatalog und Arbeitsanleitung für weitere Paragraphen.
+
+### Größer
+
+11. Juristische Durchsicht der Lesarten durch eine zweite Person, mit Protokoll. Das ist die schwächste Stelle des Projekts und lässt sich nicht durch Technik ersetzen.
+12. VKG 2018 und das Verhältnis der Novelle BGBl. I Nr. 8/2026 zur Vergabeverordnung 2018 klären und archivieren.
+13. Weitere vergaberechtliche Komplexe: Ausschlussgründe (§§ 78–80), Fristen (§§ 67 ff.), Zuschlag (§§ 142 ff.), Nachprüfungsverfahren (§§ 327 ff.).
+14. Rechtsprechung aus der RIS-Judikatur (VwGH, BVwG) als Anschlussquellen.

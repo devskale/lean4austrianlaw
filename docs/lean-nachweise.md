@@ -17,12 +17,12 @@ Alle vier Projekte halten dieselbe Disziplin ein:
 | lean4germanlaw | Regelmaschine mit bewiesener Semantik (`grounded_iff`, `conflict_iff`), erschöpfende Suche über 144 Fälle, Gegenbeispiele, Inventar, Normpakete per `decide` | Zuordnung der 631 Pakete zu den Vorschriften (Lesung) | Unabhängige Gegenprüfungen dokumentiert; Axiomaudit je Paket |
 | Lexifina `lean-us-law` | Struktur, 1 214 903 Querverweise (Ziel existiert und ist in Kraft), Abdeckung jeder Stelle; 26 186 Befunde | 33 486 Befunde nur durch Lesen | Lean-Daten werden aus dem amtlichen XML erzeugt; `tools/audit.sh` verbietet `sorry`, `native_decide`, `axiom`, `implemented_by`, `extern` |
 | offenesrecht.at | 114 geprüfte Paragraphen; Befundarten Widerspruch, Lücke, Leerlauf, Redundanz; formal belegt nur mit Theorem ohne `sorry` | Bewertung als Fehler im Gesetz (Abstimmung) | Bei Mehrdeutigkeit beide Lesarten codieren; unabhängiger Prüf-Bot; `unsafe`, `partial`, `IO` verboten |
-| Dieses Projekt | 65 Sätze: Soundness der Auswertung, Schwellenwert-Suche, Bereich, Lose, Schätzung, Inventarprüfer; 35 Fälle und 30 Lose per `decide` | Lesart des Gesetzes; Beträge und Stichtage im Quelltext (Skript) | Quellenbindung mit Prüfsummen und Quellausschnitten; Inventar aller vier Gesetze |
+| Dieses Projekt | 109 Sätze: Soundness der Auswertung, Schwellenwert-Suche, Bereich, Lose, Schätzung, Inventarprüfer; 36 Fälle und 33 Lose per `decide` | Lesart des Gesetzes; Beträge und Stichtage im Quelltext (Skript) | Quellenbindung mit Prüfsummen und Quellausschnitten; Inventar aller vier Gesetze |
 
 ## Was wir richtig machen
 
-1. **Fälle und allgemeine Sätze:** Die 35 Fälle sind durchgerechnet. Zusätzlich gelten Sätze für jede Eingabe: Ein sicheres Ergebnis stimmt für jeden in Betracht kommenden Schwellenwert und jeden Wert des Intervalls (`assess_certain_ober_sound`, `assess_certain_unter_sound`); ein offenes Ergebnis hat einen Zeugen in jede Richtung (`assess_open_witness`).
-2. **Axiomaudit:** Alle 65 Sätze werden vom Kernel geprüft, nur mit den drei Standardaxiomen. Der Gesamtlauf weist zusätzlich `sorry`, `native_decide`, `axiom`, `implemented_by`, `extern`, `unsafe`, `partial` und `#eval` in den Lean-Dateien ab. Diese Konstrukte könnten die kompilierte Ausgabe vom bewiesenen Term trennen.
+1. **Fälle und allgemeine Sätze:** Die 36 Fälle sind durchgerechnet. Zusätzlich gelten Sätze für jede Eingabe: Ein sicheres Ergebnis stimmt für jeden in Betracht kommenden Schwellenwert und jeden Wert des Intervalls (`assess_certain_ober_sound`, `assess_certain_unter_sound`); ein offenes Ergebnis hat einen Zeugen in jede Richtung (`assess_open_witness`).
+2. **Axiomaudit:** Alle 109 Sätze werden vom Kernel geprüft, nur mit den drei Standardaxiomen. Der Gesamtlauf weist zusätzlich `sorry`, `native_decide`, `axiom`, `implemented_by`, `extern`, `unsafe`, `partial` und `#eval` in den Lean-Dateien ab. Diese Konstrukte könnten die kompilierte Ausgabe vom bewiesenen Term trennen.
 3. **Der Prüfer ist selbst geprüft:** Der Inventarprüfer ist Gegenstand von Sätzen (`coversRange_iff`: "lückenlos" heißt genau, dass jede Nummer im Bestand ist) und von neun Gegenproben.
 4. **Ehrliche Bezeichnung:** Aussagen sind "modelliert" oder "nur dokumentiert"; offene Ergebnisse nennen ihre Lücken.
 
@@ -30,10 +30,26 @@ Alle vier Projekte halten dieselbe Disziplin ein:
 
 1. **Von der Quelle zur Definition:** Die Schwellenwerte sind in Lean von Hand eingetragen. Ein Skript prüft, dass Betrag und Stichtag im Quellausschnitt stehen. Lexifina erzeugt seine Lean-Daten dagegen aus dem amtlichen XML. *Verbesserung A (mittel):* Die Fußnotenzeilen als Zeichenliste in Lean führen und die Tabelle mit einem Parser aus ihnen herleiten; die Transkription wäre dann kernel-geprüft statt nur skript-geprüft.
 2. **Keine Strukturprüfung des Gesetzes selbst:** Lexifinas stärkste bewiesene Schicht sind Querverweise. Unser Inventar kennt jede Stelle und ihren Status, wird aber noch nicht dafür verwendet. *Verbesserung B (mittel), umgesetzt am 10.12.2026:* Alle inneren Verweise der vier Gesetze (3.652) werden gegen das Inventar aufgelöst, in Lean bewiesen je Vorschrift: der Suchbaum über die Schlüsselzahlen ist sortiert und trägt genau die geltenden Stellen, die Zahlen unterscheiden die Schlüssel, und jeder Verweis findet sein Ziel oder steht in der bewiesenen Liste ohne Ziel (im ABGB § 870 → § 55 und § 904 → § 704). Das Skript sammelt und ordnet die Verweise; diese Einordnung bleibt Lesung. Der erste Anwendungsfall ist damit erledigt: Die Fassung vom 10.12.2026 enthält keinen inneren Verweis auf die durch die Novelle BGBl. I Nr. 8/2026 entfallenen §§ 94 und 182 (sonst wäre `allResolve` falsch); die Stellen stehen nur im Fassungsverlauf.
-3. **Keine unabhängige Gegenprobe und keine Erschöpfung:** lean4germanlaw beweist Eigenschaften über alle enumerated Fälle. Wir haben 35 Fälle und keine zweite Herleitung. *Verbesserung C (klein bis mittel):* Eine zweite, unabhängig geschriebene Schwellenwert-Funktion als geschachtelte Verzweigung nach dem Wortlaut der Fußnoten, mit dem Satz, dass beide für jeden Stichtag übereinstimmen; dazu `decide` über ein Wertfenster um jeden Schwellenwert.
+3. **Keine unabhängige Gegenprobe und keine Erschöpfung:** lean4germanlaw beweist Eigenschaften über alle enumerated Fälle. Wir haben 36 Fälle und keine zweite Herleitung. *Verbesserung C (klein bis mittel):* Eine zweite, unabhängig geschriebene Schwellenwert-Funktion als geschachtelte Verzweigung nach dem Wortlaut der Fußnoten, mit dem Satz, dass beide für jeden Stichtag übereinstimmen; dazu `decide` über ein Wertfenster um jeden Schwellenwert.
 4. **Vollständigkeit der Auswertung:** Bewiesen ist "sicher ⇒ eindeutig" und "offen ⇒ Zeuge vorhanden". Die Rückrichtung "eindeutig ⇒ sicher" folgt nur per Kontraposition. *Verbesserung D (klein):* Ein Gleichheitssatz `assess c = .certain r ↔ gültiges Intervall ∧ für jeden Kandidaten und jeden Wert gilt r`.
 5. **Mehrdeutigkeiten:** offenesrecht codiert bei Mehrdeutigkeit beide Lesarten und beweist am Beispiel, dass sie abweichen. Unsere Lesart zur 20-%-Grenze der Lose (ein ausgewähltes Los ab der Losgrenze zählt nicht mit) ist eine solche Stelle. *Verbesserung E (klein):* Die zweite Lesart als eigene Definition und ein Satz, dass beide am Grenzfall unterscheidbare Ergebnisse liefern, als ausgewiesener Befund statt einer bloßen Anmerkung.
 6. **Kein zweiter Prüfer:** Unsere Erwartungen stammen von derselben Hand wie die Implementierung; offenesrecht hat einen Prüf-Bot, lean4germanlaw dokumentierte unabhängige Gegenprüfungen. *Offen:* Erwartungen getrennt aus dem Wortlaut herleiten und die Herleitung ablegen, oder eine Gegenprobe durch eine zweite Person.
+
+## Darstellung und Zugang im Vergleich
+
+Stand: 11. Dezember 2026. Verglichen ist, was ein Besucher ohne Vorwissen vorfindet. Nicht abgerufen werden konnten der Fehler-Explorer von Lexifina und große Teile der Startseite von offenesrecht.at; die Angaben dazu stammen aus README, API-Beschreibung und unseren [Notizen](../NOTES.md).
+
+| | Dieses Projekt | lean4germanlaw | Lexifina `lean-us-law` | offenesrecht.at |
+|---|---|---|---|---|
+| Website für Laien | ja, mit Intro und Diagrammen | nur README und Berichte | README und Fehler-Explorer | Web-App |
+| Grenzen ausdrücklich genannt | ja | ja | ja | im Leitfaden für Bots |
+| Weg vom Ergebnis zur Quelle | je Fall und je Aussage | Quellenakte je Paragraph | wörtliches Zitat je Befund | Schlüssel je Stelle |
+| Umfang | 5 Paragraphen inhaltlich, 4 Gesetze strukturell | BGB §§ 1–2385 inventarisiert, 631 Normpakete | 3 235 128 Vorschriften | 114 geprüfte Paragraphen |
+| Befundverzeichnis | 5 Einträge mit Grundlage | eigene Berichte | 65 233 Befunde in fünf Familien | Befundarten mit Schweregrad |
+| Suche, API, Datenformate | nein; JSON-Bericht | JSON-Berichte | CSV, JSON, SQLite, MCP | API und MCP |
+| Unabhängige Gegenprüfung | nein | dokumentiert | zweites Lesen | Prüf-Bot |
+
+**Einordnung:** Bei Ehrlichkeit und Nachvollziehbarkeit sind wir gleichauf oder besser: Jeder Fall führt zur Fundstelle, und die Grenzen stehen auf der Startseite. Bei Umfang und Werkzeugen liegen wir klar dahinter. Übernommen haben wir am 11.12.2026 zwei Ideen der anderen: Abdeckung mit Nenner und Befunde mit Angabe der Grundlage. Es fehlen ein "Fall ausprobieren", eine englische Fassung, maschinenlesbare Befunde und eine unabhängige Gegenprüfung; sie stehen im [Arbeitsausblick](../STATUS.md).
 
 ## Fazit
 
