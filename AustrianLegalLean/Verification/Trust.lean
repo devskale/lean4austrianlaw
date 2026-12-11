@@ -9,6 +9,7 @@ Zulässig sind nur die Standardaxiome `propext`, `Quot.sound` und `Classical.cho
 open AustrianLegalLean AustrianLegalLean.BVergG2018
 
 #print axioms Date.le_refl
+#print axioms Date.valid_of_calendar
 #print axioms Date.le_antisymm
 #print axioms Date.le_trans
 #print axioms Date.le_total
@@ -59,10 +60,16 @@ open AustrianLegalLean AustrianLegalLean.BVergG2018
 #print axioms assess_certain_ober_sound
 #print axioms assess_certain_unter_sound
 #print axioms assess_open_witness
+#print axioms assess_certain_wellFormed
+#print axioms assess_not_wellFormed
+#print axioms cases_wellFormed
 #print axioms cases_checked
 #print axioms cases_mixed
 #print axioms cases_ids_unique
 #print axioms lotFinding_sound
+#print axioms lotCandidates_social
+#print axioms lotFinding_wellFormed
+#print axioms lot_cases_wellFormed
 #print axioms lot_cases_checked
 #print axioms lot_cases_mixed
 #print axioms lot_cases_ids_unique

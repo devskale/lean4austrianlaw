@@ -44,7 +44,9 @@ def case_table(cases, category, basis):
     """Falltabelle in sechs Spalten; offene Gründe stehen in einer eigenen Zeile."""
     rows = []
     for case in cases:
-        kind = case["kindText"] + (" · Anhang XVI" if case["socialServices"] else "")
+        kind = case["kindText"] + (" · Anhang XVI" if case["socialServices"] else
+                                   " · Anhang XVI ungeklärt" if case["kind"] == "services" and case.get("annexXVI") == "unknown" else
+                                   " · Anhang XVI strittig" if case["kind"] == "services" and case.get("annexXVI") == "disputed" else "")
         cat = category(case)
         auftrag = e(kind) + (f'<div class="reason">{e(cat)}</div>' if cat != "–" else "")
         if case["valueLow"] == case["valueHigh"]:
@@ -105,14 +107,14 @@ CSS = """
   --bg:#fbfcfd; --panel:#ffffff; --ink:#15202b; --muted:#5b6773; --line:#dde3e8; --soft:#eef2f5;
   --accent:#0b5cad; --accent-2:#0e7c86; --hero:#0f2233; --hero-ink:#eaf2f8; --hero-muted:#9fb3c2;
   --ober-bg:#fde6df; --ober:#9a3412; --unter-bg:#dcf3e6; --unter:#166534; --open-bg:#fff2c2; --open:#7a5600;
-  --doc-bg:#e7ecf0; --focus:#8bbcf5; color-scheme: light dark;
+  --doc-bg:#e7ecf0; --focus:#8bbcf5; --c-ober:#f47230; --c-unter:#00b894; --c-open:#f2a600; color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg:#0e1419; --panel:#151d24; --ink:#e6edf2; --muted:#9aa8b4; --line:#27333d; --soft:#1a242d;
     --accent:#74b5ff; --accent-2:#5fd3dd; --hero:#0a131a; --hero-ink:#eaf2f8; --hero-muted:#8fa3b3;
     --ober-bg:#4a2418; --ober:#ffb59d; --unter-bg:#143a26; --unter:#8ee2b4; --open-bg:#4a3b0a; --open:#ffd97a;
-    --doc-bg:#26323c; --focus:#74b5ff;
+    --doc-bg:#26323c; --focus:#74b5ff; --c-ober:#e76624; --c-unter:#00a888; --c-open:#d28e05;
   }
 }
 * { box-sizing: border-box; }
@@ -194,6 +196,48 @@ footer { color: var(--muted); font-size: .92rem; border-top: 1px solid var(--lin
 .doc h1 { font-size: 2rem; margin: 1.75rem 0 .75rem; line-height: 1.2; }
 .doc p, .doc pre { max-width: 48rem; }
 .doc hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
+figure { margin: 1.25rem 0; }
+figcaption { color: var(--muted); font-size: .9rem; margin-top: .5rem; max-width: 48rem; }
+.fig-title { font-weight: 650; font-size: .98rem; margin: 0 0 .45rem; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: .75rem; padding: 1rem 1.1rem; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: .8rem; }
+.seg { display: flex; gap: 2px; height: 1.1rem; border-radius: 4px; overflow: hidden; }
+.seg span { display: block; min-width: 3px; }
+.s-ober { background: var(--c-ober); } .s-unter { background: var(--c-unter); } .s-open { background: var(--c-open); }
+.legend { list-style: none; display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; margin: .55rem 0 0; padding: 0; font-size: .9rem; color: var(--muted); }
+.legend li { margin: 0; display: flex; align-items: center; gap: .4rem; }
+.legend i { width: .7rem; height: .7rem; border-radius: 2px; display: inline-block; }
+.legend b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.meters { display: grid; gap: .85rem; }
+.meter .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem 1rem; font-size: .93rem; align-items: baseline; }
+.meter .row span:last-child { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.meter .row b { color: var(--ink); }
+.track { height: .5rem; background: var(--soft); border-radius: 999px; margin-top: .3rem; overflow: hidden; }
+.track span { display: block; height: 100%; min-width: 3px; background: var(--accent); border-radius: 999px; }
+.chain { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.4rem; counter-reset: step; }
+.chain li { margin: 0; position: relative; background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--accent);
+  border-radius: .6rem; padding: .7rem .8rem .8rem; font-size: .9rem; }
+.chain li.read { border-top-color: var(--c-open); border-style: dashed; border-top-style: solid; }
+.chain li:not(:last-child)::after { content: "→"; position: absolute; right: -1.15rem; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 1.1rem; }
+.chain .k { display: block; font-weight: 700; font-size: 1rem; color: var(--ink); }
+.chain .who { display: inline-block; margin: .3rem 0 .35rem; padding: .05rem .5rem; border-radius: 999px; font-size: .78rem; font-weight: 650;
+  background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
+.chain li.read .who { background: var(--open-bg); color: var(--open); }
+.chain .d { color: var(--muted); display: block; line-height: 1.4; }
+@media (max-width: 860px) { .chain { grid-template-columns: 1fr; gap: 1.3rem; }
+  .chain li:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -1.35rem; transform: translateX(-50%); } }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: .8rem; }
+.steps svg { width: 100%; height: auto; display: block; overflow: visible; }
+.steps .line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.steps .dot { fill: var(--accent); stroke: var(--panel); stroke-width: 2; }
+.steps .axis { stroke: var(--line); stroke-width: 1; }
+.steps text { font-size: 10.5px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.steps text.v { fill: var(--ink); }
+.steps text.now { fill: var(--ink); font-weight: 700; font-size: 11.5px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tag { display: inline-block; padding: .05rem .55rem; border-radius: 999px; font-size: .8rem; font-weight: 650; white-space: nowrap;
+  background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
+.tag.read { background: var(--open-bg); color: var(--open); } .tag.mech { background: var(--doc-bg); color: var(--muted); }
 @media (max-width: 640px) { .hero { padding: 2.25rem 0 1.75rem; } .cards { grid-template-columns: repeat(2, 1fr); } h2 { font-size: 1.3rem; } }
 @media print { .toc, .hero-links, .skip { display: none; } .hero { background: #fff; color: #000; padding: 1rem 0; } .hero .lede, .chips li { color: #000; }
   h2 { break-after: avoid; } .scroll { overflow: visible; border: 0; } tbody tr:nth-child(even) td { background: #fff; } }
@@ -331,6 +375,8 @@ def doc_pages(css):
         if not source.exists():
             continue
         body = markdown(source.read_text(encoding="utf-8"), source.parent.relative_to(ROOT).as_posix())
+        if path == "docs/methodik.md":
+            body = re.sub(r"(<h2[^>]*>2\. Die Vertrauenskette</h2>)", lambda m: m.group(1) + chain_figure(), body, count=1)
         title = re.search(r"<h1[^>]*>(.*?)</h1>", body)
         heading = re.sub("<[^>]+>", "", title.group(1)) if title else label
         document = f"""<!doctype html>
@@ -380,6 +426,81 @@ watch_list = "".join(
 
 evidence_text = {"yes": "in Anhang III genannt", "no": "übriger Auftraggeber",
                  "unknown": "ungeklärte Auftraggeberkategorie", "disputed": "strittige Auftraggeberkategorie"}
+
+
+CHAIN = [
+    ("Quelle", "Maschine prüft", False, "RIS-Dokument als XML, mit SHA-256 archiviert. Ein Skript prüft Prüfsumme, Sammelhash und Zeitgrenzen."),
+    ("Aussage", "Lesart", True, "Fundstelle und wörtliches Zitat. Dass das Zitat an der Stelle steht, prüft ein Skript; die Auswahl ist Lesung."),
+    ("Definition", "Lesart", True, "Zahlen und Regeln in Lean, von Menschen geschrieben. Niemand beweist sie; sie ist nachlesbar."),
+    ("Satz", "Lean-Kernel", False, "Eigenschaft der Definition für alle Eingaben, nur mit den drei Standardaxiomen."),
+    ("Fall", "Lean-Kernel", False, "Konkrete Eingabe und Ergebnis, vom Kernel durchgerechnet."),
+]
+
+
+def chain_figure():
+    """Vertrauenskette als Diagramm: fünf Glieder, Maschinenprüfung und Lesart unterschieden."""
+    items = "".join(
+        f'<li class="{"read" if reading else ""}"><span class="k">{e(name)}</span><span class="who">{e(who)}</span>'
+        f'<span class="d">{e(text)}</span></li>' for name, who, reading, text in CHAIN)
+    return ('<figure><ol class="chain">' + items + '</ol><figcaption>Die Vertrauenskette. Drei Glieder prüft eine Maschine, '
+            'zwei sind Interpretation (gestrichelt): Der Beweis zeigt, dass das Modell richtig rechnet, nicht, dass das Gesetz richtig gelesen ist.'
+            '</figcaption></figure>')
+
+
+def outcome_bar(title, ober, unter, offen):
+    """Verteilung der Ergebnisse als gegliederter Balken mit Legende und Zahlen."""
+    parts = [("s-ober", "Oberschwellenbereich", ober), ("s-unter", "Unterschwellenbereich", unter), ("s-open", "offen", offen)]
+    segments = "".join(f'<span class="{cls}" style="flex:{n}" title="{e(label)}: {n}"></span>' for cls, label, n in parts if n)
+    legend = "".join(f'<li><i class="{cls}"></i>{e(label)} <b>{n}</b></li>' for cls, label, n in parts)
+    return (f'<div class="panel"><p class="fig-title">{e(title)}</p><div class="seg" role="img" '
+            f'aria-label="{e(title)}: {ober} Oberschwellenbereich, {unter} Unterschwellenbereich, {offen} offen">{segments}</div>'
+            f'<ul class="legend">{legend}</ul></div>')
+
+
+def meter(label, part, whole, unit):
+    share = 100 * part / whole if whole else 0
+    percent = f"{share:.1f}".replace(".", ",") if share < 10 or share > 99 and part != whole else f"{share:.0f}"
+    count = f"{part:,}".replace(",", "\u00a0") + " von " + f"{whole:,}".replace(",", "\u00a0")
+    return (f'<div class="meter"><div class="row"><span><b>{e(label)}</b></span><span>{count} {e(unit)} · {percent} %</span></div>'
+            f'<div class="track"><span style="width:{share:.2f}%"></span></div></div>')
+
+
+def year_fraction(iso):
+    return int(iso[0:4]) + (int(iso[5:7]) - 1) / 12 + (int(iso[8:10]) - 1) / 365
+
+
+def step_chart(title, facts, until):
+    """Schwellenwert einer Auftragsart über die Zeit als Treppenlinie; jede Stufe ist beschriftet."""
+    facts = sorted(facts, key=lambda fact: fact["validFrom"])
+    width, height, left, right, top, bottom = 360, 170, 10, 296, 30, 138
+    start, end = 2018.0, max(year_fraction(until), 2027.0)
+    facts = [dict(fact) for fact in facts]
+    low, high = min(f["amount"] for f in facts), max(f["amount"] for f in facts)
+    span = (high - low) or 1
+    def x(value):
+        return left + (value - start) / (end - start) * (right - left)
+    def y(value):
+        return bottom - 14 - (value - low) / span * (bottom - 14 - top - 8)
+    points, marks, labels = [], [], []
+    edges = [year_fraction(f["validFrom"]) for f in facts] + [year_fraction(until)]
+    for index, fact in enumerate(facts):
+        x0, x1, level = x(edges[index]), x(edges[index + 1]), y(fact["amount"])
+        points += [f"{x0:.1f},{level:.1f}", f"{x1:.1f},{level:.1f}"]
+        last = index == len(facts) - 1
+        tip = f'{euro(fact["amount"])} Euro ab {day(fact["validFrom"])}'
+        marks.append(f'<circle class="dot" cx="{x0:.1f}" cy="{level:.1f}" r="4"><title>{e(tip)}</title></circle>')
+        if last:
+            labels.append(f'<text class="now" x="{x1 + 7:.1f}" y="{level + 4:.1f}">{euro(fact["amount"])}</text>')
+        else:
+            labels.append(f'<text class="v" x="{(x0 + x1) / 2:.1f}" y="{level - 8:.1f}" text-anchor="middle">{euro(fact["amount"])}</text>')
+    ticks = "".join(
+        f'<line class="axis" x1="{x(year):.1f}" y1="{bottom}" x2="{x(year):.1f}" y2="{bottom + 4}"/>'
+        f'<text x="{x(year):.1f}" y="{bottom + 17}" text-anchor="middle">{year}</text>' for year in range(2018, int(end) + 1, 2))
+    summary = "; ".join(f'ab {day(f["validFrom"])} {euro(f["amount"])} Euro' for f in facts)
+    return (f'<div class="panel"><p class="fig-title">{e(title)}</p>'
+            f'<svg viewBox="0 0 {width} {height}" role="img" aria-label="{e(title)}: {e(summary)}">'
+            f'<line class="axis" x1="{left}" y1="{bottom}" x2="{right}" y2="{bottom}"/>{ticks}'
+            f'<polyline class="line" points="{" ".join(points)}"/>{"".join(marks)}{"".join(labels)}</svg></div>')
 
 
 def load(name, default):
@@ -574,7 +695,8 @@ def render(demo, manifest, inventories, axioms, generated):
     notices = [item for item in norm_sets if item.get("lawType") == "K"]
     ordinances = [item for item in norm_sets if item.get("lawType") == "V"]
     source = demo["source"]
-    paragraphs = sorted({section["paragraph"] for section in manifest.get("sections", [])})
+    paragraphs = sorted({section["paragraph"] for section in manifest.get("sections", [])
+                         if "kschw" not in section["sourceId"]}, key=int)
     facts = demo["thresholds"]
     checked_facts = len([fact for fact in facts])
 
@@ -615,10 +737,53 @@ def render(demo, manifest, inventories, axioms, generated):
         return ", ".join(f"Anm. {note.split('anm')[1][0]} ab {note.rsplit('-', 1)[1]}" for note in notes)
 
     case_rows_html = case_table(cases, category, basis)
+    lot_ober = [lot for lot in lots if lot["finding"]["range"] == "ober"]
+    lot_unter = [lot for lot in lots if lot["finding"]["range"] == "unter"]
+    outcome_figure = ('<figure><div class="split">'
+                      + outcome_bar(f"{len(cases)} Fälle", len(ober), len(unter), len(open_cases))
+                      + outcome_bar(f"{len(lots)} Lose in {len(lot_cases)} Losfällen", len(lot_ober), len(lot_unter), len(lot_open))
+                      + '</div><figcaption>Offen bleibt ein Ergebnis, wenn es nicht für jeden in Betracht kommenden Schwellenwert und jeden Wert '
+                        'des Intervalls gleich lautet. Die einzelnen Fälle stehen in den Tabellen unter <a href="#faelle">Fälle</a> und <a href="#lose">Lose</a>.</figcaption></figure>')
+    step_titles = [("central", "Z 1 · in Anhang III genannte Auftraggeber"), ("other", "Z 3 · übrige Liefer- und Dienstleistungsaufträge"),
+                   ("works", "Z 4 · Bauaufträge")]
+    step_figure = ('<figure><div class="steps">' + "".join(
+        step_chart(title, [fact for fact in facts if fact["name"] == name], source["fassungVom"]) for name, title in step_titles)
+        + '</div><figcaption>Schwellenwerte in Euro nach Stichtag, vom Inkrafttreten des Gesetzes bis zur Fassung vom '
+        + e(day(source["fassungVom"])) + '. Jede Achse hat ihren eigenen Maßstab und beginnt nicht bei null: Gezeigt wird, wann sich der Betrag ändert. '
+          'Der Schwellenwert für Dienstleistungen gemäß Anhang XVI (Z 2) beträgt unverändert 750\u00a0000 Euro. Die Werte stehen in der Tabelle darunter.</figcaption></figure>')
+    audits = demo.get("references", [])
+    reference_total = sum(audit["references"] for audit in audits)
+    reference_dangling = sum(len(audit["dangling"]) for audit in audits)
+    bvergg = next((item for item in norm_sets if item["abbreviation"] == "BVergG 2018"), None)
+    bvergg_last = (inventories.get(bvergg["id"], {}).get("checked", {}).get("paragraph", {}).get("maxStem") if bvergg else None) or 382
+    bvergg_done = len({section["paragraph"] for section in manifest.get("sections", []) if bvergg and section["sourceId"] == bvergg["id"]})
+    coverage_figure = ('<figure><div class="panel meters">'
+                       + meter("Paragraphen des BVergG 2018 inhaltlich bearbeitet", bvergg_done, int(bvergg_last), "Paragraphen")
+                       + meter("Erfasste Aussagen als Regel modelliert", len(modeled), len(statements), "Aussagen")
+                       + meter("Fälle sicher entschieden", len(certain), len(cases), "Fällen")
+                       + meter("Innere Verweise mit geltendem Ziel", reference_total - reference_dangling, reference_total, "Verweisen")
+                       + '</div><figcaption>Abdeckung mit Nenner. Archiviert und strukturell geprüft sind alle vier Gesetze; inhaltlich modelliert ist ein kleiner Ausschnitt. '
+                         'Der Rest der Aussagen ist dokumentiert, aber nicht als Regel gefasst.</figcaption></figure>')
+    comparison_rows = [
+        ("Website für Laien", "ja, mit Intro und Diagrammen", "nur README und Berichte", "README und Fehler-Explorer", "Web-App"),
+        ("Grenzen ausdrücklich genannt", "ja", "ja", "ja", "im Leitfaden für Bots"),
+        ("Weg vom Ergebnis zur Quelle", "je Fall und je Aussage", "Quellenakte je Paragraph", "wörtliches Zitat je Befund", "Schlüssel je Stelle"),
+        ("Umfang", "5 Paragraphen inhaltlich, 4 Gesetze strukturell", "BGB §§ 1–2385 inventarisiert, 631 Normpakete", "3 235 128 Vorschriften", "114 geprüfte Paragraphen"),
+        ("Befundverzeichnis", "5 Einträge mit Grundlage", "eigene Berichte", "65 233 Befunde in fünf Familien", "Befundarten mit Schweregrad"),
+        ("Suche, API, Datenformate", "nein; JSON-Bericht", "JSON-Berichte", "CSV, JSON, SQLite, MCP", "API und MCP"),
+        ("Unabhängige Gegenprüfung", "nein", "dokumentiert", "zweites Lesen", "Prüf-Bot"),
+    ]
+    finding_rows = [
+        ("ABGB § 870 verweist auf § 55, der 1938 außer Kraft getreten ist.", '<span class="tag">bewiesen</span>', 'Querverweisprüfung in Lean'),
+        ("ABGB § 904 verweist auf § 704, der außer Kraft getreten ist.", '<span class="tag">bewiesen</span>', 'Querverweisprüfung in Lean'),
+        ("BGBl. II Nr. 215/2026 führt im RIS nur § 3; §§ 1 und 2 wurden nicht vergeben.", '<span class="tag mech">mechanisch</span>', 'Inventarprüfung lehnt die Nummernfolge erwartungsgemäß ab'),
+        ("§ 12 Abs. 1 BVergG 2018 nennt im Gesetzestext die Beträge von 2018; die geltenden stehen nur in den Fußnoten.", '<span class="tag read">gelesen</span>', 'Fußnoten Anm. 1 bis 3 und Kundmachungen'),
+        ("BGBl. II Nr. 214/2026 ist am 21.7.2026 kundgemacht und ab 1.1.2026 anzuwenden; der Schwellenwert der Z 1 sinkt dabei von 143\u00a0000 auf 140\u00a0000 Euro.", '<span class="tag read">gelesen</span>', 'Wortlaut der Kundmachung; das Modell rechnet ab 1.1.2026'),
+    ]
 
     lot_sections = []
     for case in lot_cases:
-        kind = "Bauauftrag" if case["works"] else "Liefer- oder Dienstleistungsauftrag · " + evidence_text[case["annexIII"]]
+        kind = "Bauauftrag" if case["works"] else "Dienstleistungsauftrag gemäß Anhang XVI" if case.get("socialServices") else "Liefer- oder Dienstleistungsauftrag · " + evidence_text[case["annexIII"]]
         facts_line = (f"Gesamt {euro(case['lots'][0]['total'])} Euro · ausgewählt und unter der Losgrenze "
                       f"{euro(case['lots'][0]['selectedTotal'])} Euro · Losgrenze {euro(case['lots'][0]['limit'])} Euro · "
                       f"Auswahl zulässig: {'ja' if case['lots'][0]['selectionAdmissible'] else 'nein'} · "
@@ -687,8 +852,8 @@ Erster Gegenstand: <strong>Schwellenwerte und Bereichsbestimmung nach §§ 12 bi
 <nav class="toc" aria-label="Inhalt"><div class="wrap">
 <a href="methodik.html">Methodik</a><a href="#stand">Stand</a><a href="#pruefung">Was geprüft ist</a><a href="#schwellenwerte">Schwellenwerte</a>
 <a href="#faelle">Fälle</a><a href="#lose">Lose</a><a href="#schaetzung">Schätzung</a><a href="#quellen">Quellen</a>
-<a href="#querverweise">Querverweise</a>
-<a href="#grenzen">Grenzen</a><a href="#aussagen">Aussagen</a><a href="#nachweise">Nachweise</a>
+<a href="#querverweise">Querverweise</a><a href="#befunde">Befunde</a>
+<a href="#grenzen">Grenzen</a><a href="#vergleich">Vergleich</a><a href="#ausblick">Ausblick</a><a href="#aussagen">Aussagen</a><a href="#nachweise">Nachweise</a>
 <a href="#verlauf">Fassungsverlauf</a><a href="#beobachten">Beobachten</a>
 </div></nav>
 <main id="main" class="wrap">
@@ -704,7 +869,11 @@ Erster Gegenstand: <strong>Schwellenwerte und Bereichsbestimmung nach §§ 12 bi
 <p class="reason">Normenstand <code>{e(source["sourceId"])}</code>, Sammelhash <code>{e(source["fassungAggregateSha256"][:16])}…</code>.
 Jede Zahl auf dieser Seite stammt aus <a href="../../reports/demo.json">reports/demo.json</a>; die Rechtsfolgen sind von Lean bewiesen.</p>
 
+{outcome_figure}
+{coverage_figure}
+
 <h2 id="methodik-kurz">Methodik in drei Sätzen</h2>
+{chain_figure()}
 <p class="lede-text">Bewiesen wird, was das Modell unter einer offen daliegenden Lesart folgt; nicht bewiesen wird die Lesart.
 Fünf Ebenen prüfen das Archiv, das Inventar, die Aussagen, das Modell und die Querverweise, jede mit eigener Maschine und eigener Grenze.
 Der Korpus folgt Regeln: die drei Vergabegesetze als Paket, das ABGB als Grundlage und Maßstab, weitere Vorschriften nur, wenn eine Frage sie verlangt.
@@ -714,7 +883,7 @@ Kurz und ohne Vorwissen: das <a href="intro.html">Intro</a>. Alles dazu in der <
 {table(["Gegenstand", "Stand"], [
  ("Quellen", f"{len(laws)} Gesetze und {len(notices) + len(ordinances)} weitere Vorschriften aus dem RIS (Bundesrecht konsolidiert, OGD-RIS API), Fassung vom {e(source['fassungVom'])} und Fassungsverlauf; jede Datei per SHA-256 gebunden, offline geprüft."),
  ("Inventare", "Alle Gesetze in Lean geprüft: eindeutige Schlüssel, aufsteigende und lückenlose Paragraphennummern, Status."),
- ("Aussagen", f"{len(statements)} Aussagen in §§ {', '.join(paragraphs[:-1])} und {paragraphs[-1] if len(paragraphs) > 1 else paragraphs[0]} BVergG 2018 mit Fundstelle und Quellausschnitt; {len(modeled)} an Regeln gebunden, {len(statements) - len(modeled)} nur dokumentiert."),
+ ("Aussagen", f"{len(statements)} Aussagen in §§ {', '.join(paragraphs[:-1])} und {paragraphs[-1] if len(paragraphs) > 1 else paragraphs[0]} BVergG 2018 und in den Schwellenwert-Kundmachungen mit Fundstelle und Quellausschnitt; {len(modeled)} an Regeln gebunden, {len(statements) - len(modeled)} nur dokumentiert."),
  ("Schwellenwerte", f"§ 12 Abs. 1 mit den Fußnoten Anm. 1 bis 3: {checked_facts} Einträge, jeder Betrag im Wortlaut nachgewiesen; Stichtagsabhängigkeit bewiesen."),
  ("Bereich", "§ 12 Abs. 1 und 3: Ober- und Unterschwellenbereich, erschöpfend und gegenseitig ausschließend, Grenzfälle „mindestens“ und „nicht erreicht“."),
  ("Schätzung", "§ 13 Abs. 1 und 3, § 15 Abs. 1, § 16 Abs. 2: Wert ohne Umsatzsteuer, Stichtag der Schätzung, 12- und 48-Monats-Grenzen."),
@@ -727,6 +896,7 @@ Kurz und ohne Vorwissen: das <a href="intro.html">Intro</a>. Alles dazu in der <
 <h2 id="schwellenwerte">Schwellenwerte nach Stichtag</h2>
 <p class="lede-text">Der Gesetzestext von 2018 nennt 144 000, 221 000 und 5 548 000 Euro. Die Fußnoten zu § 12 Abs. 1 führen die geänderten Beträge mit Stichtag an.
 Welcher Betrag gilt, hängt daher vom Stichtag ab: Am Stichtag einer Kundmachung gilt bereits der neue Betrag, am Tag davor noch der alte.</p>
+{step_figure}
 {table(["Auftragsart", "ab", "Betrag", "Quelle im Manifest"], threshold_rows, numeric=(1, 2))}
 <p class="reason">Jeder Eintrag beruht auf drei Quellen: der Fußnote in § 12, dem Betrag in der Kundmachung und ihrem Anwendungstag („ab 1. Jänner … anzuwenden“).
 Die Fußnoten 2 und 3 nennen ihre Kundmachungsorgane nicht; die fünf Schwellenwert-Kundmachungen (BGBl. II Nr. 358/2019, 560/2021, 374/2023, 214/2026, 215/2026) sind seit dem 10.12.2026 selbst archiviert.
@@ -774,17 +944,57 @@ dass die Zahlen die Schlüssel unterscheiden, und dass jeder innere Verweis sein
 <code>reports/demo.json</code> und sind Teil der bewiesenen Sätze. Der ABGB-Befund: § 870 verweist auf den 1938 außer Kraft getretenen § 55, § 904 auf den außer Kraft getretenen § 704;
 das RIS führt beide nur im Fassungsverlauf. Details: {link("docs/methodik.md", "Methodik, Prüfebene Querverweise")} und {link("docs/lean-nachweise.md")}.</p>
 
+<h2 id="befunde">Befunde</h2>
+<p class="lede-text">Auffälligkeiten in den Quellen, jeweils mit ihrer Grundlage: <b>bewiesen</b> durch den Lean-Kernel, <b>mechanisch</b> durch ein Skript festgestellt
+oder nur <b>gelesen</b>. Ein Befund ist eine Beobachtung am Text; ob er ein Fehler im Gesetz ist, entscheidet die fachjuristische Prüfung.</p>
+{table(["Befund", "Grundlage", "Woher"], [(e(text), tag, e(basis)) for text, tag, basis in finding_rows])}
+
 <h2 id="grenzen">Grenzen</h2>
 <p class="lede-text">{e(demo["scope"])}</p>
-<div class="note">Die Auftragsart, die Einstufung nach Anhang XVI, die Auftraggeberkategorie und der geschätzte Auftragswert sind Fallprämissen.
+<div class="note">Der Beweis zeigt, dass das Modell richtig rechnet. Er zeigt nicht, dass das Gesetz richtig gelesen ist, und nicht, dass die Tatsachen eines Falls stimmen.
 Die fachjuristische Prüfung bleibt eigene Aufgabe.</div>
 <ul>
+<li>Vorausgesetzt ist ein öffentlicher Auftraggeber nach dem 2. Teil des BVergG 2018. Für Sektorenauftraggeber (§ 185), Konzessionen und Aufträge nach dem BVergGVS 2012 gelten andere Schwellenwerte; sie sind nicht modelliert.</li>
+<li>Ungeklärt oder strittig können die Auftraggeberkategorie, die Einstufung nach Anhang XVI und der Wert (als Intervall) sein. Auftragsart, Stichtag, Loswerte und Losauswahl gehen als feste Angaben ein.</li>
+<li>Der Schwellenwert richtet sich nach dem Zeitpunkt der Schätzung (§ 13 Abs. 3), und die Beträge einer Kundmachung gelten ab ihrem Anwendungstag, nicht ab der Kundmachung. Beides ist Lesart.</li>
+<li>Ein Stichtag, den es im Kalender nicht gibt oder der vor dem 21.8.2018 liegt, und ein Intervall mit vertauschten Grenzen werden nicht ausgewertet; das Ergebnis bleibt offen.</li>
 <li>Wettbewerbe (§ 12 Abs. 2 und 3) und die Einschränkung für das Bundesministerium für Landesverteidigung sind nicht modelliert.</li>
 <li>Die Wahl des Vergabeverfahrens und das Übergangsrecht der Novellen sind nicht Teil des Modells.</li>
 <li>Die Schwellenwerte stammen aus den Fußnoten der konsolidierten RIS-Fassung.</li>
 <li>Bei den Losen zählt ein ausgewähltes Los ab der Losgrenze nicht zur 20-%-Grenze; das ist eine ausgewiesene Lesart des Texts.</li>
 </ul>
 <p class="reason">Mehr in {link("docs/modell.md")}; wie wir Lean einsetzen, verglichen mit lean4germanlaw, Lexifina und offenesrecht.at: {link("docs/lean-nachweise.md", "docs/lean-nachweise.md")}.</p>
+
+<h2 id="vergleich">Vergleich mit anderen Projekten</h2>
+<p class="lede-text">Drei Projekte arbeiten mit denselben Grundregeln: nur Lean-Kern, keine eigenen Axiome, Bewiesenes und Gelesenes getrennt.
+Bei Ehrlichkeit und Nachvollziehbarkeit sind wir gleichauf oder besser, bei Umfang und Werkzeugen klar dahinter.</p>
+{table(["", "Dieses Projekt", "lean4germanlaw", "Lexifina lean-us-law", "offenesrecht.at"], [(e(a), e(b), e(c), e(d), e(f)) for a, b, c, d, f in comparison_rows])}
+<p class="reason">Stand 11.12.2026. Den Fehler-Explorer von Lexifina und große Teile der Startseite von offenesrecht.at konnten wir nicht abrufen; die Angaben dazu stammen aus README und API-Beschreibung.
+Übernommen haben wir Abdeckung mit Nenner und Befunde mit Grundlage. Mehr in {link("docs/lean-nachweise.md")} und {link("NOTES.md")}.</p>
+
+<h2 id="ausblick">Ausblick</h2>
+<p class="lede-text">Zuerst kommt, was die Aussagekraft des Vorhandenen erhöht, dann der Ausbau. Die Reihenfolge folgt dem Abgleich mit der etablierten Praxis und dem Vergleich oben.</p>
+<div class="cards">
+<div class="card"><h3>Als Nächstes</h3><ul>
+<li>Gesamtlauf in der CI ausführen</li>
+<li>Zweite Lesart der 20-%-Grenze als eigener Satz</li>
+<li>Gleichheitssatz: sicher genau dann, wenn eindeutig</li>
+<li>Gesetzestext neben jeder Lean-Definition</li>
+<li>Befunde maschinenlesbar</li>
+</ul></div>
+<div class="card"><h3>Danach</h3><ul>
+<li>Unabhängige Gegenprobe mit zweiter Schwellenwert-Funktion</li>
+<li>Schwellenwert-Tabelle in Lean aus dem Fußnotentext herleiten</li>
+<li>Auftragsart als ungeklärte Tatsache; Sektorenauftraggeber und Konzessionen</li>
+<li>Einen Fall selbst ausprobieren; englische Kurzfassung</li>
+</ul></div>
+<div class="card"><h3>Größer</h3><ul>
+<li>Juristische Durchsicht der Lesarten durch eine zweite Person, mit Protokoll</li>
+<li>Ausschlussgründe, Fristen, Zuschlag, Nachprüfungsverfahren</li>
+<li>Rechtsprechung aus dem RIS als Anschlussquelle</li>
+</ul></div>
+</div>
+<p class="reason">Vollständig in {link("STATUS.md", "Arbeitsstand und Ausblick")}.</p>
 
 <h2 id="aussagen">Aussagen</h2>
 <p class="lede-text">Jede Aussage ist an eine Fundstelle im archivierten RIS-Dokument gebunden. Das Zitat steht wörtlich an dieser Stelle; ein Skript prüft das beim Gesamtlauf.
@@ -816,7 +1026,7 @@ Die Tabellen zeigen die gebundenen Paragraphen, die durch die Novelle BGBl. I Nr
 </main>
 <footer><div class="wrap">
 Erzeugt am {e(generated)} durch <code>scripts/render_site.py</code> aus den Berichten im Repository.
-Ohne JavaScript und ohne Fremdressourcen. Quellcode: <a href="https://github.com/devskale/lean4austrianlaw">github.com/devskale/lean4austrianlaw</a>.
+Ohne JavaScript und ohne Fremdressourcen. Fehler melden: <a href="https://github.com/devskale/lean4austrianlaw/issues">Issues</a>. Quellcode: <a href="https://github.com/devskale/lean4austrianlaw">github.com/devskale/lean4austrianlaw</a>.
 </div></footer>
 </body>
 </html>

@@ -83,7 +83,8 @@ structure Case where
   id : String
   description : String
   kind : ContractKind
-  socialServices : Bool
+  /-- Beleglage zur Einstufung als Dienstleistung gemäß Anhang XVI (nur bei Dienstleistungen von Belang). -/
+  socialServices : Evidence
   listedInAnnexIII : Evidence
   on : Date
   value : Interval
@@ -97,15 +98,32 @@ def supplyCandidates (annexIII : Evidence) (on : Date) : List Nat :=
   | .no => [otherThreshold on]
   | .unknown | .disputed => [centralThreshold on, otherThreshold on]
 
+/-- Schwellenwerte für Dienstleistungsaufträge: Z 2 bei Anhang XVI, sonst Z 1 oder Z 3.
+    Ist die Einstufung ungeklärt oder strittig, bleiben alle in Betracht. -/
+def serviceCandidates (annexXVI annexIII : Evidence) (on : Date) : List Nat :=
+  match annexXVI with
+  | .yes => [socialServicesThreshold]
+  | .no => supplyCandidates annexIII on
+  | .unknown | .disputed => socialServicesThreshold :: supplyCandidates annexIII on
+
 /-- Alle nach der Beleglage in Betracht kommenden Schwellenwerte eines Falls. -/
 def candidateThresholds (c : Case) : List Nat :=
   match c.kind with
   | .works => [worksThreshold c.on]
-  | .services => if c.socialServices then [socialServicesThreshold] else supplyCandidates c.listedInAnnexIII c.on
+  | .services => serviceCandidates c.socialServices c.listedInAnnexIII c.on
   | .supplies => supplyCandidates c.listedInAnnexIII c.on
 
+/-- Auswertbar ist ein Fall mit einem Kalendertag ab dem Inkrafttreten des
+    Gesetzes und einem Intervall, dessen Untergrenze die Obergrenze nicht übersteigt. -/
+def Case.wellFormed (c : Case) : Bool := dateUsable c.on && c.value.valid
+
+/-- Benennung der Mängel eines nicht auswertbaren Falls. -/
+def Case.defects (c : Case) : List String :=
+  dateDefects c.on ++
+  (if c.value.valid then [] else ["Untergrenze des geschätzten Werts liegt über der Obergrenze"])
+
 theorem candidates_nonempty (c : Case) : (candidateThresholds c).isEmpty = false := by
-  simp only [candidateThresholds, supplyCandidates]
+  simp only [candidateThresholds, serviceCandidates, supplyCandidates]
   cases c.kind <;> cases c.listedInAnnexIII <;> cases c.socialServices <;> simp
 
 /-- Jeder in Betracht kommende Schwellenwert wird von der Untergrenze erreicht. -/
@@ -125,11 +143,19 @@ def openReason (c : Case) : List String :=
   (match c.listedInAnnexIII with
     | .unknown => ["Auftraggeberkategorie nach Anhang III ungeklärt"]
     | .disputed => ["Auftraggeberkategorie nach Anhang III strittig"]
-    | _ => [])
+    | _ => []) ++
+  (if c.kind == .services then
+    match c.socialServices with
+    | .unknown => ["Einstufung als Dienstleistung gemäß Anhang XVI ungeklärt"]
+    | .disputed => ["Einstufung als Dienstleistung gemäß Anhang XVI strittig"]
+    | _ => []
+  else [])
 
-/-- Auswertung: sicher oder offen mit benannten Lücken. -/
+/-- Auswertung: sicher oder offen mit benannten Lücken. Ein nicht auswertbarer
+    Fall bleibt offen und nennt seine Mängel. -/
 def assess (c : Case) : Finding Range :=
-  if (candidateThresholds c).isEmpty then .open "Kein Schwellenwert ermittelbar"
+  if c.wellFormed = false then .open (String.intercalate "; " c.defects)
+  else if (candidateThresholds c).isEmpty then .open "Kein Schwellenwert ermittelbar"
   else if allBelow (candidateThresholds c) c.value then .certain .ober
   else if allAbove (candidateThresholds c) c.value then .certain .unter
   else .open (String.intercalate "; " (openReason c))
@@ -168,6 +194,8 @@ theorem assess_certain_ober_sound (c : Case) (assessed : assess c = .certain .ob
   split at assessed
   · simp at assessed
   split at assessed
+  · simp at assessed
+  split at assessed
   · rename_i below
     exact allBelow_sound below mem low
   split at assessed
@@ -185,6 +213,8 @@ theorem assess_certain_unter_sound (c : Case) (assessed : assess c = .certain .u
   split at assessed
   · simp at assessed
   split at assessed
+  · simp at assessed
+  split at assessed
   · rename_i above
     exact allAbove_sound above mem high
   · simp at assessed
@@ -192,10 +222,14 @@ theorem assess_certain_unter_sound (c : Case) (assessed : assess c = .certain .u
 /-- Ein offenes Ergebnis hat einen Zeugen in jeder Richtung: einen
     Schwellenwert, den die Untergrenze nicht erreicht, und einen, den die
     Obergrenze erreicht. -/
-theorem assess_open_witness (c : Case) (assessed : assess c = .open reason) :
+theorem assess_open_witness (c : Case) (wellFormed : c.wellFormed = true)
+    (assessed : assess c = .open reason) :
     ∃ t1 ∈ candidateThresholds c, ∃ t2 ∈ candidateThresholds c,
       range t1 c.value.low = .unter ∧ range t2 c.value.high = .ober := by
   simp only [assess] at assessed
+  split at assessed
+  · rename_i bad
+    simp [wellFormed] at bad
   split at assessed
   · rename_i empty
     rw [candidates_nonempty c] at empty
@@ -221,6 +255,18 @@ theorem assess_open_witness (c : Case) (assessed : assess c = .open reason) :
   · rw [range_ober_iff]
     omega
 
+/-- Ein sicheres Ergebnis setzt einen auswertbaren Fall voraus: Kalendertag ab
+    dem Inkrafttreten des Gesetzes und gültiges Intervall. -/
+theorem assess_certain_wellFormed (c : Case) {r : Range} (assessed : assess c = .certain r) :
+    c.wellFormed = true := by
+  cases wf : c.wellFormed with
+  | true => rfl
+  | false => simp [assess, wf] at assessed
+
+/-- Ein nicht auswertbarer Fall bleibt offen. -/
+theorem assess_not_wellFormed (c : Case) (bad : c.wellFormed = false) : (assess c).isOpen = true := by
+  simp [assess, bad, Finding.isOpen]
+
 /-- Stichtage der Fälle. -/
 def today : Date := ⟨2026, 12, 10⟩
 def mid2024 : Date := ⟨2024, 7, 1⟩
@@ -235,12 +281,12 @@ def exactly (v : Nat) : Interval := ⟨v, v⟩
 def between (low high : Nat) : Interval := ⟨low, high⟩
 
 def supplyCase (id description : String) (annexIII : Evidence) (on : Date) (value : Interval) : Case :=
-  { id, description, kind := .supplies, socialServices := false, listedInAnnexIII := annexIII, on, value }
+  { id, description, kind := .supplies, socialServices := .no, listedInAnnexIII := annexIII, on, value }
 
 def worksCase (id description : String) (on : Date) (value : Interval) : Case :=
-  { id, description, kind := .works, socialServices := false, listedInAnnexIII := .yes, on, value }
+  { id, description, kind := .works, socialServices := .no, listedInAnnexIII := .yes, on, value }
 
-def serviceCase (id description : String) (annexIII : Evidence) (social : Bool) (on : Date)
+def serviceCase (id description : String) (annexIII : Evidence) (social : Evidence) (on : Date)
     (value : Interval) : Case :=
   { id, description, kind := .services, socialServices := social, listedInAnnexIII := annexIII, on, value }
 
@@ -266,9 +312,9 @@ def cases : List Case :=
       "Bauauftrag, genau 5 404 000 Euro am 10.12.2026." today (exactly 5404000),
     worksCase "B-2026-5403999"
       "Bauauftrag, 5 403 999 Euro am 10.12.2026." today (exactly 5403999),
-    serviceCase "S-2026-750k" "Dienstleistungsauftrag gemäß Anhang XVI, genau 750 000 Euro." .unknown true today
+    serviceCase "S-2026-750k" "Dienstleistungsauftrag gemäß Anhang XVI, genau 750 000 Euro." .unknown .yes today
       (exactly 750000),
-    serviceCase "S-2026-749999" "Dienstleistungsauftrag gemäß Anhang XVI, 749 999 Euro." .unknown true today
+    serviceCase "S-2026-749999" "Dienstleistungsauftrag gemäß Anhang XVI, 749 999 Euro." .unknown .yes today
       (exactly 749999),
     supplyCase "Z1-2024-141k"
       "Lieferauftrag eines in Anhang III genannten Auftraggebers, 141 000 Euro, Stichtag 1.7.2024 (Schwellenwert 143 000 Euro)."
@@ -318,10 +364,10 @@ def cases : List Case :=
       today (between 5300000 5400000),
     serviceCase "S?-2026-800k"
       "Dienstleistung gemäß Anhang XVI, 800 000 Euro: Für sie gilt unabhängig von der Auftraggeberkategorie 750 000 Euro."
-      .disputed true today (exactly 800000),
+      .disputed .yes today (exactly 800000),
     serviceCase "D?-2026-150k"
       "Übriger Dienstleistungsauftrag, 150 000 Euro, Auftraggeberkategorie nach Anhang III ungeklärt."
-      .unknown false today (exactly 150000),
+      .unknown .no today (exactly 150000),
     supplyCase "Z1-2020-139k"
       "Genau 139 000 Euro am 1.1.2020: erster Tag des Schwellenwerts gemäß BGBl. II Nr. 358/2019."
       .yes first2020 (exactly 139000),
@@ -341,7 +387,10 @@ def cases : List Case :=
     supplyCase "Z3-2022-215k"
       "Lieferauftrag eines übrigen Auftraggebers, genau 215 000 Euro am 1.1.2022."
       .no first2022 (exactly 215000),
-    worksCase "B-2022-5382k" "Bauauftrag, genau 5 382 000 Euro am 1.1.2022." first2022 (exactly 5382000)
+    worksCase "B-2022-5382k" "Bauauftrag, genau 5 382 000 Euro am 1.1.2022." first2022 (exactly 5382000),
+    serviceCase "SXVI?-2026-300k"
+      "Dienstleistungsauftrag eines übrigen Auftraggebers, 300 000 Euro, Einstufung gemäß Anhang XVI ungeklärt: 216 000 Euro sind erreicht, 750 000 Euro nicht."
+      .no .unknown today (exactly 300000)
   ]
 
 /-- Aus dem Gesetzestext abgeleitete Erwartungen in der Reihenfolge der Fälle. -/
@@ -352,7 +401,7 @@ def expected : List (Finding Range) :=
     .certain .ober, .certain .unter, .open "", .open "", .certain .ober, .certain .ober,
     .certain .unter, .certain .ober, .open "",
     .certain .ober, .certain .ober, .certain .ober, .certain .ober, .certain .ober, .certain .unter,
-    .certain .ober, .certain .ober]
+    .certain .ober, .certain .ober, .open ""]
 
 /-- Ergebnisse der Fallauswertung in der Reihenfolge der Fälle. -/
 def outcomes : List (Finding Range) := cases.map assess
@@ -363,10 +412,13 @@ def outcomes : List (Finding Range) := cases.map assess
 theorem cases_checked : outcomes.map (·.replaceOpen) = expected := by decide
 
 /-- 31 Fälle sind sicher entschieden, davon 21 im Oberschwellenbereich und 10 im
-    Unterschwellenbereich; 4 bleiben aus Benennung der Beleglage offen. -/
-theorem cases_mixed : outcomes.length = 35 ∧ (outcomes.filter Finding.isOpen).length = 4 ∧
+    Unterschwellenbereich; 5 bleiben aus Benennung der Beleglage offen. -/
+theorem cases_mixed : outcomes.length = 36 ∧ (outcomes.filter Finding.isOpen).length = 5 ∧
     (outcomes.filter fun f => f.certain? .ober).length = 21 ∧
     (outcomes.filter fun f => f.certain? .unter).length = 10 := by decide
+
+/-- Jeder Fall ist auswertbar. -/
+theorem cases_wellFormed : cases.all Case.wellFormed = true := by decide
 
 theorem cases_ids_unique : (cases.map (·.id)).eraseDups.length = cases.length := by decide
 

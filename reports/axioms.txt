@@ -1,4 +1,5 @@
 'AustrianLegalLean.Date.le_refl' depends on axioms: [propext]
+'AustrianLegalLean.Date.valid_of_calendar' depends on axioms: [propext]
 'AustrianLegalLean.Date.le_antisymm' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AustrianLegalLean.Date.le_trans' depends on axioms: [propext]
 'AustrianLegalLean.Date.le_total' depends on axioms: [propext]
@@ -42,17 +43,23 @@
 'AustrianLegalLean.BVergG2018.lotRange_selection_too_large' depends on axioms: [propext, Quot.sound]
 'AustrianLegalLean.BVergG2018.lotRange_unselected' depends on axioms: [propext]
 'AustrianLegalLean.BVergG2018.lotRange_excepted' depends on axioms: [propext]
-'AustrianLegalLean.BVergG2018.candidates_nonempty' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.candidates_nonempty' depends on axioms: [propext]
 'AustrianLegalLean.BVergG2018.exists_not_of_all_false' depends on axioms: [propext]
 'AustrianLegalLean.BVergG2018.allBelow_sound' depends on axioms: [propext, Quot.sound]
 'AustrianLegalLean.BVergG2018.allAbove_sound' depends on axioms: [propext, Quot.sound]
 'AustrianLegalLean.BVergG2018.assess_certain_ober_sound' depends on axioms: [propext, Quot.sound]
 'AustrianLegalLean.BVergG2018.assess_certain_unter_sound' depends on axioms: [propext, Quot.sound]
 'AustrianLegalLean.BVergG2018.assess_open_witness' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.assess_certain_wellFormed' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.assess_not_wellFormed' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.cases_wellFormed' does not depend on any axioms
 'AustrianLegalLean.BVergG2018.cases_checked' does not depend on any axioms
 'AustrianLegalLean.BVergG2018.cases_mixed' does not depend on any axioms
 'AustrianLegalLean.BVergG2018.cases_ids_unique' does not depend on any axioms
 'AustrianLegalLean.BVergG2018.lotFinding_sound' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.lotCandidates_social' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.lotFinding_wellFormed' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.lot_cases_wellFormed' does not depend on any axioms
 'AustrianLegalLean.BVergG2018.lot_cases_checked' does not depend on any axioms
 'AustrianLegalLean.BVergG2018.lot_cases_mixed' does not depend on any axioms
 'AustrianLegalLean.BVergG2018.lot_cases_ids_unique' does not depend on any axioms

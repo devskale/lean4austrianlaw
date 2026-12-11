@@ -15,29 +15,45 @@ structure LotCase where
   id : String
   description : String
   works : Bool
+  /-- Dienstleistungsauftrag gemäß Anhang XVI (§ 16 Abs. 5 verweist auf § 12 Abs. 1 Z 1 bis 3). -/
+  socialServices : Evidence := .no
   listedInAnnexIII : Evidence
   on : Date
   lots : List Lot
   deriving BEq, DecidableEq, Repr
 
-/-- Bei Bauaufträgen gilt § 12 Abs. 1 Z 4, sonst die Schwellenwerte der
-    Liefer- und Dienstleistungsaufträge nach der Beleglage zur Auftraggeberkategorie. -/
+/-- Bei Bauaufträgen gilt § 12 Abs. 1 Z 4, bei Dienstleistungen gemäß Anhang XVI
+    Z 2 (§ 16 Abs. 5 und 6: "Z 1 bis 3"), sonst die Schwellenwerte der Liefer- und
+    Dienstleistungsaufträge nach der Beleglage zur Auftraggeberkategorie. -/
 def lotCandidates (c : LotCase) : List Nat :=
-  if c.works then [worksThreshold c.on] else supplyCandidates c.listedInAnnexIII c.on
+  if c.works then [worksThreshold c.on]
+  else serviceCandidates c.socialServices c.listedInAnnexIII c.on
+
+/-- Auswertbar ist ein Losfall mit einem Kalendertag ab dem Inkrafttreten des Gesetzes. -/
+def LotCase.wellFormed (c : LotCase) : Bool := dateUsable c.on
+
+/-- Für Lose einer Dienstleistung gemäß Anhang XVI kommt nur der Schwellenwert
+    der Z 2 in Betracht, unabhängig von der Auftraggeberkategorie. -/
+theorem lotCandidates_social (c : LotCase) (notWorks : c.works = false)
+    (social : c.socialServices = .yes) : lotCandidates c = [socialServicesThreshold] := by
+  simp [lotCandidates, serviceCandidates, notWorks, social]
 
 /-- Auswertung eines Loses: sicher, wenn jeder in Betracht kommende
     Schwellenwert denselben Bereich ergibt, sonst offen. -/
 def lotFinding (c : LotCase) (lot : Lot) : Finding Range :=
-  if ((lotCandidates c).map fun t => lotRange t c.works c.lots lot).all fun x => decide (x = .ober) then
+  if c.wellFormed = false then .open (String.intercalate "; " (dateDefects c.on))
+  else if ((lotCandidates c).map fun t => lotRange t c.works c.lots lot).all fun x => decide (x = .ober) then
     .certain .ober
   else if ((lotCandidates c).map fun t => lotRange t c.works c.lots lot).all fun x => decide (x = .unter) then
     .certain .unter
-  else .open "Schwellenwert hängt von der ungeklärten oder strittigen Auftraggeberkategorie ab"
+  else .open "Schwellenwert hängt von der ungeklärten oder strittigen Auftraggeberkategorie oder Einstufung gemäß Anhang XVI ab"
 
 /-- Ein sicheres Ergebnis eines Loses gilt für jeden in Betracht kommenden Schwellenwert. -/
 theorem lotFinding_sound (c : LotCase) (lot : Lot) (finding : lotFinding c lot = .certain r)
     (t : Nat) (mem : t ∈ lotCandidates c) : lotRange t c.works c.lots lot = r := by
   simp only [lotFinding] at finding
+  split at finding
+  · simp at finding
   split at finding
   · rename_i allOber
     have member := (List.all_eq_true.mp allOber) _ (List.mem_map_of_mem mem)
@@ -51,6 +67,13 @@ theorem lotFinding_sound (c : LotCase) (lot : Lot) (finding : lotFinding c lot =
     cases finding
     exact member
   · simp at finding
+
+/-- Ein sicheres Ergebnis eines Loses setzt einen auswertbaren Stichtag voraus. -/
+theorem lotFinding_wellFormed (c : LotCase) (lot : Lot) {r : Range}
+    (finding : lotFinding c lot = .certain r) : c.wellFormed = true := by
+  cases wf : c.wellFormed with
+  | true => rfl
+  | false => simp [lotFinding, wf] at finding
 
 /-- Lose der Fälle. -/
 def lotA : Lot := { value := 3000000, selected := false }
@@ -104,7 +127,12 @@ def lotCases : List LotCase :=
     supplyCase "L-L?-2026-mid" .unknown
       "Lieferauftrag mit ungeklärter Auftraggeberkategorie: 120 000 und 60 000 Euro, Gesamt 180 000 Euro.
       Der Gesamtwert erreicht 140 000 Euro, aber nicht 216 000 Euro."
-      [{ value := 120000, selected := false }, { value := 60000, selected := true }]
+      [{ value := 120000, selected := false }, { value := 60000, selected := true }],
+    { id := "L-S-2026", works := false, socialServices := .yes, listedInAnnexIII := .unknown, on := today,
+      description := "Dienstleistungsauftrag gemäß Anhang XVI in drei Losen: 150 000, 90 000 und 60 000 Euro.
+      Der Gesamtwert 300 000 Euro erreicht 750 000 Euro nicht; die Auftraggeberkategorie ist ohne Belang.",
+      lots := [{ value := 150000, selected := false }, { value := 90000, selected := false },
+        { value := 60000, selected := true }] }
   ]
 
 /-- Aus dem Gesetzestext abgeleitete Erwartungen je Los; offene Ergebnisse sind
@@ -118,7 +146,8 @@ def lotExpected : List (List (Finding Range)) :=
    [.certain .ober, .certain .ober, .certain .ober, .certain .ober],
    [.certain .unter, .certain .unter],
    [.certain .ober, .certain .ober, .certain .unter],
-   [.open "", .open ""]]
+   [.open "", .open ""],
+   [.certain .unter, .certain .unter, .certain .unter]]
 
 def lotOutcomes : List (List (Finding Range)) :=
   lotCases.map fun c => c.lots.map fun lot => (lotFinding c lot).replaceOpen
@@ -126,11 +155,14 @@ def lotOutcomes : List (List (Finding Range)) :=
 /-- Alle Lose liefern die aus dem Gesetzestext abgeleitete Bereichsbestimmung. -/
 theorem lot_cases_checked : lotOutcomes = lotExpected := by decide
 
-/-- 28 Lose sind sicher entschieden, 2 bleiben offen. -/
+/-- 31 Lose sind sicher entschieden, 2 bleiben offen. -/
 theorem lot_cases_mixed :
-    (lotCases.flatMap fun c => c.lots.map (lotFinding c)).length = 30 ∧
+    (lotCases.flatMap fun c => c.lots.map (lotFinding c)).length = 33 ∧
     ((lotCases.flatMap fun c => c.lots.map (lotFinding c)).filter Finding.isOpen).length = 2 := by
   decide
+
+/-- Jeder Losfall ist auswertbar. -/
+theorem lot_cases_wellFormed : lotCases.all LotCase.wellFormed = true := by decide
 
 theorem lot_cases_ids_unique : (lotCases.map (·.id)).eraseDups.length = lotCases.length := by decide
 

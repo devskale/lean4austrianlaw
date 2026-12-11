@@ -2,14 +2,14 @@
 
 Quelle: `ris-brkons-bvergg2018-20261210`, Fassung vom 2026-12-10, Sammelhash `760c6bf9b93559b172119ae06d4596765c8ebd0bf15a7cd05ff61c340fffac29`.
 
-Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach §§ 12 bis 16 BVergG 2018. Die Auftragsart, die Einstufung als Anhang-XVI-Dienstleistung, der Stichtag und der geschätzte Auftragswert sind Fallprämissen. Wettbewerbe (§ 12 Abs. 2), die Einschränkung für das Bundesministerium für Landesverteidigung und das Übergangsrecht der Novellen sind nicht Teil des Modells.
+Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach §§ 12 bis 16 BVergG 2018. Die Auftragsart, der Stichtag und der geschätzte Auftragswert sind Fallprämissen; Auftraggeberkategorie und Einstufung nach Anhang XVI können ungeklärt oder strittig bleiben. Vorausgesetzt ist ein öffentlicher Auftraggeber nach dem 2. Teil des Gesetzes (keine Sektorenauftraggeber, keine Konzessionen, keine Aufträge nach dem BVergGVS 2012). Wettbewerbe (§ 12 Abs. 2), die Einschränkung für das Bundesministerium für Landesverteidigung und das Übergangsrecht der Novellen sind nicht Teil des Modells.
 
 ## Ergebnisse
 
-- 35 Fälle, davon 31 sicher entschieden und 4 offen.
-- 9 Losfälle mit 30 Losen, davon 2 offen.
+- 36 Fälle, davon 31 sicher entschieden und 5 offen.
+- 10 Losfälle mit 33 Losen, davon 2 offen.
 - 16 Einträge der Schwellenwert-Tabelle, jeder gestützt auf Fußnote, Betrag und Anwendungstag der Kundmachung.
-- 6 Regeln mit 88 geprüften Nachweisen.
+- 6 Regeln mit 94 geprüften Nachweisen.
 
 ## Offene Ergebnisse
 
@@ -17,6 +17,7 @@ Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach §§ 12 bis 1
 - **Z!-2026-150k**: Schwellenwert 216000 Euro von der Untergrenze 150000 Euro nicht sicher erreicht; Auftraggeberkategorie nach Anhang III strittig.
 - **Z1-2026-135-145k**: Schwellenwert 140000 Euro von der Untergrenze 135000 Euro nicht sicher erreicht; Geschätzter Auftragswert nur zwischen 135000 und 145000 Euro belegt.
 - **D?-2026-150k**: Schwellenwert 216000 Euro von der Untergrenze 150000 Euro nicht sicher erreicht; Auftraggeberkategorie nach Anhang III ungeklärt.
+- **SXVI?-2026-300k**: Schwellenwert 750000 Euro von der Untergrenze 300000 Euro nicht sicher erreicht; Einstufung als Dienstleistung gemäß Anhang XVI ungeklärt.
 
 ## Schwellenwerte nach Stichtag
 
@@ -44,10 +45,10 @@ Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach §§ 12 bis 1
 ```
 AustrianLegalLean · Schwellenwerte und Bereiche nach §§ 12 bis 16 BVergG 2018
 Normenstand ris-brkons-bvergg2018-20261210, Fassung vom 2026-12-10
-35 Fälle: 31 sicher entschieden, 4 offen
-9 Losfälle mit 30 Losen
-Fall-IDs: Z1-2026-150k, Z1-2026-139999, Z1-2026-140k, Z3-2026-216k, Z3-2026-215999, B-2026-5404k, B-2026-5403999, S-2026-750k, S-2026-749999, Z1-2024-141k, Z1-2026-141k, Z3-2024-217k, Z3-2026-217k, Z1-2019-143500, Z1-2019-144k, Z1-2025-143k, Z1-2026-143k, Z?-2026-150k, Z?-2026-220k, Z?-2026-100k, Z!-2026-150k, Z1-2026-135-145k, Z1-2026-150-160k, B-2024-5538k, B-2026-5300-5400k, S?-2026-800k, D?-2026-150k, Z1-2020-139k, Z3-2020-214k, B-2020-5350k, Z1-2021-139500, Z1-2022-140k, Z1-2022-139500, Z3-2022-215k, B-2022-5382k
-Losfall-IDs: L-B-2026, L-B-2026-toomuch, L-B-2026-limit, L-B-2026-below, L-L-2026, L-L-2026-toomuch, L-L-2026-below, L-L?-2026, L-L?-2026-mid
+36 Fälle: 31 sicher entschieden, 5 offen
+10 Losfälle mit 33 Losen
+Fall-IDs: Z1-2026-150k, Z1-2026-139999, Z1-2026-140k, Z3-2026-216k, Z3-2026-215999, B-2026-5404k, B-2026-5403999, S-2026-750k, S-2026-749999, Z1-2024-141k, Z1-2026-141k, Z3-2024-217k, Z3-2026-217k, Z1-2019-143500, Z1-2019-144k, Z1-2025-143k, Z1-2026-143k, Z?-2026-150k, Z?-2026-220k, Z?-2026-100k, Z!-2026-150k, Z1-2026-135-145k, Z1-2026-150-160k, B-2024-5538k, B-2026-5300-5400k, S?-2026-800k, D?-2026-150k, Z1-2020-139k, Z3-2020-214k, B-2020-5350k, Z1-2021-139500, Z1-2022-140k, Z1-2022-139500, Z3-2022-215k, B-2022-5382k, SXVI?-2026-300k
+Losfall-IDs: L-B-2026, L-B-2026-toomuch, L-B-2026-limit, L-B-2026-below, L-L-2026, L-L-2026-toomuch, L-L-2026-below, L-L?-2026, L-L?-2026-mid, L-S-2026
 Querverweise (innere Verweise, vom Skript gesammelt, von Lean geprüft):
   BVergG 2018: 1107 innere Verweise gegen 380 geltende Stellen, alle lösen sich auf.
   BVergGKonz 2018: 327 innere Verweise gegen 124 geltende Stellen, alle lösen sich auf.
@@ -229,6 +230,11 @@ B-2022-5382k · Bauauftrag · Stichtag 1.1.2022 · 5 382 000 Euro
   Schwellenwerte: 5 382 000 Euro
   → Oberschwellenbereich
 
+SXVI?-2026-300k · Dienstleistungsauftrag · übriger Auftraggeber · Stichtag 10.12.2026 · 300 000 Euro
+  Dienstleistungsauftrag eines übrigen Auftraggebers, 300 000 Euro, Einstufung gemäß Anhang XVI ungeklärt: 216 000 Euro sind erreicht, 750 000 Euro nicht.
+  Schwellenwerte: 750 000 Euro, 216 000 Euro
+  → offen · Schwellenwert 750000 Euro von der Untergrenze 300000 Euro nicht sicher erreicht; Einstufung als Dienstleistung gemäß Anhang XVI ungeklärt
+
 L-B-2026 · Bauauftrag · Stichtag 10.12.2026 · Gesamt 6 800 000 Euro, ausgewählt 1 300 000 Euro, Losgrenze 1 000 000 Euro
   Bauauftrag in vier Losen: 3 000 000, 2 500 000, 900 000 und 400 000 Euro.
       Die beiden kleinen Lose sind ausgewählt; ihr Wert bleibt unter 20 % von 6 800 000 Euro.
@@ -291,8 +297,15 @@ L-L?-2026 · Liefer- oder Dienstleistungsauftrag · ungeklärt · Stichtag 10.12
 L-L?-2026-mid · Liefer- oder Dienstleistungsauftrag · ungeklärt · Stichtag 10.12.2026 · Gesamt 180 000 Euro, ausgewählt 60 000 Euro, Losgrenze 80 000 Euro
   Lieferauftrag mit ungeklärter Auftraggeberkategorie: 120 000 und 60 000 Euro, Gesamt 180 000 Euro.
       Der Gesamtwert erreicht 140 000 Euro, aber nicht 216 000 Euro.
-  Los 120 000 Euro → offen · Schwellenwert hängt von der ungeklärten oder strittigen Auftraggeberkategorie ab
-  Los 60 000 Euro, ausgewählt → offen · Schwellenwert hängt von der ungeklärten oder strittigen Auftraggeberkategorie ab
+  Los 120 000 Euro → offen · Schwellenwert hängt von der ungeklärten oder strittigen Auftraggeberkategorie oder Einstufung gemäß Anhang XVI ab
+  Los 60 000 Euro, ausgewählt → offen · Schwellenwert hängt von der ungeklärten oder strittigen Auftraggeberkategorie oder Einstufung gemäß Anhang XVI ab
+
+L-S-2026 · Dienstleistungsauftrag gemäß Anhang XVI · Stichtag 10.12.2026 · Gesamt 300 000 Euro, ausgewählt 60 000 Euro, Losgrenze 80 000 Euro
+  Dienstleistungsauftrag gemäß Anhang XVI in drei Losen: 150 000, 90 000 und 60 000 Euro.
+      Der Gesamtwert 300 000 Euro erreicht 750 000 Euro nicht; die Auftraggeberkategorie ist ohne Belang.
+  Los 150 000 Euro → Unterschwellenbereich
+  Los 90 000 Euro → Unterschwellenbereich
+  Los 60 000 Euro, ausgewählt → Unterschwellenbereich
 
 Verwendung: lake exe legal-demo [--json | --case FALL-ID [--json] | --los LOSFALL-ID | --inventory QUELL-ID DATEI]
 ```

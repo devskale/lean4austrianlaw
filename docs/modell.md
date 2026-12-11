@@ -26,11 +26,13 @@ Nachgewiesen: Vor der ersten Kundmachung gilt der Gesetzestext (`lookup_ineligib
 
 ## Auswertung eines Falls
 
-Die in Betracht kommenden Schwellenwerte hängen von der Auftragsart ab. Bei Liefer- und Dienstleistungsaufträgen ist es der Schwellenwert der Z 1, wenn der Auftraggeber in Anhang III genannt ist, sonst der der Z 3. Ist die Kategorie ungeklärt oder strittig, bleiben beide in Betracht; bei Dienstleistungen nach Anhang XVI gilt unabhängig davon 750 000 Euro.
+Die in Betracht kommenden Schwellenwerte hängen von der Auftragsart ab. Bei Liefer- und Dienstleistungsaufträgen ist es der Schwellenwert der Z 1, wenn der Auftraggeber in Anhang III genannt ist, sonst der der Z 3. Ist die Kategorie ungeklärt oder strittig, bleiben beide in Betracht; bei Dienstleistungen nach Anhang XVI gilt unabhängig davon 750 000 Euro. Ist die Einstufung nach Anhang XVI ungeklärt oder strittig, bleiben 750 000 Euro und die Schwellenwerte der Z 1 oder Z 3 nebeneinander in Betracht.
+
+Auswertbar ist ein Fall nur, wenn der Stichtag ein Kalendertag ab dem Inkrafttreten des Gesetzes am 21.8.2018 ist und die Untergrenze des Werts die Obergrenze nicht übersteigt. Andernfalls bleibt das Ergebnis offen und nennt den Mangel; ein sicheres Ergebnis setzt einen auswertbaren Fall voraus (`assess_certain_wellFormed`, `assess_not_wellFormed`, für Lose `lotFinding_wellFormed`).
 
 Das Ergebnis ist sicher "Oberschwellenbereich", wenn jeder in Betracht kommende Schwellenwert von der Untergrenze erreicht wird, und sicher "Unterschwellenbereich", wenn keiner von der Obergrenze erreicht wird. Sonst ist es offen.
 
-Nachgewiesen: Ein sicheres Ergebnis gilt für jeden in Betracht kommenden Schwellenwert und jeden Wert des Intervalls (`assess_certain_ober_sound`, `assess_certain_unter_sound`). Ein offenes Ergebnis hat einen Zeugen in jede Richtung: einen Schwellenwert, den die Untergrenze nicht erreicht, und einen, den die Obergrenze erreicht (`assess_open_witness`). Die Benennung der Lücken nennt die nicht sicher erreichten Schwellenwerte, die Intervallbreite und die Beleglage zur Auftraggeberkategorie.
+Nachgewiesen: Ein sicheres Ergebnis gilt für jeden in Betracht kommenden Schwellenwert und jeden Wert des Intervalls (`assess_certain_ober_sound`, `assess_certain_unter_sound`). Ein offenes Ergebnis eines auswertbaren Falls hat einen Zeugen in jede Richtung: einen Schwellenwert, den die Untergrenze nicht erreicht, und einen, den die Obergrenze erreicht (`assess_open_witness`). Die Benennung der Lücken nennt die nicht sicher erreichten Schwellenwerte, die Intervallbreite und die Beleglage zur Auftraggeberkategorie und zur Einstufung nach Anhang XVI.
 
 ## Lose (§ 14 Abs. 3 und 4, § 15 Abs. 4 und 5, § 16 Abs. 5 und 6)
 
@@ -38,7 +40,7 @@ Nachgewiesen: Ein sicheres Ergebnis gilt für jeden in Betracht kommenden Schwel
 - Sonst gelten alle Lose als im Oberschwellenbereich, außer den vom Auftraggeber ausgewählten Losen unter der Losgrenze (Bauaufträge 1 000 000 Euro, sonst 80 000 Euro), sofern ihr kumulierter Wert 20 % des Gesamtwerts nicht übersteigt. "20 % nicht übersteigen" wird ohne Rundung als `5 · ausgewählter Wert ≤ Gesamtwert` gerechnet; genau 20 % ist zulässig, ein Los in Höhe der Losgrenze ist nicht "unter" ihr.
 - Ein ausgewähltes Los in Höhe oder über der Losgrenze zählt nicht zur Auswahl und verhindert die Ausnahme für die übrigen ausgewählten Lose nicht. Diese Lesart setzt die Auswahl als Menge der für den Unterschwellenbereich bestimmten kleinen Lose voraus; der Gesetzestext sagt dazu nur "die vom öffentlichen Auftraggeber ausgewählten Lose".
 
-Jedes Los wird für jeden in Betracht kommenden Schwellenwert ausgewertet; sicher ist das Ergebnis nur bei Übereinstimmung (`lotFinding_sound`).
+Bei Losen einer Dienstleistung gemäß Anhang XVI kommt nur der Schwellenwert von 750 000 Euro in Betracht (§ 16 Abs. 5 und 6 verweisen auf § 12 Abs. 1 Z 1 bis 3; `lotCandidates_social`). Jedes Los wird für jeden in Betracht kommenden Schwellenwert ausgewertet; sicher ist das Ergebnis nur bei Übereinstimmung (`lotFinding_sound`).
 
 ## Geschätzter Auftragswert (§ 13 Abs. 1 und 3, § 15 Abs. 1, § 16 Abs. 2)
 
@@ -49,9 +51,13 @@ Jedes Los wird für jeden in Betracht kommenden Schwellenwert ausgewertet; siche
 
 ## Was nicht modelliert ist
 
-- Die Auftragsart (§§ 5–8), die Einstufung nach Anhang XVI, die Auftraggeberkategorie und der geschätzte Wert sind Fallprämissen. Eine sachkundige Schätzung, die Verarbeitung von Prämien, wiederkehrenden Aufträgen und Organisationseinheiten (§ 13 Abs. 2 und 4, § 15 Abs. 2 und 3, § 16 Abs. 1 und 3 und 4) ist nur dokumentiert.
+- Die Auftragsart (§§ 5–8), die Einstufung nach Anhang XVI, die Auftraggeberkategorie und der geschätzte Wert sind Fallprämissen. Die Schätzregeln (§ 13 Abs. 1, § 15 Abs. 1, § 16 Abs. 2) sind eigene Funktionen mit eigenen Sätzen; der Wert eines Falls wird nicht aus ihnen berechnet, sondern eingegeben. Eine sachkundige Schätzung, die Verarbeitung von Prämien, wiederkehrenden Aufträgen und Organisationseinheiten (§ 13 Abs. 2 und 4, § 15 Abs. 2 und 3, § 16 Abs. 1 und 3 und 4) ist nur dokumentiert.
+- Vorausgesetzt ist ein öffentlicher Auftraggeber, der nach dem 2. Teil des BVergG 2018 vergibt. Sektorenauftraggeber (§ 185, eigene Schwellenwerte), Konzessionen (BVergGKonz 2018), Aufträge nach dem BVergGVS 2012 und die Ausnahmen vom Geltungsbereich sind nicht modelliert; für sie wäre ein "sicheres" Ergebnis falsch.
+- Als unbelegt führbar sind die Auftraggeberkategorie und die Einstufung nach Anhang XVI (`Evidence`) sowie der Wert (Intervall). Auftragsart, Stichtag, Loswerte und Losauswahl gehen als feste Werte ein.
+- Der Stichtag für den Schwellenwert wird mit dem Zeitpunkt der Schätzung nach § 13 Abs. 3 gleichgesetzt. Das ist Lesart: § 13 Abs. 3 regelt den Zeitpunkt der Wertermittlung, nicht ausdrücklich den des Schwellenwerts.
+- Die Beträge einer Kundmachung gelten im Modell ab dem in ihr genannten Anwendungstag, nicht ab ihrem Inkrafttreten. BGBl. II Nr. 214/2026 ist im RIS mit Inkrafttreten 21.7.2026 geführt und nennt die Anwendung ab 1.1.2026; das Modell rechnet ab 1.1.2026 mit 140 000 statt 143 000 Euro.
 - Wettbewerbe (§ 12 Abs. 2 und 3), die Einschränkung für das Bundesministerium für Landesverteidigung (Anhang IV), die Wahl des Vergabeverfahrens und das Übergangsrecht der Novellen sind nicht Teil des Modells.
-- Die Beträge stammen aus der konsolidierten Fassung im RIS mit ihren Fußnoten. Die Kundmachungen im Bundesgesetzblatt II sind nicht archiviert; die Fußnoten 2 und 3 nennen ihre Organe nicht.
+- Die Beträge stammen aus der konsolidierten Fassung im RIS mit ihren Fußnoten. Die Kundmachungen sind in der konsolidierten RIS-Fassung archiviert, nicht in der authentischen Fassung des Bundesgesetzblatts II; die Fußnoten 2 und 3 nennen ihre Organe nicht.
 
 ## Nachweise
 

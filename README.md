@@ -18,7 +18,7 @@ Aus dem [RIS](https://www.ris.bka.gv.at/), dem öffentlichen Rechtsinformationss
 
 ### Was wir beweisen
 
-1. **Einzelne Fälle.** 35 Beispielfälle werden vom Beweisprüfer durchgerechnet. Er bestätigt zum Beispiel: genau 140 000 € ergibt Oberschwellenbereich, 139 999 € ergibt Unterschwellenbereich.
+1. **Einzelne Fälle.** 36 Beispielfälle werden vom Beweisprüfer durchgerechnet. Er bestätigt zum Beispiel: genau 140 000 € ergibt Oberschwellenbereich, 139 999 € ergibt Unterschwellenbereich.
 2. **Eigenschaften der Regeln, für alle möglichen Fälle.** Das ist der eigentliche Kern. Drei Beispiele:
    - Sagt das Programm „sicher", ist das Ergebnis unter jeder denkbaren Bewertung der ungeklärten Punkte gleich.
    - Sagt es „offen", gibt es wirklich einen Grund dafür.
@@ -40,7 +40,7 @@ Der Beweis zeigt, dass unser Modell fehlerfrei rechnet. Er zeigt nicht, dass wir
 
 ### Stand
 
-Archiviert und strukturell geprüft sind vier Gesetze ([BVergG 2018](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20010295), [BVergGKonz 2018](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20010294), [BVergGVS 2012](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20007693), [ABGB](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001622) und fünf Kundmachungen. Inhaltlich bearbeitet sind die §§ 12 bis 16 BVergG 2018, fünf von 382 Paragraphen. Was auf jeder der fünf Ebenen geprüft wird, wo die Grenzen sind und warum diese Gesetze, steht in der [Methodik](docs/methodik.md); die Zahlen und Nachweise auf der [Startseite](https://devskale.github.io/lean4austrianlaw/docs/site/).
+Archiviert und strukturell geprüft sind vier Gesetze ([BVergG 2018](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20010295), [BVergGKonz 2018](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20010294), [BVergGVS 2012](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20007693), [ABGB](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001622)) und fünf Kundmachungen. Inhaltlich bearbeitet sind die §§ 12 bis 16 BVergG 2018, fünf von 382 Paragraphen. Was auf jeder der fünf Ebenen geprüft wird, wo die Grenzen sind und warum diese Gesetze, steht in der [Methodik](docs/methodik.md); die Zahlen und Nachweise auf der [Startseite](https://devskale.github.io/lean4austrianlaw/docs/site/).
 
 Auf der Website ist dieser Text die Seite „Intro“; die Zahlen und Nachweise zeigt die [Startseite](https://devskale.github.io/lean4austrianlaw/docs/site/).
 
@@ -70,8 +70,8 @@ python3 scripts/fetch_sources.py verify --demo reports/demo.json   # nur Quellen
 | Bereich | § 12 Abs. 1 und 3: Ober- und Unterschwellenbereich, erschöpfend und ausschließend, Grenzfälle "mindestens" und "nicht erreicht" |
 | Schätzung | § 13 Abs. 1 und 3, § 15 Abs. 1, § 16 Abs. 2: Wert ohne Umsatzsteuer, Stichtag der Schätzung, 12- und 48-Monats-Grenzen |
 | Lose | §§ 14 Abs. 3–4, 15 Abs. 4–5, 16 Abs. 5–6: Kumulierung, Losgrenzen, 20-%-Grenze ohne Rundung |
-| Fälle | 35 Fälle (31 sicher, 4 offen) und 9 Losfälle mit 30 Losen (28 sicher, 2 offen), Ergebnisse per `decide` geprüft; jeder Tabelleneintrag der Schwellenwerte hat einen Grenzfall am Stichtag seiner Kundmachung |
-| Nachweise | 102 Theoreme im Axiomaudit, nur `propext`, `Quot.sound` und `Classical.choice` |
+| Fälle | 36 Fälle (31 sicher, 5 offen) und 10 Losfälle mit 33 Losen (31 sicher, 2 offen), Ergebnisse per `decide` geprüft; jeder Tabelleneintrag der Schwellenwerte hat einen Grenzfall am Stichtag seiner Kundmachung |
+| Nachweise | 109 Theoreme im Axiomaudit, nur `propext`, `Quot.sound` und `Classical.choice` |
 | Querverweise | 3.652 innere Verweise in vier Gesetzen geprüft; alle lösen sich auf bis auf zwei im ABGB (§ 870 → § 55, § 904 → § 704), bewiesen |
 
 Berichte: [Fallbericht](reports/demo.md) · [JSON](reports/demo.json) · [Axiomprotokoll](reports/axioms.txt) · [Inventar BVergG 2018](reports/inventar-bvergg2018.md) · [Inventar ABGB](reports/inventar-abgb.md)
