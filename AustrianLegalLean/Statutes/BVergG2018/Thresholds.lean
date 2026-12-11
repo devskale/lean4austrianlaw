@@ -36,23 +36,68 @@ structure ThresholdRow where
   works : Nat
   deriving BEq, DecidableEq, Repr
 
-/-- Beträge in Euro laut der Fußnoten Anm. 1 bis 3 zu § 12 Abs. 1. -/
+/-- Beträge in Euro laut der Fußnoten Anm. 1 bis 3 zu § 12 Abs. 1. 
+
+    Wortlaut [bvergg2018.12.fn.anm1-2020]: „Anm. 1: gemäß K, BGBl. II Nr. 358/2019, ab 1.1.2020:
+      139 000 Euro“
+    Wortlaut [bvergg2018.12.fn.anm1-2022]: „gemäß K, BGBl. II Nr. 560/2021, ab 1.1.2022: 140 000
+      Euro“
+    Wortlaut [bvergg2018.12.fn.anm1-2024]: „gemäß K, BGBl. II Nr. 374/2023, ab 1.1.2024: 143 000
+      Euro“
+    Wortlaut [bvergg2018.12.fn.anm1-2026]: „gemäß K, BGBl. II Nr. 214/2026, ab 1.1.2026: 140 000
+      Euro“
+    Wortlaut [bvergg2018.12.fn.anm2-2020]: „Anm. 2: ab 1.1.2020: 214 000 Euro“
+    Wortlaut [bvergg2018.12.fn.anm2-2022]: „ab 1.1.2022: 215 000 Euro“
+    Wortlaut [bvergg2018.12.fn.anm2-2024]: „ab 1.1.2024: 221 000 Euro“
+    Wortlaut [bvergg2018.12.fn.anm2-2026]: „ab 1.1.2026: 216 000 Euro“
+    Wortlaut [bvergg2018.12.fn.anm3-2020]: „Anm. 3: ab 1.1.2020: 5 350 000 Euro“
+    Wortlaut [bvergg2018.12.fn.anm3-2022]: „ab 1.1.2022: 5 382 000 Euro“
+    Wortlaut [bvergg2018.12.fn.anm3-2024]: „ab 1.1.2024: 5 538 000 Euro“
+    Wortlaut [bvergg2018.12.fn.anm3-2026]: „ab 1.1.2026: 5 404 000 Euro“
+    Wortlaut [kschw2019.1.1.z1-amount]: „139 000 Euro“
+    Wortlaut [kschw2019.1.1.z3-amount]: „214 000 Euro“
+    Wortlaut [kschw2019.1.1.z4-amount]: „5 350 000 Euro“
+    Wortlaut [kschw2019.1.2.applicable-from]: „ab 1. Jänner 2020 anzuwenden“
+    Wortlaut [kschw2021.1.1.z1-amount]: „140 000 Euro“
+    Wortlaut [kschw2021.1.1.z3-amount]: „215 000 Euro“
+    Wortlaut [kschw2021.1.1.z4-amount]: „5 382 000 Euro“
+    Wortlaut [kschw2021.1.2.applicable-from]: „ab 1. Jänner 2022 anzuwenden“
+    Wortlaut [kschw2023.1.1.z1-amount]: „143 000 Euro“
+    Wortlaut [kschw2023.1.1.z3-amount]: „221 000 Euro“
+    Wortlaut [kschw2023.1.1.z4-amount]: „5 538 000 Euro“
+    Wortlaut [kschw2023.1.2.applicable-from]: „ab 1. Jänner 2024 anzuwenden“
+    Wortlaut [kschw2026.1.1.z1-amount]: „140 000 Euro“
+    Wortlaut [kschw2026.1.1.z3-amount]: „216 000 Euro“
+    Wortlaut [kschw2026.1.1.z4-amount]: „5 404 000 Euro“
+    Wortlaut [kschw2026.1.2.applicable-from]: „ab 1. Jänner 2026 anzuwenden“ -/
 def kundmachungen : List ThresholdRow :=
   [ ⟨⟨2020, 1, 1⟩, 139000, 214000, 5350000⟩,
     ⟨⟨2022, 1, 1⟩, 140000, 215000, 5382000⟩,
     ⟨⟨2024, 1, 1⟩, 143000, 221000, 5538000⟩,
     ⟨⟨2026, 1, 1⟩, 140000, 216000, 5404000⟩ ]
 
-/-- § 12 Abs. 1 Z 1: Betrag des Gesetzestextes für die in Anhang III genannten Auftraggeber. -/
+/-- § 12 Abs. 1 Z 1: Betrag des Gesetzestextes für die in Anhang III genannten Auftraggeber. 
+
+    Wortlaut [bvergg2018.12.1.z1.central-supply-and-service-threshold]: „bei Liefer- und
+      Dienstleistungsaufträgen, die von in Anhang III genannten öffentlichen Auftraggebern
+      vergeben werden, mindestens 144 000 Euro“ -/
 def statutoryCentral : Nat := 144000
 
-/-- § 12 Abs. 1 Z 3: Betrag des Gesetzestextes für die übrigen Liefer- und Dienstleistungsaufträge. -/
+/-- § 12 Abs. 1 Z 3: Betrag des Gesetzestextes für die übrigen Liefer- und Dienstleistungsaufträge. 
+
+    Wortlaut [bvergg2018.12.1.z3.other-supply-and-service-threshold]: „bei allen übrigen Liefer-
+      und Dienstleistungsaufträgen mindestens 221 000 Euro“ -/
 def statutoryOther : Nat := 221000
 
-/-- § 12 Abs. 1 Z 4: Betrag des Gesetzestextes für Bauaufträge. -/
+/-- § 12 Abs. 1 Z 4: Betrag des Gesetzestextes für Bauaufträge. 
+
+    Wortlaut [bvergg2018.12.1.z4.works-threshold]: „bei Bauaufträgen mindestens 5 548 000 Euro“ -/
 def statutoryWorks : Nat := 5548000
 
-/-- § 12 Abs. 1 Z 2: Dienstleistungsaufträge gemäß Anhang XVI. -/
+/-- § 12 Abs. 1 Z 2: Dienstleistungsaufträge gemäß Anhang XVI. 
+
+    Wortlaut [bvergg2018.12.1.z2.social-services-threshold]: „bei Dienstleistungsaufträgen gemäß
+      Anhang XVI mindestens 750 000 Euro beträgt“ -/
 def socialServicesThreshold : Nat := 750000
 
 /-- Der Betrag eines Eintrags gilt ab seinem Stichtag. -/

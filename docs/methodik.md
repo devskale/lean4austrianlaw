@@ -185,14 +185,14 @@ Geprüft am 11.12.2026 gegen das Schrifttum zu "Rules as Code" und zur Formalisi
 | Nr. | Praxis | Quelle | Stand | Bei uns |
 |---|---|---|---|---|
 | 1 | Jede formale Einheit stammt aus genau einer Stelle der Quelle (Isomorphie) | Bench-Capon/Coenen; OECD | teilweise | Jede Aussage hat eine Fundstelle. Die Losregel fasst aber § 14, § 15 und § 16 in einer Definition zusammen. |
-| 2 | Gesetzestext steht unmittelbar neben dem Code | Catala | teilweise | Die Zitate stehen im Manifest und werden am XML geprüft, nicht neben der Lean-Definition. |
+| 2 | Gesetzestext steht unmittelbar neben dem Code | Catala | erfüllt | Der Wortlaut jeder modellierten Aussage steht als Kommentar neben ihrer Lean-Definition; ein Skript prüft ihn gegen das Manifest und dieses gegen das XML. |
 | 3 | Ausnahmen als eigene, vorrangige Regeln statt als verschachtelte Bedingung | Catala; LegalRuleML | teilweise | Die Losausnahme ist von Hand als Bedingung geschrieben. Eine Regelmaschine mit Vorrang fehlt. |
 | 4 | Dauerhafte Kennung der Quelle mit Fassung und Prüfsumme | Akoma Ntoso; ELI | erfüllt | RIS-Dokumentnummer, Fassungstag, SHA-256 je Datei, Sammelhash. |
 | 5 | Recht nach Stichtag; jeder Wert mit Fundstelle | OpenFisca; Akoma Ntoso | teilweise | Schwellenwerte nach Stichtag mit Grenztagen und drei Quellen je Wert. Los- und Schätzregeln sind undatiert; Übergangsrecht ist ausdrücklich ausgenommen. |
 | 6 | Auslegung sichtbar machen | OECD | teilweise | Lesarten und Annahmen sind aufgelistet (Abschnitt 6). Es fehlt die Begründung aus Kommentar oder Rechtsprechung. |
 | 7 | Strittige Stellen in mehreren Lesarten codieren | LegalRuleML | erfüllt | Die einzige bisher erkannte Mehrdeutigkeit, die 20-%-Grenze bei Losen, ist in beiden Lesarten codiert; ein Satz zeigt den Grenzfall, an dem sie abweichen (`lot_readings_differ`). |
 | 8 | Unbestimmte Begriffe dem Menschen überlassen | Bench-Capon/Coenen | erfüllt | Auftragsart, Kategorie und Wert sind Eingaben; "sachkundig" und "sachliche Gründe" sind nicht modelliert. |
-| 9 | Juristin oder Jurist arbeitet mit | Catala; OECD | offen | Keine dokumentierte juristische Durchsicht. |
+| 9 | Juristin oder Jurist arbeitet mit | Catala; OECD | offen | Keine dokumentierte juristische Durchsicht. Der [Review-Bogen](review-bogen.md) bereitet sie vor. |
 | 10 | Prüfung durch Lesen der Regeln, nicht nur durch Tests | Bench-Capon/Coenen | offen | Die Definitionen sind kurz und lesbar; ein Prüfprotokoll einer zweiten Person gibt es nicht. |
 | 11 | Testfälle unabhängig hergeleitet | Catala; OpenFisca | offen | Erwartungen und Modell stammen von derselben Hand. Grenzwerte sind abgedeckt. |
 | 12 | Abgleich mit einer zweiten Umsetzung | Catala | offen | Keine zweite Schwellenwert-Funktion, kein Abgleich mit einer amtlichen Tabelle. |
@@ -203,12 +203,11 @@ Geprüft am 11.12.2026 gegen das Schrifttum zu "Rules as Code" und zur Formalisi
 | 17 | Geltungsbereich nennen; Weg, Fehler zu melden | OECD | teilweise | Der Bereich ist genannt. Fehler nimmt das [Issue-Verzeichnis](https://github.com/devskale/lean4austrianlaw/issues) entgegen. |
 | 18 | Ehrliche Darstellung für Laien; Ergebnis nennt seine Stellen | OECD; Catala | erfüllt | Intro, Grenzen, Befunde mit Grundlage; jeder Fall nennt seine Quellen. |
 
-Sieben von achtzehn Punkten sind erfüllt, sieben teilweise, vier offen (Stand nach den Nacharbeiten vom 11.12.2026; zuvor fünf, acht und fünf). Die offenen betreffen alle dasselbe: Die Lesart hat bisher niemand außer uns geprüft. Das Schrifttum hält genau das für den schwächsten Punkt solcher Projekte: Ein Lean-Beweis gilt nur, soweit die Codierung das Gesetz trifft, und Tests aus derselben Hand finden die eigenen Lesefehler nicht.
+Acht von achtzehn Punkten sind erfüllt, sechs teilweise, vier offen (Stand nach den Nacharbeiten vom 11.12.2026; zuvor fünf, acht und fünf). Die offenen betreffen alle dasselbe: Die Lesart hat bisher niemand außer uns geprüft. Das Schrifttum hält genau das für den schwächsten Punkt solcher Projekte: Ein Lean-Beweis gilt nur, soweit die Codierung das Gesetz trifft, und Tests aus derselben Hand finden die eigenen Lesefehler nicht.
 
 ## 10. Offene Fragen
 
-- Juristische Durchsicht der Lesarten mit Protokoll; Begründung der Lesarten aus Kommentar und Rechtsprechung.
-- Gesetzestext als Kommentar neben jede Lean-Definition setzen.
+- Juristische Durchsicht der Lesarten mit Protokoll, anhand des [Review-Bogens](review-bogen.md); Begründung der Lesarten aus Kommentar und Rechtsprechung.
 - Gerüstwerkzeug, Satzkatalog und Arbeitsanleitung für die Delegation.
 - Herleitung der Schwellenwert-Tabelle aus dem Fußnotentext innerhalb von Lean, damit der Kernel die Übernahme prüft und nicht nur das Skript.
 - Unabhängige Gegenprobe.
@@ -224,6 +223,7 @@ Sieben von achtzehn Punkten sind erfüllt, sieben teilweise, vier offen (Stand n
 | 10.12.2026 | Verbotene Konstrukte werden im Gesamtlauf abgewiesen |
 | 10.12.2026 | Korpus nach dem RIS-Index "Öffentliches Auftragswesen" gezählt: 15 Vorschriften, drei bei uns; "Vergabekontrollgesetz 2018" gestrichen, es gibt es auf Bundesebene nicht; Schwellenwert-Kundmachungen als nächster Abruf |
 | 10.12.2026 | Abschnitt zur Delegation an schwächere Modelle ergänzt |
+| 11.12.2026 | Wortlaut neben den Lean-Definitionen (55 Zitate, geprüft); Befunde maschinenlesbar im JSON-Bericht; [Review-Bogen](review-bogen.md) für die juristische Durchsicht. Stand des Abgleichs: acht erfüllt, sechs teilweise, vier offen. |
 | 11.12.2026 | Nacharbeiten aus dem Abgleich: Gesamtlauf in der CI; zweite Lesart der 20-%-Grenze codiert (`lotRangeStrict`, `lot_readings_differ`); Vollständigkeit der Auswertung bewiesen (`assess_certain_ober_iff`, `assess_certain_unter_iff`). Stand des Abgleichs: sieben erfüllt, sieben teilweise, vier offen. |
 | 11.12.2026 | Abgleich mit etablierter Praxis (Abschnitt 9a): fünf Punkte erfüllt, acht teilweise, fünf offen. Website mit Diagrammen zu Ergebnissen, Abdeckung, Vertrauenskette und Schwellenwerten, dazu ein Befundverzeichnis |
 | 11.12.2026 | Durchsicht der Annahmen: Losfälle unterscheiden Dienstleistungen gemäß Anhang XVI (§ 16 Abs. 5: Z 1 bis 3), neuer Losfall und Satz `lotCandidates_social`; die Einstufung nach Anhang XVI kann ungeklärt oder strittig geführt werden (neuer Fall); Stichtag und Intervall werden geprüft, ein nicht auswertbarer Fall bleibt offen; Losfälle nennen nur noch die Aussagen ihrer eigenen Auftragsart; Liste der Annahmen um Auftraggeberregime, Stichtag des Schwellenwerts, Anwendungstag der Kundmachungen und feste Prämissen ergänzt |

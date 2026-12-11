@@ -94,6 +94,7 @@ PAGES = {
     "docs/quellen.md": ("quellen.html", "Quellen"),
     "docs/modell.md": ("modell.html", "Modell und Grenzen"),
     "docs/lean-nachweise.md": ("lean-nachweise.html", "Lean-Nachweise im Vergleich"),
+    "docs/review-bogen.md": ("review-bogen.html", "Review-Bogen"),
     "NOTES.md": ("notizen.html", "Beobachten"),
 }
 
@@ -814,18 +815,13 @@ def render(demo, manifest, inventories, axioms, generated):
         ("Grenzen ausdrücklich genannt", "ja", "ja", "ja", "im Leitfaden für Bots"),
         ("Weg vom Ergebnis zur Quelle", "je Fall und je Aussage", "Quellenakte je Paragraph", "wörtliches Zitat je Befund", "Schlüssel je Stelle"),
         ("Umfang", "5 Paragraphen inhaltlich, 4 Gesetze strukturell", "BGB §§ 1–2385 inventarisiert, 631 Normpakete", "3 235 128 Vorschriften", "114 geprüfte Paragraphen"),
-        ("Befundverzeichnis", "6 Einträge mit Grundlage", "eigene Berichte", "65 233 Befunde in fünf Familien", "Befundarten mit Schweregrad"),
+        ("Befundverzeichnis", f"{len(demo.get('findings', []))} Einträge mit Grundlage", "eigene Berichte", "65 233 Befunde in fünf Familien", "Befundarten mit Schweregrad"),
         ("Suche, API, Datenformate", "nein; JSON-Bericht", "JSON-Berichte", "CSV, JSON, SQLite, MCP", "API und MCP"),
         ("Unabhängige Gegenprüfung", "nein", "dokumentiert", "zweites Lesen", "Prüf-Bot"),
     ]
-    finding_rows = [
-        ("Die 20-%-Grenze bei Losen (§ 14 Abs. 3, § 15 Abs. 4, § 16 Abs. 5) lässt zwei Lesarten zu: ob ein ausgewähltes Los ab der Losgrenze mitzählt. Sie führen an einem Grenzfall zu verschiedenen Ergebnissen.", '<span class="tag">bewiesen</span>', 'Beide Lesarten in Lean; Satz lot_readings_differ'),
-        ("ABGB § 870 verweist auf § 55, der 1938 außer Kraft getreten ist.", '<span class="tag">bewiesen</span>', 'Querverweisprüfung in Lean'),
-        ("ABGB § 904 verweist auf § 704, der außer Kraft getreten ist.", '<span class="tag">bewiesen</span>', 'Querverweisprüfung in Lean'),
-        ("BGBl. II Nr. 215/2026 führt im RIS nur § 3; §§ 1 und 2 wurden nicht vergeben.", '<span class="tag mech">mechanisch</span>', 'Inventarprüfung lehnt die Nummernfolge erwartungsgemäß ab'),
-        ("§ 12 Abs. 1 BVergG 2018 nennt im Gesetzestext die Beträge von 2018; die geltenden stehen nur in den Fußnoten.", '<span class="tag read">gelesen</span>', 'Fußnoten Anm. 1 bis 3 und Kundmachungen'),
-        ("BGBl. II Nr. 214/2026 ist am 21.7.2026 kundgemacht und ab 1.1.2026 anzuwenden; der Schwellenwert der Z 1 sinkt dabei von 143\u00a0000 auf 140\u00a0000 Euro.", '<span class="tag read">gelesen</span>', 'Wortlaut der Kundmachung; das Modell rechnet ab 1.1.2026'),
-    ]
+    basis_tag = {"proved": '<span class="tag">bewiesen</span>', "mechanical": '<span class="tag mech">mechanisch</span>',
+                 "read": '<span class="tag read">gelesen</span>'}
+    finding_rows = [(item["text"], basis_tag[item["basis"]], item["evidence"]) for item in demo.get("findings", [])]
 
     lot_sections = []
     for case in lot_cases:
@@ -950,13 +946,14 @@ Losen unter der Losgrenze (Bauaufträge 1 000 000 Euro, sonst 80 000 Euro), sofe
 
 <h2 id="befunde">Befunde</h2>
 <p class="lede-text">Auffälligkeiten in den Quellen, jeweils mit ihrer Grundlage: <b>bewiesen</b> durch den Lean-Kernel, <b>mechanisch</b> durch ein Skript festgestellt
-oder nur <b>gelesen</b>. Ein Befund ist eine Beobachtung am Text; ob er ein Fehler im Gesetz ist, entscheidet die fachjuristische Prüfung.</p>
+oder nur <b>gelesen</b>. Ein Befund ist eine Beobachtung am Text; ob er ein Fehler im Gesetz ist, entscheidet die fachjuristische Prüfung.
+Maschinenlesbar unter <code>findings</code> im <a href="../../reports/demo.json">JSON-Bericht</a>.</p>
 {table(["Befund", "Grundlage", "Woher"], [(e(text), tag, e(basis)) for text, tag, basis in finding_rows])}
 
 <h2 id="grenzen">Grenzen</h2>
 <p class="lede-text">{e(demo["scope"])}</p>
 <div class="note">Der Beweis zeigt, dass das Modell richtig rechnet. Er zeigt nicht, dass das Gesetz richtig gelesen ist, und nicht, dass die Tatsachen eines Falls stimmen.
-Die fachjuristische Prüfung bleibt eigene Aufgabe.</div>
+Die fachjuristische Prüfung bleibt eigene Aufgabe; alle Lesarten stehen dafür im <a href="review-bogen.html">Review-Bogen</a>.</div>
 <ul>
 <li>Vorausgesetzt ist ein öffentlicher Auftraggeber nach dem 2. Teil des BVergG 2018. Für Sektorenauftraggeber (§ 185), Konzessionen und Aufträge nach dem BVergGVS 2012 gelten andere Schwellenwerte; sie sind nicht modelliert.</li>
 <li>Ungeklärt oder strittig können die Auftraggeberkategorie, die Einstufung nach Anhang XVI und der Wert (als Intervall) sein. Auftragsart, Stichtag, Loswerte und Losauswahl gehen als feste Angaben ein.</li>
@@ -980,18 +977,15 @@ Bei Ehrlichkeit und Nachvollziehbarkeit sind wir gleichauf oder besser, bei Umfa
 <p class="lede-text">Zuerst kommt, was die Aussagekraft des Vorhandenen erhöht, dann der Ausbau. Die Reihenfolge folgt dem Abgleich mit der etablierten Praxis und dem Vergleich oben.</p>
 <div class="cards">
 <div class="card"><h3>Als Nächstes</h3><ul>
-<li>Gesetzestext neben jeder Lean-Definition</li>
-<li>Befunde maschinenlesbar</li>
-<li>Review-Bogen der Lesarten für die juristische Durchsicht</li>
-</ul></div>
-<div class="card"><h3>Danach</h3><ul>
 <li>Unabhängige Gegenprobe mit zweiter Schwellenwert-Funktion</li>
 <li>Schwellenwert-Tabelle in Lean aus dem Fußnotentext herleiten</li>
+</ul></div>
+<div class="card"><h3>Danach</h3><ul>
 <li>Auftragsart als ungeklärte Tatsache; Sektorenauftraggeber und Konzessionen</li>
 <li>Einen Fall selbst ausprobieren; englische Kurzfassung</li>
 </ul></div>
 <div class="card"><h3>Größer</h3><ul>
-<li>Juristische Durchsicht der Lesarten durch eine zweite Person, mit Protokoll</li>
+<li>Juristische Durchsicht der Lesarten durch eine zweite Person; der <a href="review-bogen.html">Review-Bogen</a> liegt vor</li>
 <li>Ausschlussgründe, Fristen, Zuschlag, Nachprüfungsverfahren</li>
 <li>Rechtsprechung aus dem RIS als Anschlussquelle</li>
 </ul></div>

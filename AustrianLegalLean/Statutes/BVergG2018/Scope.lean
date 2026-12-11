@@ -17,7 +17,14 @@ inductive Range where
   | ober | unter
   deriving BEq, DecidableEq, Repr
 
-/-- § 12 Abs. 1 und Abs. 3 für einen geschätzten Auftragswert. -/
+/-- § 12 Abs. 1 und Abs. 3 für einen geschätzten Auftragswert. 
+
+    Wortlaut [bvergg2018.12.1.1.above-threshold-is-ober]: „Verfahren von öffentlichen
+      Auftraggebern zur Vergabe von Aufträgen erfolgen im Oberschwellenbereich, wenn der
+      geschätzte Auftragswert“
+    Wortlaut [bvergg2018.12.3.below-threshold-is-unter]: „Verfahren von öffentlichen
+      Auftraggebern zur Vergabe von Aufträgen erfolgen im Unterschwellenbereich, wenn der
+      geschätzte Auftragswert die in Abs. 1 genannten Beträge nicht erreicht.“ -/
 def range (threshold value : Nat) : Range :=
   if threshold ≤ value then .ober else .unter
 

@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Review-Bogen: Lesarten für die juristische Durchsicht – AustrianLegalLean</title>
+<style>
+:root {
+  --bg:#fbfcfd; --panel:#ffffff; --ink:#15202b; --muted:#5b6773; --line:#dde3e8; --soft:#eef2f5;
+  --accent:#0b5cad; --accent-2:#0e7c86; --hero:#0f2233; --hero-ink:#eaf2f8; --hero-muted:#9fb3c2;
+  --ober-bg:#fde6df; --ober:#9a3412; --unter-bg:#dcf3e6; --unter:#166534; --open-bg:#fff2c2; --open:#7a5600;
+  --doc-bg:#e7ecf0; --focus:#8bbcf5; --c-ober:#f47230; --c-unter:#00b894; --c-open:#f2a600; color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#0e1419; --panel:#151d24; --ink:#e6edf2; --muted:#9aa8b4; --line:#27333d; --soft:#1a242d;
+    --accent:#74b5ff; --accent-2:#5fd3dd; --hero:#0a131a; --hero-ink:#eaf2f8; --hero-muted:#8fa3b3;
+    --ober-bg:#4a2418; --ober:#ffb59d; --unter-bg:#143a26; --unter:#8ee2b4; --open-bg:#4a3b0a; --open:#ffd97a;
+    --doc-bg:#26323c; --focus:#74b5ff; --c-ober:#e76624; --c-unter:#00a888; --c-open:#d28e05;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color:var(--ink); background:var(--bg); line-height:1.6; font-size:16px; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.wrap { max-width: 74rem; margin: 0 auto; padding: 0 1.25rem; }
+.skip { position:absolute; left:-999px; top: 0; background: var(--accent); color:#fff; padding:.5rem 1rem; z-index: 20; }
+.skip:focus { left: 1rem; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: .9em;
+  background: var(--soft); padding: .08rem .35rem; border-radius: .3rem; }
+pre { background: var(--soft); border: 1px solid var(--line); border-radius: .6rem; padding: .8rem 1rem; overflow-x: auto;
+  font-size: .9rem; line-height: 1.5; }
+pre code { background: none; padding: 0; }
+
+.hero { background: linear-gradient(135deg, var(--hero) 0%, #16374f 60%, #1b4a5a 100%); color: var(--hero-ink); padding: 3.25rem 0 2.5rem; }
+@media (prefers-color-scheme: dark) { .hero { background: linear-gradient(135deg, var(--hero) 0%, #102b3d 60%, #123f4a 100%); } }
+.eyebrow { margin: 0 0 .75rem; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--hero-muted); font-weight: 600; }
+.hero h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; letter-spacing: -.01em; font-weight: 750; }
+.hero .lede { margin: 1rem 0 0; max-width: 46rem; font-size: 1.1rem; color: var(--hero-ink); }
+.hero .lede strong { color: #fff; }
+.chips { list-style: none; margin: 1.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.chips li { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); color: var(--hero-ink);
+  padding: .3rem .8rem; border-radius: 999px; font-size: .92rem; }
+.chips li b { color: #fff; font-weight: 650; }
+.hero-links { margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.button { display: inline-block; padding: .5rem 1rem; border-radius: .5rem; background: #fff; color: #0f2233; font-weight: 600; text-decoration: none; }
+.button:hover { background: #eaf2f8; }
+.button.ghost { background: transparent; color: var(--hero-ink); border: 1px solid rgba(255,255,255,.45); }
+.button.ghost:hover { background: rgba(255,255,255,.1); }
+
+.toc { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.toc .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem 1.1rem; padding-top: .55rem; padding-bottom: .55rem; }
+.toc .group { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.toc .break { flex-basis: 100%; height: 0; }
+@media (max-width: 860px) { .toc .wrap { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; white-space: nowrap;
+  -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); padding-right: 2.5rem; }
+  .toc .wrap::-webkit-scrollbar { display: none; } .toc .break { display: none; } .toc .group { margin-left: .4rem; } }
+.totop { position: fixed; right: 1rem; bottom: 1rem; z-index: 11; width: 2.6rem; height: 2.6rem; display: grid; place-items: center;
+  border-radius: 50%; background: var(--panel); border: 1px solid var(--line); color: var(--accent); text-decoration: none; font-size: 1.2rem;
+  box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+.totop:hover { background: var(--accent); color: #fff; }
+.card h3 { margin: 0 0 .4rem; } .card ul { margin: 0; padding-left: 1.1rem; }
+.divider { display: flex; align-items: center; gap: 1rem; margin: 3.5rem 0 0; color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+details.fold { padding: 0; margin: .7rem 0; overflow: hidden; }
+details.fold > summary { list-style: none; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; padding: .65rem .95rem; color: var(--ink); }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary::before { content: "▸"; color: var(--accent); width: 1em; transition: transform .15s; }
+details.fold[open] > summary::before { transform: rotate(90deg); }
+details.fold > summary:hover { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+details.fold > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+details.fold[open] > summary { border-bottom: 1px solid var(--line); }
+.fold-title { font-weight: 650; } .fold-title code { font-weight: 500; }
+.fold-hint { margin-left: auto; color: var(--muted); font-size: .88rem; font-weight: 400; display: flex; gap: .35rem; flex-wrap: wrap; align-items: center; }
+details.fold > .scroll { border: 0; border-radius: 0; margin: 0; }
+details.fold > p, details.fold > pre, details.fold > details { margin-left: .95rem; margin-right: .95rem; }
+.lotgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin: 1rem 0; align-items: start; }
+.lotgrid .panel { margin: 0; padding: .85rem 1rem .4rem; }
+.lotgrid h3 { margin: 0 0 .3rem; font-size: 1rem; }
+.lotgrid p { margin: .3rem 0; font-size: .95rem; }
+.lotgrid .scroll { margin: .6rem -1rem 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
+@media (max-width: 860px) { .lotgrid { grid-template-columns: 1fr; } }
+.toc a { font-size: .93rem; text-decoration: none; color: var(--ink); padding: .15rem 0; border-bottom: 2px solid transparent; }
+.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+main { padding-bottom: 2rem; }
+h2 { margin: 3rem 0 .75rem; font-size: 1.45rem; line-height: 1.25; letter-spacing: -.005em; display: flex; align-items: center; gap: .6rem;
+  scroll-margin-top: 4rem; }
+h2::before { content: ""; width: .9rem; height: .9rem; border-radius: .25rem; background: linear-gradient(135deg, var(--accent), var(--accent-2)); flex: none; }
+h3 { margin: 2rem 0 .4rem; font-size: 1.08rem; scroll-margin-top: 4rem; }
+p { max-width: 48rem; }
+.lede-text { font-size: 1.05rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .8rem; margin: 1.25rem 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: .75rem; padding: .9rem 1.1rem;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04); position: relative; overflow: hidden; }
+.card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, var(--accent), var(--accent-2)); }
+.card .n { font-size: 1.85rem; font-weight: 700; line-height: 1.15; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.card .l { color: var(--muted); font-size: .95rem; margin-top: .15rem; }
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: .6rem; background: var(--panel); margin: .9rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: .94rem; }
+th, td { border-bottom: 1px solid var(--line); border-collapse: separate; padding: .45rem .7rem; text-align: left; vertical-align: top; }
+th { background: var(--soft); font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 650;
+  position: sticky; top: 0; }
+tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--soft) 45%, transparent); }
+tbody tr:hover td { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+tr:last-child td { border-bottom: 0; }
+th.num, td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; padding: .1rem .6rem; border-radius: 999px; font-size: .84rem; font-weight: 600; white-space: nowrap; }
+.badge.ober { background: var(--ober-bg); color: var(--ober); }
+.badge.unter { background: var(--unter-bg); color: var(--unter); }
+.badge.open { background: var(--open-bg); color: var(--open); }
+.badge.documented { background: var(--doc-bg); color: var(--muted); }
+.reason { color: var(--muted); font-size: .9rem; margin-top: .2rem; }
+tr.explain td { background: color-mix(in srgb, var(--open-bg) 45%, transparent) !important; color: var(--ink); font-size: .92rem; }
+.note { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: .6rem; padding: .7rem 1rem; margin: 1rem 0; max-width: 48rem; }
+li { margin: .25rem 0; }
+details { border: 1px solid var(--line); border-radius: .6rem; padding: .4rem .9rem; margin: .6rem 0; background: var(--panel); }
+details[open] { padding-bottom: .6rem; }
+summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+details > .scroll { border: 0; margin-bottom: 0; }
+footer { color: var(--muted); font-size: .92rem; border-top: 1px solid var(--line); margin-top: 2rem; padding: 1.5rem 0 3rem; }
+.hero-small { padding: 1.5rem 0 1.25rem; }
+.hero-small .hero-links { margin: .25rem 0 0; }
+.doc h1 { font-size: 2rem; margin: 1.75rem 0 .75rem; line-height: 1.2; }
+.doc p, .doc pre { max-width: 48rem; }
+.doc hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
+figure { margin: 1.25rem 0; }
+figcaption { color: var(--muted); font-size: .9rem; margin-top: .5rem; max-width: 48rem; }
+.fig-title { font-weight: 650; font-size: .98rem; margin: 0 0 .45rem; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: .75rem; padding: 1rem 1.1rem; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: .8rem; }
+.seg { display: flex; gap: 2px; height: 1.1rem; border-radius: 4px; overflow: hidden; }
+.seg span { display: block; min-width: 3px; }
+.s-ober { background: var(--c-ober); } .s-unter { background: var(--c-unter); } .s-open { background: var(--c-open); }
+.legend { list-style: none; display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; margin: .55rem 0 0; padding: 0; font-size: .9rem; color: var(--muted); }
+.legend li { margin: 0; display: flex; align-items: center; gap: .4rem; }
+.legend i { width: .7rem; height: .7rem; border-radius: 2px; display: inline-block; }
+.legend b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.meters { display: grid; gap: .85rem; }
+.meter .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem 1rem; font-size: .93rem; align-items: baseline; }
+.meter .row span:last-child { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.meter .row b { color: var(--ink); }
+.track { height: .5rem; background: var(--soft); border-radius: 999px; margin-top: .3rem; overflow: hidden; }
+.track span { display: block; height: 100%; min-width: 3px; background: var(--accent); border-radius: 999px; }
+.chain { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.4rem; counter-reset: step; }
+.chain li { margin: 0; position: relative; background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--accent);
+  border-radius: .6rem; padding: .7rem .8rem .8rem; font-size: .9rem; }
+.chain li.read { border-top-color: var(--c-open); border-style: dashed; border-top-style: solid; }
+.chain li:not(:last-child)::after { content: "→"; position: absolute; right: -1.15rem; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 1.1rem; }
+.chain .k { display: block; font-weight: 700; font-size: 1rem; color: var(--ink); }
+.chain .who { display: inline-block; margin: .3rem 0 .35rem; padding: .05rem .5rem; border-radius: 999px; font-size: .78rem; font-weight: 650;
+  background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
+.chain li.read .who { background: var(--open-bg); color: var(--open); }
+.chain .d { color: var(--muted); display: block; line-height: 1.4; }
+@media (max-width: 860px) { .chain { grid-template-columns: 1fr; gap: 1.3rem; }
+  .chain li:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -1.35rem; transform: translateX(-50%); } }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: .8rem; }
+.steps svg { width: 100%; height: auto; display: block; overflow: visible; }
+.steps .line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.steps .dot { fill: var(--accent); stroke: var(--panel); stroke-width: 2; }
+.steps .axis { stroke: var(--line); stroke-width: 1; }
+.steps text { font-size: 10.5px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.steps text.v { fill: var(--ink); }
+.steps text.now { fill: var(--ink); font-weight: 700; font-size: 11.5px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tag { display: inline-block; padding: .05rem .55rem; border-radius: 999px; font-size: .8rem; font-weight: 650; white-space: nowrap;
+  background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
+.tag.read { background: var(--open-bg); color: var(--open); } .tag.mech { background: var(--doc-bg); color: var(--muted); }
+@media (max-width: 640px) { .hero { padding: 2.25rem 0 1.75rem; } .cards { grid-template-columns: repeat(2, 1fr); } h2 { font-size: 1.3rem; } }
+@media print { .toc, .hero-links, .skip { display: none; } .hero { background: #fff; color: #000; padding: 1rem 0; } .hero .lede, .chips li { color: #000; }
+  h2 { break-after: avoid; } .scroll { overflow: visible; border: 0; } tbody tr:nth-child(even) td { background: #fff; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="hero hero-small">
+<div class="wrap">
+<p class="eyebrow">AustrianLegalLean · Dokumentation</p>
+<p class="hero-links"><a class="button" href="index.html">Zur Startseite</a>
+<a class="button ghost" href="https://github.com/devskale/lean4austrianlaw/blob/main/docs/review-bogen.md">Im Repository ansehen</a></p>
+</div>
+</header>
+<nav class="toc" aria-label="Inhalt"><div class="wrap"><a href="index.html">Startseite</a><a href="intro.html">Intro</a><a href="methodik.html">Methodik</a><a href="quellen.html">Quellen</a><a href="modell.html">Modell und Grenzen</a><a href="lean-nachweise.html">Lean-Nachweise im Vergleich</a><a href="review-bogen.html">Review-Bogen</a><a href="notizen.html">Beobachten</a></div></nav>
+<main id="main" class="wrap doc">
+<h1 id="review-bogen-lesarten-für-die-juristische-durchsicht">Review-Bogen: Lesarten für die juristische Durchsicht</h1>
+<p>Stand: 11. Dezember 2026. Dieser Bogen listet jede Stelle, an der das Modell den Gesetzestext auslegt oder eine Annahme trifft. Er ist die Vorlage für eine Durchsicht durch eine Juristin oder einen Juristen; eine solche Durchsicht hat bisher nicht stattgefunden.</p>
+<p><strong>So ist der Bogen zu lesen:</strong> Der Wortlaut ist wörtlich aus dem archivierten RIS-Dokument übernommen; ein Skript prüft bei jedem Gesamtlauf, dass er mit dem Quellenmanifest übereinstimmt. Unter jedem Punkt steht, was das Modell daraus macht, welche andere Lesart wir sehen, und was davon abhängt. Der Lean-Beweis sichert nur, dass das Modell unter der angegebenen Lesart richtig rechnet.</p>
+<p><strong>Was wir erbitten:</strong> je Punkt ein Ergebnis (zutreffend, anders zu lesen, strittig), möglichst mit Beleg aus Kommentar oder Rechtsprechung. Rückmeldungen nimmt das <a href="https://github.com/devskale/lean4austrianlaw/issues">Issue-Verzeichnis</a> entgegen.</p>
+<p>Die 13 Punkte sind nach Gewicht geordnet: L2, L3, L5 und L6 entscheiden Fälle; L9 bis L11 betreffen nur die Beispiele zur Schätzung.</p>
+<h2 id="l1-mindestens-und-nicht-erreicht">L1. „mindestens“ und „nicht erreicht“</h2>
+<p>§ 12 BVergG 2018 Abs. 1 Satz 1, RIS-Dokument <code>NOR40206713</code>:</p>
+<p>Wortlaut [bvergg2018.12.1.1.above-threshold-is-ober]: „Verfahren von öffentlichen Auftraggebern zur Vergabe von Aufträgen erfolgen im Oberschwellenbereich, wenn der geschätzte Auftragswert“</p>
+<p>§ 12 BVergG 2018 Abs. 1 Z 4, RIS-Dokument <code>NOR40206713</code>:</p>
+<p>Wortlaut [bvergg2018.12.1.z4.works-threshold]: „bei Bauaufträgen mindestens 5 548 000 Euro“</p>
+<p>§ 12 BVergG 2018 Abs. 3 Satz 1, RIS-Dokument <code>NOR40206713</code>:</p>
+<p>Wortlaut [bvergg2018.12.3.below-threshold-is-unter]: „Verfahren von öffentlichen Auftraggebern zur Vergabe von Aufträgen erfolgen im Unterschwellenbereich, wenn der geschätzte Auftragswert die in Abs. 1 genannten Beträge nicht erreicht.“</p>
+<ul><li><strong>Unsere Lesart:</strong> Ein Auftragswert genau in Höhe des Schwellenwerts liegt im Oberschwellenbereich; ein Euro darunter im Unterschwellenbereich. Beide Bereiche schließen einander aus und decken jeden Wert ab.</li><li><strong>Andere mögliche Lesart:</strong> Keine ersichtlich.</li><li><strong>Auswirkung:</strong> Betrifft jeden Fall an der Grenze.</li><li><strong>In Lean:</strong> <code>range</code>, <code>range_at_threshold</code>, <code>range_one_below</code>, <code>range_exclusive</code>.</li><li><strong>Frage an die Durchsicht:</strong> Ist das Verhältnis von Abs. 1 und Abs. 3 damit vollständig beschrieben?</li></ul>
+<p>Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______</p>
+<h2 id="l2-geltender-betrag-aus-fußnote-und-kundmachung">L2. Geltender Betrag aus Fußnote und Kundmachung</h2>
+<p>§ 12 BVergG 2018 Abs. 1 Z 1, RIS-Dokument <code>NOR40206713</code>:</p>
+<p>Wortlaut [bvergg2018.12.1.z1.central-supply-and-service-threshold]: „bei Liefer- und Dienstleistungsaufträgen, die von in Anhang III genannten öffentlichen Auftraggebern vergeben werden, mindestens 144 000 Euro“</p>
+<p>§ 12 BVergG 2018 Fußnote, RIS-Dokument <code>NOR40206713</code>:</p>
+<p>Wortlaut [bvergg2018.12.fn.anm1-2026]: „gemäß K, BGBl. II Nr. 214/2026, ab 1.1.2026: 140 000 Euro“</p>
+<p>§ 1 KSchw 2026 Abs. 1 Satz 1, RIS-Dokument <code>NOR40279933</code>:</p>
+<p>Wortlaut [kschw2026.1.1.z1-amount]: „140 000 Euro“</p>
+<ul><li><strong>Unsere Lesart:</strong> Der Gesetzestext nennt den Betrag von 2018. Maßgeblich ist der Betrag der letzten am Stichtag anzuwendenden Kundmachung; vor dem 1.1.2020 gilt der Betrag des Gesetzestextes.</li><li><strong>Andere mögliche Lesart:</strong> Der Betrag im Gesetzestext gilt, bis das Gesetz selbst geändert wird; die Kundmachung hätte dann nur mitteilenden Charakter.</li><li><strong>Auswirkung:</strong> Alle Schwellenwerte ab 2020. Mit der anderen Lesart wären sämtliche Fälle ab 2020 mit 144 000, 221 000 und 5 548 000 Euro zu rechnen.</li><li><strong>In Lean:</strong> <code>kundmachungen</code>, <code>lookup</code>, <code>centralThreshold</code>; Grenztage in <code>central_2019</code> bis <code>works_2026</code>.</li><li><strong>Frage an die Durchsicht:</strong> Auf welcher Rechtsgrundlage ersetzen die kundgemachten Beträge jene des Gesetzestextes, und ist die Fußnote der konsolidierten Fassung dafür eine taugliche Quelle?</li></ul>
+<p>Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______</p>
+<h2 id="l3-anwendungstag-der-kundmachung-nicht-ihr-kundmachungstag">L3. Anwendungstag der Kundmachung, nicht ihr Kundmachungstag</h2>
+<p>§ 1 KSchw 2026 Abs. 2 Satz 1, RIS-Dokument <code>NOR40279933</code>:</p>
+<p>Wortlaut [kschw2026.1.2.applicable-from]: „ab 1. Jänner 2026 anzuwenden“</p>
+<ul><li><strong>Unsere Lesart:</strong> Die Beträge gelten ab dem Tag, den die Kundmachung nennt. BGBl. II Nr. 214/2026 ist am 21.7.2026 kundgemacht und nach ihrem Wortlaut ab 1.1.2026 anzuwenden; das Modell rechnet ab 1.1.2026 mit 140 000 Euro statt 143 000 Euro.</li><li><strong>Andere mögliche Lesart:</strong> Für Verfahren, die zwischen 1.1.2026 und 21.7.2026 eingeleitet wurden, gilt noch der alte Betrag, weil der neue nicht kundgemacht war.</li><li><strong>Auswirkung:</strong> Liefer- und Dienstleistungsaufträge der in Anhang III genannten Auftraggeber zwischen 140 000 und 142 999 Euro mit Stichtag in diesem Zeitraum: nach dem Modell Oberschwellenbereich, nach der anderen Lesart Unterschwellenbereich. Entsprechend bei Z 3 und Z 4.</li><li><strong>In Lean:</strong> <code>kundmachungen</code> (Eintrag 1.1.2026), Fall <code>Z1-2026-143k</code>.</li><li><strong>Frage an die Durchsicht:</strong> Welcher Betrag galt für Verfahren, die im ersten Halbjahr 2026 eingeleitet wurden? Die Angaben zu Kundmachungs- und Anwendungstag haben wir dem RIS-Dokument entnommen; bitte auch diese prüfen.</li></ul>
+<p>Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______</p>
+<h2 id="l4-stichtag-des-schwellenwerts">L4. Stichtag des Schwellenwerts</h2>
+<p>§ 13 BVergG 2018 Abs. 3 Satz 2, RIS-Dokument <code>NOR40206714</code>:</p>
+<p>Wortlaut [bvergg2018.13.3.relevant-moment]: „Maßgeblicher Zeitpunkt für die Ermittlung ist der Zeitpunkt der Einleitung des Vergabeverfahrens durch den öffentlichen Auftraggeber.“</p>
+<p>§ 13 BVergG 2018 Abs. 3 Satz 3, RIS-Dokument <code>NOR40206714</code>:</p>
+<p>Wortlaut [bvergg2018.13.3.prior-notice]: „Bei Vergabeverfahren mit vorheriger Bekanntmachung ist dies der Zeitpunkt der Absendung der Bekanntmachung“</p>
+<p>§ 13 BVergG 2018 Abs. 3 Satz 3, RIS-Dokument <code>NOR40206714</code>:</p>
+<p>Wortlaut [bvergg2018.13.3.no-prior-notice]: „bei Vergabeverfahren ohne vorherige Bekanntmachung die erste nach außen in Erscheinung tretende Entscheidung“</p>
+<ul><li><strong>Unsere Lesart:</strong> Der Schwellenwert wird zu demselben Zeitpunkt bestimmt wie der geschätzte Auftragswert: bei Einleitung des Verfahrens.</li><li><strong>Andere mögliche Lesart:</strong> § 13 Abs. 3 regelt nur den Zeitpunkt der Wertermittlung; der Schwellenwert könnte sich nach einem anderen Zeitpunkt richten, etwa nach Übergangsrecht.</li><li><strong>Auswirkung:</strong> Verfahren, die über einen Jahreswechsel mit Betragsänderung laufen.</li><li><strong>In Lean:</strong> <code>relevantDate</code>; der Stichtag <code>on</code> eines Falls.</li><li><strong>Frage an die Durchsicht:</strong> Ist der Zeitpunkt nach § 13 Abs. 3 auch für den anzuwendenden Schwellenwert maßgeblich?</li></ul>
+<p>Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______</p>
+<h2 id="l5-dienstleistungen-gemäß-anhang-xvi">L5. Dienstleistungen gemäß Anhang XVI</h2>
+<p>§ 12 BVergG 2018 Abs. 1 Z 2, RIS-Dokument <code>NOR40206713</code>:</p>
+<p>Wortlaut [bvergg2018.12.1.z2.social-services-threshold]: „bei Dienstleistungsaufträgen gemäß Anhang XVI mindestens 750 000 Euro beträgt“</p>
+<p>§ 12 BVergG 2018 Abs. 1 Z 3, RIS-Dokument <code>NOR40206713</code>:</p>
+<p>Wortlaut [bvergg2018.12.1.z3.other-supply-and-service-threshold]: „bei allen übrigen Liefer- und Dienstleistungsaufträgen mindestens 221 000 Euro“</p>
+<ul><li><strong>Unsere Lesart:</strong> Für Dienstleistungen gemäß Anhang XVI gilt allein der Betrag der Z 2, unabhängig davon, ob der Auftraggeber in Anhang III genannt ist. Der Betrag von 750 000 Euro ändert sich nicht mit den Kundmachungen.</li><li><strong>Andere mögliche Lesart:</strong> Z 1 gilt für in Anhang III genannte Auftraggeber auch bei Dienstleistungen gemäß Anhang XVI.</li><li><strong>Auswirkung:</strong> Dienstleistungen gemäß Anhang XVI zwischen 140 000 und 749 999 Euro bei in Anhang III genannten Auftraggebern.</li><li><strong>In Lean:</strong> <code>serviceCandidates</code>, <code>socialServicesThreshold</code>; Fälle <code>S-2026-750k</code>, <code>SXVI?-2026-300k</code>.</li><li><strong>Frage an die Durchsicht:</strong> Geht Z 2 der Z 1 vor, und ist der Betrag der Z 2 tatsächlich von den Kundmachungen unberührt?</li></ul>
+<p>Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______</p>
+<h2 id="l6-20--grenze-bei-losen-welche-lose-zählen">L6. 20-%-Grenze bei Losen: welche Lose zählen</h2>
+<p>§ 14 BVergG 2018 Abs. 3 Satz 2, RIS-Dokument <code>NOR40206715</code>:</p>
+<p>Wortlaut [bvergg2018.14.3.works-small-lot-exception]: „Dies gilt nicht für jene Lose, deren geschätzter Auftragswert weniger als 1 Million Euro beträgt, sofern der kumulierte Wert der vom öffentlichen Auftraggeber ausgewählten Lose 20% des kumulierten Wertes aller Lose nicht übersteigt.“</p>
+<ul><li><strong>Unsere Lesart:</strong> Gegen die 20-%-Grenze zählen nur die ausgewählten Lose unter der Losgrenze. Ein ausgewähltes Los in Höhe oder über der Losgrenze zählt nicht mit und hindert die Ausnahme für die kleinen Lose nicht.</li><li><strong>Andere mögliche Lesart:</strong> Jedes vom Auftraggeber ausgewählte Los zählt, auch eines über der Losgrenze (strenge Lesart).</li><li><strong>Auswirkung:</strong> Bewiesen: Die Lesarten weichen nur ab, wenn ein ausgewähltes Los die Losgrenze erreicht, und nur in eine Richtung (die strenge Lesart führt häufiger in den Oberschwellenbereich). Grenzfall: ausgewählte Lose von 100 000 und 50 000 Euro neben einem nicht ausgewählten von 350 000 Euro.</li><li><strong>In Lean:</strong> <code>selectedTotal</code> (Modell), <code>lotRangeStrict</code> (strenge Lesart), <code>lot_readings_differ</code>, <code>lotRange_unter_of_strict</code>, <code>selectedTotal_eq_strict</code>.</li><li><strong>Frage an die Durchsicht:</strong> Welche Lesart trifft zu? Gilt dasselbe für § 15 Abs. 4 und § 16 Abs. 5?</li></ul>
+<p>Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______</p>
+<h2 id="l7-20-nicht-übersteigt-und-weniger-als">L7. „20% … nicht übersteigt“ und „weniger als“</h2>
+<p>§ 15 BVergG 2018 Abs. 4 Satz 2, RIS-Dokument <code>NOR40276039</code>:</p>
+<p>Wortlaut [bvergg2018.15.4.supply-small-lot-exception]: „Dies gilt nicht für jene Lose, deren geschätzter Auftragswert weniger als 80 000 Euro beträgt, sofern der kumulierte Wert der vom öffentlichen Auftraggeber ausgewählten Lose 20% des kumulierten Wertes aller Lose nicht übersteigt.“</p>
+<ul><li><strong>Unsere Lesart:</strong> Genau 20 % sind zulässig; gerechnet wird ohne Rundung (fünffacher ausgewählter Wert höchstens gleich dem Gesamtwert). Ein Los genau in Höhe der Losgrenze (80 000 Euro, bei Bauaufträgen 1 Million Euro) ist nicht begünstigt.</li><li><strong>Andere mögliche Lesart:</strong> Keine ersichtlich.</li><li><strong>Auswirkung:</strong> Grenzfälle der Losregel.</li><li><strong>In Lean:</strong> <code>selectionAdmissible</code>, <code>lotLimit</code>, <code>selectionAdmissible_at_twenty_percent</code>, <code>lotRange_at_limit_not_excepted</code>; Losfälle <code>L-L-2026</code>, <code>L-B-2026-limit</code>.</li><li><strong>Frage an die Durchsicht:</strong> Ist der Bezugswert der 20 % der kumulierte Wert aller Lose einschließlich der ausgewählten?</li></ul>
+<p>Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______</p>
+<h2 id="l8-lose-bei-ungeklärter-auftraggeberkategorie-und-bei-anhang-xvi">L8. Lose bei ungeklärter Auftraggeberkategorie und bei Anhang XVI</h2>
+<p>§ 15 BVergG 2018 Abs. 4 Satz 1, RIS-Dokument <code>NOR40276039</code>:</p>
+<p>Wortlaut [bvergg2018.15.4.supply-lots-above]: „Erreicht oder übersteigt der kumulierte Wert der Lose die in § 12 Abs. 1 Z 1 oder 3 genannten Schwellenwerte, so gelten die Bestimmungen dieses Bundesgesetzes für die Vergabe von Lieferaufträgen im Oberschwellenbereich für die Vergabe aller Lose.“</p>
+<p>§ 16 BVergG 2018 Abs. 5 Satz 1, RIS-Dokument <code>NOR40276040</code>:</p>
+<p>Wortlaut [bvergg2018.16.5.service-lots-above]: „Erreicht oder übersteigt der kumulierte Wert der Lose die in § 12 Abs. 1 Z 1 bis 3 genannten Schwellenwerte, so gelten die Bestimmungen dieses Bundesgesetzes für die Vergabe von Dienstleistungsaufträgen im Oberschwellenbereich für die Vergabe aller Lose.“</p>
+<ul><li><strong>Unsere Lesart:</strong> Maßgeblich ist der Schwellenwert, der für den Gesamtauftrag gilt. Ist die Auftraggeberkategorie oder die Einstufung nach Anhang XVI ungeklärt, bleibt ein Los offen, sobald die in Betracht kommenden Schwellenwerte zu verschiedenen Ergebnissen führen.</li><li><strong>Andere mögliche Lesart:</strong> „die in § 12 Abs. 1 Z 1 oder 3 genannten Schwellenwerte“ könnte als der jeweils niedrigere Wert gelesen werden.</li><li><strong>Auswirkung:</strong> Losfälle mit Gesamtwert zwischen den Schwellenwerten.</li><li><strong>In Lean:</strong> <code>lotCandidates</code>, <code>lotFinding</code>, <code>lotFinding_sound</code>; Losfälle <code>L-L?-2026</code>, <code>L-L?-2026-mid</code>, <code>L-S-2026</code>.</li><li><strong>Frage an die Durchsicht:</strong> Ist mit „Z 1 oder 3“ und „Z 1 bis 3“ der im Einzelfall einschlägige Schwellenwert gemeint?</li></ul>
+<p>Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______</p>
+<h2 id="l9-leasing-miete-pacht-ratenkauf">L9. Leasing, Miete, Pacht, Ratenkauf</h2>
+<p>§ 15 BVergG 2018 Abs. 1 Z 1, RIS-Dokument <code>NOR40276039</code>:</p>
+<p>Wortlaut [bvergg2018.15.1.z1.short-term]: „bei befristeten Aufträgen mit einer Laufzeit von höchstens zwölf Monaten der geschätzte Gesamtbetrag der während der Vertragsdauer voraussichtlich zu leistenden Entgelte“</p>
+<p>§ 15 BVergG 2018 Abs. 1 Z 2, RIS-Dokument <code>NOR40276039</code>:</p>
+<p>Wortlaut [bvergg2018.15.1.z2.long-term]: „bei befristeten Aufträgen mit einer Laufzeit von mehr als zwölf Monaten der geschätzte Gesamtbetrag der während der Vertragsdauer voraussichtlich zu leistenden Entgelte einschließlich des geschätzten Restwertes“</p>
+<p>§ 15 BVergG 2018 Abs. 1 Z 3, RIS-Dokument <code>NOR40276039</code>:</p>
+<p>Wortlaut [bvergg2018.15.1.z3.open-ended]: „bei unbefristeten Aufträgen oder bei unklarer Vertragsdauer das 48fache des voraussichtlich zu leistenden Monatsentgeltes“</p>
+<ul><li><strong>Unsere Lesart:</strong> Bis einschließlich zwölf Monaten zählen die Entgelte; ab mehr als zwölf Monaten zusätzlich der Restwert; unbefristet oder bei unklarer Dauer das 48-Fache des Monatsentgelts.</li><li><strong>Andere mögliche Lesart:</strong> Keine ersichtlich.</li><li><strong>Auswirkung:</strong> Nur die Beispiele zur Schätzung; die Schätzregeln fließen nicht in die Fallwerte ein.</li><li><strong>In Lean:</strong> <code>rentalValue</code>, <code>rental_residual</code>.</li><li><strong>Frage an die Durchsicht:</strong> Ist die Abgrenzung bei genau zwölf Monaten richtig gesetzt?</li></ul>
+<p>Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______</p>
+<h2 id="l10-dienstleistungen-ohne-gesamtpreis">L10. Dienstleistungen ohne Gesamtpreis</h2>
+<p>§ 16 BVergG 2018 Abs. 2 Z 1, RIS-Dokument <code>NOR40276040</code>:</p>
+<p>Wortlaut [bvergg2018.16.2.z1.short-term]: „bei befristeten Aufträgen mit einer Laufzeit von höchstens 48 Monaten der geschätzte Gesamtwert für die Laufzeit des Vertrages“</p>
+<p>§ 16 BVergG 2018 Abs. 2 Z 2, RIS-Dokument <code>NOR40276040</code>:</p>
+<p>Wortlaut [bvergg2018.16.2.z2.long-term]: „bei unbefristeten Aufträgen oder Aufträgen mit einer Laufzeit von mehr als 48 Monaten das 48fache des zu leistenden Monatsentgeltes“</p>
+<ul><li><strong>Unsere Lesart:</strong> Bis einschließlich 48 Monaten zählt der Gesamtwert der Laufzeit; darüber und unbefristet das 48-Fache des Monatsentgelts.</li><li><strong>Andere mögliche Lesart:</strong> Keine ersichtlich.</li><li><strong>Auswirkung:</strong> Nur die Beispiele zur Schätzung.</li><li><strong>In Lean:</strong> <code>serviceValue</code>, <code>service_term_value</code>.</li><li><strong>Frage an die Durchsicht:</strong> Ist die Abgrenzung bei genau 48 Monaten richtig gesetzt?</li></ul>
+<p>Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______</p>
+<h2 id="l11-optionen-und-vertragsverlängerungen">L11. Optionen und Vertragsverlängerungen</h2>
+<p>§ 13 BVergG 2018 Abs. 1 Satz 1, RIS-Dokument <code>NOR40206714</code>:</p>
+<p>Wortlaut [bvergg2018.13.1.total-without-vat]: „der Gesamtwert ohne Umsatzsteuer, der vom öffentlichen Auftraggeber voraussichtlich zu zahlen ist“</p>
+<p>§ 13 BVergG 2018 Abs. 1 Satz 2, RIS-Dokument <code>NOR40206714</code>:</p>
+<p>Wortlaut [bvergg2018.13.1.options-and-extensions]: „einschließlich aller Optionen und etwaiger Vertragsverlängerungen, die in der Ausschreibung ausdrücklich vorgesehen werden sollen, zu berücksichtigen“</p>
+<ul><li><strong>Unsere Lesart:</strong> Der geschätzte Auftragswert ist die Summe aus Grundwert, Optionen und ausdrücklich vorgesehenen Verlängerungen, jeweils ohne Umsatzsteuer.</li><li><strong>Andere mögliche Lesart:</strong> Keine ersichtlich.</li><li><strong>Auswirkung:</strong> Nur das Beispiel <code>total</code>.</li><li><strong>In Lean:</strong> <code>estimatedTotal</code>.</li><li><strong>Frage an die Durchsicht:</strong> Fehlt ein Bestandteil, der stets einzurechnen ist (etwa Prämien nach § 13 Abs. 2, die wir nur dokumentiert haben)?</li></ul>
+<p>Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______</p>
+<h2 id="l12-anwendungsbereich-öffentlicher-auftraggeber-nach-dem-2-teil">L12. Anwendungsbereich: öffentlicher Auftraggeber nach dem 2. Teil</h2>
+<p>Kein einzelnes Zitat; es geht um den Anwendungsbereich des Modells.</p>
+<ul><li><strong>Unsere Lesart:</strong> Das Modell setzt einen öffentlichen Auftraggeber im klassischen Bereich voraus. Sektorenauftraggeber (§ 185), Konzessionen (BVergGKonz 2018), Aufträge nach dem BVergGVS 2012, Wettbewerbe (§ 12 Abs. 2) und die Einschränkung für das Bundesministerium für Landesverteidigung sind nicht modelliert.</li><li><strong>Andere mögliche Lesart:</strong> Entfällt; es ist eine Abgrenzung, keine Auslegung.</li><li><strong>Auswirkung:</strong> Für diese Bereiche liefert das Modell keine Aussage; es prüft die Voraussetzung nicht selbst.</li><li><strong>In Lean:</strong> Als Annahme in <code>Report.scope</code>, nicht als Eingabe des Falls.</li><li><strong>Frage an die Durchsicht:</strong> Gibt es weitere Ausnahmen oder Sonderregime, die bei der Frage Ober- oder Unterschwellenbereich vorab zu prüfen sind?</li></ul>
+<p>Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______</p>
+<h2 id="l13-umgang-mit-ungeklärten-tatsachen">L13. Umgang mit ungeklärten Tatsachen</h2>
+<p>Kein einzelnes Zitat; es geht um den Anwendungsbereich des Modells.</p>
+<ul><li><strong>Unsere Lesart:</strong> Ist die Auftraggeberkategorie oder die Einstufung nach Anhang XVI ungeklärt oder strittig, oder ist der Wert nur als Spanne bekannt, gilt ein Ergebnis nur dann als sicher, wenn es für jede Möglichkeit gleich lautet. Sonst bleibt es offen und nennt die Lücke.</li><li><strong>Andere mögliche Lesart:</strong> Im Zweifel den strengeren Bereich (Oberschwellenbereich) annehmen.</li><li><strong>Auswirkung:</strong> Fünf der 36 Fälle und zwei der 33 Lose bleiben offen.</li><li><strong>In Lean:</strong> <code>assess</code>, <code>assess_certain_ober_iff</code>, <code>assess_certain_unter_iff</code>, <code>assess_open_witness</code>.</li><li><strong>Frage an die Durchsicht:</strong> Ist „offen“ die richtige Auskunft, oder verlangt die Praxis eine Vermutungsregel?</li></ul>
+<p>Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______</p>
+<h2 id="protokoll">Protokoll</h2>
+<div class="scroll"><table><thead><tr><th>Datum</th><th>Wer</th><th>Punkte</th><th>Ergebnis</th></tr></thead><tbody><tr><td>–</td><td>–</td><td>–</td><td>Noch keine Durchsicht.</td></tr></tbody></table></div>
+</main>
+<footer><div class="wrap">
+Quelle dieser Seite: <code>docs/review-bogen.md</code> im Repository, gerendert durch <code>scripts/render_site.py</code>.
+</div></footer>
+</body>
+</html>
