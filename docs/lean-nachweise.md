@@ -17,12 +17,12 @@ Alle vier Projekte halten dieselbe Disziplin ein:
 | lean4germanlaw | Regelmaschine mit bewiesener Semantik (`grounded_iff`, `conflict_iff`), erschöpfende Suche über 144 Fälle, Gegenbeispiele, Inventar, Normpakete per `decide` | Zuordnung der 631 Pakete zu den Vorschriften (Lesung) | Unabhängige Gegenprüfungen dokumentiert; Axiomaudit je Paket |
 | Lexifina `lean-us-law` | Struktur, 1 214 903 Querverweise (Ziel existiert und ist in Kraft), Abdeckung jeder Stelle; 26 186 Befunde | 33 486 Befunde nur durch Lesen | Lean-Daten werden aus dem amtlichen XML erzeugt; `tools/audit.sh` verbietet `sorry`, `native_decide`, `axiom`, `implemented_by`, `extern` |
 | offenesrecht.at | 114 geprüfte Paragraphen; Befundarten Widerspruch, Lücke, Leerlauf, Redundanz; formal belegt nur mit Theorem ohne `sorry` | Bewertung als Fehler im Gesetz (Abstimmung) | Bei Mehrdeutigkeit beide Lesarten codieren; unabhängiger Prüf-Bot; `unsafe`, `partial`, `IO` verboten |
-| Dieses Projekt | 126 Sätze: Soundness der Auswertung, Schwellenwert-Suche, Bereich, Lose, Schätzung, Inventarprüfer; 36 Fälle und 33 Lose per `decide` | Lesart des Gesetzes; Übereinstimmung der Zeichenketten mit dem Archiv (Skript) | Quellenbindung mit Prüfsummen und Quellausschnitten; Inventar aller vier Gesetze |
+| Dieses Projekt | 139 Sätze: Soundness der Auswertung, Schwellenwert-Suche, Bereich, Lose, Schätzung, Inventarprüfer; 36 Fälle und 33 Lose per `decide` | Lesart des Gesetzes; Übereinstimmung der Zeichenketten mit dem Archiv (Skript) | Quellenbindung mit Prüfsummen und Quellausschnitten; Inventar aller vier Gesetze |
 
 ## Was wir richtig machen
 
 1. **Fälle und allgemeine Sätze:** Die 36 Fälle sind durchgerechnet. Zusätzlich gelten Sätze für jede Eingabe: Ein sicheres Ergebnis stimmt für jeden in Betracht kommenden Schwellenwert und jeden Wert des Intervalls (`assess_certain_ober_sound`, `assess_certain_unter_sound`); ein offenes Ergebnis hat einen Zeugen in jede Richtung (`assess_open_witness`).
-2. **Axiomaudit:** Alle 126 Sätze werden vom Kernel geprüft, nur mit den drei Standardaxiomen. Der Gesamtlauf weist zusätzlich `sorry`, `native_decide`, `axiom`, `implemented_by`, `extern`, `unsafe`, `partial` und `#eval` in den Lean-Dateien ab. Diese Konstrukte könnten die kompilierte Ausgabe vom bewiesenen Term trennen.
+2. **Axiomaudit:** Alle 139 Sätze werden vom Kernel geprüft, nur mit den drei Standardaxiomen. Der Gesamtlauf weist zusätzlich `sorry`, `native_decide`, `axiom`, `implemented_by`, `extern`, `unsafe`, `partial` und `#eval` in den Lean-Dateien ab. Diese Konstrukte könnten die kompilierte Ausgabe vom bewiesenen Term trennen.
 3. **Der Prüfer ist selbst geprüft:** Der Inventarprüfer ist Gegenstand von Sätzen (`coversRange_iff`: "lückenlos" heißt genau, dass jede Nummer im Bestand ist) und von neun Gegenproben.
 4. **Ehrliche Bezeichnung:** Aussagen sind "modelliert" oder "nur dokumentiert"; offene Ergebnisse nennen ihre Lücken.
 
@@ -45,7 +45,7 @@ Stand: 11. Dezember 2026. Verglichen ist, was ein Besucher ohne Vorwissen vorfin
 | Grenzen ausdrücklich genannt | ja | ja | ja | im Leitfaden für Bots |
 | Weg vom Ergebnis zur Quelle | je Fall und je Aussage | Quellenakte je Paragraph | wörtliches Zitat je Befund | Schlüssel je Stelle |
 | Umfang | 5 Paragraphen inhaltlich, 4 Gesetze strukturell | BGB §§ 1–2385 inventarisiert, 631 Normpakete | 3 235 128 Vorschriften | 114 geprüfte Paragraphen |
-| Befundverzeichnis | 6 Einträge mit Grundlage | eigene Berichte | 65 233 Befunde in fünf Familien | Befundarten mit Schweregrad |
+| Befundverzeichnis | 14 Einträge mit Grundlage | eigene Berichte | 65 233 Befunde in fünf Familien | Befundarten mit Schweregrad |
 | Suche, API, Datenformate | nein; JSON-Bericht | JSON-Berichte | CSV, JSON, SQLite, MCP | API und MCP |
 | Unabhängige Gegenprüfung | zweite Umsetzung, dieselbe Hand | dokumentiert | zweites Lesen | Prüf-Bot |
 

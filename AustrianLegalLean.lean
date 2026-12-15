@@ -14,4 +14,9 @@ import AustrianLegalLean.Statutes.Generated.BVergG2018References
 import AustrianLegalLean.Statutes.Generated.BVergGKonz2018References
 import AustrianLegalLean.Statutes.Generated.BVergGVS2012References
 import AustrianLegalLean.Statutes.Generated.ABGBReferences
+import AustrianLegalLean.Statutes.FineReferences
+import AustrianLegalLean.Statutes.Generated.BVergG2018Fine
+import AustrianLegalLean.Statutes.Generated.BVergGKonz2018Fine
+import AustrianLegalLean.Statutes.Generated.BVergGVS2012Fine
+import AustrianLegalLean.Statutes.Generated.ABGBFine
 import AustrianLegalLean.Statutes.Generated.Dates

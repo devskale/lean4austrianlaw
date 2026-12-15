@@ -124,3 +124,16 @@
 'AustrianLegalLean.Refs.ABGB.everyReference' depends on axioms: [propext, Quot.sound]
 'AustrianLegalLean.Dates.citedDates_calendar' does not depend on any axioms
 'AustrianLegalLean.Dates.september31_rejected' does not depend on any axioms
+'AustrianLegalLean.Refs.resolved_or_dangling' depends on axioms: [propext]
+'AustrianLegalLean.FineRefs.BVergG2018.units_sorted' does not depend on any axioms
+'AustrianLegalLean.FineRefs.BVergG2018.dangling_exact' depends on axioms: [propext]
+'AustrianLegalLean.FineRefs.BVergG2018.everyReference' depends on axioms: [propext]
+'AustrianLegalLean.FineRefs.BVergGKonz2018.units_sorted' does not depend on any axioms
+'AustrianLegalLean.FineRefs.BVergGKonz2018.dangling_exact' depends on axioms: [propext]
+'AustrianLegalLean.FineRefs.BVergGKonz2018.everyReference' depends on axioms: [propext]
+'AustrianLegalLean.FineRefs.BVergGVS2012.units_sorted' does not depend on any axioms
+'AustrianLegalLean.FineRefs.BVergGVS2012.dangling_exact' depends on axioms: [propext]
+'AustrianLegalLean.FineRefs.BVergGVS2012.everyReference' depends on axioms: [propext]
+'AustrianLegalLean.FineRefs.ABGB.units_sorted' does not depend on any axioms
+'AustrianLegalLean.FineRefs.ABGB.dangling_exact' depends on axioms: [propext]
+'AustrianLegalLean.FineRefs.ABGB.everyReference' depends on axioms: [propext]

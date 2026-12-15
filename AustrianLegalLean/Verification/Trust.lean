@@ -137,3 +137,17 @@ open AustrianLegalLean AustrianLegalLean.BVergG2018
 #print axioms AustrianLegalLean.Refs.ABGB.everyReference
 #print axioms AustrianLegalLean.Dates.citedDates_calendar
 #print axioms AustrianLegalLean.Dates.september31_rejected
+-- Querverweise auf Absätze, Ziffern und Buchstaben.
+#print axioms AustrianLegalLean.Refs.resolved_or_dangling
+#print axioms AustrianLegalLean.FineRefs.BVergG2018.units_sorted
+#print axioms AustrianLegalLean.FineRefs.BVergG2018.dangling_exact
+#print axioms AustrianLegalLean.FineRefs.BVergG2018.everyReference
+#print axioms AustrianLegalLean.FineRefs.BVergGKonz2018.units_sorted
+#print axioms AustrianLegalLean.FineRefs.BVergGKonz2018.dangling_exact
+#print axioms AustrianLegalLean.FineRefs.BVergGKonz2018.everyReference
+#print axioms AustrianLegalLean.FineRefs.BVergGVS2012.units_sorted
+#print axioms AustrianLegalLean.FineRefs.BVergGVS2012.dangling_exact
+#print axioms AustrianLegalLean.FineRefs.BVergGVS2012.everyReference
+#print axioms AustrianLegalLean.FineRefs.ABGB.units_sorted
+#print axioms AustrianLegalLean.FineRefs.ABGB.dangling_exact
+#print axioms AustrianLegalLean.FineRefs.ABGB.everyReference

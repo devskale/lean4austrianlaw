@@ -16,7 +16,7 @@ Neun Vorschriften aus dem RIS (Bundesrecht konsolidiert, OGD-RIS API v2.6), Fass
 
 ## Nachweise
 
-`bash scripts/verify.sh` baut, prüft die Axiomabhängigkeiten von 126 Theoremen (110 davon im Regelkatalog; nur `propext`, `Quot.sound`, `Classical.choice`), prüft Quellen und Quellenbindung, rechnet Tabelle, Fälle und Lose in einer zweiten Umsetzung nach (`scripts/gegenprobe.py`), prüft Kalenderdaten und die nachgerechneten fremden Befunde, führt die Inventare aus, vergleicht die erzeugten Querverweis-Dateien mit dem Archiv und schreibt die Berichte.
+`bash scripts/verify.sh` baut, prüft die Axiomabhängigkeiten von 139 Theoremen (123 davon im Regelkatalog; nur `propext`, `Quot.sound`, `Classical.choice`), prüft Quellen und Quellenbindung, rechnet Tabelle, Fälle und Lose in einer zweiten Umsetzung nach (`scripts/gegenprobe.py`), prüft Kalenderdaten und die nachgerechneten fremden Befunde, führt die Inventare aus, vergleicht die erzeugten Querverweis-Dateien mit dem Archiv und schreibt die Berichte.
 
 36 Fälle: 31 sicher (21 Oberschwellenbereich, 10 Unterschwellenbereich), 5 offen (zweimal ungeklärte, einmal strittige Auftraggeberkategorie, einmal Intervall, einmal ungeklärte Einstufung nach Anhang XVI). Ein Fall oder Losfall mit einem Stichtag, den es im Kalender nicht gibt oder der vor dem 21.8.2018 liegt, oder mit einem Intervall, dessen Untergrenze über der Obergrenze liegt, bleibt offen und nennt den Mangel (`assess_certain_wellFormed`, `lotFinding_wellFormed`). Jeder Fall nennt die Fußnote, auf der sein Schwellenwert am Stichtag beruht; jeder der zwölf Kundmachungseinträge hat mindestens einen Fall am Stichtag seiner Kundmachung. 10 Losfälle mit 33 Losen: 31 sicher, 2 offen (Gesamtwert zwischen den beiden Schwellenwerten bei ungeklärter Kategorie).
 
@@ -24,6 +24,11 @@ Neun Vorschriften aus dem RIS (Bundesrecht konsolidiert, OGD-RIS API v2.6), Fass
 
 - Die Kundmachung BGBl. II Nr. 215/2026 führt im RIS nur § 3. Die Inventarprüfung lehnt sie erwartungsgemäß ab (Bericht `reports/inventar-kschw2026b.md`).
 - Im ABGB verweisen § 870 auf den 1938 aufgehobenen § 55 und § 904 auf den aufgehobenen § 704. Das ist bewiesen: Von 1.750 inneren Verweisen des ABGB lösen sich alle auf bis auf diese zwei; im BVergG 2018 (1.107), im BVergGKonz 2018 (327) und im BVergGVS 2012 (470) löst sich jeder auf. Das Skript sammelt und ordnet die Verweise (3.654 innerliche, dazu 635 äußere, 72 zeitlich bestimmte und 509 in Änderungsanweisungen, gelesen); Lean prüft an einem Suchbaum über die Schlüsselzahlen, dass er sortiert ist, genau die geltenden Stellen trägt und jeder innere Verweis sein Ziel findet oder in der bewiesenen Liste ohne Ziel steht.
+- Auf Absatz- und Ziffernebene haben 17 von 2.445 inneren Verweisen kein geltendes Ziel; sieben Befunde daraus sind als mutmaßliche Fehler geführt, einer als Beobachtung.
+  - Durch die Novelle BGBl. I Nr. 8/2026 ins Leere gefallen: BVergG 2018 §§ 64 Abs. 4, 131 Abs. 3 und 143 Abs. 2 Z 2 (→ § 44 Abs. 2 Z 2), § 151 Abs. 8 (→ § 64 Abs. 6), § 312 Abs. 8 (→ § 234 Abs. 6), § 380 Abs. 1 Z 7 (→ § 340 Abs. 1 Z 2); BVergGVS 2012 § 30 Abs. 2 (→ Abs. 9).
+  - Ziel gab es nie: BVergGVS 2012 § 112 Abs. 4 (→ § 30 Abs. 4 Z 1, vermutlich § 130 gemeint; Absatz 2026 angefügt) und § 95 Abs. 3 (→ § 31 Abs. 1 Z 3 und 4, § 25 Abs. 1).
+  - Nur der Absatz falsch bezeichnet: BVergGVS 2012 § 3 Z 45, § 25 Z 6, § 57 Abs. 2.
+  - Für vor der Novelle eingeleitete Verfahren gilt die frühere Rechtslage weiter. Ob die Stellen Fehler sind, entscheidet die fachjuristische Prüfung.
 
 ## Nicht Bestandteil
 
@@ -51,9 +56,10 @@ Aus der Beobachtung vom 15.12.2026 ([Notizen](NOTES.md), "Recht in Lean 4: die W
 18. Erledigt am 15.12.2026: `scripts/check_dates.py` prüft 501 Nennungen in den geltenden Fassungen und 2.970 im Fassungsverlauf aller neun Vorschriften; kein unmöglicher Tag. Die 177 verschiedenen geltenden Daten prüft Lean (`citedDates_calendar`). Andere Schreibweisen als "31. Dezember 2026", "31. Dezember" und "31.12.2026" findet das Skript nicht.
 19. Erledigt am 15.12.2026: Sechs Verweisstellen aus fünf Befundseiten von `austrian-law-lean` sind am eigenen RIS-Abruf vom 15.12.2026 nachgerechnet und bestätigt (`scripts/fremdbefunde.py`, `reports/fremdbefunde.json`): AußStrG § 131c Abs. 1, EPG § 5 Abs. 2 und § 19 Abs. 2 Z 4, TEG § 21 Abs. 2 und § 23 Abs. 2, ArbVG § 237 Abs. 6. Seine Liste (27 Seiten, Stand `88aa046`) und unsere überschneiden sich nicht. Unsere Querverweis-Prüfung hätte keine dieser Stellen gefunden, weil sie nur Paragraphen auflöst.
 
+24. Erledigt am 15.12.2026: `scripts/fine_references.py` prüft 2.445 innere Verweise auf Absätze, Ziffern und Buchstaben (ABGB 212, BVergG 2018 1.356, BVergGKonz 2018 476, BVergGVS 2012 401); 17 finden kein geltendes Ziel, Lean prüft die Liste (`dangling_exact`). Offen bleiben Verweise auf Sätze, sublit. und Anhänge, Schlussbestimmungen und Ziele mit geändertem Inhalt.
+
 ### Als Nächstes (klein)
 
-24. Querverweise der vier archivierten Gesetze auch auf Absatz- und Ziffernebene prüfen. Alle sechs nachgerechneten Stellen liegen dort; die Prüfung aus Nummer 19 ist ein Anfang.
 25. Lizenz der übernommenen Teile klären: den Autor von lean4germanlaw um eine Lizenz bitten oder die in `NOTICE` genannten Teile neu schreiben.
 
 ### Danach (mittel)

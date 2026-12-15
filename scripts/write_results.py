@@ -46,6 +46,11 @@ def main():
     manifest = json.loads((ROOT / "sources/manifest.json").read_text(encoding="utf-8"))
     laws = [s for s in manifest["sources"] if s["role"] == "normative_source"]
     records = {r["id"]: r for s in laws for r in load_capture(s)["records"] if r["inFassung"]}
+    # Jeder feine Verweis ohne Ziel muss in einem Befund vorkommen: Gesetz und Fundstelle im Text.
+    for audit in demo["fineReferences"]:
+        for item in audit["dangling"]:
+            if not any(audit["law"] in f["text"] and item["source"] in f["text"] for f in demo["findings"]):
+                raise SystemExit(f"Verweis ohne Ziel ohne Befund: {audit['law']} {item['source']} → {item['target']}")
     rows = []
     for finding in demo["findings"]:
         record = records[finding["document"]]

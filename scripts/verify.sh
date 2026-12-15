@@ -90,6 +90,16 @@ for generated in AustrianLegalLean/Statutes/Generated/*References.lean; do
 done
 printf '%s\n' "Querverweis-Dateien: mit dem Quellenarchiv im Einklang."
 
+# Querverweise auf Absatz-, Ziffern- und Buchstabenebene, mit Gegenprobe an den fremden Befunden.
+mkdir "$scratch_dir/fine"
+python3 scripts/fine_references.py "$scratch_dir/fine"
+for generated in AustrianLegalLean/Statutes/Generated/*Fine.lean; do
+    if ! cmp -s "$generated" "$scratch_dir/fine/$(basename "$generated")"; then
+        printf '%s\n' "Erzeugte Datei veraltet: $generated (python3 scripts/fine_references.py AustrianLegalLean/Statutes/Generated)" >&2
+        exit 1
+    fi
+done
+
 # Kalenderdaten: erzeugte Lean-Datei stimmt mit dem Archiv überein.
 python3 scripts/check_dates.py "$scratch_dir/Dates.lean"
 if ! cmp -s AustrianLegalLean/Statutes/Generated/Dates.lean "$scratch_dir/Dates.lean"; then
