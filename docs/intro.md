@@ -17,7 +17,7 @@ Aus dem [RIS](https://www.ris.bka.gv.at/), dem öffentlichen Rechtsinformationss
    - Sagt das Programm „sicher", ist das Ergebnis unter jeder denkbaren Bewertung der ungeklärten Punkte gleich.
    - Sagt es „offen", gibt es wirklich einen Grund dafür.
    - Am Tag, an dem eine Änderung in Kraft tritt, gilt bereits der neue Wert, am Tag davor noch der alte.
-3. **Struktur des Gesetzes.** Vom ganzen Gesetz wird geprüft, ob jeder Paragraph da ist und keine Nummer fehlt. Und ob jeder Verweis innerhalb des Gesetzes eine geltende Stelle nennt. Im [ABGB](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001622) sind zwei Verweise ohne Ziel: § 870 verweist auf den 1938 aufgehobenen § 55, § 904 auf den aufgehobenen § 704.
+3. **Struktur des Gesetzes.** Vom ganzen Gesetz wird geprüft, ob jeder Paragraph da ist und keine Nummer fehlt. Und ob jeder Verweis innerhalb des Gesetzes eine geltende Stelle nennt. Im [ABGB](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001622) sind zwei Verweise ohne Ziel: § 870 verweist auf den 1938 aufgehobenen § 55, § 904 auf den aufgehobenen § 704. Auf der Ebene der Absätze und Ziffern sind es 17 Verweise in den Vergabegesetzen, mehrere davon seit der Novelle 2026.
 
 ## Wie wir vorgehen
 

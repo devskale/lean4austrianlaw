@@ -1,27 +1,28 @@
 {
  "as_of": "2026-12-10",
- "total": 6,
+ "total": 14,
  "by_family": {
   "logic": 2,
   "numbering": 1,
   "outdated": 1,
-  "reference": 2
+  "reference": 10
  },
  "by_kind": {
   "ambiguousScope": 1,
+  "danglingRef": 3,
   "designationGap": 1,
-  "refToInactive": 2,
+  "refToInactive": 7,
   "retroactiveApplication": 1,
   "supersededFigure": 1
  },
  "by_basis": {
   "mechanical": 3,
-  "proved": 2,
+  "proved": 10,
   "reading": 1
  },
  "by_claim": {
-  "fault": 2,
-  "observation": 4
+  "fault": 9,
+  "observation": 5
  },
  "by_family_and_basis": {
   "logic": {
@@ -35,7 +36,7 @@
    "mechanical": 1
   },
   "reference": {
-   "proved": 2
+   "proved": 10
   }
  },
  "note": "claim=fault: presumed error in the statutory text; claim=observation: noteworthy, not claimed to be an error. Readings have not yet had a second, independent reading. Own kinds: ambiguousScope, retroactiveApplication, supersededFigure."

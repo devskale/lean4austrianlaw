@@ -622,6 +622,20 @@ def references_section(demo):
                   "ohne Ziel", "Nachweis"], rows, numeric=(1, 2, 3))
 
 
+def fine_references_section(demo):
+    """Querverweise auf Absätze, Ziffern und Buchstaben."""
+    report = json.loads((ROOT / "reports/verweise-fein.json").read_text(encoding="utf-8"))
+    kinds = {law["law"]: law["kinds"] for law in report["laws"]}
+    rows = []
+    for audit in demo["fineReferences"]:
+        kind = kinds[audit["law"]]
+        cell = "<br>".join(f"{e(item['source'])} → {e(item['target'])}" for item in audit["dangling"]) or "keine"
+        rows.append((e(audit["law"]), str(audit["references"]),
+                     f"{kind.get('external', 0)} / {kind.get('historic', 0)} / {kind.get('instruction', 0)} / {kind.get('commencement', 0)}",
+                     cell))
+    return table(["Vorschrift", "innere Verweise", "äußere / zeitliche / Änderung / Schlussbestimmung", "ohne Ziel"], rows, numeric=(1, 2))
+
+
 def proofs_section(demo, axioms):
     """Nachweise mit Axiomabhängigkeit, geordnet nach Regelkatalog."""
     found = re.findall(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", axioms)
@@ -823,6 +837,8 @@ def render(demo, manifest, inventories, axioms, generated):
                  "reading": '<span class="tag read">gelesen</span>'}
     finding_rows = [(item["text"], basis_tag[item["basis"]], item["evidence"]) for item in demo.get("findings", [])]
 
+    fine_total = sum(audit["references"] for audit in demo["fineReferences"])
+    fine_dangling = sum(len(audit["dangling"]) for audit in demo["fineReferences"])
     foreign = json.loads((ROOT / "reports/fremdbefunde.json").read_text(encoding="utf-8"))
     calendar = json.loads((ROOT / "reports/kalenderdaten.json").read_text(encoding="utf-8"))
 
@@ -967,7 +983,7 @@ Maschinenlesbar im gemeinsamen Format von awesome-formal-law: <a href="../../res
 <p class="lede-text">Das Projekt <a href="https://github.com/haraldschilly/austrian-law-lean">austrian-law-lean</a> führt eine Liste mutmaßlicher Fehler in österreichischen Gesetzen.
 {len(foreign["results"])} Verweisstellen daraus haben wir an einem eigenen RIS-Abruf (Fassung vom {e(foreign["fassungVom"])}) geprüft: {sum(r["confirmed"] for r in foreign["results"])} bestätigt. Grundlage ist ein Skript, kein Lean-Beweis.</p>
 {table(["Stelle", "Verweist auf", "Ergebnis"], foreign_rows)}
-<p class="reason">Einzelheiten im <a href="../../reports/fremdbefunde.json">Bericht</a>. Gefunden hat die Stellen das andere Projekt. Geprüft ist die geltende Fassung; bei EPG § 19 und TEG ist nach dem dort angeführten Übergangsrecht auf ältere Fälle die frühere Fassung anzuwenden, in der es das Ziel gibt. Das Übergangsrecht haben wir nicht nachgeprüft.</p>
+<p class="reason">Einzelheiten im <a href="../../reports/fremdbefunde.json">Bericht</a>. Die fünf fehlenden Ziele findet auch unsere eigene <a href="#querverweise">Prüfung auf Absatz- und Ziffernebene</a>, ohne die Stellen zu kennen. Gefunden hat die Stellen das andere Projekt. Geprüft ist die geltende Fassung; bei EPG § 19 und TEG ist nach dem dort angeführten Übergangsrecht auf ältere Fälle die frühere Fassung anzuwenden, in der es das Ziel gibt. Das Übergangsrecht haben wir nicht nachgeprüft.</p>
 
 <h2 id="grenzen">Grenzen</h2>
 <p class="lede-text">{e(demo["scope"])}</p>
@@ -996,7 +1012,6 @@ Bei Ehrlichkeit und Nachvollziehbarkeit sind wir gleichauf oder besser, bei Umfa
 <p class="lede-text">Zuerst kommt, was die Aussagekraft des Vorhandenen erhöht, dann der Ausbau. Die Reihenfolge folgt dem Abgleich mit der etablierten Praxis und dem Vergleich oben.</p>
 <div class="cards">
 <div class="card"><h3>Als Nächstes</h3><ul>
-<li>Querverweise auch auf Absatz- und Ziffernebene prüfen</li>
 <li>Auftragsart als ungeklärte Tatsache; Sektorenauftraggeber und Konzessionen</li>
 <li>Einen Fall selbst ausprobieren; englische Kurzfassung</li>
 </ul></div>
@@ -1026,6 +1041,7 @@ Bei Ehrlichkeit und Nachvollziehbarkeit sind wir gleichauf oder besser, bei Umfa
  ("Lose", "§ 14 Abs. 3 und 4, § 15 Abs. 4 und 5, § 16 Abs. 5 und 6: Kumulierung, Losgrenzen, 20-%-Grenze ohne Rundung."),
  ("Fälle", f"{len(cases)} Fälle: {len(certain)} sicher ({len(ober)} Ober-, {len(unter)} Unterschwellenbereich), {len(open_cases)} offen. {len(lot_cases)} Losfälle mit {len(lots)} Losen: {len(lots) - len(lot_open)} sicher, {len(lot_open)} offen. Alle Ergebnisse per <code>decide</code> geprüft."),
  ("Querverweise", f"{sum(audit['references'] for audit in demo.get('references', []))} innere Verweise in {len(demo.get('references', []))} Vorschriften gegen {sum(audit['inForce'] for audit in demo.get('references', []))} geltende Stellen geprüft; {sum(len(audit['dangling']) for audit in demo.get('references', []))} ohne geltendes Ziel, als Befund ausgewiesen."),
+ ("Absätze und Ziffern", f"{euro(fine_total)} innere Verweise auf Absätze, Ziffern und Buchstaben geprüft; {fine_dangling} ohne geltendes Ziel, alle in den Vergabegesetzen und als Befund ausgewiesen."),
  ("Kalenderdaten", f"{calendar['total']['fassung']} Nennungen in den geltenden Fassungen und {euro(calendar['total']['verlauf'])} im Fassungsverlauf geprüft: {len(calendar['invalid'])} unmögliche Tage. Die {calendar['distinctInForce']} verschiedenen geltenden Daten prüft Lean."),
  ("Nachweise", f"{audited} Theoreme im Axiomaudit, nur <code>propext</code>, <code>Quot.sound</code> und <code>Classical.choice</code>; {len(theorems)} davon im Regelkatalog."),
 ])}
@@ -1060,6 +1076,14 @@ dass die Zahlen die Schlüssel unterscheiden, und dass jeder innere Verweis sein
 <p class="reason">Die Spalte „äußere / zeitliche / Änderung“ zählt das Skript (gelesen, nicht bewiesen); geltende Stellen und Verweise ohne Ziel stehen in
 <code>reports/demo.json</code> und sind Teil der bewiesenen Sätze. Der ABGB-Befund: § 870 verweist auf den 1938 außer Kraft getretenen § 55, § 904 auf den außer Kraft getretenen § 704;
 das RIS führt beide nur im Fassungsverlauf. Details: {link("docs/methodik.md", "Methodik, Prüfebene Querverweise")} und {link("docs/lean-nachweise.md")}.</p>
+
+<h3>Absätze, Ziffern und Buchstaben</h3>
+<p class="lede-text">Dieselbe Prüfung eine Ebene tiefer: Gibt es bei „§ 44 Abs. 2 Z 2“ auch die Z 2? Verweise ohne Paragraph („Abs. 2“) gelten für die Stelle, an der sie stehen.
+Lean beweist, dass genau die genannten Verweise kein Ziel in der Liste der geltenden Stellen haben.</p>
+{fine_references_section(demo)}
+<p class="reason">Was als Verweis gilt und welche Stellen es gibt, liest ein Skript aus dem RIS-Text. Nicht geprüft sind Verweise auf andere Gesetze, auf einzelne Sätze und auf Anhänge sowie die Schluss- und Übergangsbestimmungen.
+Ein Ziel, das noch besteht, aber einen anderen Inhalt bekommen hat, fällt nicht auf. Für Vergabeverfahren, die vor der Novelle 2026 eingeleitet wurden, gilt die frühere Rechtslage weiter (§ 376 Abs. 6 BVergG 2018, § 145 Abs. 7 BVergGVS 2012).
+Fundstellen und frühere Fassungen im <a href="../../reports/verweise-fein.json">Bericht</a>.</p>
 
 <h2 id="aussagen">Aussagen</h2>
 <p class="lede-text">Jede Aussage ist an eine Fundstelle im archivierten RIS-Dokument gebunden. Das Zitat steht wörtlich an dieser Stelle; ein Skript prüft das beim Gesamtlauf.

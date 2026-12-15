@@ -1,0 +1,264 @@
+{
+ "basis": "mechanical",
+ "selftestForeignFindings": 5,
+ "laws": [
+  {
+   "law": "ABGB",
+   "sourceId": "ris-brkons-abgb-20261210",
+   "total": 327,
+   "plain": 212,
+   "units": 1056,
+   "kinds": {
+    "plain": 212,
+    "external": 18,
+    "historic": 3,
+    "instruction": 9,
+    "commencement": 85
+   },
+   "readAsParagraph": 8,
+   "dangling": []
+  },
+  {
+   "law": "BVergG 2018",
+   "sourceId": "ris-brkons-bvergg2018-20261210",
+   "total": 1887,
+   "plain": 1356,
+   "units": 2411,
+   "kinds": {
+    "plain": 1356,
+    "external": 144,
+    "instruction": 5,
+    "historic": 10,
+    "commencement": 372
+   },
+   "readAsParagraph": 130,
+   "dangling": [
+    {
+     "source": "§ 64 Abs. 4",
+     "document": "NOR40276061",
+     "target": "§ 44 Abs. 2 Z 2",
+     "quote": " insbesondere Abstand genommen werden, wenn eine der in den §§ 37 Abs. 1 bzw. 44 Abs. 2 Z 2 genannten Voraussetzungen vorliegt.",
+     "targetDocument": "NOR40276047",
+     "targetInForceSince": "2026-03-01",
+     "lastVersionWithTarget": {
+      "document": "NOR40206745",
+      "until": "2026-02-28"
+     },
+     "sameNumberElsewhere": null
+    },
+    {
+     "source": "§ 131 Abs. 3",
+     "document": "NOR40206832",
+     "target": "§ 44 Abs. 2 Z 2",
+     "quote": "sen hat, zu setzen. Dies gilt nicht für Verfahren gemäß den §§ 35 Abs. 1 Z 4, 36 Abs. 1 Z 4, 7 und 8, 37 Abs. 1 Z 4 und 5 und 44 Abs. 2 Z 2 sowie für beschleunigte Verfahren gemäß",
+     "targetDocument": "NOR40276047",
+     "targetInForceSince": "2026-03-01",
+     "lastVersionWithTarget": {
+      "document": "NOR40206745",
+      "until": "2026-02-28"
+     },
+     "sameNumberElsewhere": null
+    },
+    {
+     "source": "§ 143 Abs. 2 Z 2",
+     "document": "NOR40276076",
+     "target": "§ 44 Abs. 2 Z 2",
+     "quote": "ein Verhandlungsverfahren gemäß den §§ 35 Abs. 1 Z 4, 36 Abs. 1 Z 4, 7 oder 8, 37 Abs. 1 Z 4 oder 5 oder 44 Abs. 2 Z 2 durchgeführt wurde, oder",
+     "targetDocument": "NOR40276047",
+     "targetInForceSince": "2026-03-01",
+     "lastVersionWithTarget": {
+      "document": "NOR40206745",
+      "until": "2026-02-28"
+     },
+     "sameNumberElsewhere": null
+    },
+    {
+     "source": "§ 151 Abs. 8",
+     "document": "NOR40276081",
+     "target": "§ 64 Abs. 6",
+     "quote": "Weg 15 Tage. Für eine freiwillige Bekanntmachung gelten die §§ 58 und 64 Abs. 6 sinngemäß.",
+     "targetDocument": "NOR40276061",
+     "targetInForceSince": "2026-10-01",
+     "lastVersionWithTarget": {
+      "document": "NOR40207189",
+      "until": "2026-09-30"
+     },
+     "sameNumberElsewhere": null
+    },
+    {
+     "source": "§ 312 Abs. 8",
+     "document": "NOR40276126",
+     "target": "§ 234 Abs. 6",
+     "quote": "Weg 15 Tage. Für eine freiwillige Bekanntmachung gelten die §§ 227 und 234 Abs. 6 sinngemäß.",
+     "targetDocument": "NOR40276107",
+     "targetInForceSince": "2026-10-01",
+     "lastVersionWithTarget": {
+      "document": "NOR40207195",
+      "until": "2026-09-30"
+     },
+     "sameNumberElsewhere": null
+    },
+    {
+     "source": "§ 380 Abs. 1 Z 7",
+     "document": "NOR40276157",
+     "target": "§ 340 Abs. 1 Z 2",
+     "quote": "der §§ 19, 59 Abs. 1, 147 Abs. 4, 192, 229 Abs. 1, 303 Abs. 3, 309 Abs. 2, 340 Abs. 1 Z 2, 360 Abs. 2, 3, 5 und 6, 361, 362, 373 und 380 Abs. 3 die Bundesministerin für Justiz,",
+     "targetDocument": "NOR40276135",
+     "targetInForceSince": "2026-03-01",
+     "lastVersionWithTarget": {
+      "document": "NOR40207041",
+      "until": "2026-02-28"
+     },
+     "sameNumberElsewhere": null
+    }
+   ]
+  },
+  {
+   "law": "BVergGKonz 2018",
+   "sourceId": "ris-brkons-bverggkonz2018-20261210",
+   "total": 679,
+   "plain": 476,
+   "units": 757,
+   "kinds": {
+    "plain": 476,
+    "external": 39,
+    "historic": 7,
+    "commencement": 157
+   },
+   "readAsParagraph": 18,
+   "dangling": []
+  },
+  {
+   "law": "BVergGVS 2012",
+   "sourceId": "ris-brkons-bverggvs2012-20261210",
+   "total": 565,
+   "plain": 401,
+   "units": 909,
+   "kinds": {
+    "plain": 401,
+    "external": 28,
+    "historic": 1,
+    "commencement": 135
+   },
+   "readAsParagraph": 60,
+   "dangling": [
+    {
+     "source": "§ 3 Z 45",
+     "document": "NOR40275246",
+     "target": "§ 1 Abs. 1 Z 1",
+     "quote": "sind Leistungen deren Leistungsgegenstand andere als die in § 1 Abs. 1 Z 1 genannten Leistungsgegenstände betrifft",
+     "targetDocument": "NOR40150662",
+     "targetInForceSince": "2013-07-12",
+     "lastVersionWithTarget": {
+      "document": "NOR40136353",
+      "until": "2013-07-11"
+     },
+     "sameNumberElsewhere": "§ 1 Z 1"
+    },
+    {
+     "source": "§ 25 Z 6",
+     "document": "NOR40275251",
+     "target": "§ 9 Z 15",
+     "quote": "- und Entwicklungsdienstleistungen handelt, die nicht unter § 9 Z 15 fallen, oder",
+     "targetDocument": "NOR40275247",
+     "targetInForceSince": "2026-02-28",
+     "lastVersionWithTarget": null,
+     "sameNumberElsewhere": "§ 9 Abs. 1 Z 15"
+    },
+    {
+     "source": "§ 30 Abs. 2",
+     "document": "NOR40275256",
+     "target": "§ 30 Abs. 9",
+     "quote": " 85, und 115, der 3. und 4. Teil sowie die Vorschriften der Abs. 3 bis 9.",
+     "targetDocument": "NOR40275256",
+     "targetInForceSince": "2026-10-01",
+     "lastVersionWithTarget": {
+      "document": "NOR40275255",
+      "until": "2026-09-30"
+     },
+     "sameNumberElsewhere": null
+    },
+    {
+     "source": "§ 57 Abs. 2",
+     "document": "NOR40275259",
+     "target": "§ 25 Abs. 1 Z 10",
+     "quote": ", können jedoch Aufträge im Verhandlungsverfahren gemäß den §§ 25 Abs. 1 Z 10 und 31 Abs. 1 vergeben werden, wenn ihre Leistungsfäh",
+     "targetDocument": "NOR40275251",
+     "targetInForceSince": "2026-02-28",
+     "lastVersionWithTarget": null,
+     "sameNumberElsewhere": "§ 25 Z 10"
+    },
+    {
+     "source": "§ 95 Abs. 3",
+     "document": "NOR40136447",
+     "target": "§ 25 Abs. 1 Z 3",
+     "quote": "ben hat, zu setzen. Dies gilt nicht für Verfahren gemäß den §§ 25 Abs. 1 Z 3, 4, 9 und 10, 31 Abs. 1 Z 3 und 4 sowie für beschleunigte Verfahren gemäß",
+     "targetDocument": "NOR40275251",
+     "targetInForceSince": "2026-02-28",
+     "lastVersionWithTarget": null,
+     "sameNumberElsewhere": "§ 25 Z 3"
+    },
+    {
+     "source": "§ 95 Abs. 3",
+     "document": "NOR40136447",
+     "target": "§ 25 Abs. 1 Z 4",
+     "quote": "ben hat, zu setzen. Dies gilt nicht für Verfahren gemäß den §§ 25 Abs. 1 Z 3, 4, 9 und 10, 31 Abs. 1 Z 3 und 4 sowie für beschleunigte Verfahren gemäß",
+     "targetDocument": "NOR40275251",
+     "targetInForceSince": "2026-02-28",
+     "lastVersionWithTarget": null,
+     "sameNumberElsewhere": "§ 25 Z 4"
+    },
+    {
+     "source": "§ 95 Abs. 3",
+     "document": "NOR40136447",
+     "target": "§ 25 Abs. 1 Z 9",
+     "quote": "ben hat, zu setzen. Dies gilt nicht für Verfahren gemäß den §§ 25 Abs. 1 Z 3, 4, 9 und 10, 31 Abs. 1 Z 3 und 4 sowie für beschleunigte Verfahren gemäß",
+     "targetDocument": "NOR40275251",
+     "targetInForceSince": "2026-02-28",
+     "lastVersionWithTarget": null,
+     "sameNumberElsewhere": "§ 25 Z 9"
+    },
+    {
+     "source": "§ 95 Abs. 3",
+     "document": "NOR40136447",
+     "target": "§ 25 Abs. 1 Z 10",
+     "quote": "ben hat, zu setzen. Dies gilt nicht für Verfahren gemäß den §§ 25 Abs. 1 Z 3, 4, 9 und 10, 31 Abs. 1 Z 3 und 4 sowie für beschleunigte Verfahren gemäß",
+     "targetDocument": "NOR40275251",
+     "targetInForceSince": "2026-02-28",
+     "lastVersionWithTarget": null,
+     "sameNumberElsewhere": "§ 25 Z 10"
+    },
+    {
+     "source": "§ 95 Abs. 3",
+     "document": "NOR40136447",
+     "target": "§ 31 Abs. 1 Z 3",
+     "quote": "ben hat, zu setzen. Dies gilt nicht für Verfahren gemäß den §§ 25 Abs. 1 Z 3, 4, 9 und 10, 31 Abs. 1 Z 3 und 4 sowie für beschleunigte Verfahren gemäß",
+     "targetDocument": "NOR40275252",
+     "targetInForceSince": "2026-02-28",
+     "lastVersionWithTarget": null,
+     "sameNumberElsewhere": null
+    },
+    {
+     "source": "§ 95 Abs. 3",
+     "document": "NOR40136447",
+     "target": "§ 31 Abs. 1 Z 4",
+     "quote": "ben hat, zu setzen. Dies gilt nicht für Verfahren gemäß den §§ 25 Abs. 1 Z 3, 4, 9 und 10, 31 Abs. 1 Z 3 und 4 sowie für beschleunigte Verfahren gemäß",
+     "targetDocument": "NOR40275252",
+     "targetInForceSince": "2026-02-28",
+     "lastVersionWithTarget": null,
+     "sameNumberElsewhere": null
+    },
+    {
+     "source": "§ 112 Abs. 4",
+     "document": "NOR40275287",
+     "target": "§ 30 Abs. 4 Z 1",
+     "quote": "Aufträgen, die auf Grundlage von Rahmenvereinbarungen gemäß § 30 Abs. 3 oder 4 Z 1 vergeben wurden, nicht erforderlich.",
+     "targetDocument": "NOR40275256",
+     "targetInForceSince": "2026-10-01",
+     "lastVersionWithTarget": null,
+     "sameNumberElsewhere": null
+    }
+   ]
+  }
+ ]
+}

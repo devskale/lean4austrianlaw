@@ -9,7 +9,7 @@ Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach §§ 12 bis 1
 - 36 Fälle, davon 31 sicher entschieden und 5 offen.
 - 10 Losfälle mit 33 Losen, davon 2 offen.
 - 16 Einträge der Schwellenwert-Tabelle, jeder gestützt auf Fußnote, Betrag und Anwendungstag der Kundmachung.
-- 7 Regeln mit 110 geprüften Nachweisen.
+- 8 Regeln mit 123 geprüften Nachweisen.
 
 ## Offene Ergebnisse
 

@@ -23,7 +23,7 @@ Aus dem [RIS](https://www.ris.bka.gv.at/), dem öffentlichen Rechtsinformationss
    - Sagt das Programm „sicher", ist das Ergebnis unter jeder denkbaren Bewertung der ungeklärten Punkte gleich.
    - Sagt es „offen", gibt es wirklich einen Grund dafür.
    - Am Tag, an dem eine Änderung in Kraft tritt, gilt bereits der neue Wert, am Tag davor noch der alte.
-3. **Struktur des Gesetzes.** Vom ganzen Gesetz wird geprüft, ob jeder Paragraph da ist und keine Nummer fehlt. Und ob jeder Verweis innerhalb des Gesetzes eine geltende Stelle nennt. Im [ABGB](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001622) sind zwei Verweise ohne Ziel: § 870 verweist auf den 1938 aufgehobenen § 55, § 904 auf den aufgehobenen § 704.
+3. **Struktur des Gesetzes.** Vom ganzen Gesetz wird geprüft, ob jeder Paragraph da ist und keine Nummer fehlt. Und ob jeder Verweis innerhalb des Gesetzes eine geltende Stelle nennt. Im [ABGB](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001622) sind zwei Verweise ohne Ziel: § 870 verweist auf den 1938 aufgehobenen § 55, § 904 auf den aufgehobenen § 704. Auf der Ebene der Absätze und Ziffern sind es 17 Verweise in den Vergabegesetzen, mehrere davon seit der Novelle 2026.
 
 ### Wie wir vorgehen
 
@@ -71,9 +71,10 @@ python3 scripts/fetch_sources.py verify --demo reports/demo.json   # nur Quellen
 | Schätzung | § 13 Abs. 1 und 3, § 15 Abs. 1, § 16 Abs. 2: Wert ohne Umsatzsteuer, Stichtag der Schätzung, 12- und 48-Monats-Grenzen |
 | Lose | §§ 14 Abs. 3–4, 15 Abs. 4–5, 16 Abs. 5–6: Kumulierung, Losgrenzen, 20-%-Grenze ohne Rundung |
 | Fälle | 36 Fälle (31 sicher, 5 offen) und 10 Losfälle mit 33 Losen (31 sicher, 2 offen), Ergebnisse per `decide` geprüft; jeder Tabelleneintrag der Schwellenwerte hat einen Grenzfall am Stichtag seiner Kundmachung |
-| Nachweise | 126 Theoreme im Axiomaudit, nur `propext`, `Quot.sound` und `Classical.choice` |
+| Nachweise | 139 Theoreme im Axiomaudit, nur `propext`, `Quot.sound` und `Classical.choice` |
 | Gegenprobe | Schwellenwert-Tabelle in Lean aus dem Wortlaut von Fußnoten und Kundmachungen gelesen und mit der Tabelle verglichen; zweite Schwellenwert-Funktion mit Übereinstimmungssatz; 16 Tabellenzeilen, 36 Fälle und 33 Lose in Python unabhängig nachgerechnet |
 | Querverweise | 3.654 innere Verweise in vier Gesetzen geprüft; alle lösen sich auf bis auf zwei im ABGB (§ 870 → § 55, § 904 → § 704), bewiesen |
+| Absätze und Ziffern | 2.445 innere Verweise auf Absätze, Ziffern und Buchstaben geprüft; 17 ohne geltendes Ziel (6 im BVergG 2018, 11 im BVergGVS 2012), in Lean geprüft ([Bericht](reports/verweise-fein.json)) |
 | Kalenderdaten | 501 Nennungen in den geltenden Fassungen und 2.970 im Fassungsverlauf geprüft, kein unmöglicher Tag; die 177 verschiedenen geltenden Daten prüft Lean |
 | Fremde Befunde | Sechs Verweisstellen aus [austrian-law-lean](https://github.com/haraldschilly/austrian-law-lean) (AußStrG, EPG, TEG, ArbVG) am eigenen RIS-Abruf nachgerechnet, alle bestätigt ([Bericht](reports/fremdbefunde.json)) |
 

@@ -3,6 +3,10 @@ import AustrianLegalLean.Statutes.Generated.BVergG2018References
 import AustrianLegalLean.Statutes.Generated.BVergGKonz2018References
 import AustrianLegalLean.Statutes.Generated.BVergGVS2012References
 import AustrianLegalLean.Statutes.Generated.ABGBReferences
+import AustrianLegalLean.Statutes.Generated.BVergG2018Fine
+import AustrianLegalLean.Statutes.Generated.BVergGKonz2018Fine
+import AustrianLegalLean.Statutes.Generated.BVergGVS2012Fine
+import AustrianLegalLean.Statutes.Generated.ABGBFine
 
 /-!
 Bericht der Fallauswertung als Text und JSON. Die Rechtsfolgen stammen aus
@@ -331,6 +335,20 @@ def rules : List Rule :=
         "AustrianLegalLean.BVergG2018.central_at_relevant_date"] },
     { ruleId := "dates", sources := [],
       theorems := ["AustrianLegalLean.Dates.citedDates_calendar", "AustrianLegalLean.Dates.september31_rejected"] },
+    { ruleId := "fineReferences", sources := [],
+      theorems := ["AustrianLegalLean.Refs.resolved_or_dangling",
+        "AustrianLegalLean.FineRefs.BVergG2018.units_sorted",
+        "AustrianLegalLean.FineRefs.BVergG2018.dangling_exact",
+        "AustrianLegalLean.FineRefs.BVergG2018.everyReference",
+        "AustrianLegalLean.FineRefs.BVergGKonz2018.units_sorted",
+        "AustrianLegalLean.FineRefs.BVergGKonz2018.dangling_exact",
+        "AustrianLegalLean.FineRefs.BVergGKonz2018.everyReference",
+        "AustrianLegalLean.FineRefs.BVergGVS2012.units_sorted",
+        "AustrianLegalLean.FineRefs.BVergGVS2012.dangling_exact",
+        "AustrianLegalLean.FineRefs.BVergGVS2012.everyReference",
+        "AustrianLegalLean.FineRefs.ABGB.units_sorted",
+        "AustrianLegalLean.FineRefs.ABGB.dangling_exact",
+        "AustrianLegalLean.FineRefs.ABGB.everyReference"] },
     { ruleId := "references", sources := [],
       theorems := ["AustrianLegalLean.Refs.Tree.ok_lt", "AustrianLegalLean.Refs.Tree.ok_gt",
         "AustrianLegalLean.Refs.Tree.contains_iff", "AustrianLegalLean.Refs.Tree.keys_eq",
@@ -388,6 +406,27 @@ def referenceText (audit : ReferenceAudit) : String :=
   (if audit.dangling.isEmpty then "alle lösen sich auf."
   else String.intercalate "; " (audit.dangling.map fun ref => s!"{ref.source} → § {ref.target} ohne geltende Stelle") ++ ".")
 
+/-- Dieselbe Prüfung auf Absatz-, Ziffern- und Buchstabenebene. -/
+structure FineAudit where
+  law : String
+  references : Nat
+  dangling : List Refs.FineRef
+  proof : String
+
+def fineAudits : List FineAudit :=
+  [ { law := "BVergG 2018", references := FineRefs.BVergG2018.references.length, dangling := FineRefs.BVergG2018.dangling,
+      proof := "AustrianLegalLean.FineRefs.BVergG2018.everyReference" },
+    { law := "BVergGKonz 2018", references := FineRefs.BVergGKonz2018.references.length, dangling := FineRefs.BVergGKonz2018.dangling,
+      proof := "AustrianLegalLean.FineRefs.BVergGKonz2018.everyReference" },
+    { law := "BVergGVS 2012", references := FineRefs.BVergGVS2012.references.length, dangling := FineRefs.BVergGVS2012.dangling,
+      proof := "AustrianLegalLean.FineRefs.BVergGVS2012.everyReference" },
+    { law := "ABGB", references := FineRefs.ABGB.references.length, dangling := FineRefs.ABGB.dangling,
+      proof := "AustrianLegalLean.FineRefs.ABGB.everyReference" } ]
+
+def stelleText (s : Refs.Stelle) : String :=
+  "§ " ++ s.paragraph ++ (if s.absatz.isEmpty then "" else " Abs. " ++ s.absatz) ++
+    (if s.ziffer.isEmpty then "" else " Z " ++ s.ziffer) ++ (if s.buchstabe.isEmpty then "" else " lit. " ++ s.buchstabe)
+
 structure Estimation where
   id : String
   description : String
@@ -421,8 +460,13 @@ def referenceAuditJson (audit : ReferenceAudit) : String :=
     ("references", num audit.references), ("dangling", arrayOf refJson audit.dangling),
     ("proof", str audit.proof)]
 
+def fineAuditJson (audit : FineAudit) : String :=
+  obj [("law", str audit.law), ("references", num audit.references),
+    ("dangling", arrayOf (fun r => obj [("source", str r.source), ("target", str (stelleText r.target))]) audit.dangling),
+    ("proof", str audit.proof)]
+
 /-- Ein Befund: eine Auffälligkeit in den Quellen mit ihrer Grundlage.
-    `basis` ist "proved" (Lean-Kernel), "mechanical" (Skript) oder "read" (nur gelesen). -/
+    `basis` ist "proved" (Lean-Kernel), "mechanical" (Skript) oder "reading" (nur gelesen). -/
 structure Observation where
   id : String
   /-- Familie und Art nach dem Standards-Entwurf 0.1 von lexifina/awesome-formal-law, ergänzt um eigene Arten. -/
@@ -462,6 +506,54 @@ def observations : List Observation :=
       words := "welche oben (§§ 704 – 706) in Rücksicht",
       targetCitation := "ABGB § 704",
       theorems := ["AustrianLegalLean.Refs.ABGB.dangling_refs", "AustrianLegalLean.Refs.ABGB.everyReference"] },
+    { id := "bvergg-44-2-z-2-removed", family := "reference", kind := "refToInactive", claim := "fault", basis := "proved",
+      text := "BVergG 2018 § 64 Abs. 4, § 131 Abs. 3 und § 143 Abs. 2 Z 2 verweisen auf § 44 Abs. 2 Z 2. Seit 1.3.2026 hat § 44 Abs. 2 keine Ziffern mehr; der Inhalt der früheren Z 2 steht jetzt im Absatz selbst.",
+      evidence := "Querverweisprüfung auf Absatz- und Ziffernebene in Lean; frühere Fassung NOR40206745",
+      citation := "BVergG 2018 § 143 Abs. 2 Z 2", document := "NOR40276076",
+      words := "37 Abs. 1 Z 4 oder 5 oder 44 Abs. 2 Z 2 durchgeführt wurde", targetCitation := "BVergG 2018 § 44 Abs. 2 Z 2",
+      theorems := ["AustrianLegalLean.FineRefs.BVergG2018.dangling_exact", "AustrianLegalLean.FineRefs.BVergG2018.everyReference"] },
+    { id := "bvergg-64-6-removed", family := "reference", kind := "refToInactive", claim := "fault", basis := "proved",
+      text := "BVergG 2018 § 151 Abs. 8 erklärt § 64 Abs. 6 für sinngemäß anwendbar; dieser Absatz ist seit 1.10.2026 aufgehoben.",
+      evidence := "Querverweisprüfung auf Absatz- und Ziffernebene in Lean; frühere Fassung NOR40207189",
+      citation := "BVergG 2018 § 151 Abs. 8", document := "NOR40276081",
+      words := "gelten die §§ 58 und 64 Abs. 6 sinngemäß", targetCitation := "BVergG 2018 § 64 Abs. 6",
+      theorems := ["AustrianLegalLean.FineRefs.BVergG2018.dangling_exact", "AustrianLegalLean.FineRefs.BVergG2018.everyReference"] },
+    { id := "bvergg-234-6-removed", family := "reference", kind := "refToInactive", claim := "fault", basis := "proved",
+      text := "BVergG 2018 § 312 Abs. 8 erklärt § 234 Abs. 6 für sinngemäß anwendbar; dieser Absatz ist seit 1.10.2026 aufgehoben.",
+      evidence := "Querverweisprüfung auf Absatz- und Ziffernebene in Lean; frühere Fassung NOR40207195",
+      citation := "BVergG 2018 § 312 Abs. 8", document := "NOR40276126",
+      words := "gelten die §§ 227 und 234 Abs. 6 sinngemäß", targetCitation := "BVergG 2018 § 234 Abs. 6",
+      theorems := ["AustrianLegalLean.FineRefs.BVergG2018.dangling_exact", "AustrianLegalLean.FineRefs.BVergG2018.everyReference"] },
+    { id := "bvergg-340-1-z-2-removed", family := "reference", kind := "refToInactive", claim := "fault", basis := "proved",
+      text := "Die Vollzugsklausel BVergG 2018 § 380 Abs. 1 Z 7 nennt § 340 Abs. 1 Z 2. § 340 ist seit 1.3.2026 neu gefasst, sein Abs. 1 hat keine Ziffern mehr.",
+      evidence := "Querverweisprüfung auf Absatz- und Ziffernebene in Lean; frühere Fassung NOR40207041",
+      citation := "BVergG 2018 § 380 Abs. 1 Z 7", document := "NOR40276157",
+      words := "309 Abs. 2, 340 Abs. 1 Z 2, 360 Abs. 2", targetCitation := "BVergG 2018 § 340 Abs. 1 Z 2",
+      theorems := ["AustrianLegalLean.FineRefs.BVergG2018.dangling_exact", "AustrianLegalLean.FineRefs.BVergG2018.everyReference"] },
+    { id := "bverggvs-30-9-removed", family := "reference", kind := "refToInactive", claim := "fault", basis := "proved",
+      text := "BVergGVS 2012 § 30 Abs. 2 nennt die Vorschriften der Abs. 3 bis 9. Seit 1.10.2026 endet § 30 mit Abs. 8; der frühere Abs. 9 (Vergabevermerk) ist jetzt Abs. 8.",
+      evidence := "Querverweisprüfung auf Absatz- und Ziffernebene in Lean; frühere Fassung NOR40275255",
+      citation := "BVergGVS 2012 § 30 Abs. 2", document := "NOR40275256",
+      words := "sowie die Vorschriften der Abs. 3 bis 9", targetCitation := "BVergGVS 2012 § 30 Abs. 9",
+      theorems := ["AustrianLegalLean.FineRefs.BVergGVS2012.dangling_exact", "AustrianLegalLean.FineRefs.BVergGVS2012.everyReference"] },
+    { id := "bverggvs-112-4-framework", family := "reference", kind := "danglingRef", claim := "fault", basis := "proved",
+      text := "BVergGVS 2012 § 112 Abs. 4 spricht von Rahmenvereinbarungen gemäß § 30 Abs. 3 oder 4 Z 1. § 30 Abs. 4 hat keine Ziffern und hatte in keiner Fassung welche. Gemeint ist vermutlich § 130: Er regelt die Vergabe auf Grund von Rahmenvereinbarungen und hat Abs. 3 und Abs. 4 Z 1.",
+      evidence := "Querverweisprüfung auf Absatz- und Ziffernebene in Lean; dass § 130 gemeint ist, ist gelesen",
+      citation := "BVergGVS 2012 § 112 Abs. 4", document := "NOR40275287",
+      words := "auf Grundlage von Rahmenvereinbarungen gemäß § 30 Abs. 3 oder 4 Z 1 vergeben wurden", targetCitation := "BVergGVS 2012 § 30 Abs. 4 Z 1",
+      theorems := ["AustrianLegalLean.FineRefs.BVergGVS2012.dangling_exact", "AustrianLegalLean.FineRefs.BVergGVS2012.everyReference"] },
+    { id := "bverggvs-95-3-numbers", family := "reference", kind := "danglingRef", claim := "fault", basis := "proved",
+      text := "BVergGVS 2012 § 95 Abs. 3 nennt § 31 Abs. 1 Z 3 und 4; § 31 Abs. 1 hat nur Z 1 und 2, in jeder Fassung seit 2012. Ebenso nennt er § 25 Abs. 1 Z 3, 4, 9 und 10, obwohl § 25 keine Absätze hat.",
+      evidence := "Querverweisprüfung auf Absatz- und Ziffernebene in Lean; alle Fassungen der §§ 25 und 31 im Archiv",
+      citation := "BVergGVS 2012 § 95 Abs. 3", document := "NOR40136447",
+      words := "25 Abs. 1 Z 3, 4, 9 und 10, 31 Abs. 1 Z 3 und 4", targetCitation := "BVergGVS 2012 § 31 Abs. 1 Z 3 und 4",
+      theorems := ["AustrianLegalLean.FineRefs.BVergGVS2012.dangling_exact", "AustrianLegalLean.FineRefs.BVergGVS2012.everyReference"] },
+    { id := "bverggvs-paragraph-labels", family := "reference", kind := "danglingRef", claim := "observation", basis := "proved",
+      text := "Drei Verweise im BVergGVS 2012 bezeichnen den Absatz falsch, die gemeinte Ziffer ist erkennbar: § 3 Z 45 nennt § 1 Abs. 1 Z 1 (§ 1 hat seit 2013 keine Absätze), § 25 Z 6 nennt § 9 Z 15 (richtig: Abs. 1 Z 15), § 57 Abs. 2 nennt § 25 Abs. 1 Z 10 (§ 25 hat keine Absätze).",
+      evidence := "Querverweisprüfung auf Absatz- und Ziffernebene in Lean; welche Ziffer gemeint ist, ist gelesen",
+      citation := "BVergGVS 2012 § 3 Z 45", document := "NOR40275246",
+      words := "andere als die in § 1 Abs. 1 Z 1 genannten Leistungsgegenstände", targetCitation := "BVergGVS 2012 § 1 Z 1",
+      theorems := ["AustrianLegalLean.FineRefs.BVergGVS2012.dangling_exact", "AustrianLegalLean.FineRefs.BVergGVS2012.everyReference"] },
     { id := "lots-twenty-percent-readings", family := "logic", kind := "ambiguousScope", claim := "observation",
       basis := "reading",
       text := "Die 20-%-Grenze bei Losen (§ 14 Abs. 3, § 15 Abs. 4, § 16 Abs. 5) lässt zwei Lesarten zu: ob ein " ++
@@ -528,6 +620,7 @@ def demoJson : String :=
     ("lotCases", arrayOf lotCaseJson lotCases),
     ("estimations", arrayOf estimationJson estimations),
     ("references", arrayOf referenceAuditJson referenceAudits),
+    ("fineReferences", arrayOf fineAuditJson fineAudits),
     ("findings", arrayOf observationJson observations),
     ("rules", arrayOf ruleJson rules)]
 

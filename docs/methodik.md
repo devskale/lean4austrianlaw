@@ -31,8 +31,8 @@ Zwei Glieder sind Interpretation: die Aussage (was gehört zur Regel) und die De
 | 1 Archiv | Jede Datei ist der abgerufene Stand; die Stichtagsliste passt zu den Zeitangaben | 4 Gesetze und 5 Kundmachungen, 3.641 XML-Dateien | SHA-256 je Datei, Sammelhash, Dokumentlisten, Kopfdaten; offline | Prüft Integrität, nicht rechtliche Verbindlichkeit |
 | 2 Inventar | Schlüssel eindeutig, Nummern aufsteigend und lückenlos, Status stimmig | Dieselben 4 Gesetze: 2.080 geltende, 583 außer Kraft getretene Stellen | Skript liest das XML, Lean prüft die Struktur; der Prüfer hat eigene Sätze und Gegenproben | Struktur, nicht Inhalt |
 | 3 Aussagen | Jede Aussage steht wörtlich an ihrer Stelle; Betrag und Stichtag jedes Tabelleneintrags stehen im Text | 77 Aussagen in §§ 12–16 BVergG 2018 und in den Schwellenwert-Kundmachungen | Skript: Ausschnitt im XML; Regel-, Theorem- und Fallbezug gegen den Lean-Bericht | Die Auswahl der Aussagen ist Lesung |
-| 4 Modell | Fälle rechnen richtig; die Regeln haben bewiesene Eigenschaften | 36 Fälle, 33 Lose, 126 Sätze im Axiomaudit | Kernel rechnet die Fälle; allgemeine Sätze sind bewiesen; Axiomaudit; verbotene Konstrukte werden abgewiesen | Gilt unter der Lesart |
-| 5 Querverweise | Jeder innerer Verweis nennt eine geltende Stelle desselben Gesetzes | 3.654 innere Verweise in vier Gesetzen, bewiesen; zwei ohne Ziel im ABGB (§ 870 → § 55, § 904 → § 704) | Skript sammelt und ordnet und setzt die Schlüssel der geltenden Stellen als Zahlen in einen Suchbaum; Lean beweist, dass der Baum sortiert ist und genau diese Stellen trägt, dass die Zahlen die Schlüssel unterscheiden und dass jeder Verweis sein Ziel findet oder in der bewiesenen Liste ohne Ziel steht | Die Einordnung als innerer Verweis ist Lesung; die äußeren, zeitlich bestimmten und Änderungsanweisungen zählt nur das Skript |
+| 4 Modell | Fälle rechnen richtig; die Regeln haben bewiesene Eigenschaften | 36 Fälle, 33 Lose, 139 Sätze im Axiomaudit | Kernel rechnet die Fälle; allgemeine Sätze sind bewiesen; Axiomaudit; verbotene Konstrukte werden abgewiesen | Gilt unter der Lesart |
+| 5 Querverweise | Jeder innerer Verweis nennt eine geltende Stelle desselben Gesetzes | 3.654 innere Verweise in vier Gesetzen, bewiesen; zwei ohne Ziel im ABGB (§ 870 → § 55, § 904 → § 704). Dazu 2.445 Verweise auf Absätze, Ziffern und Buchstaben, 17 ohne Ziel | Skript sammelt und ordnet und setzt die Schlüssel der geltenden Stellen als Zahlen in einen Suchbaum; Lean beweist, dass der Baum sortiert ist und genau diese Stellen trägt, dass die Zahlen die Schlüssel unterscheiden und dass jeder Verweis sein Ziel findet oder in der bewiesenen Liste ohne Ziel steht | Die Einordnung als innerer Verweis ist Lesung; die äußeren, zeitlich bestimmten und Änderungsanweisungen zählt nur das Skript |
 
 ## 4. Korpus: warum diese vier Gesetze
 
@@ -115,6 +115,7 @@ Die Regel für die nächsten Paragraphen ist dieselbe wie für Gesetze: zuerst s
 - Ein sicheres Ergebnis gibt es nur für einen Kalendertag ab dem Inkrafttreten des Gesetzes und ein gültiges Intervall.
 - Die Schwellenwert-Suche hat die zeitliche Semantik: vor der ersten Kundmachung der Gesetzestext, am Stichtag der neue Betrag, am Tag davor der alte.
 - Die Auflösung der inneren Verweise der vier Gesetze, im ABGB bis auf zwei.
+- Welche der gesammelten Verweise auf Absätze, Ziffern und Buchstaben in der Liste der geltenden Stellen fehlen (17). Dass verschiedene Stellen verschiedene Zahlen haben, prüft hier das Skript.
 - Die Eigenschaften des Inventarprüfers.
 
 **Gelesen** (Skripte nach Regeln, vom Menschen festgelegt):
@@ -140,6 +141,7 @@ Die Regel für die nächsten Paragraphen ist dieselbe wie für Gesetze: zuerst s
 - **Inventarprüfer:** Neun Gegenproben an einer Beispieldatei zeigen, dass doppelte Schlüssel, Lücken, falsche Reihenfolge und unstimmige Status abgelehnt werden.
 - **Zweite Umsetzung:** `scripts/gegenprobe.py` liest Beträge und Stichtage aus den Quellausschnitten des Manifests und rechnet Tabelle, Fälle und Lose unabhängig von Lean nach. In Lean stimmt eine zweite, nach dem Jahr des Stichtags geschriebene Schwellenwert-Funktion für jeden gültigen Tag mit der ersten überein. Ein geändertes Ergebnis, ein geänderter Betrag und eine geänderte Zeichenkette in `Wortlaut.lean` werden abgelehnt; das ist mit vier Gegenproben belegt.
 - **Fremde Befunde:** Sechs Verweisstellen aus austrian-law-lean sind am eigenen RIS-Abruf auf Absatz- und Ziffernebene nachgerechnet und bestätigt (`scripts/fremdbefunde.py`). Das prüft deren Befunde und unser Werkzeug zum Lesen der Gliederung, nicht unser Modell der §§ 12 bis 16.
+- **Verweise auf Absätze und Ziffern:** `scripts/fine_references.py` muss bei jedem Lauf fünf bekannte Verweisketten richtig zerlegen und an den archivierten Paragraphen aus austrian-law-lean genau die fünf fehlenden Ziele finden, ohne ihre Fundstellen zu kennen. Ein Ziel, das besteht, aber einen anderen Inhalt bekommen hat (EPG § 5 Abs. 2), findet die Prüfung nicht.
 - **Was fehlt:** Eine Gegenprobe durch eine zweite Person. Modell, zweite Umsetzung und Erwartungen stammen von derselben Hand; eine gemeinsame falsche Lesart bleibt unentdeckt. Siehe [Lean-Nachweise im Vergleich](lean-nachweise.md).
 
 ## 8. Ablauf und Werkzeuge
@@ -218,6 +220,7 @@ Neun von achtzehn Punkten sind erfüllt, sieben teilweise, zwei offen (Stand nac
 
 | Datum | Änderung |
 |---|---|
+| 15.12.2026 | Querverweise auf Absatz-, Ziffern- und Buchstabenebene: 2.445 innere Verweise, 17 ohne Ziel, acht neue Befunde (sieben mutmaßliche Fehler, eine Beobachtung). 139 Sätze im Axiomaudit. |
 | 15.12.2026 | Befunde nach dem Standards-Entwurf von awesome-formal-law (`results/`), Grundlagen `proved`, `mechanical`, `reading`; die 20-%-Grenze auf "gelesen" zurückgestuft. Kalenderdaten geprüft, 177 davon in Lean. Sechs fremde Verweisbefunde am eigenen Abruf bestätigt. Verweissammler erfasst Bereiche mit Gedankenstrich ("§§ 704 – 706"): 3.654 statt 3.652 innere Verweise. Apache-2.0, `NOTICE`, `formalisation.json`. 126 Sätze im Axiomaudit. |
 | 10.12.2026 | Methodikseite angelegt: Vertrauenskette, fünf Ebenen, Korpusregeln für Gesetze und Paragraphen |
 | 10.12.2026 | Querverweisprüfung als Ebene 5 aufgenommen: drei Vergabegesetze bewiesen, ABGB in Arbeit |
