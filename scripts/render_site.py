@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Statische Website aus den Berichten erzeugen.
 
-Schreibt `docs/site/index.html`: eine Seite ohne Fremdabhängigkeiten und ohne
-JavaScript. Alle Zahlen stammen aus `reports/demo.json`, den Inventarberichten,
+Schreibt die Startseite (`docs/site/index.html`) mit dem Rechner aus `scripts/rechner.js`, die
+Belegseite (`belege.html`) und die Dokumentationsseiten, alle ohne Fremdabhängigkeiten. Alle Zahlen stammen aus `reports/demo.json`, den Inventarberichten,
 dem Axiomprotokoll und dem Quellenmanifest.
 """
 
@@ -276,6 +276,15 @@ figcaption { color: var(--muted); font-size: .9rem; margin-top: .5rem; max-width
 .tag { display: inline-block; padding: .05rem .55rem; border-radius: 999px; font-size: .8rem; font-weight: 650; white-space: nowrap;
   background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
 .tag.read { background: var(--open-bg); color: var(--open); } .tag.mech { background: var(--doc-bg); color: var(--muted); }
+.rechner { padding: 1.2rem 1.3rem; }
+.rechner .felder { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: .9rem 1.2rem; align-items: end; }
+.rechner label { display: grid; gap: .3rem; font-size: .95rem; font-weight: 600; }
+.rechner label[hidden] { display: none; }
+.rechner select, .rechner input { font: inherit; font-weight: 400; color: var(--ink); background: var(--bg); border: 1px solid var(--muted);
+  border-radius: .45rem; padding: .5rem .6rem; width: 100%; min-height: 2.75rem; }
+#rechner-ergebnis { border-top: 1px solid var(--line); margin-top: 1.2rem; padding-top: .6rem; min-height: 11rem; }
+.rechner-kopf { margin: .5rem 0; } .rechner-kopf .badge { font-size: 1.15rem; padding: .3rem 1rem; }
+.rechner-fehler { color: var(--open); font-weight: 600; }
 @media (max-width: 640px) { .hero { padding: 2.25rem 0 1.75rem; } .cards { grid-template-columns: repeat(2, 1fr); } h2 { font-size: 1.3rem; } }
 @media print { .toc, .hero-links, .skip { display: none; } .hero { background: #fff; color: #000; padding: 1rem 0; } .hero .lede, .chips li { color: #000; }
   h2 { break-after: avoid; } .scroll { overflow: visible; border: 0; } tbody tr:nth-child(even) td { background: #fff; } }
@@ -731,6 +740,55 @@ def history_section(manifest):
     return "".join(blocks)
 
 
+CALCULATOR_RULE = ["bvergg2018.12.1.1.above-threshold-is-ober", "bvergg2018.12.3.below-threshold-is-unter"]
+
+
+def calculator_sources(manifest, data):
+    """Zitat, Fundstelle und RIS-Adresse aller Quellen, die der Rechner nennt."""
+    wanted = {identity for period in data["periods"] for situation in period["situations"]
+              for candidate in situation["candidates"] for identity in candidate["sources"]} | set(CALCULATOR_RULE)
+    laws = {item["id"]: item for item in manifest["sources"]}
+    found = {}
+    for section in manifest["sections"]:
+        law = laws[section["sourceId"]]
+        for item in section["statements"]:
+            if item["id"] not in wanted:
+                continue
+            place = law["abbreviation"] if law.get("lawType") == "BG" else law.get("stammfassung") or law.get("kundmachungsorgan")
+            if item["absatz"] == "fn":
+                detail = " Fußnote Anm. " + re.search(r"anm(\d)", item["id"])[1]
+            else:
+                detail = f" Abs. {item['absatz']}" + (f" Z {item['nummer']}" if item["nummer"] else "")
+            found[item["id"]] = {
+                "zitat": item["excerpt"], "stelle": f"{place} § {section['paragraph']}{detail}",
+                "url": f"https://www.ris.bka.gv.at/Dokumente/Bundesnormen/{section['documentId']}/{section['documentId']}.html"}
+    if wanted - set(found):
+        raise ValueError(f"Rechner: Quellen fehlen im Manifest: {sorted(wanted - set(found))}")
+    return found
+
+
+def calculator_form(data):
+    """Formular des Rechners; ohne JavaScript bleibt der Hinweis auf die Tabelle."""
+    def options(values):
+        return "".join(f'<option value="{value}"{" selected" if chosen else ""}>{e(label)}</option>' for value, label, chosen in values)
+    return f"""<div class="panel rechner">
+<noscript><p>Der Rechner braucht JavaScript. Alle Beträge stehen auch als <a href="#schwellenwerte">Tabelle</a> bereit.</p></noscript>
+<form id="rechner-form" hidden autocomplete="off">
+<div class="felder">
+<label>Was wird beschafft?<select name="kind">{options([("supplies", "Waren (Lieferauftrag)", True), ("services", "Dienstleistung", False), ("works", "Bauleistung", False)])}</select></label>
+<label id="feld-xvi" hidden>Soziale oder andere besondere Dienstleistung nach Anhang XVI?<select name="annexXVI">{options([("no", "nein", True), ("yes", "ja", False), ("unknown", "weiß ich nicht", False)])}</select></label>
+<label id="feld-iii">Ist der Auftraggeber in Anhang III genannt (zentrale Stellen des Bundes)?<select name="annexIII">{options([("unknown", "weiß ich nicht", True), ("yes", "ja", False), ("no", "nein", False)])}</select></label>
+<label>Geschätzter Auftragswert ohne Umsatzsteuer, in Euro<input name="low" inputmode="decimal" value="150 000"></label>
+<label>bis höchstens (nur bei einer Spanne)<input name="high" inputmode="decimal" placeholder="freilassen, wenn der Wert feststeht"></label>
+<label>Stichtag (Zeitpunkt der Schätzung, § 13 Abs. 3)<input name="on" type="date" min="{data['periods'][0]['from']}"></label>
+</div>
+</form>
+<div id="rechner-ergebnis" aria-live="polite"></div>
+<p class="reason">Gilt für öffentliche Auftraggeber nach dem 2. Teil des BVergG 2018, nicht für Sektorenauftraggeber, Konzessionen und Wettbewerbe. Bei Losen zählt der Gesamtwert; für kleine Lose gibt es <a href="#lose">Ausnahmen</a>.
+Die Beträge kommen aus dem Lean-Modell; den Vergleich im Browser gleichen wir bei jeder Veröffentlichung an {euro(data['checkedProbes'])} Prüffällen mit Lean ab. Keine Rechtsberatung.</p>
+</div>"""
+
+
 def render(demo, manifest, inventories, axioms, generated):
     cases = demo["cases"]
     lot_cases = demo["lotCases"]
@@ -887,51 +945,57 @@ def render(demo, manifest, inventories, axioms, generated):
         ))
 
     css = CSS
-    document = f"""<!doctype html>
-<html lang="de">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AustrianLegalLean – Österreichisches Recht in Lean 4 geprüft</title>
-<meta name="description" content="Schwellenwerte und Bereiche nach §§ 12 bis 16 BVergG 2018, an das RIS gebunden und in Lean 4 bewiesen.">
-<meta name="color-scheme" content="light dark">
-<style>{css}</style>
-</head>
-<body id="top">
-<a class="skip" href="#main">Zum Inhalt springen</a>
-<header class="hero">
-<div class="wrap">
-<p class="eyebrow">Law as Code · Lean 4 · Rechtsinformationssystem des Bundes</p>
-<h1>AustrianLegalLean</h1>
-<p class="lede">Österreichisches Bundesrecht, an den im RIS archivierten Gesetzestext gebunden und in Lean 4 bewiesen.
-Erster Gegenstand: <strong>Schwellenwerte und Bereichsbestimmung nach §§ 12 bis 16 BVergG 2018</strong>.</p>
-<ul class="chips">
-<li>Fassung vom <b>{e(day(source["fassungVom"]))}</b></li>
-<li><b>{len(laws)}</b> Gesetze und <b>{len(notices)}</b> Kundmachungen aus dem RIS</li>
-<li><b>{len(modeled)}</b> modellierte Aussagen</li>
-<li><b>{len(theorems)}</b> Nachweise im Regelkatalog</li>
-<li><b>{len(certain)}</b> von {len(cases)} Fällen sicher entschieden</li>
-</ul>
-<p class="hero-links">
-<a class="button" href="https://github.com/devskale/lean4austrianlaw">Quellcode auf GitHub</a>
-<a class="button ghost" href="intro.html">Intro</a>
-<a class="button ghost" href="methodik.html">Methodik</a>
-<a class="button ghost" href="#stand">Was geprüft ist</a>
-<a class="button ghost" href="#faelle">Fälle</a>
-</p>
-</div>
-</header>
-<nav class="toc" aria-label="Inhalt"><div class="wrap">
-<span class="group">Ergebnisse</span><a href="#stand">Stand</a><a href="#schwellenwerte">Schwellenwerte</a><a href="#faelle">Fälle</a><a href="#lose">Lose</a>
-<a href="#befunde">Befunde</a><a href="#grenzen">Grenzen</a><a href="#vergleich">Vergleich</a><a href="#ausblick">Ausblick</a>
-<span class="break"></span>
-<span class="group">Belege</span><a href="#pruefung">Was geprüft ist</a><a href="#schaetzung">Schätzung</a><a href="#quellen">Quellen</a>
-<a href="#querverweise">Querverweise</a><a href="#aussagen">Aussagen</a><a href="#nachweise">Nachweise</a>
-<a href="#verlauf">Fassungsverlauf</a><a href="#beobachten">Beobachten</a><a href="methodik.html">Methodik</a>
-</div></nav>
-<a class="totop" href="#top" aria-label="Nach oben" title="Nach oben">↑</a>
-<main id="main" class="wrap">
+    rechner = json.loads((ROOT / "reports/rechner.json").read_text(encoding="utf-8"))
+    rechner["quellen"] = calculator_sources(manifest, rechner)
+    rechner["regel"] = CALCULATOR_RULE
+    faults = [item for item in demo["findings"] if item["claim"] == "fault"]
+    finding_table = table(["Befund", "Grundlage", "Woher"], [(e(text), tag, e(basis)) for text, tag, basis in finding_rows])
+    index_body = f"""
+<h2 id="rechner">Ober- oder Unterschwellenbereich?</h2>
+<p class="lede-text">Ab einem bestimmten Auftragswert gelten im Vergaberecht die strengeren, EU-weiten Regeln. Der Rechner sagt, in welchen Bereich ein Auftrag fällt
+und warum. Reichen die Angaben nicht, sagt er das auch.</p>
+{calculator_form(rechner)}
 
+<h2 id="befunde">Was wir im Gesetz gefunden haben</h2>
+<p class="lede-text">Wir haben die inneren Verweise in vier Gesetzen geprüft: Gibt es die genannte Stelle noch? {len(faults)} Befunde halten wir für mutmaßliche Fehler. Drei Beispiele:</p>
+<ul>
+<li><b>BVergGVS 2012 § 112 Abs. 4</b> spricht von Rahmenvereinbarungen „gemäß § 30 Abs. 3 oder 4 Z 1“. § 30 Abs. 4 hat keine Z 1. Vermutlich ist § 130 gemeint, der genau das regelt.</li>
+<li><b>BVergG 2018 § 151 Abs. 8</b> erklärt § 64 Abs. 6 für anwendbar. Diesen Absatz hat die Novelle 2026 mit 1. Oktober aufgehoben.</li>
+<li><b>ABGB § 870</b> verweist auf § 55, der seit 1938 außer Kraft ist.</li>
+</ul>
+{fold(f"Alle {len(finding_rows)} Befunde mit Grundlage", finding_table, hint="Tabelle aufklappen")}
+<p class="reason">Ob eine Stelle wirklich ein Fehler ist, entscheidet die fachjuristische Prüfung; die steht noch aus. Die Verweise auf § 44 Abs. 2 Z 2 BVergG 2018 hatte
+<a href="https://github.com/haraldschilly/austrian-law-lean">austrian-law-lean</a> schon vor uns verzeichnet; dort sind über 600 Gesetze auf solche Verweise durchsucht.
+Wie wir prüfen: <a href="#querverweise">Querverweise</a>.</p>
+
+<h2 id="beweis">Was heißt hier „bewiesen“?</h2>
+<p class="lede-text">Die Regeln stehen in <a href="https://lean-lang.org/">Lean 4</a>, einer Sprache mit eingebautem Beweisprüfer. Bei jedem Ergebnis steht, worauf es beruht:</p>
+<div class="cards">
+<div class="card"><h3><span class="tag">bewiesen</span></h3>Gilt für jede mögliche Eingabe, geprüft vom Lean-Kernel. Beispiel: Sagt das Modell „Oberschwellenbereich“, stimmt das für jeden in Betracht kommenden Schwellenwert und jeden Wert in der angegebenen Spanne.</div>
+<div class="card"><h3><span class="tag mech">mechanisch</span></h3>Von einem Skript nachgerechnet. Beispiel: Jedes Zitat steht wörtlich an der genannten Stelle im RIS.</div>
+<div class="card"><h3><span class="tag read">gelesen</span></h3>Eine Auslegung durch Menschen oder KI. Beispiel: was als „Los“ zählt. Hier können wir irren.</div>
+</div>
+<p class="reason">Der Beweis zeigt, dass das Modell richtig rechnet. Er zeigt nicht, dass wir das Gesetz richtig gelesen haben. Alle Lesarten stehen im <a href="review-bogen.html">Review-Bogen</a>.</p>
+
+<h2 id="daten">Weiterverwenden</h2>
+{table(["Was", "Format", "Wofür"], [
+ ("Schwellenwerte je Zeitraum und Auftragslage", '<a href="../../reports/rechner.json">JSON</a>', "eigene Werkzeuge; jeder Betrag mit Kennung seiner Quelle"),
+ (f"{len(cases)} Fälle und {len(lots)} Lose mit Ergebnis", '<a href="../../reports/demo.json">JSON</a>', "Vergleich mit eigenen Ergebnissen, auch von KI-Systemen"),
+ (f"{len(finding_rows)} Befunde", '<a href="../../results/faults.csv">CSV</a>, <a href="../../results/faults.jsonl">JSONL</a>', "gemeinsames Format von awesome-formal-law"),
+ ("Regeln und Beweise", '<a href="https://github.com/devskale/lean4austrianlaw">Lean 4 auf GitHub</a>', "prüfen, übernehmen, erweitern"),
+])}
+<p class="reason">Code unter Apache-2.0; einzelne Teile stammen aus einem Projekt ohne Lizenz und sind davon ausgenommen (<a href="https://github.com/devskale/lean4austrianlaw/blob/main/NOTICE">NOTICE</a>). Rechtstexte aus dem RIS (CC BY 4.0).</p>
+
+<h2 id="umfang">Was das Projekt kann und was nicht</h2>
+<ul>
+<li>Inhaltlich bearbeitet sind {bvergg_done} von {bvergg_last} Paragraphen des BVergG 2018: die Schwellenwerte, der geschätzte Auftragswert und die Lose (§§ 12 bis 16). Auf Verweise geprüft sind vier Gesetze.</li>
+<li>Nicht erfasst sind Sektorenauftraggeber, Konzessionen, Aufträge im Verteidigungsbereich, Wettbewerbe und die Wahl des Vergabeverfahrens.</li>
+<li>Die juristische Durchsicht der Lesarten durch eine zweite Person steht aus. Wer das tun möchte: Der <a href="review-bogen.html">Review-Bogen</a> liegt bereit, Rückmeldungen gern als <a href="https://github.com/devskale/lean4austrianlaw/issues">Issue</a>.</li>
+</ul>
+<p>Alle Fälle, Nachweise, Quellen und Grenzen im Einzelnen: <a class="more" href="belege.html">Belege und Einzelheiten</a>.</p>
+"""
+    evidence_body = f"""
+<h1>Belege und Einzelheiten</h1>
 <h2 id="stand">Stand</h2>
 <div class="cards">
 {card(len(cases), "Fälle, davon " + str(len(open_cases)) + " offen")}
@@ -974,12 +1038,7 @@ jeden in Betracht kommenden Schwellenwert und jeden Wert des Intervalls gleich l
 Losen unter der Losgrenze (Bauaufträge 1 000 000 Euro, sonst 80 000 Euro), sofern ihr Wert 20 % des Gesamtwerts nicht übersteigt.</p>
 <div class="lotgrid">{''.join(lot_sections)}</div>
 
-<h2 id="befunde">Befunde</h2>
-<p class="lede-text">Auffälligkeiten in den Quellen, jeweils mit ihrer Grundlage: <b>bewiesen</b> durch den Lean-Kernel, <b>mechanisch</b> durch ein Skript festgestellt
-oder nur <b>gelesen</b>. Ein Befund ist eine Beobachtung am Text; ob er ein Fehler im Gesetz ist, entscheidet die fachjuristische Prüfung.
-Maschinenlesbar im gemeinsamen Format von awesome-formal-law: <a href="../../results/faults.csv">CSV</a>, <a href="../../results/faults.jsonl">JSONL</a>, <a href="../../results/summary.json">Zählung</a>.</p>
-{table(["Befund", "Grundlage", "Woher"], [(e(text), tag, e(basis)) for text, tag, basis in finding_rows])}
-<h3>Fremde Befunde nachgerechnet</h3>
+<h2 id="fremde-befunde">Fremde Befunde nachgerechnet</h2>
 <p class="lede-text">Das Projekt <a href="https://github.com/haraldschilly/austrian-law-lean">austrian-law-lean</a> führt eine Liste mutmaßlicher Fehler in österreichischen Gesetzen.
 {len(foreign["results"])} Verweisstellen daraus haben wir an einem eigenen RIS-Abruf (Fassung vom {e(foreign["fassungVom"])}) geprüft: {sum(r["confirmed"] for r in foreign["results"])} bestätigt. Grundlage ist ein Skript, kein Lean-Beweis.</p>
 {table(["Stelle", "Verweist auf", "Ergebnis"], foreign_rows)}
@@ -1013,7 +1072,7 @@ Bei Ehrlichkeit und Nachvollziehbarkeit sind wir gleichauf oder besser, bei Umfa
 <div class="cards">
 <div class="card"><h3>Als Nächstes</h3><ul>
 <li>Auftragsart als ungeklärte Tatsache; Sektorenauftraggeber und Konzessionen</li>
-<li>Einen Fall selbst ausprobieren; englische Kurzfassung</li>
+<li>Testfragen für KI-Systeme aus den Fällen; englische Kurzfassung</li>
 </ul></div>
 <div class="card"><h3>Danach</h3><ul>
 <li>Gerüstwerkzeug, Satzkatalog und Arbeitsanleitung für weitere Paragraphen</li>
@@ -1027,7 +1086,7 @@ Bei Ehrlichkeit und Nachvollziehbarkeit sind wir gleichauf oder besser, bei Umfa
 </div>
 <p class="reason">Vollständig in {link("STATUS.md", "Arbeitsstand und Ausblick")}.</p>
 
-<p class="divider"><span>Belege und Einzelheiten</span></p>
+<p class="divider"><span>Belege</span></p>
 
 <h2 id="pruefung">Was geprüft ist</h2>
 {table(["Gegenstand", "Stand"], [
@@ -1113,15 +1172,88 @@ Die Tabellen zeigen die gebundenen Paragraphen, die durch die Novelle BGBl. I Nr
 <li>Gesamtlauf: <code>bash scripts/verify.sh</code> baut, prüft Axiome, Quellen, Quellenbindung und Inventare und erzeugt diese Seite neu.</li>
 </ul>
 
+"""
+    footer = f"""<footer><div class="wrap">
+Erzeugt am {e(generated)} durch <code>scripts/render_site.py</code> aus den Berichten im Repository. Keine Rechtsberatung, keine amtliche Auskunft.
+Ohne Fremdressourcen; Eingaben im Rechner bleiben im Browser. Fehler melden: <a href="https://github.com/devskale/lean4austrianlaw/issues">Issues</a>. Quellcode: <a href="https://github.com/devskale/lean4austrianlaw">github.com/devskale/lean4austrianlaw</a>, Apache-2.0 mit Ausnahmen laut <a href="https://github.com/devskale/lean4austrianlaw/blob/main/NOTICE">NOTICE</a>; Rechtstexte aus dem RIS (CC BY 4.0).
+</div></footer>"""
+    index_hero = f"""<header class="hero">
+<div class="wrap">
+<p class="eyebrow">AustrianLegalLean · Law as Code für Österreich</p>
+<h1>Vergaberecht zum Nachrechnen</h1>
+<p class="lede">Wir übersetzen österreichisches Bundesrecht in geprüften Code. Jedes Ergebnis führt zurück zum Wortlaut im RIS, und was nicht feststeht, bleibt <strong>offen</strong>.</p>
+<p class="hero-links">
+<a class="button" href="#rechner">Rechner ausprobieren</a>
+<a class="button ghost" href="#befunde">Befunde</a>
+<a class="button ghost" href="#daten">Daten</a>
+<a class="button ghost" href="https://github.com/devskale/lean4austrianlaw">GitHub</a>
+</p>
+</div>
+</header>"""
+    index_nav = """<a href="#rechner">Rechner</a><a href="#befunde">Befunde</a><a href="#beweis">Was „bewiesen“ heißt</a><a href="#daten">Daten</a>
+<a href="#umfang">Umfang</a><a href="intro.html">Intro</a><a href="methodik.html">Methodik</a><a href="belege.html">Belege</a>"""
+    evidence_hero = """<header class="hero hero-small">
+<div class="wrap">
+<p class="eyebrow">AustrianLegalLean · Belege</p>
+<p class="hero-links"><a class="button" href="index.html">Zur Startseite</a></p>
+</div>
+</header>"""
+    evidence_nav = """<a href="index.html">Startseite</a>
+<span class="group">Ergebnisse</span><a href="#stand">Stand</a><a href="#schwellenwerte">Schwellenwerte</a><a href="#faelle">Fälle</a><a href="#lose">Lose</a>
+<a href="#fremde-befunde">Fremde Befunde</a><a href="#grenzen">Grenzen</a><a href="#vergleich">Vergleich</a><a href="#ausblick">Ausblick</a>
+<span class="break"></span>
+<span class="group">Belege</span><a href="#pruefung">Was geprüft ist</a><a href="#schaetzung">Schätzung</a><a href="#quellen">Quellen</a>
+<a href="#querverweise">Querverweise</a><a href="#aussagen">Aussagen</a><a href="#nachweise">Nachweise</a>
+<a href="#verlauf">Fassungsverlauf</a><a href="#beobachten">Beobachten</a><a href="methodik.html">Methodik</a>"""
+    script = (ROOT / "scripts/rechner.js").read_text(encoding="utf-8")
+    data = json.dumps(rechner, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    # Früher stand alles auf einer Seite: alte Sprungmarken führen auf die Belegseite.
+    redirect = ('if(location.hash&&!document.getElementById(decodeURIComponent(location.hash.slice(1))))'
+                'location.replace("belege.html"+location.hash);')
+    index_tail = (f'<script type="application/json" id="rechner-daten">{data}</script>\n'
+                  f"<script>\n{script}</script>\n<script>{redirect}</script>")
+    pages = {"index.html": ("AustrianLegalLean – Vergaberecht zum Nachrechnen", index_hero, index_nav, index_body, index_tail),
+             "belege.html": ("Belege – AustrianLegalLean", evidence_hero, evidence_nav, evidence_body, "")}
+    ids = {name: set(re.findall(r'\bid="([^"]+)"', page[3])) | {"top", "main"} for name, page in pages.items()}
+
+    def cross(name, html_text):
+        """Sprungmarken auf die andere Seite ergänzen; eine Marke ohne Ziel ist ein Fehler."""
+        other = next(page for page in pages if page != name)
+
+        def target(match):
+            mark = html.unescape(match[1])
+            if mark in ids[name]:
+                return match[0]
+            if mark in ids[other]:
+                return f'href="{other}#{match[1]}"'
+            raise ValueError(f"{name}: Sprungmarke ohne Ziel: #{mark}")
+        return re.sub(r'href="#([^"]+)"', target, html_text)
+
+    return {name: f"""<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="Schwellenwert-Rechner zum BVergG 2018 und Fehlersuche in österreichischen Gesetzen: an das RIS gebunden, in Lean 4 geprüft.">
+<meta name="color-scheme" content="light dark">
+<style>{css}</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Zum Inhalt springen</a>
+{cross(name, hero)}
+<nav class="toc" aria-label="Inhalt"><div class="wrap">
+{cross(name, nav)}
+</div></nav>
+<a class="totop" href="#top" aria-label="Nach oben" title="Nach oben">↑</a>
+<main id="main" class="wrap{' doc' if name != 'index.html' else ''}">
+{cross(name, body)}
 </main>
-<footer><div class="wrap">
-Erzeugt am {e(generated)} durch <code>scripts/render_site.py</code> aus den Berichten im Repository.
-Ohne JavaScript und ohne Fremdressourcen. Fehler melden: <a href="https://github.com/devskale/lean4austrianlaw/issues">Issues</a>. Quellcode: <a href="https://github.com/devskale/lean4austrianlaw">github.com/devskale/lean4austrianlaw</a>, Apache-2.0 mit Ausnahmen laut <a href="https://github.com/devskale/lean4austrianlaw/blob/main/NOTICE">NOTICE</a>; Rechtstexte aus dem RIS (CC BY 4.0).
-</div></footer>
+{footer}
+{tail}
 </body>
 </html>
-"""
-    return document
+""" for name, (title, hero, nav, body, tail) in pages.items()}
 
 
 def main():
@@ -1137,10 +1269,12 @@ def main():
             inventories[item["id"]] = load(name, {})
     axioms = (ROOT / "reports/axioms.txt").read_text(encoding="utf-8") if (ROOT / "reports/axioms.txt").exists() else ""
     TARGET.parent.mkdir(parents=True, exist_ok=True)
-    TARGET.write_text(render(demo, manifest, inventories, axioms, date.today().isoformat()), encoding="utf-8")
+    main_pages = render(demo, manifest, inventories, axioms, date.today().isoformat())
+    for name, text in main_pages.items():
+        (TARGET.parent / name).write_text(text, encoding="utf-8")
     pages = doc_pages(CSS)
-    total = sum((TARGET.parent / page).stat().st_size for page in pages) + TARGET.stat().st_size
-    print(f"{TARGET.relative_to(ROOT)} und {len(pages)} Dokumentationsseiten: {total:,} Bytes".replace(",", "\u00a0"))
+    total = sum((TARGET.parent / page).stat().st_size for page in [*pages, *main_pages])
+    print(f"Startseite, Belege und {len(pages)} Dokumentationsseiten: {total:,} Bytes".replace(",", "\u00a0"))
     return 0
 
 

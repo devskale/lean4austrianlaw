@@ -1,4 +1,5 @@
 import AustrianLegalLean.Analysis.Report
+import AustrianLegalLean.Analysis.Rechner
 import AustrianLegalLean.Statutes.Inventory
 import AustrianLegalLean.Statutes.BVergG2018.Wortlaut
 import AustrianLegalLean.Statutes.Generated.Dates
@@ -151,3 +152,7 @@ open AustrianLegalLean AustrianLegalLean.BVergG2018
 #print axioms AustrianLegalLean.FineRefs.ABGB.units_sorted
 #print axioms AustrianLegalLean.FineRefs.ABGB.dangling_exact
 #print axioms AustrianLegalLean.FineRefs.ABGB.everyReference
+-- Daten des Rechners auf der Website.
+#print axioms AustrianLegalLean.Rechner.thresholds_constant
+#print axioms AustrianLegalLean.Rechner.candidates_constant
+#print axioms AustrianLegalLean.Rechner.labelled_amounts

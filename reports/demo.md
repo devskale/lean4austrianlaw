@@ -307,5 +307,5 @@ L-S-2026 · Dienstleistungsauftrag gemäß Anhang XVI · Stichtag 10.12.2026 · 
   Los 90 000 Euro → Unterschwellenbereich
   Los 60 000 Euro, ausgewählt → Unterschwellenbereich
 
-Verwendung: lake exe legal-demo [--json | --case FALL-ID [--json] | --los LOSFALL-ID | --inventory QUELL-ID DATEI]
+Verwendung: lake exe legal-demo [--json | --rechner | --case FALL-ID [--json] | --los LOSFALL-ID | --inventory QUELL-ID DATEI]
 ```
