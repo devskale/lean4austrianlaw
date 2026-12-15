@@ -22,8 +22,10 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "sources/manifest.json"
 
 REFERENCE = re.compile(
-    r"§§?\s*((?:\d+[a-z]?)(?:\s*(?:bis|und|oder|bzw|sowie|,|–|—|-)\s*\d+[a-z]?)*)")
-CONNECTOR = re.compile(r"\s*(bis|und|oder|bzw|sowie|,|–|—|-)\s*")
+    r"§§?\.*\s*((?:\d+[a-z]?)(?:\s*(?:bis|und|u\.|oder|bzw|sowie|,|–|—|-)\s*\d+[a-z]?)*)")
+CONNECTOR = re.compile(r"\s*(bis|und|u\.|oder|bzw|sowie|,|–|—|-)\s*")
+# §-Zeichen ohne Nummer, gelesen: "in den vorhergehenden §§.in Rücksicht einer neuen Bauführung".
+UNNUMBERED = {("ABGB", "§ 342")}
 STOP = {"Abs", "Z", "Satz", "Sätze", "Art", "Anl", "lit", "subpkt", "HG", "BG", "BGBl", "Nr", "S",
         "Fassung", "idF", "idgF", "ABl", "EU", "EWR", "Nr.", "Abs.", "Z.", "Art.", "Anl.", "lit.", "bzw", "a", "b",
         "c", "d", "e", "f", "g", "h", "Sa", "Hs", "Teil", "Kapitel", "Hauptstück", "Abschnitt", "Zeile", "Spalte"}
@@ -123,6 +125,11 @@ def collect(source):
             continue
         text = ris_xml.norm_text(ris_xml.parse((directory / f"{record['id']}.xml").read_bytes()))
         label = record["paragraph"]
+        read = [match.span() for match in REFERENCE.finditer(text)]
+        for sign in re.finditer("§+", text):
+            if not any(start <= sign.start() < end for start, end in read) and (own, label) not in UNNUMBERED:
+                raise ValueError(f"{own} {label}: §-Zeichen nicht als Verweis gelesen: "
+                                 f"{text[max(0, sign.start() - 40):sign.end() + 40]}")
         for match in REFERENCE.finditer(text):
             before = text[max(0, match.start() - 90):match.start()]
             after = text[match.end():match.end() + 80]

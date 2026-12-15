@@ -1133,8 +1133,8 @@ Nur die innerlichen Verweise werden geprüft: Ihre Ziele werden als Zahlen in ei
 dass die Zahlen die Schlüssel unterscheiden, und dass jeder innere Verweis sein Ziel findet oder in der Liste ohne Ziel steht.</p>
 {references_section(demo)}
 <p class="reason">Die Spalte „äußere / zeitliche / Änderung“ zählt das Skript (gelesen, nicht bewiesen); geltende Stellen und Verweise ohne Ziel stehen in
-<code>reports/demo.json</code> und sind Teil der bewiesenen Sätze. Der ABGB-Befund: § 870 verweist auf den 1938 außer Kraft getretenen § 55, § 904 auf den außer Kraft getretenen § 704;
-das RIS führt beide nur im Fassungsverlauf. Details: {link("docs/methodik.md", "Methodik, Prüfebene Querverweise")} und {link("docs/lean-nachweise.md")}.</p>
+<code>reports/demo.json</code> und sind Teil der bewiesenen Sätze. Der ABGB-Befund: § 870 verweist auf den 1938 außer Kraft getretenen § 55, § 904 auf den außer Kraft getretenen § 704, § 953 auf den außer Kraft getretenen § 952;
+das RIS führt alle drei nur im Fassungsverlauf. Details: {link("docs/methodik.md", "Methodik, Prüfebene Querverweise")} und {link("docs/lean-nachweise.md")}.</p>
 
 <h3>Absätze, Ziffern und Buchstaben</h3>
 <p class="lede-text">Dieselbe Prüfung eine Ebene tiefer: Gibt es bei „§ 44 Abs. 2 Z 2“ auch die Z 2? Verweise ohne Paragraph („Abs. 2“) gelten für die Stelle, an der sie stehen.
