@@ -52,15 +52,15 @@ for axioms in re.findall(r"depends on axioms: \[([^\]]*)\]", log):
     if unexpected:
         raise SystemExit(f"Unzulässige Axiomabhängigkeit: {unexpected}")
 for finding in demo.get("findings", []):
-    if finding["basis"] not in ("proved", "mechanical", "read"):
+    if finding["basis"] not in ("proved", "mechanical", "reading"):
         raise SystemExit(f"Befund {finding['id']}: unbekannte Grundlage")
-    if (finding["basis"] == "proved") != bool(finding["theorems"]):
-        raise SystemExit(f"Befund {finding['id']}: 'proved' verlangt Sätze, andere Grundlagen dürfen keine nennen")
+    if finding["basis"] == "proved" and not finding["theorems"]:
+        raise SystemExit(f"Befund {finding['id']}: 'proved' verlangt Sätze")
     missing = [name for name in finding["theorems"] if not known(name)]
     if missing:
         raise SystemExit(f"Befund {finding['id']} nennt nicht geprüfte Sätze: {missing}")
 print(f"Axiomprüfung: {len(names)} Theoreme, davon {len(expected)} im Regelkatalog")
-print(f"Befunde: {len(demo.get('findings', []))}, bewiesene nennen nur Sätze aus dem Axiomaudit")
+print(f"Befunde: {len(demo.get('findings', []))}, genannte Sätze stehen im Axiomaudit")
 PY
 
 # Quellen, Aussagen, Regel- und Fallbezüge sowie die Schwellenwert-Tabelle.
@@ -90,12 +90,25 @@ for generated in AustrianLegalLean/Statutes/Generated/*References.lean; do
 done
 printf '%s\n' "Querverweis-Dateien: mit dem Quellenarchiv im Einklang."
 
+# Kalenderdaten: erzeugte Lean-Datei stimmt mit dem Archiv überein.
+python3 scripts/check_dates.py "$scratch_dir/Dates.lean"
+if ! cmp -s AustrianLegalLean/Statutes/Generated/Dates.lean "$scratch_dir/Dates.lean"; then
+    printf '%s\n' 'Erzeugte Datei veraltet: python3 scripts/check_dates.py AustrianLegalLean/Statutes/Generated/Dates.lean' >&2
+    exit 1
+fi
+
+# Verweisbefunde aus austrian-law-lean am eigenen RIS-Abruf nachgerechnet.
+python3 scripts/fremdbefunde.py check
+
 # Berichte.
 lake exe legal-demo > "$scratch_dir/demo.md"
 python3 scripts/render_report.py "$scratch_dir/demo.json" "$scratch_dir/demo.md"
 mv "$scratch_dir/axioms.txt" reports/axioms.txt
 mv "$scratch_dir/demo.json" reports/demo.json
 mv "$scratch_dir/demo.md" reports/demo.md
+
+# Befunde im gemeinsamen Format (results/) und Selbstausweis (formalisation.json).
+python3 scripts/write_results.py
 
 # Website aus den Berichten erzeugen.
 python3 scripts/render_site.py

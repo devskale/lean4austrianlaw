@@ -71,9 +71,11 @@ python3 scripts/fetch_sources.py verify --demo reports/demo.json   # nur Quellen
 | Schätzung | § 13 Abs. 1 und 3, § 15 Abs. 1, § 16 Abs. 2: Wert ohne Umsatzsteuer, Stichtag der Schätzung, 12- und 48-Monats-Grenzen |
 | Lose | §§ 14 Abs. 3–4, 15 Abs. 4–5, 16 Abs. 5–6: Kumulierung, Losgrenzen, 20-%-Grenze ohne Rundung |
 | Fälle | 36 Fälle (31 sicher, 5 offen) und 10 Losfälle mit 33 Losen (31 sicher, 2 offen), Ergebnisse per `decide` geprüft; jeder Tabelleneintrag der Schwellenwerte hat einen Grenzfall am Stichtag seiner Kundmachung |
-| Nachweise | 124 Theoreme im Axiomaudit, nur `propext`, `Quot.sound` und `Classical.choice` |
+| Nachweise | 126 Theoreme im Axiomaudit, nur `propext`, `Quot.sound` und `Classical.choice` |
 | Gegenprobe | Schwellenwert-Tabelle in Lean aus dem Wortlaut von Fußnoten und Kundmachungen gelesen und mit der Tabelle verglichen; zweite Schwellenwert-Funktion mit Übereinstimmungssatz; 16 Tabellenzeilen, 36 Fälle und 33 Lose in Python unabhängig nachgerechnet |
-| Querverweise | 3.652 innere Verweise in vier Gesetzen geprüft; alle lösen sich auf bis auf zwei im ABGB (§ 870 → § 55, § 904 → § 704), bewiesen |
+| Querverweise | 3.654 innere Verweise in vier Gesetzen geprüft; alle lösen sich auf bis auf zwei im ABGB (§ 870 → § 55, § 904 → § 704), bewiesen |
+| Kalenderdaten | 501 Nennungen in den geltenden Fassungen und 2.970 im Fassungsverlauf geprüft, kein unmöglicher Tag; die 177 verschiedenen geltenden Daten prüft Lean |
+| Fremde Befunde | Sechs Verweisstellen aus [austrian-law-lean](https://github.com/haraldschilly/austrian-law-lean) (AußStrG, EPG, TEG, ArbVG) am eigenen RIS-Abruf nachgerechnet, alle bestätigt ([Bericht](reports/fremdbefunde.json)) |
 
 Berichte: [Fallbericht](reports/demo.md) · [JSON](reports/demo.json) · [Axiomprotokoll](reports/axioms.txt) · [Inventar BVergG 2018](reports/inventar-bvergg2018.md) · [Inventar ABGB](reports/inventar-abgb.md)
 
@@ -103,6 +105,8 @@ Markdown-Verweise der Website öffnen auf GitHub, damit sie gerendert werden; Da
 - [Methodik](docs/methodik.md): Frage und Zweck, Vertrauenskette, fünf Prüf-Ebenen, Korpusregeln, Delegation an schwächere Modelle, Änderungsprotokoll
 - [Intro](docs/intro.md) · [Quellen](docs/quellen.md) · [Modell und Grenzen](docs/modell.md) · [Lean-Nachweise im Vergleich](docs/lean-nachweise.md) · [Review-Bogen](docs/review-bogen.md) · [Arbeitsstand](STATUS.md) · [Beobachten](NOTES.md)
 
+- [`results/`](results/summary.json): Befunde als CSV und JSONL nach dem Standards-Entwurf von [awesome-formal-law](https://github.com/lexifina/awesome-formal-law); [`formalisation.json`](formalisation.json): Selbstausweis
+
 ## Quellenarchiv aktualisieren
 
 Das Archiv wird nicht mit der Website ausgeliefert; es liegt im Repository und lässt sich gegen das RIS abgleichen. `bash scripts/update_sources.sh` ruft die Fassung am heutigen Stichtag aller Gesetze erneut ab, vergleicht sie mit dem Archiv und archiviert eine neuere Fassung als eigenen Abruf, ohne den Normenstand des Modells zu ändern. Siehe [Quellen, Aktualisieren](docs/quellen.md).
@@ -115,6 +119,10 @@ Jedes im RIS konsolidierte Bundesrecht lässt sich über seine Gesetzesnummer ar
 python3 scripts/fetch_sources.py capture --gesetz 20010295 --abkuerzung "BVergG 2018" \
   --fassung-vom 2026-12-10 --kundmachungsorgan "BGBl. I Nr. 65/2018"
 ```
+
+## Lizenz
+
+Code und Dokumentation stehen unter der [Apache License 2.0](LICENSE). Ausgenommen sind die Rechtstexte und Metadaten aus dem RIS (Datenlizenz CC BY 4.0, Quelle: Rechtsinformationssystem des Bundes; Gesetze, Verordnungen und Kundmachungen sind nach § 7 UrhG freie Werke) und Teile, die aus [lean4germanlaw](https://github.com/lukaskawerau/lean4germanlaw) übernommen oder angepasst sind: Jenes Projekt nennt keine Lizenz, deshalb können wir dafür keine erteilen. Die Dateien stehen in [NOTICE](NOTICE).
 
 ## Grenzen
 

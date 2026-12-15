@@ -1,0 +1,24 @@
+lean4austrianlaw
+Copyright 2026 devskale
+
+Code und Dokumentation: Apache License 2.0 (siehe LICENSE), mit folgenden Ausnahmen.
+
+1. Rechtstexte und Metadaten (sources/originals, sources/fremdbefunde, Zitate in Code und Berichten)
+   Quelle: Rechtsinformationssystem des Bundes (RIS), Bundeskanzleramt, über die OGD-RIS API,
+   https://www.data.gv.at/katalog/dataset/0fb9ae1a-92cb-4ab8-a589-470c16d4fe21
+   Datenlizenz laut data.gv.at: Creative Commons Namensnennung 4.0 (CC BY 4.0),
+   https://creativecommons.org/licenses/by/4.0/
+   Gesetze, Verordnungen und Kundmachungen sind nach § 7 Abs. 1 UrhG freie Werke.
+   Das Handbuch der OGD-RIS API (sources/originals/ogd-ris-api-handbuch-v2_6) ist ein fremdes Werk.
+
+2. Aus lean4germanlaw übernommene oder angepasste Teile
+   https://github.com/lukaskawerau/lean4germanlaw (Lukas Kawerau) diente als Vorbild. Einzelne Teile sind
+   wörtlich oder angepasst übernommen, vor allem in
+     AustrianLegalLean/Statutes/Inventory.lean
+     AustrianLegalLean/Analysis/Report.lean   (JSON-Ausgabe)
+     scripts/fetch_sources.py
+     scripts/normset_inventory.py
+     scripts/statements.py
+     scripts/verify.sh
+   Jenes Projekt nennt keine Lizenz (Stand 15.12.2026). Für diese Teile kann hier keine Lizenz
+   erteilt werden; die Apache License gilt dort nur für den eigenen Anteil.

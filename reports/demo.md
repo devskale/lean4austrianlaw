@@ -9,7 +9,7 @@ Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach §§ 12 bis 1
 - 36 Fälle, davon 31 sicher entschieden und 5 offen.
 - 10 Losfälle mit 33 Losen, davon 2 offen.
 - 16 Einträge der Schwellenwert-Tabelle, jeder gestützt auf Fußnote, Betrag und Anwendungstag der Kundmachung.
-- 6 Regeln mit 108 geprüften Nachweisen.
+- 7 Regeln mit 110 geprüften Nachweisen.
 
 ## Offene Ergebnisse
 
@@ -53,7 +53,7 @@ Querverweise (innere Verweise, vom Skript gesammelt, von Lean geprüft):
   BVergG 2018: 1107 innere Verweise gegen 380 geltende Stellen, alle lösen sich auf.
   BVergGKonz 2018: 327 innere Verweise gegen 124 geltende Stellen, alle lösen sich auf.
   BVergGVS 2012: 470 innere Verweise gegen 155 geltende Stellen, alle lösen sich auf.
-  ABGB: 1748 innere Verweise gegen 1333 geltende Stellen, § 870 → § 55 ohne geltende Stelle; § 904 → § 704 ohne geltende Stelle.
+  ABGB: 1750 innere Verweise gegen 1333 geltende Stellen, § 870 → § 55 ohne geltende Stelle; § 904 → § 704 ohne geltende Stelle.
 
 Z1-2026-150k · Lieferauftrag · in Anhang III genannt · Stichtag 10.12.2026 · 150 000 Euro
   Lieferauftrag eines in Anhang III genannten Auftraggebers, geschätzter Wert 150 000 Euro, Stichtag 10.12.2026.

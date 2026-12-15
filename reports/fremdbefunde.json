@@ -1,0 +1,172 @@
+{
+ "project": "https://github.com/haraldschilly/austrian-law-lean",
+ "projectCommit": "88aa046",
+ "basis": "mechanical",
+ "fassungVom": "2026-12-15",
+ "documents": 16,
+ "results": [
+  {
+   "id": "aussstrg-131c-abs-1",
+   "law": "AußStrG",
+   "confirmed": true,
+   "verdict": "absent",
+   "quote": "einer Maßnahme zum Schutz eines Erwachsenen (§ 131a Abs. 2)",
+   "quoteFound": true,
+   "source": "§ 131c Abs. 1",
+   "sourceDocument": "NOR40192630",
+   "target": "§ 131a Abs. 2",
+   "targetDocument": "NOR40192628",
+   "targetInForceSince": "2018-07-01",
+   "missing": [
+    "Abs. 2"
+   ],
+   "lastVersionWithTarget": {
+    "document": "NOR40154217",
+    "until": "2018-06-30"
+   },
+   "currentUnits": {
+    "ohne Absatz": [
+     "1",
+     "2"
+    ]
+   }
+  },
+  {
+   "id": "epg-5-abs-2",
+   "law": "EPG",
+   "confirmed": true,
+   "verdict": "moved",
+   "quote": "Das Verbot des Abs. 1 Z 2",
+   "quoteFound": true,
+   "source": "§ 5 Abs. 2",
+   "sourceDocument": "NOR40270619",
+   "target": "§ 5 Abs. 1 Z 2",
+   "targetDocument": "NOR40270619",
+   "targetInForceSince": "2025-08-01",
+   "missing": [],
+   "lastVersionWithTarget": {
+    "document": "NOR40199482",
+    "until": "2025-07-31"
+   },
+   "currentUnits": {
+    "Abs. 1": [
+     "1",
+     "2"
+    ],
+    "Abs. 2": []
+   }
+  },
+  {
+   "id": "epg-19-abs-2-z-4",
+   "law": "EPG",
+   "confirmed": true,
+   "verdict": "absent",
+   "quote": "den Verboten des § 5 Abs. 1 Z 3 zuwider",
+   "quoteFound": true,
+   "source": "§ 19 Abs. 2 Z 4",
+   "sourceDocument": "NOR40270620",
+   "target": "§ 5 Abs. 1 Z 3",
+   "targetDocument": "NOR40270619",
+   "targetInForceSince": "2025-08-01",
+   "missing": [
+    "Abs. 1 Z 3"
+   ],
+   "lastVersionWithTarget": {
+    "document": "NOR40199482",
+    "until": "2025-07-31"
+   },
+   "currentUnits": {
+    "Abs. 1": [
+     "1",
+     "2"
+    ],
+    "Abs. 2": []
+   }
+  },
+  {
+   "id": "teg-21-abs-2",
+   "law": "TEG",
+   "confirmed": true,
+   "verdict": "absent",
+   "quote": "die Bestimmungen des § 13 Abs. 2",
+   "quoteFound": true,
+   "source": "§ 21 Abs. 2",
+   "sourceDocument": "NOR12025210",
+   "target": "§ 13 Abs. 2",
+   "targetDocument": "NOR40046955",
+   "targetInForceSince": "2005-01-01",
+   "missing": [
+    "Abs. 2"
+   ],
+   "lastVersionWithTarget": {
+    "document": "NOR12025202",
+    "until": "2004-12-31"
+   },
+   "currentUnits": {
+    "ohne Absatz": []
+   }
+  },
+  {
+   "id": "teg-23-abs-2",
+   "law": "TEG",
+   "confirmed": true,
+   "verdict": "absent",
+   "quote": "Das Gericht (§ 13 Abs. 2)",
+   "quoteFound": true,
+   "source": "§ 23 Abs. 2",
+   "sourceDocument": "NOR12025212",
+   "target": "§ 13 Abs. 2",
+   "targetDocument": "NOR40046955",
+   "targetInForceSince": "2005-01-01",
+   "missing": [
+    "Abs. 2"
+   ],
+   "lastVersionWithTarget": {
+    "document": "NOR12025202",
+    "until": "2004-12-31"
+   },
+   "currentUnits": {
+    "ohne Absatz": []
+   }
+  },
+  {
+   "id": "arbvg-237-abs-6",
+   "law": "ArbVG",
+   "confirmed": true,
+   "verdict": "absent",
+   "quote": "In den Fällen des Abs. 4 Z 2 bis 5",
+   "quoteFound": true,
+   "source": "§ 237 Abs. 6",
+   "sourceDocument": "NOR40188844",
+   "target": "§ 237 Abs. 4 Z 2 bis 5",
+   "targetDocument": "NOR40188844",
+   "targetInForceSince": "2017-01-01",
+   "missing": [
+    "Abs. 4 Z 2",
+    "Abs. 4 Z 3",
+    "Abs. 4 Z 4",
+    "Abs. 4 Z 5"
+   ],
+   "lastVersionWithTarget": null,
+   "currentUnits": {
+    "Abs. 1": [],
+    "Abs. 2": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "Abs. 3": [],
+    "Abs. 4": [],
+    "Abs. 5": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "Abs. 6": []
+   }
+  }
+ ]
+}

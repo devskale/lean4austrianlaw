@@ -32,6 +32,8 @@ jobs:
           mkdir -p _site/docs/site _site/sources
           cp -r docs/site/. _site/docs/site/
           cp -r reports _site/reports
+          cp -r results _site/results
+          cp formalisation.json LICENSE NOTICE _site/
           cp -r scripts _site/scripts
           cp sources/manifest.json _site/sources/
       - uses: actions/upload-pages-artifact@v3

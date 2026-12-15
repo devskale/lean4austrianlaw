@@ -2,7 +2,7 @@ import AustrianLegalLean.Statutes.References
 
 /-!
 ERZEUGT durch scripts/references.py aus ris-brkons-abgb-20261210 – nicht von Hand ändern.
-Innere Verweise (1748), geprüft gegen die 1333 geltenden Stellen der Fassung.
+Innere Verweise (1750), geprüft gegen die 1333 geltenden Stellen der Fassung.
 Die Auswahl der Verweise und ihre Einordnung als innerlich trifft das Skript; die
 Zahlen und den Baum setzt das Skript, die Prüfungen trifft Lean.
 -/
@@ -1075,7 +1075,9 @@ def references : List Ref :=
 ⟨"§ 902", "902", "§ 902. (1) Eine durch Vertrag oder Gesetz bes"⟩,
 ⟨"§ 903", "903", "§ 903. Ein Recht, dessen Erwerbung an einen b"⟩,
 ⟨"§ 904", "904", "§ 904. Ist keine gewisse Zeit für die Erfüllu"⟩,
-⟨"§ 904", "704", "rochen hat. Uebrigens müssen die Vorschriften, welche oben (§§ 704 – 706) in Rücksicht der den letzten Ano"⟩,
+⟨"§ 904", "704", "rochen hat. Uebrigens müssen die Vorschriften, welche oben (§§ 704 – 706) in Rücksicht der den letzten Anordnung"⟩,
+⟨"§ 904", "705", "rochen hat. Uebrigens müssen die Vorschriften, welche oben (§§ 704 – 706) in Rücksicht der den letzten Anordnung"⟩,
+⟨"§ 904", "706", "rochen hat. Uebrigens müssen die Vorschriften, welche oben (§§ 704 – 706) in Rücksicht der den letzten Anordnung"⟩,
 ⟨"§ 905", "905", "§ 905. (1) Kann der Erfüllungsort weder aus d"⟩,
 ⟨"§ 905", "429", "sort übersendete Sache geht mit dem Zeitpunkt der Übergabe (§ 429) an den Gläubiger über."⟩,
 ⟨"§ 905a", "905a", "§ 905a. Wird eine nur der Gattung nach bestimm"⟩,
@@ -1783,7 +1785,7 @@ theorem inForce_keys : inForceTree.toList = inForceKeys.map keyOf := by
 theorem keys_distinct : (inForceKeys ++ references.map Ref.target).all (fun key => decide (nameOf (keyOf key) = key)) = true := by decide
 
 /-- Die Verweise ohne geltendes Ziel, in der Reihenfolge ihres Auftretens. -/
-def danglingRefs : List Ref := [⟨"§ 870", "55", "ile durch List oder durch ungerechte und gegründete Furcht (§ 55) zu einem Vertrage veranlaßt worden, is"⟩, ⟨"§ 904", "704", "rochen hat. Uebrigens müssen die Vorschriften, welche oben (§§ 704 – 706) in Rücksicht der den letzten Ano"⟩]
+def danglingRefs : List Ref := [⟨"§ 870", "55", "ile durch List oder durch ungerechte und gegründete Furcht (§ 55) zu einem Vertrage veranlaßt worden, is"⟩, ⟨"§ 904", "704", "rochen hat. Uebrigens müssen die Vorschriften, welche oben (§§ 704 – 706) in Rücksicht der den letzten Anordnung"⟩]
 
 /-- Der Suchweg findet genau diese Verweise nicht. -/
 theorem dangling_refs : references.filter (fun r => !inForceTree.contains (keyOf r.target)) = danglingRefs := by

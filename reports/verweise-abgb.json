@@ -1,5 +1,5 @@
 {
- "plain": 1748,
+ "plain": 1750,
  "inForce": 1333,
  "targets": 1320,
  "danglingTargets": [
@@ -15,16 +15,16 @@
   {
    "source": "§ 904",
    "target": "704",
-   "quote": "rochen hat. Uebrigens müssen die Vorschriften, welche oben (§§ 704 – 706) in Rücksicht der den letzten Ano"
+   "quote": "rochen hat. Uebrigens müssen die Vorschriften, welche oben (§§ 704 – 706) in Rücksicht der den letzten Anordnung"
   }
  ],
  "kinds": {
-  "plain": 1748,
+  "plain": 1750,
   "external": 257,
   "historic": 64,
   "instruction": 426
  },
- "total": 2495,
+ "total": 2497,
  "sourceId": "ris-brkons-abgb-20261210",
  "abbreviation": "ABGB",
  "note": "Sammlung und Einordnung der Verweise trifft das Skript; die Auflösung der inneren Verweise prüft Lean (siehe die erzeugte Datei)."

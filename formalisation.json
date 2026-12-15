@@ -1,0 +1,78 @@
+{
+ "jurisdiction": "AT",
+ "scope": [
+  "statutes",
+  "regulations"
+ ],
+ "as_of": "2026-12-10",
+ "sources": [
+  {
+   "law": "ABGB",
+   "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001622",
+   "retrieved": "2026-12-10",
+   "sha256": "581b04f9eb9e0b8788ba01e61cd831bbd0ed6dc4c43c430a538efccd365a11ad"
+  },
+  {
+   "law": "BVergG 2018",
+   "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20010295",
+   "retrieved": "2026-12-10",
+   "sha256": "792037e7b62e4910564c573f175a50850436591afd284c1a5d84ed8c8c9f7fd3"
+  },
+  {
+   "law": "BVergGKonz 2018",
+   "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20010294",
+   "retrieved": "2026-12-10",
+   "sha256": "bd4b8f42032191904fe35c64ed0abf0bad90ba9bbcd9b2f4606cdeb639d2766b"
+  },
+  {
+   "law": "BVergGVS 2012",
+   "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20007693",
+   "retrieved": "2026-12-10",
+   "sha256": "a9f2d7a60a3982b8d0638d85350e6395221238a68574a8f5048f66da7464a746"
+  },
+  {
+   "law": "KSchw 2019",
+   "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20010829",
+   "retrieved": "2026-12-10",
+   "sha256": "5218b8792c4fbb4d3ed92673e1e48a97bc4953687b858948ec49b3a1846ee88d"
+  },
+  {
+   "law": "KSchw 2021",
+   "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20011760",
+   "retrieved": "2026-12-10",
+   "sha256": "14356c8f1cd704450ff259417724abc77d42744a42d8b0727a4a58c07f7bd774"
+  },
+  {
+   "law": "KSchw 2023",
+   "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20012435",
+   "retrieved": "2026-12-10",
+   "sha256": "8309731fa9162e6ec759c8ad2d67e1b09324e7660b51b4452b15f6a74e2effd0"
+  },
+  {
+   "law": "KSchw 2026",
+   "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20013245",
+   "retrieved": "2026-12-10",
+   "sha256": "25be75c499667f2a9efcc33fb5f37fb13a62eb758d2bd9f398e351c027fc6179"
+  },
+  {
+   "law": "KSchw 2026b",
+   "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20013246",
+   "retrieved": "2026-12-10",
+   "sha256": "753e61916a3fa8d30326faa0bfa3e164248b292f1a20b8098e99718668b15605"
+  }
+ ],
+ "sources_note": "sha256 is the aggregate over the hashes of all archived RIS documents of that law; hashes per file are in the capture.json files listed in sources/manifest.json",
+ "levels": [
+  "structure",
+  "references",
+  "rules"
+ ],
+ "levels_note": "structure and references: ABGB, BVergG 2018, BVergGKonz 2018, BVergGVS 2012; rules: BVergG 2018 §§ 12-16 only",
+ "prover": "lean 4.19.0",
+ "results": "results/",
+ "licence": {
+  "code": "Apache-2.0",
+  "data": "CC-BY-4.0"
+ },
+ "licence_note": "see NOTICE for third-party parts"
+}

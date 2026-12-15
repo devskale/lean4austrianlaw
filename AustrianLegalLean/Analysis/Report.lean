@@ -329,6 +329,8 @@ def rules : List Rule :=
         "AustrianLegalLean.BVergG2018.relevantDate_with_notice",
         "AustrianLegalLean.BVergG2018.relevantDate_without_notice",
         "AustrianLegalLean.BVergG2018.central_at_relevant_date"] },
+    { ruleId := "dates", sources := [],
+      theorems := ["AustrianLegalLean.Dates.citedDates_calendar", "AustrianLegalLean.Dates.september31_rejected"] },
     { ruleId := "references", sources := [],
       theorems := ["AustrianLegalLean.Refs.Tree.ok_lt", "AustrianLegalLean.Refs.Tree.ok_gt",
         "AustrianLegalLean.Refs.Tree.contains_iff", "AustrianLegalLean.Refs.Tree.keys_eq",
@@ -423,48 +425,81 @@ def referenceAuditJson (audit : ReferenceAudit) : String :=
     `basis` ist "proved" (Lean-Kernel), "mechanical" (Skript) oder "read" (nur gelesen). -/
 structure Observation where
   id : String
+  /-- Familie und Art nach dem Standards-Entwurf 0.1 von lexifina/awesome-formal-law, ergänzt um eigene Arten. -/
   family : String
+  kind : String
+  /-- "fault": mutmaßlicher Fehler im Gesetzestext; "observation": Auffälligkeit ohne diese Behauptung. -/
+  claim : String
   text : String
+  /-- "proved", "mechanical" oder "reading". -/
   basis : String
   evidence : String
+  citation : String
+  /-- RIS-Dokument, in dem `words` wörtlich steht. -/
+  document : String
+  words : String
+  targetCitation : String := ""
   theorems : List String := []
   sources : List String := []
 
 /-- Befundverzeichnis. Bewiesene Befunde nennen ihre Sätze; der Gesamtlauf prüft,
-    dass diese im Axiomaudit stehen. Ob ein Befund ein Fehler im Gesetz ist,
-    entscheidet die fachjuristische Prüfung. -/
+    dass diese im Axiomaudit stehen und dass `words` im Dokument steht. Ob ein
+    Befund ein Fehler im Gesetz ist, entscheidet die fachjuristische Prüfung. -/
 def observations : List Observation :=
-  [ { id := "lots-twenty-percent-readings", family := "wording", basis := "proved",
+  [ { id := "abgb-870-dead-reference", family := "reference", kind := "refToInactive", claim := "fault",
+      basis := "proved",
+      text := "ABGB § 870 verweist auf § 55, der 1938 außer Kraft getreten ist.",
+      evidence := "Querverweisprüfung in Lean",
+      citation := "ABGB § 870", document := "NOR12018593",
+      words := "durch List oder durch ungerechte und gegründete Furcht (§ 55) zu einem Vertrage veranlaßt worden",
+      targetCitation := "ABGB § 55",
+      theorems := ["AustrianLegalLean.Refs.ABGB.dangling_refs", "AustrianLegalLean.Refs.ABGB.everyReference"] },
+    { id := "abgb-904-dead-reference", family := "reference", kind := "refToInactive", claim := "fault",
+      basis := "proved",
+      text := "ABGB § 904 verweist auf die §§ 704 bis 706; § 704 ist außer Kraft getreten.",
+      evidence := "Querverweisprüfung in Lean; §§ 705 und 706 gelten",
+      citation := "ABGB § 904", document := "NOR12018628",
+      words := "welche oben (§§ 704 – 706) in Rücksicht",
+      targetCitation := "ABGB § 704",
+      theorems := ["AustrianLegalLean.Refs.ABGB.dangling_refs", "AustrianLegalLean.Refs.ABGB.everyReference"] },
+    { id := "lots-twenty-percent-readings", family := "logic", kind := "ambiguousScope", claim := "observation",
+      basis := "reading",
       text := "Die 20-%-Grenze bei Losen (§ 14 Abs. 3, § 15 Abs. 4, § 16 Abs. 5) lässt zwei Lesarten zu: ob ein " ++
         "ausgewähltes Los ab der Losgrenze mitzählt. Sie führen an einem Grenzfall zu verschiedenen Ergebnissen.",
-      evidence := "Beide Lesarten in Lean; Satz lot_readings_differ",
+      evidence := "Dass der Text beide Lesarten zulässt, ist gelesen; dass sie abweichen, beweist lot_readings_differ",
+      citation := "BVergG 2018 § 14 Abs. 3", document := "NOR40206715",
+      words := "sofern der kumulierte Wert der vom öffentlichen Auftraggeber ausgewählten Lose 20% des kumulierten " ++
+        "Wertes aller Lose nicht übersteigt",
       theorems := ["AustrianLegalLean.BVergG2018.lot_readings_differ",
         "AustrianLegalLean.BVergG2018.lotRange_unter_of_strict"],
       sources := [Statement.worksLotException, Statement.supplyLotException, Statement.serviceLotException] },
-    { id := "abgb-870-dead-reference", family := "reference", basis := "proved",
-      text := "ABGB § 870 verweist auf § 55, der 1938 außer Kraft getreten ist.",
-      evidence := "Querverweisprüfung in Lean",
-      theorems := ["AustrianLegalLean.Refs.ABGB.dangling_refs", "AustrianLegalLean.Refs.ABGB.everyReference"] },
-    { id := "abgb-904-dead-reference", family := "reference", basis := "proved",
-      text := "ABGB § 904 verweist auf § 704, der außer Kraft getreten ist.",
-      evidence := "Querverweisprüfung in Lean",
-      theorems := ["AustrianLegalLean.Refs.ABGB.dangling_refs", "AustrianLegalLean.Refs.ABGB.everyReference"] },
-    { id := "kschw2026b-numbering", family := "numbering", basis := "mechanical",
-      text := "BGBl. II Nr. 215/2026 führt im RIS nur § 3; §§ 1 und 2 wurden nicht vergeben.",
-      evidence := "Inventarprüfung lehnt die Nummernfolge erwartungsgemäß ab" },
-    { id := "bvergg-12-amounts-in-footnotes", family := "outdated", basis := "read",
+    { id := "kschw2026b-numbering", family := "numbering", kind := "designationGap", claim := "observation",
+      basis := "mechanical",
+      text := "BGBl. II Nr. 215/2026 führt im RIS nur § 3; §§ 1 und 2 kommen dort nicht vor.",
+      evidence := "Inventarprüfung lehnt die Nummernfolge erwartungsgemäß ab",
+      citation := "BGBl. II Nr. 215/2026 § 3", document := "NOR40279966",
+      words := "§ 3. (1) Die Schwellenwerte in § 10 Abs. 1 und § 117" },
+    { id := "bvergg-12-amounts-in-footnotes", family := "outdated", kind := "supersededFigure", claim := "observation",
+      basis := "mechanical",
       text := "§ 12 Abs. 1 BVergG 2018 nennt im Gesetzestext die Beträge von 2018; die geltenden stehen nur in den Fußnoten.",
-      evidence := "Fußnoten Anm. 1 bis 3 und Kundmachungen",
+      evidence := "Fußnoten Anm. 1 bis 3 des RIS; das Skript vergleicht die Beträge",
+      citation := "BVergG 2018 § 12 Abs. 1 Z 1, 3 und 4", document := "NOR40206713",
+      words := "mindestens 144 000 Euro", targetCitation := "BVergG 2018 § 12 Anm. 1 bis 3",
       sources := [Statement.z1Central, Statement.z3Other, Statement.z4Works] ++ Statement.footnoteSources },
-    { id := "kschw2026-retroactive-application", family := "wording", basis := "read",
+    { id := "kschw2026-retroactive-application", family := "logic", kind := "retroactiveApplication",
+      claim := "observation", basis := "mechanical",
       text := "BGBl. II Nr. 214/2026 ist am 21.7.2026 kundgemacht und ab 1.1.2026 anzuwenden; der Schwellenwert der Z 1 " ++
         "sinkt dabei von 143 000 auf 140 000 Euro.",
-      evidence := "Wortlaut der Kundmachung; das Modell rechnet ab 1.1.2026",
+      evidence := "Inkrafttretensdatum im RIS gegen den Wortlaut der Kundmachung; das Modell rechnet ab 1.1.2026",
+      citation := "BGBl. II Nr. 214/2026 § 1 Abs. 2", document := "NOR40279933",
+      words := "ab 1. Jänner 2026 anzuwenden",
       sources := ["kschw2026.1.1.z1-amount", "kschw2026.1.2.applicable-from"] } ]
 
 def observationJson (o : Observation) : String :=
-  obj [("id", str o.id), ("family", str o.family), ("text", str o.text), ("basis", str o.basis),
-    ("evidence", str o.evidence), ("theorems", strings o.theorems), ("sources", strings o.sources)]
+  obj [("id", str o.id), ("family", str o.family), ("kind", str o.kind), ("claim", str o.claim), ("text", str o.text),
+    ("basis", str o.basis), ("evidence", str o.evidence), ("citation", str o.citation), ("document", str o.document),
+    ("words", str o.words), ("targetCitation", str o.targetCitation), ("theorems", strings o.theorems),
+    ("sources", strings o.sources)]
 
 def ruleJson (rule : Rule) : String :=
   obj [("ruleId", str rule.ruleId), ("sources", strings rule.sources),
