@@ -32,7 +32,7 @@ Zwei Glieder sind Interpretation: die Aussage (was gehört zur Regel) und die De
 | 2 Inventar | Schlüssel eindeutig, Nummern aufsteigend und lückenlos, Status stimmig | Dieselben 4 Gesetze: 2.080 geltende, 583 außer Kraft getretene Stellen | Skript liest das XML, Lean prüft die Struktur; der Prüfer hat eigene Sätze und Gegenproben | Struktur, nicht Inhalt |
 | 3 Aussagen | Jede Aussage steht wörtlich an ihrer Stelle; Betrag und Stichtag jedes Tabelleneintrags stehen im Text | 77 Aussagen in §§ 12–16 BVergG 2018 und in den Schwellenwert-Kundmachungen | Skript: Ausschnitt im XML; Regel-, Theorem- und Fallbezug gegen den Lean-Bericht | Die Auswahl der Aussagen ist Lesung |
 | 4 Modell | Fälle rechnen richtig; die Regeln haben bewiesene Eigenschaften | 36 Fälle, 33 Lose, 139 Sätze im Axiomaudit | Kernel rechnet die Fälle; allgemeine Sätze sind bewiesen; Axiomaudit; verbotene Konstrukte werden abgewiesen | Gilt unter der Lesart |
-| 5 Querverweise | Jeder innerer Verweis nennt eine geltende Stelle desselben Gesetzes | 3.654 innere Verweise in vier Gesetzen, bewiesen; zwei ohne Ziel im ABGB (§ 870 → § 55, § 904 → § 704). Dazu 2.445 Verweise auf Absätze, Ziffern und Buchstaben, 17 ohne Ziel | Skript sammelt und ordnet und setzt die Schlüssel der geltenden Stellen als Zahlen in einen Suchbaum; Lean beweist, dass der Baum sortiert ist und genau diese Stellen trägt, dass die Zahlen die Schlüssel unterscheiden und dass jeder Verweis sein Ziel findet oder in der bewiesenen Liste ohne Ziel steht | Die Einordnung als innerer Verweis ist Lesung; die äußeren, zeitlich bestimmten und Änderungsanweisungen zählt nur das Skript |
+| 5 Querverweise | Jeder innerer Verweis nennt eine geltende Stelle desselben Gesetzes | 3.724 innere Verweise in vier Gesetzen, bewiesen; drei ohne Ziel im ABGB (§ 870 → § 55, § 904 → § 704, § 953 → § 952). Dazu 2.445 Verweise auf Absätze, Ziffern und Buchstaben, 17 ohne Ziel | Skript sammelt und ordnet und setzt die Schlüssel der geltenden Stellen als Zahlen in einen Suchbaum; Lean beweist, dass der Baum sortiert ist und genau diese Stellen trägt, dass die Zahlen die Schlüssel unterscheiden und dass jeder Verweis sein Ziel findet oder in der bewiesenen Liste ohne Ziel steht | Die Einordnung als innerer Verweis ist Lesung; die äußeren, zeitlich bestimmten und Änderungsanweisungen zählt nur das Skript |
 
 ## 4. Korpus: warum diese vier Gesetze
 
@@ -71,7 +71,7 @@ Das Vergaberecht 2018 besteht aus drei Bundesgesetzen: BVergG 2018 für öffentl
 
 ### Das ABGB als Grundlage und Maßstab
 
-Das ABGB ist das allgemeine Zivilrecht. Der Zuschlag ist ein Vertrag nach ABGB, und Fragen der Nichtigkeit oder des Schadensersatzes im Vergabeverfahren führen in es hinein. Es entspricht dem BGB im Schwesterprojekt lean4germanlaw und macht die Ansätze vergleichbar. Mit 1.333 Paragraphen und knapp 200 Jahren Änderungen ist es zudem der Härtetest für die Werkzeuge: Erste Ergebnisse sind zwei tote Verweise in gültigem Text, § 870 auf den 1938 aufgehobenen § 55 und § 904 auf den aufgehobenen § 704.
+Das ABGB ist das allgemeine Zivilrecht. Der Zuschlag ist ein Vertrag nach ABGB, und Fragen der Nichtigkeit oder des Schadensersatzes im Vergabeverfahren führen in es hinein. Es entspricht dem BGB im Schwesterprojekt lean4germanlaw und macht die Ansätze vergleichbar. Mit 1.333 Paragraphen und knapp 200 Jahren Änderungen ist es zudem der Härtetest für die Werkzeuge: Erste Ergebnisse sind drei tote Verweise in gültigem Text, § 870 auf den 1938 aufgehobenen § 55, § 904 auf den aufgehobenen § 704 und § 953 auf den aufgehobenen § 952.
 
 Ehrlicherweise: Im ABGB ist noch kein Paragraph inhaltlich bearbeitet. Sein Wert liegt bisher in Archiv, Inventar und Querverweisprüfung.
 
@@ -220,6 +220,7 @@ Neun von achtzehn Punkten sind erfüllt, sieben teilweise, zwei offen (Stand nac
 
 | Datum | Änderung |
 |---|---|
+| 15.12.2026 | Berichtigt: Der Verweissammler überging die alte Schreibweise "§." im ABGB. 3.724 statt 3.654 innere Verweise, drei statt zwei ohne Ziel (neu § 953 → § 952, als Beobachtung geführt). Ein §-Zeichen, das nicht als Verweis gelesen wird, lässt das Skript jetzt scheitern. |
 | 15.12.2026 | Querverweise auf Absatz-, Ziffern- und Buchstabenebene: 2.445 innere Verweise, 17 ohne Ziel, acht neue Befunde (sieben mutmaßliche Fehler, eine Beobachtung). 139 Sätze im Axiomaudit. |
 | 15.12.2026 | Befunde nach dem Standards-Entwurf von awesome-formal-law (`results/`), Grundlagen `proved`, `mechanical`, `reading`; die 20-%-Grenze auf "gelesen" zurückgestuft. Kalenderdaten geprüft, 177 davon in Lean. Sechs fremde Verweisbefunde am eigenen Abruf bestätigt. Verweissammler erfasst Bereiche mit Gedankenstrich ("§§ 704 – 706"): 3.654 statt 3.652 innere Verweise. Apache-2.0, `NOTICE`, `formalisation.json`. 126 Sätze im Axiomaudit. |
 | 10.12.2026 | Methodikseite angelegt: Vertrauenskette, fünf Ebenen, Korpusregeln für Gesetze und Paragraphen |

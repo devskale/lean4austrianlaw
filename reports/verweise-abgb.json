@@ -1,10 +1,11 @@
 {
- "plain": 1750,
+ "plain": 1820,
  "inForce": 1333,
- "targets": 1320,
+ "targets": 1321,
  "danglingTargets": [
   "55",
-  "704"
+  "704",
+  "952"
  ],
  "danglingReferences": [
   {
@@ -16,15 +17,20 @@
    "source": "§ 904",
    "target": "704",
    "quote": "rochen hat. Uebrigens müssen die Vorschriften, welche oben (§§ 704 – 706) in Rücksicht der den letzten Anordnung"
+  },
+  {
+   "source": "§ 953",
+   "target": "952",
+   "quote": "§ 953. Unter eben dieser (§. 952) Beschränkung können auch diejenigen Ge"
   }
  ],
  "kinds": {
-  "plain": 1750,
+  "plain": 1820,
   "external": 257,
   "historic": 64,
   "instruction": 426
  },
- "total": 2497,
+ "total": 2567,
  "sourceId": "ris-brkons-abgb-20261210",
  "abbreviation": "ABGB",
  "note": "Sammlung und Einordnung der Verweise trifft das Skript; die Auflösung der inneren Verweise prüft Lean (siehe die erzeugte Datei)."

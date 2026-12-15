@@ -29,7 +29,7 @@ LAWS = {"ABGB": "ABGB", "BVergG 2018": "BVergG2018", "BVergGKonz 2018": "BVergGK
 # Schluss- und Übergangsbestimmungen: Sie zählen geänderte Stellen auf, oft in früheren Fassungen.
 COMMENCEMENT = {"ABGB": {"1503"}, "BVergG": {"376"}, "BVergGKonz": {"118"}, "BVergGVS": {"145"}}
 
-HEAD = (r"§§?|(?<!\w)(?:Abs(?:ätze[ns]?|atz(?:es)?|\.)|Z(?:iffern?)?(?=\s*\d)|lit\.?(?=\s*[a-z]\b)"
+HEAD = (r"§§?\.*|(?<!\w)(?:Abs(?:ätze[ns]?|atz(?:es)?|\.)|Z(?:iffern?)?(?=\s*\d)|lit\.?(?=\s*[a-z]\b)"
         r"|sublit\.?(?=\s*[a-z]))")
 ORDINAL = r"(?:(?:ers|zwei|drit|vier|fünf|sechs|sieben|ach|neun|letz|vorletz)te[rn]?)"
 TOKEN = re.compile(
@@ -80,7 +80,7 @@ def parse_chain(text, start, units, reread):
     for index, (kind, value, stop) in enumerate(tokens):
         if kind == "head":
             level = head_level(value)
-            plural = plural or value == "§§"
+            plural = plural or value.startswith("§§")
             path[level:] = [None] * (5 - level)
             previous = None
         elif kind in ("num", "let"):
@@ -212,6 +212,7 @@ def selftest():
             ("§§ 4 Abs. 1 bzw. 167 bis 169 oder", ["4/1//", "167///", "168///", "169///"]),
             ("§ 54 Abs. 1 und Abs. 2 letzter Satz sowie 223 Abs. 1 und", ["54/1//", "54/2//", "223/1//"]),
             ("Abs. 4 Z 1 lit. a oder b in Verbindung stehen", ["/4/1/a", "/4/1/b"]),
+            ("§§. 35 Abs. 1 und 36 Abs. 2 und", ["35/1//", "36/2//"]),
             ("Z 2 bis 4 genannten", ["//2/", "//3/", "//4/"])):
         got = ["/".join(v or "" for v in path) for path in parse_chain(text, 0, units, [])[0]]
         if got != expected:
