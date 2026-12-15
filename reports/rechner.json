@@ -1,0 +1,2361 @@
+{
+ "fassungVom": "2026-12-10",
+ "periods": [
+  {
+   "from": "2018-08-21",
+   "situations": [
+    {
+     "kind": "works",
+     "annexXVI": "no",
+     "annexIII": "no",
+     "candidates": [
+      {
+       "ziffer": 4,
+       "amount": 5548000,
+       "sources": [
+        "bvergg2018.12.1.z4.works-threshold"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "supplies",
+     "annexXVI": "no",
+     "annexIII": "yes",
+     "candidates": [
+      {
+       "ziffer": 1,
+       "amount": 144000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "supplies",
+     "annexXVI": "no",
+     "annexIII": "no",
+     "candidates": [
+      {
+       "ziffer": 3,
+       "amount": 221000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "supplies",
+     "annexXVI": "no",
+     "annexIII": "unknown",
+     "candidates": [
+      {
+       "ziffer": 1,
+       "amount": 144000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 221000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "supplies",
+     "annexXVI": "no",
+     "annexIII": "disputed",
+     "candidates": [
+      {
+       "ziffer": 1,
+       "amount": 144000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 221000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "yes",
+     "annexIII": "yes",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "yes",
+     "annexIII": "no",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "yes",
+     "annexIII": "unknown",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "yes",
+     "annexIII": "disputed",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "no",
+     "annexIII": "yes",
+     "candidates": [
+      {
+       "ziffer": 1,
+       "amount": 144000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "no",
+     "annexIII": "no",
+     "candidates": [
+      {
+       "ziffer": 3,
+       "amount": 221000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "no",
+     "annexIII": "unknown",
+     "candidates": [
+      {
+       "ziffer": 1,
+       "amount": 144000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 221000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "no",
+     "annexIII": "disputed",
+     "candidates": [
+      {
+       "ziffer": 1,
+       "amount": 144000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 221000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "unknown",
+     "annexIII": "yes",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      },
+      {
+       "ziffer": 1,
+       "amount": 144000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "unknown",
+     "annexIII": "no",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 221000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "unknown",
+     "annexIII": "unknown",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      },
+      {
+       "ziffer": 1,
+       "amount": 144000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 221000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "unknown",
+     "annexIII": "disputed",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      },
+      {
+       "ziffer": 1,
+       "amount": 144000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 221000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "disputed",
+     "annexIII": "yes",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      },
+      {
+       "ziffer": 1,
+       "amount": 144000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "disputed",
+     "annexIII": "no",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 221000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "disputed",
+     "annexIII": "unknown",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      },
+      {
+       "ziffer": 1,
+       "amount": 144000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 221000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "disputed",
+     "annexIII": "disputed",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      },
+      {
+       "ziffer": 1,
+       "amount": 144000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 221000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "2020-01-01",
+   "situations": [
+    {
+     "kind": "works",
+     "annexXVI": "no",
+     "annexIII": "no",
+     "candidates": [
+      {
+       "ziffer": 4,
+       "amount": 5350000,
+       "sources": [
+        "bvergg2018.12.1.z4.works-threshold",
+        "bvergg2018.12.fn.anm3-2020",
+        "kschw2019.1.1.z4-amount",
+        "kschw2019.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "supplies",
+     "annexXVI": "no",
+     "annexIII": "yes",
+     "candidates": [
+      {
+       "ziffer": 1,
+       "amount": 139000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2020",
+        "kschw2019.1.1.z1-amount",
+        "kschw2019.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "supplies",
+     "annexXVI": "no",
+     "annexIII": "no",
+     "candidates": [
+      {
+       "ziffer": 3,
+       "amount": 214000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2020",
+        "kschw2019.1.1.z3-amount",
+        "kschw2019.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "supplies",
+     "annexXVI": "no",
+     "annexIII": "unknown",
+     "candidates": [
+      {
+       "ziffer": 1,
+       "amount": 139000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2020",
+        "kschw2019.1.1.z1-amount",
+        "kschw2019.1.2.applicable-from"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 214000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2020",
+        "kschw2019.1.1.z3-amount",
+        "kschw2019.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "supplies",
+     "annexXVI": "no",
+     "annexIII": "disputed",
+     "candidates": [
+      {
+       "ziffer": 1,
+       "amount": 139000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2020",
+        "kschw2019.1.1.z1-amount",
+        "kschw2019.1.2.applicable-from"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 214000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2020",
+        "kschw2019.1.1.z3-amount",
+        "kschw2019.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "yes",
+     "annexIII": "yes",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "yes",
+     "annexIII": "no",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "yes",
+     "annexIII": "unknown",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "yes",
+     "annexIII": "disputed",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "no",
+     "annexIII": "yes",
+     "candidates": [
+      {
+       "ziffer": 1,
+       "amount": 139000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2020",
+        "kschw2019.1.1.z1-amount",
+        "kschw2019.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "no",
+     "annexIII": "no",
+     "candidates": [
+      {
+       "ziffer": 3,
+       "amount": 214000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2020",
+        "kschw2019.1.1.z3-amount",
+        "kschw2019.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "no",
+     "annexIII": "unknown",
+     "candidates": [
+      {
+       "ziffer": 1,
+       "amount": 139000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2020",
+        "kschw2019.1.1.z1-amount",
+        "kschw2019.1.2.applicable-from"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 214000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2020",
+        "kschw2019.1.1.z3-amount",
+        "kschw2019.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "no",
+     "annexIII": "disputed",
+     "candidates": [
+      {
+       "ziffer": 1,
+       "amount": 139000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2020",
+        "kschw2019.1.1.z1-amount",
+        "kschw2019.1.2.applicable-from"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 214000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2020",
+        "kschw2019.1.1.z3-amount",
+        "kschw2019.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "unknown",
+     "annexIII": "yes",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      },
+      {
+       "ziffer": 1,
+       "amount": 139000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2020",
+        "kschw2019.1.1.z1-amount",
+        "kschw2019.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "unknown",
+     "annexIII": "no",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 214000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2020",
+        "kschw2019.1.1.z3-amount",
+        "kschw2019.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "unknown",
+     "annexIII": "unknown",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      },
+      {
+       "ziffer": 1,
+       "amount": 139000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2020",
+        "kschw2019.1.1.z1-amount",
+        "kschw2019.1.2.applicable-from"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 214000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2020",
+        "kschw2019.1.1.z3-amount",
+        "kschw2019.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "unknown",
+     "annexIII": "disputed",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      },
+      {
+       "ziffer": 1,
+       "amount": 139000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2020",
+        "kschw2019.1.1.z1-amount",
+        "kschw2019.1.2.applicable-from"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 214000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2020",
+        "kschw2019.1.1.z3-amount",
+        "kschw2019.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "disputed",
+     "annexIII": "yes",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      },
+      {
+       "ziffer": 1,
+       "amount": 139000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2020",
+        "kschw2019.1.1.z1-amount",
+        "kschw2019.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "disputed",
+     "annexIII": "no",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 214000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2020",
+        "kschw2019.1.1.z3-amount",
+        "kschw2019.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "disputed",
+     "annexIII": "unknown",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      },
+      {
+       "ziffer": 1,
+       "amount": 139000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2020",
+        "kschw2019.1.1.z1-amount",
+        "kschw2019.1.2.applicable-from"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 214000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2020",
+        "kschw2019.1.1.z3-amount",
+        "kschw2019.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "disputed",
+     "annexIII": "disputed",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      },
+      {
+       "ziffer": 1,
+       "amount": 139000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2020",
+        "kschw2019.1.1.z1-amount",
+        "kschw2019.1.2.applicable-from"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 214000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2020",
+        "kschw2019.1.1.z3-amount",
+        "kschw2019.1.2.applicable-from"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "2022-01-01",
+   "situations": [
+    {
+     "kind": "works",
+     "annexXVI": "no",
+     "annexIII": "no",
+     "candidates": [
+      {
+       "ziffer": 4,
+       "amount": 5382000,
+       "sources": [
+        "bvergg2018.12.1.z4.works-threshold",
+        "bvergg2018.12.fn.anm3-2022",
+        "kschw2021.1.1.z4-amount",
+        "kschw2021.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "supplies",
+     "annexXVI": "no",
+     "annexIII": "yes",
+     "candidates": [
+      {
+       "ziffer": 1,
+       "amount": 140000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2022",
+        "kschw2021.1.1.z1-amount",
+        "kschw2021.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "supplies",
+     "annexXVI": "no",
+     "annexIII": "no",
+     "candidates": [
+      {
+       "ziffer": 3,
+       "amount": 215000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2022",
+        "kschw2021.1.1.z3-amount",
+        "kschw2021.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "supplies",
+     "annexXVI": "no",
+     "annexIII": "unknown",
+     "candidates": [
+      {
+       "ziffer": 1,
+       "amount": 140000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2022",
+        "kschw2021.1.1.z1-amount",
+        "kschw2021.1.2.applicable-from"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 215000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2022",
+        "kschw2021.1.1.z3-amount",
+        "kschw2021.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "supplies",
+     "annexXVI": "no",
+     "annexIII": "disputed",
+     "candidates": [
+      {
+       "ziffer": 1,
+       "amount": 140000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2022",
+        "kschw2021.1.1.z1-amount",
+        "kschw2021.1.2.applicable-from"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 215000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2022",
+        "kschw2021.1.1.z3-amount",
+        "kschw2021.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "yes",
+     "annexIII": "yes",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "yes",
+     "annexIII": "no",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "yes",
+     "annexIII": "unknown",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "yes",
+     "annexIII": "disputed",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "no",
+     "annexIII": "yes",
+     "candidates": [
+      {
+       "ziffer": 1,
+       "amount": 140000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2022",
+        "kschw2021.1.1.z1-amount",
+        "kschw2021.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "no",
+     "annexIII": "no",
+     "candidates": [
+      {
+       "ziffer": 3,
+       "amount": 215000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2022",
+        "kschw2021.1.1.z3-amount",
+        "kschw2021.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "no",
+     "annexIII": "unknown",
+     "candidates": [
+      {
+       "ziffer": 1,
+       "amount": 140000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2022",
+        "kschw2021.1.1.z1-amount",
+        "kschw2021.1.2.applicable-from"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 215000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2022",
+        "kschw2021.1.1.z3-amount",
+        "kschw2021.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "no",
+     "annexIII": "disputed",
+     "candidates": [
+      {
+       "ziffer": 1,
+       "amount": 140000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2022",
+        "kschw2021.1.1.z1-amount",
+        "kschw2021.1.2.applicable-from"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 215000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2022",
+        "kschw2021.1.1.z3-amount",
+        "kschw2021.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "unknown",
+     "annexIII": "yes",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      },
+      {
+       "ziffer": 1,
+       "amount": 140000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2022",
+        "kschw2021.1.1.z1-amount",
+        "kschw2021.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "unknown",
+     "annexIII": "no",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 215000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2022",
+        "kschw2021.1.1.z3-amount",
+        "kschw2021.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "unknown",
+     "annexIII": "unknown",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      },
+      {
+       "ziffer": 1,
+       "amount": 140000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2022",
+        "kschw2021.1.1.z1-amount",
+        "kschw2021.1.2.applicable-from"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 215000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2022",
+        "kschw2021.1.1.z3-amount",
+        "kschw2021.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "unknown",
+     "annexIII": "disputed",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      },
+      {
+       "ziffer": 1,
+       "amount": 140000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2022",
+        "kschw2021.1.1.z1-amount",
+        "kschw2021.1.2.applicable-from"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 215000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2022",
+        "kschw2021.1.1.z3-amount",
+        "kschw2021.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "disputed",
+     "annexIII": "yes",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      },
+      {
+       "ziffer": 1,
+       "amount": 140000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2022",
+        "kschw2021.1.1.z1-amount",
+        "kschw2021.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "disputed",
+     "annexIII": "no",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 215000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2022",
+        "kschw2021.1.1.z3-amount",
+        "kschw2021.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "disputed",
+     "annexIII": "unknown",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      },
+      {
+       "ziffer": 1,
+       "amount": 140000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2022",
+        "kschw2021.1.1.z1-amount",
+        "kschw2021.1.2.applicable-from"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 215000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2022",
+        "kschw2021.1.1.z3-amount",
+        "kschw2021.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "disputed",
+     "annexIII": "disputed",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      },
+      {
+       "ziffer": 1,
+       "amount": 140000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2022",
+        "kschw2021.1.1.z1-amount",
+        "kschw2021.1.2.applicable-from"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 215000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2022",
+        "kschw2021.1.1.z3-amount",
+        "kschw2021.1.2.applicable-from"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "2024-01-01",
+   "situations": [
+    {
+     "kind": "works",
+     "annexXVI": "no",
+     "annexIII": "no",
+     "candidates": [
+      {
+       "ziffer": 4,
+       "amount": 5538000,
+       "sources": [
+        "bvergg2018.12.1.z4.works-threshold",
+        "bvergg2018.12.fn.anm3-2024",
+        "kschw2023.1.1.z4-amount",
+        "kschw2023.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "supplies",
+     "annexXVI": "no",
+     "annexIII": "yes",
+     "candidates": [
+      {
+       "ziffer": 1,
+       "amount": 143000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2024",
+        "kschw2023.1.1.z1-amount",
+        "kschw2023.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "supplies",
+     "annexXVI": "no",
+     "annexIII": "no",
+     "candidates": [
+      {
+       "ziffer": 3,
+       "amount": 221000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2024",
+        "kschw2023.1.1.z3-amount",
+        "kschw2023.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "supplies",
+     "annexXVI": "no",
+     "annexIII": "unknown",
+     "candidates": [
+      {
+       "ziffer": 1,
+       "amount": 143000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2024",
+        "kschw2023.1.1.z1-amount",
+        "kschw2023.1.2.applicable-from"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 221000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2024",
+        "kschw2023.1.1.z3-amount",
+        "kschw2023.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "supplies",
+     "annexXVI": "no",
+     "annexIII": "disputed",
+     "candidates": [
+      {
+       "ziffer": 1,
+       "amount": 143000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2024",
+        "kschw2023.1.1.z1-amount",
+        "kschw2023.1.2.applicable-from"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 221000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2024",
+        "kschw2023.1.1.z3-amount",
+        "kschw2023.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "yes",
+     "annexIII": "yes",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "yes",
+     "annexIII": "no",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "yes",
+     "annexIII": "unknown",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "yes",
+     "annexIII": "disputed",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "no",
+     "annexIII": "yes",
+     "candidates": [
+      {
+       "ziffer": 1,
+       "amount": 143000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2024",
+        "kschw2023.1.1.z1-amount",
+        "kschw2023.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "no",
+     "annexIII": "no",
+     "candidates": [
+      {
+       "ziffer": 3,
+       "amount": 221000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2024",
+        "kschw2023.1.1.z3-amount",
+        "kschw2023.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "no",
+     "annexIII": "unknown",
+     "candidates": [
+      {
+       "ziffer": 1,
+       "amount": 143000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2024",
+        "kschw2023.1.1.z1-amount",
+        "kschw2023.1.2.applicable-from"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 221000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2024",
+        "kschw2023.1.1.z3-amount",
+        "kschw2023.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "no",
+     "annexIII": "disputed",
+     "candidates": [
+      {
+       "ziffer": 1,
+       "amount": 143000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2024",
+        "kschw2023.1.1.z1-amount",
+        "kschw2023.1.2.applicable-from"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 221000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2024",
+        "kschw2023.1.1.z3-amount",
+        "kschw2023.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "unknown",
+     "annexIII": "yes",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      },
+      {
+       "ziffer": 1,
+       "amount": 143000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2024",
+        "kschw2023.1.1.z1-amount",
+        "kschw2023.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "unknown",
+     "annexIII": "no",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 221000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2024",
+        "kschw2023.1.1.z3-amount",
+        "kschw2023.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "unknown",
+     "annexIII": "unknown",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      },
+      {
+       "ziffer": 1,
+       "amount": 143000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2024",
+        "kschw2023.1.1.z1-amount",
+        "kschw2023.1.2.applicable-from"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 221000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2024",
+        "kschw2023.1.1.z3-amount",
+        "kschw2023.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "unknown",
+     "annexIII": "disputed",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      },
+      {
+       "ziffer": 1,
+       "amount": 143000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2024",
+        "kschw2023.1.1.z1-amount",
+        "kschw2023.1.2.applicable-from"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 221000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2024",
+        "kschw2023.1.1.z3-amount",
+        "kschw2023.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "disputed",
+     "annexIII": "yes",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      },
+      {
+       "ziffer": 1,
+       "amount": 143000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2024",
+        "kschw2023.1.1.z1-amount",
+        "kschw2023.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "disputed",
+     "annexIII": "no",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 221000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2024",
+        "kschw2023.1.1.z3-amount",
+        "kschw2023.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "disputed",
+     "annexIII": "unknown",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      },
+      {
+       "ziffer": 1,
+       "amount": 143000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2024",
+        "kschw2023.1.1.z1-amount",
+        "kschw2023.1.2.applicable-from"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 221000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2024",
+        "kschw2023.1.1.z3-amount",
+        "kschw2023.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "disputed",
+     "annexIII": "disputed",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      },
+      {
+       "ziffer": 1,
+       "amount": 143000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2024",
+        "kschw2023.1.1.z1-amount",
+        "kschw2023.1.2.applicable-from"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 221000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2024",
+        "kschw2023.1.1.z3-amount",
+        "kschw2023.1.2.applicable-from"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "2026-01-01",
+   "situations": [
+    {
+     "kind": "works",
+     "annexXVI": "no",
+     "annexIII": "no",
+     "candidates": [
+      {
+       "ziffer": 4,
+       "amount": 5404000,
+       "sources": [
+        "bvergg2018.12.1.z4.works-threshold",
+        "bvergg2018.12.fn.anm3-2026",
+        "kschw2026.1.1.z4-amount",
+        "kschw2026.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "supplies",
+     "annexXVI": "no",
+     "annexIII": "yes",
+     "candidates": [
+      {
+       "ziffer": 1,
+       "amount": 140000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2026",
+        "kschw2026.1.1.z1-amount",
+        "kschw2026.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "supplies",
+     "annexXVI": "no",
+     "annexIII": "no",
+     "candidates": [
+      {
+       "ziffer": 3,
+       "amount": 216000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2026",
+        "kschw2026.1.1.z3-amount",
+        "kschw2026.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "supplies",
+     "annexXVI": "no",
+     "annexIII": "unknown",
+     "candidates": [
+      {
+       "ziffer": 1,
+       "amount": 140000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2026",
+        "kschw2026.1.1.z1-amount",
+        "kschw2026.1.2.applicable-from"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 216000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2026",
+        "kschw2026.1.1.z3-amount",
+        "kschw2026.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "supplies",
+     "annexXVI": "no",
+     "annexIII": "disputed",
+     "candidates": [
+      {
+       "ziffer": 1,
+       "amount": 140000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2026",
+        "kschw2026.1.1.z1-amount",
+        "kschw2026.1.2.applicable-from"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 216000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2026",
+        "kschw2026.1.1.z3-amount",
+        "kschw2026.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "yes",
+     "annexIII": "yes",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "yes",
+     "annexIII": "no",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "yes",
+     "annexIII": "unknown",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "yes",
+     "annexIII": "disputed",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "no",
+     "annexIII": "yes",
+     "candidates": [
+      {
+       "ziffer": 1,
+       "amount": 140000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2026",
+        "kschw2026.1.1.z1-amount",
+        "kschw2026.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "no",
+     "annexIII": "no",
+     "candidates": [
+      {
+       "ziffer": 3,
+       "amount": 216000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2026",
+        "kschw2026.1.1.z3-amount",
+        "kschw2026.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "no",
+     "annexIII": "unknown",
+     "candidates": [
+      {
+       "ziffer": 1,
+       "amount": 140000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2026",
+        "kschw2026.1.1.z1-amount",
+        "kschw2026.1.2.applicable-from"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 216000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2026",
+        "kschw2026.1.1.z3-amount",
+        "kschw2026.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "no",
+     "annexIII": "disputed",
+     "candidates": [
+      {
+       "ziffer": 1,
+       "amount": 140000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2026",
+        "kschw2026.1.1.z1-amount",
+        "kschw2026.1.2.applicable-from"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 216000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2026",
+        "kschw2026.1.1.z3-amount",
+        "kschw2026.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "unknown",
+     "annexIII": "yes",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      },
+      {
+       "ziffer": 1,
+       "amount": 140000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2026",
+        "kschw2026.1.1.z1-amount",
+        "kschw2026.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "unknown",
+     "annexIII": "no",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 216000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2026",
+        "kschw2026.1.1.z3-amount",
+        "kschw2026.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "unknown",
+     "annexIII": "unknown",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      },
+      {
+       "ziffer": 1,
+       "amount": 140000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2026",
+        "kschw2026.1.1.z1-amount",
+        "kschw2026.1.2.applicable-from"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 216000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2026",
+        "kschw2026.1.1.z3-amount",
+        "kschw2026.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "unknown",
+     "annexIII": "disputed",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      },
+      {
+       "ziffer": 1,
+       "amount": 140000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2026",
+        "kschw2026.1.1.z1-amount",
+        "kschw2026.1.2.applicable-from"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 216000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2026",
+        "kschw2026.1.1.z3-amount",
+        "kschw2026.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "disputed",
+     "annexIII": "yes",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      },
+      {
+       "ziffer": 1,
+       "amount": 140000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2026",
+        "kschw2026.1.1.z1-amount",
+        "kschw2026.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "disputed",
+     "annexIII": "no",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 216000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2026",
+        "kschw2026.1.1.z3-amount",
+        "kschw2026.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "disputed",
+     "annexIII": "unknown",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      },
+      {
+       "ziffer": 1,
+       "amount": 140000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2026",
+        "kschw2026.1.1.z1-amount",
+        "kschw2026.1.2.applicable-from"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 216000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2026",
+        "kschw2026.1.1.z3-amount",
+        "kschw2026.1.2.applicable-from"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services",
+     "annexXVI": "disputed",
+     "annexIII": "disputed",
+     "candidates": [
+      {
+       "ziffer": 2,
+       "amount": 750000,
+       "sources": [
+        "bvergg2018.12.1.z2.social-services-threshold"
+       ]
+      },
+      {
+       "ziffer": 1,
+       "amount": 140000,
+       "sources": [
+        "bvergg2018.12.1.z1.central-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm1-2026",
+        "kschw2026.1.1.z1-amount",
+        "kschw2026.1.2.applicable-from"
+       ]
+      },
+      {
+       "ziffer": 3,
+       "amount": 216000,
+       "sources": [
+        "bvergg2018.12.1.z3.other-supply-and-service-threshold",
+        "bvergg2018.12.fn.anm2-2026",
+        "kschw2026.1.1.z3-amount",
+        "kschw2026.1.2.applicable-from"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "checkedProbes": 6468
+}

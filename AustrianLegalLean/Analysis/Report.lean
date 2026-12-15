@@ -508,7 +508,7 @@ def observations : List Observation :=
       theorems := ["AustrianLegalLean.Refs.ABGB.dangling_refs", "AustrianLegalLean.Refs.ABGB.everyReference"] },
     { id := "bvergg-44-2-z-2-removed", family := "reference", kind := "refToInactive", claim := "fault", basis := "proved",
       text := "BVergG 2018 § 64 Abs. 4, § 131 Abs. 3 und § 143 Abs. 2 Z 2 verweisen auf § 44 Abs. 2 Z 2. Seit 1.3.2026 hat § 44 Abs. 2 keine Ziffern mehr; der Inhalt der früheren Z 2 steht jetzt im Absatz selbst.",
-      evidence := "Querverweisprüfung auf Absatz- und Ziffernebene in Lean; frühere Fassung NOR40206745",
+      evidence := "Querverweisprüfung auf Absatz- und Ziffernebene in Lean; frühere Fassung NOR40206745. Zuerst verzeichnet in austrian-law-lean (13.12.2026)",
       citation := "BVergG 2018 § 143 Abs. 2 Z 2", document := "NOR40276076",
       words := "37 Abs. 1 Z 4 oder 5 oder 44 Abs. 2 Z 2 durchgeführt wurde", targetCitation := "BVergG 2018 § 44 Abs. 2 Z 2",
       theorems := ["AustrianLegalLean.FineRefs.BVergG2018.dangling_exact", "AustrianLegalLean.FineRefs.BVergG2018.everyReference"] },

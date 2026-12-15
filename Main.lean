@@ -1,10 +1,11 @@
 import AustrianLegalLean.Analysis.Report
+import AustrianLegalLean.Analysis.Rechner
 import AustrianLegalLean.Statutes.Inventory
 
 open AustrianLegalLean AustrianLegalLean.Inventory
 
 private def usage : String :=
-  "Verwendung: lake exe legal-demo [--json | --case FALL-ID [--json] | --los LOSFALL-ID | --inventory QUELL-ID DATEI]"
+  "Verwendung: lake exe legal-demo [--json | --rechner | --case FALL-ID [--json] | --los LOSFALL-ID | --inventory QUELL-ID DATEI]"
 
 private def checkInventory (sourceId path : String) : IO UInt32 := do
   let data ← IO.FS.readFile path
@@ -21,6 +22,9 @@ def main (args : List String) : IO UInt32 := do
   | ["--inventory", sourceId, path] => return ← checkInventory sourceId path
   | ["--json"] =>
     IO.println Report.demoJson
+    return 0
+  | ["--rechner"] =>
+    IO.println Rechner.json
     return 0
   | ["--case", id] | ["--case", id, "--json"] =>
     match BVergG2018.cases.find? (·.id == id) with

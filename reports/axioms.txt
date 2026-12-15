@@ -137,3 +137,6 @@
 'AustrianLegalLean.FineRefs.ABGB.units_sorted' does not depend on any axioms
 'AustrianLegalLean.FineRefs.ABGB.dangling_exact' depends on axioms: [propext]
 'AustrianLegalLean.FineRefs.ABGB.everyReference' depends on axioms: [propext]
+'AustrianLegalLean.Rechner.thresholds_constant' depends on axioms: [propext]
+'AustrianLegalLean.Rechner.candidates_constant' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.Rechner.labelled_amounts' depends on axioms: [propext]

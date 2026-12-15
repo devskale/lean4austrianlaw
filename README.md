@@ -71,7 +71,7 @@ python3 scripts/fetch_sources.py verify --demo reports/demo.json   # nur Quellen
 | Schätzung | § 13 Abs. 1 und 3, § 15 Abs. 1, § 16 Abs. 2: Wert ohne Umsatzsteuer, Stichtag der Schätzung, 12- und 48-Monats-Grenzen |
 | Lose | §§ 14 Abs. 3–4, 15 Abs. 4–5, 16 Abs. 5–6: Kumulierung, Losgrenzen, 20-%-Grenze ohne Rundung |
 | Fälle | 36 Fälle (31 sicher, 5 offen) und 10 Losfälle mit 33 Losen (31 sicher, 2 offen), Ergebnisse per `decide` geprüft; jeder Tabelleneintrag der Schwellenwerte hat einen Grenzfall am Stichtag seiner Kundmachung |
-| Nachweise | 139 Theoreme im Axiomaudit, nur `propext`, `Quot.sound` und `Classical.choice` |
+| Nachweise | 142 Theoreme im Axiomaudit, nur `propext`, `Quot.sound` und `Classical.choice` |
 | Gegenprobe | Schwellenwert-Tabelle in Lean aus dem Wortlaut von Fußnoten und Kundmachungen gelesen und mit der Tabelle verglichen; zweite Schwellenwert-Funktion mit Übereinstimmungssatz; 16 Tabellenzeilen, 36 Fälle und 33 Lose in Python unabhängig nachgerechnet |
 | Querverweise | 3.654 innere Verweise in vier Gesetzen geprüft; alle lösen sich auf bis auf zwei im ABGB (§ 870 → § 55, § 904 → § 704), bewiesen |
 | Absätze und Ziffern | 2.445 innere Verweise auf Absätze, Ziffern und Buchstaben geprüft; 17 ohne geltendes Ziel (6 im BVergG 2018, 11 im BVergGVS 2012), in Lean geprüft ([Bericht](reports/verweise-fein.json)) |
@@ -82,7 +82,7 @@ Berichte: [Fallbericht](reports/demo.md) · [JSON](reports/demo.json) · [Axiomp
 
 ## Website
 
-Die begleitende Website ist statisch, ohne JavaScript und ohne Fremdressourcen: Startseite, Methodik, Quellen, Modell, Lean-Nachweise und Beobachten als eigene Seiten. Startseite: **https://devskale.github.io/lean4austrianlaw/docs/site/** (Quelle: [docs/site/index.html](docs/site/index.html)). Sie wird bei jedem Gesamtlauf aus den Berichten neu erzeugt und bei jedem Push über einen GitHub-Actions-Workflow ausgeliefert, zusammen mit den Berichten und dem Manifest, ohne das Quellenarchiv. Sie zeigt: Stand, was geprüft ist, Schwellenwerte nach Stichtag, alle Fälle mit der Fußnote, auf der ihr Schwellenwert beruht, Lose, Schätzung, Quellen, Grenzen, alle Aussagen mit Zitat und Fundstelle, alle Nachweise mit Axiomen, den Fassungsverlauf ausgewählter Paragraphen und die Beobachtungsliste.
+Die begleitende Website ist statisch und ohne Fremdressourcen: Startseite mit Schwellenwert-Rechner, Befunden und Daten, Belege, Methodik, Quellen, Modell, Lean-Nachweise und Beobachten als eigene Seiten. Startseite: **https://devskale.github.io/lean4austrianlaw/docs/site/** (Quelle: [docs/site/index.html](docs/site/index.html)). Sie wird bei jedem Gesamtlauf aus den Berichten neu erzeugt und bei jedem Push über einen GitHub-Actions-Workflow ausgeliefert, zusammen mit den Berichten und dem Manifest, ohne das Quellenarchiv. Der Rechner läuft im Browser (`scripts/rechner.js`). Seine Beträge kommen aus Lean (`lake exe legal-demo --rechner`, `reports/rechner.json`); den Vergleich in JavaScript prüft der Gesamtlauf an 6.468 Prüffällen gegen `assess`, bewiesen ist er nicht. Die [Belegseite](docs/site/belege.html) zeigt: Stand, was geprüft ist, Schwellenwerte nach Stichtag, alle Fälle mit der Fußnote, auf der ihr Schwellenwert beruht, Lose, Schätzung, Quellen, Grenzen, alle Aussagen mit Zitat und Fundstelle, alle Nachweise mit Axiomen, den Fassungsverlauf ausgewählter Paragraphen und die Beobachtungsliste.
 
 Lokal ansehen:
 
