@@ -122,3 +122,5 @@
 'AustrianLegalLean.Refs.ABGB.dangling_targets' depends on axioms: [propext]
 'AustrianLegalLean.Refs.ABGB.dangling_sources' depends on axioms: [propext]
 'AustrianLegalLean.Refs.ABGB.everyReference' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.Dates.citedDates_calendar' does not depend on any axioms
+'AustrianLegalLean.Dates.september31_rejected' does not depend on any axioms

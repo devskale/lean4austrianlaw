@@ -820,8 +820,22 @@ def render(demo, manifest, inventories, axioms, generated):
         ("Unabhängige Gegenprüfung", "zweite Umsetzung, dieselbe Hand", "dokumentiert", "zweites Lesen", "Prüf-Bot"),
     ]
     basis_tag = {"proved": '<span class="tag">bewiesen</span>', "mechanical": '<span class="tag mech">mechanisch</span>',
-                 "read": '<span class="tag read">gelesen</span>'}
+                 "reading": '<span class="tag read">gelesen</span>'}
     finding_rows = [(item["text"], basis_tag[item["basis"]], item["evidence"]) for item in demo.get("findings", [])]
+
+    foreign = json.loads((ROOT / "reports/fremdbefunde.json").read_text(encoding="utf-8"))
+    calendar = json.loads((ROOT / "reports/kalenderdaten.json").read_text(encoding="utf-8"))
+
+    def foreign_result(item):
+        last = item["lastVersionWithTarget"]
+        until = ".".join(str(int(part)) for part in reversed(last["until"].split("-"))) if last else ""
+        if item["verdict"] == "moved":
+            return f"Ziel besteht, hat aber seit der Änderung einen anderen Inhalt; der frühere galt bis {until}"
+        if last:
+            return f"{', '.join(item['missing'])} fehlt in der geltenden Fassung; zuletzt vorhanden bis {until}"
+        return "Ziel fehlt in jeder im RIS geführten Fassung"
+    foreign_rows = [(e(f"{item['law']} {item['source']}"), e(item["target"]), e(foreign_result(item)))
+                    for item in foreign["results"]]
 
     lot_sections = []
     for case in lot_cases:
@@ -947,8 +961,13 @@ Losen unter der Losgrenze (Bauaufträge 1 000 000 Euro, sonst 80 000 Euro), sofe
 <h2 id="befunde">Befunde</h2>
 <p class="lede-text">Auffälligkeiten in den Quellen, jeweils mit ihrer Grundlage: <b>bewiesen</b> durch den Lean-Kernel, <b>mechanisch</b> durch ein Skript festgestellt
 oder nur <b>gelesen</b>. Ein Befund ist eine Beobachtung am Text; ob er ein Fehler im Gesetz ist, entscheidet die fachjuristische Prüfung.
-Maschinenlesbar unter <code>findings</code> im <a href="../../reports/demo.json">JSON-Bericht</a>.</p>
+Maschinenlesbar im gemeinsamen Format von awesome-formal-law: <a href="../../results/faults.csv">CSV</a>, <a href="../../results/faults.jsonl">JSONL</a>, <a href="../../results/summary.json">Zählung</a>.</p>
 {table(["Befund", "Grundlage", "Woher"], [(e(text), tag, e(basis)) for text, tag, basis in finding_rows])}
+<h3>Fremde Befunde nachgerechnet</h3>
+<p class="lede-text">Das Projekt <a href="https://github.com/haraldschilly/austrian-law-lean">austrian-law-lean</a> führt eine Liste mutmaßlicher Fehler in österreichischen Gesetzen.
+{len(foreign["results"])} Verweisstellen daraus haben wir an einem eigenen RIS-Abruf (Fassung vom {e(foreign["fassungVom"])}) geprüft: {sum(r["confirmed"] for r in foreign["results"])} bestätigt. Grundlage ist ein Skript, kein Lean-Beweis.</p>
+{table(["Stelle", "Verweist auf", "Ergebnis"], foreign_rows)}
+<p class="reason">Einzelheiten im <a href="../../reports/fremdbefunde.json">Bericht</a>. Gefunden hat die Stellen das andere Projekt. Geprüft ist die geltende Fassung; bei EPG § 19 und TEG ist nach dem dort angeführten Übergangsrecht auf ältere Fälle die frühere Fassung anzuwenden, in der es das Ziel gibt. Das Übergangsrecht haben wir nicht nachgeprüft.</p>
 
 <h2 id="grenzen">Grenzen</h2>
 <p class="lede-text">{e(demo["scope"])}</p>
@@ -977,6 +996,7 @@ Bei Ehrlichkeit und Nachvollziehbarkeit sind wir gleichauf oder besser, bei Umfa
 <p class="lede-text">Zuerst kommt, was die Aussagekraft des Vorhandenen erhöht, dann der Ausbau. Die Reihenfolge folgt dem Abgleich mit der etablierten Praxis und dem Vergleich oben.</p>
 <div class="cards">
 <div class="card"><h3>Als Nächstes</h3><ul>
+<li>Querverweise auch auf Absatz- und Ziffernebene prüfen</li>
 <li>Auftragsart als ungeklärte Tatsache; Sektorenauftraggeber und Konzessionen</li>
 <li>Einen Fall selbst ausprobieren; englische Kurzfassung</li>
 </ul></div>
@@ -1006,6 +1026,7 @@ Bei Ehrlichkeit und Nachvollziehbarkeit sind wir gleichauf oder besser, bei Umfa
  ("Lose", "§ 14 Abs. 3 und 4, § 15 Abs. 4 und 5, § 16 Abs. 5 und 6: Kumulierung, Losgrenzen, 20-%-Grenze ohne Rundung."),
  ("Fälle", f"{len(cases)} Fälle: {len(certain)} sicher ({len(ober)} Ober-, {len(unter)} Unterschwellenbereich), {len(open_cases)} offen. {len(lot_cases)} Losfälle mit {len(lots)} Losen: {len(lots) - len(lot_open)} sicher, {len(lot_open)} offen. Alle Ergebnisse per <code>decide</code> geprüft."),
  ("Querverweise", f"{sum(audit['references'] for audit in demo.get('references', []))} innere Verweise in {len(demo.get('references', []))} Vorschriften gegen {sum(audit['inForce'] for audit in demo.get('references', []))} geltende Stellen geprüft; {sum(len(audit['dangling']) for audit in demo.get('references', []))} ohne geltendes Ziel, als Befund ausgewiesen."),
+ ("Kalenderdaten", f"{calendar['total']['fassung']} Nennungen in den geltenden Fassungen und {euro(calendar['total']['verlauf'])} im Fassungsverlauf geprüft: {len(calendar['invalid'])} unmögliche Tage. Die {calendar['distinctInForce']} verschiedenen geltenden Daten prüft Lean."),
  ("Nachweise", f"{audited} Theoreme im Axiomaudit, nur <code>propext</code>, <code>Quot.sound</code> und <code>Classical.choice</code>; {len(theorems)} davon im Regelkatalog."),
 ])}
 
@@ -1071,7 +1092,7 @@ Die Tabellen zeigen die gebundenen Paragraphen, die durch die Novelle BGBl. I Nr
 </main>
 <footer><div class="wrap">
 Erzeugt am {e(generated)} durch <code>scripts/render_site.py</code> aus den Berichten im Repository.
-Ohne JavaScript und ohne Fremdressourcen. Fehler melden: <a href="https://github.com/devskale/lean4austrianlaw/issues">Issues</a>. Quellcode: <a href="https://github.com/devskale/lean4austrianlaw">github.com/devskale/lean4austrianlaw</a>.
+Ohne JavaScript und ohne Fremdressourcen. Fehler melden: <a href="https://github.com/devskale/lean4austrianlaw/issues">Issues</a>. Quellcode: <a href="https://github.com/devskale/lean4austrianlaw">github.com/devskale/lean4austrianlaw</a>, Apache-2.0 mit Ausnahmen laut <a href="https://github.com/devskale/lean4austrianlaw/blob/main/NOTICE">NOTICE</a>; Rechtstexte aus dem RIS (CC BY 4.0).
 </div></footer>
 </body>
 </html>

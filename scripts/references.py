@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "sources/manifest.json"
 
 REFERENCE = re.compile(
-    r"§§?\s*((?:\d+[a-z]?)(?:\s*(?:bis|und|oder|bzw|sowie|,)\s*\d+[a-z]?)*)")
+    r"§§?\s*((?:\d+[a-z]?)(?:\s*(?:bis|und|oder|bzw|sowie|,|–|—|-)\s*\d+[a-z]?)*)")
 CONNECTOR = re.compile(r"\s*(bis|und|oder|bzw|sowie|,|–|—|-)\s*")
 STOP = {"Abs", "Z", "Satz", "Sätze", "Art", "Anl", "lit", "subpkt", "HG", "BG", "BGBl", "Nr", "S",
         "Fassung", "idF", "idgF", "ABl", "EU", "EWR", "Nr.", "Abs.", "Z.", "Art.", "Anl.", "lit.", "bzw", "a", "b",

@@ -1,6 +1,7 @@
 import AustrianLegalLean.Analysis.Report
 import AustrianLegalLean.Statutes.Inventory
 import AustrianLegalLean.Statutes.BVergG2018.Wortlaut
+import AustrianLegalLean.Statutes.Generated.Dates
 
 /-!
 Axiomprüfung aller Nachweise: Schwellenwert-Auswertung, Inventar und Querverweise.
@@ -134,3 +135,5 @@ open AustrianLegalLean AustrianLegalLean.BVergG2018
 #print axioms AustrianLegalLean.Refs.ABGB.dangling_targets
 #print axioms AustrianLegalLean.Refs.ABGB.dangling_sources
 #print axioms AustrianLegalLean.Refs.ABGB.everyReference
+#print axioms AustrianLegalLean.Dates.citedDates_calendar
+#print axioms AustrianLegalLean.Dates.september31_rejected

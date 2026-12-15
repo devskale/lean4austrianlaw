@@ -1,0 +1,64 @@
+{
+ "laws": [
+  {
+   "sourceId": "ris-brkons-abgb-20261210",
+   "law": "ABGB",
+   "fassung": 189,
+   "verlauf": 2606
+  },
+  {
+   "sourceId": "ris-brkons-bvergg2018-20261210",
+   "law": "BVergG 2018",
+   "fassung": 142,
+   "verlauf": 237
+  },
+  {
+   "sourceId": "ris-brkons-bverggkonz2018-20261210",
+   "law": "BVergGKonz 2018",
+   "fassung": 81,
+   "verlauf": 65
+  },
+  {
+   "sourceId": "ris-brkons-bverggvs2012-20261210",
+   "law": "BVergGVS 2012",
+   "fassung": 61,
+   "verlauf": 62
+  },
+  {
+   "sourceId": "ris-brkons-kschw2019-20261210",
+   "law": "KSchw 2019",
+   "fassung": 7,
+   "verlauf": 0
+  },
+  {
+   "sourceId": "ris-brkons-kschw2021-20261210",
+   "law": "KSchw 2021",
+   "fassung": 7,
+   "verlauf": 0
+  },
+  {
+   "sourceId": "ris-brkons-kschw2023-20261210",
+   "law": "KSchw 2023",
+   "fassung": 7,
+   "verlauf": 0
+  },
+  {
+   "sourceId": "ris-brkons-kschw2026-20261210",
+   "law": "KSchw 2026",
+   "fassung": 5,
+   "verlauf": 0
+  },
+  {
+   "sourceId": "ris-brkons-kschw2026b-20261210",
+   "law": "KSchw 2026b",
+   "fassung": 2,
+   "verlauf": 0
+  }
+ ],
+ "total": {
+  "fassung": 501,
+  "verlauf": 2970
+ },
+ "distinctInForce": 177,
+ "invalid": []
+}
