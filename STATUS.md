@@ -1,4 +1,4 @@
-# Arbeitsstand vom 15. Dezember 2026
+# Arbeitsstand vom 16. Dezember 2026
 
 Meilenstein 1 "Schwellenwerte und Bereiche nach §§ 12 bis 16 BVergG 2018" ist umgesetzt: Die Quellen sind archiviert und inventarisiert, die Aussagen sind an das Gesetzestext gebunden, die Rechtsfolgen sind bewiesen, und ein Gesamtlauf prüft alles offline.
 
@@ -58,10 +58,11 @@ Aus der Beobachtung vom 15.12.2026 ([Notizen](NOTES.md), "Recht in Lean 4: die W
 
 24. Erledigt am 15.12.2026: `scripts/fine_references.py` prüft 2.445 innere Verweise auf Absätze, Ziffern und Buchstaben (ABGB 212, BVergG 2018 1.356, BVergGKonz 2018 476, BVergGVS 2012 401); 17 finden kein geltendes Ziel, Lean prüft die Liste (`dangling_exact`). Offen bleiben Verweise auf Sätze, sublit. und Anhänge, Schlussbestimmungen und Ziele mit geändertem Inhalt.
 26. Erledigt am 15.12.2026: Schwellenwert-Rechner auf der Startseite (`scripts/rechner.js`). Lean gibt die Schwellenwerte je Zeitraum und Auftragslage aus; `candidates_constant` zeigt, dass es nur auf den Zeitraum ankommt, `labelled_amounts`, dass die Zuordnung zu den Ziffern keinen Betrag ändert. Der Vergleich im Browser ist nicht bewiesen, sondern an 6.468 Prüffällen mit `assess` abgeglichen. Die Startseite ist auf Rechner, Befunde, Daten und Umfang gekürzt; alles Übrige steht auf `belege.html`.
+27. Erledigt am 15.12.2026: Fassungsverlauf zu 55 Bundes-Zeilen aus dem Gesamtlauf von `austrian-law-lean` (Abschnitt 3.1, Issue #1013 dort; ohne IESG und BVergG) am RIS abgefragt. 41 Ziele sind später weggefallen: 33 bestanden, als die Verweisworte in den Text kamen, 2 waren da schon außer Kraft (TabStG 2022 § 31, TNRSG § 10), bei 6 beginnt der Fassungsverlauf des Ziels zu spät. Von den übrigen 14 Zeilen, einzeln am Wortlaut gelesen, sind 4 keine toten Verweise (StVG § 106, KDV § 20, InvFG 2011 § 190, ErdgasAbgG § 6), 9 finden in keiner RIS-Fassung ein Ziel, 1 ist nicht entscheidbar. Gelesen hat ein KI-Agent, noch kein Mensch; die Abfrage liegt nicht als Skript im Repository. Dort noch nicht gemeldet.
 
 ### Als Nächstes (klein)
 
-25. Lizenz der übernommenen Teile klären: den Autor von lean4germanlaw um eine Lizenz bitten oder die in `NOTICE` genannten Teile neu schreiben.
+25. Lizenz der übernommenen Teile klären: den Autor von lean4germanlaw um eine Lizenz bitten oder die in `NOTICE` genannten Teile neu schreiben. Stand 16.12.2026: Im Issue #176 dort spricht sich der Autor für MIT aus; eine Lizenzdatei gibt es noch nicht.
 
 ### Danach (mittel)
 
