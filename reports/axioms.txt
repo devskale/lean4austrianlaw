@@ -206,3 +206,8 @@
 'AustrianLegalLean.Rechner.thresholds_constant' depends on axioms: [propext]
 'AustrianLegalLean.Rechner.candidates_constant' depends on axioms: [propext, Quot.sound]
 'AustrianLegalLean.Rechner.labelled_amounts' depends on axioms: [propext]
+'AustrianLegalLean.Mietrechner.newLaw_periodStart' depends on axioms: [propext]
+'AustrianLegalLean.Mietrechner.effects_period' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.Mietrechner.periodStart_usable' depends on axioms: [propext]
+'AustrianLegalLean.Mietrechner.all_effects' depends on axioms: [propext]
+'AustrianLegalLean.Mietrechner.assessLease_period' depends on axioms: [propext, Quot.sound]

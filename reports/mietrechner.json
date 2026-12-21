@@ -1,0 +1,35 @@
+{
+ "fassungVom": "2026-12-10",
+ "periods": [
+  {
+   "from": "2009-04-01",
+   "minimumMonths": {
+    "entrepreneur": 36,
+    "other": 36
+   },
+   "sources": [
+    "mrg.29.1.z3.expiry",
+    "mrg.29.1.z3.a.written",
+    "mrg.29.3.a.indefinite",
+    "mrg2009.29.1.z3.b.minimum",
+    "mrg.49k.4.old-law"
+   ]
+  },
+  {
+   "from": "2026-01-01",
+   "minimumMonths": {
+    "entrepreneur": 60,
+    "other": 36
+   },
+   "sources": [
+    "mrg.29.1.z3.expiry",
+    "mrg.29.1.z3.a.written",
+    "mrg.29.3.a.indefinite",
+    "mrg.29.1.z3.b.minimum",
+    "mrg.29.4.renewal",
+    "mrg.49k.4.new-law"
+   ]
+  }
+ ],
+ "checkedProbes": 6336
+}

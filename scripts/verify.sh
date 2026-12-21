@@ -107,16 +107,19 @@ if ! cmp -s AustrianLegalLean/Statutes/Generated/Dates.lean "$scratch_dir/Dates.
     exit 1
 fi
 
-# Rechner der Website: Beträge aus Lean, Vergleich in JavaScript gegen Lean geprüft.
+# Rechner der Website: Beträge und Fristen aus Lean, Vergleich in JavaScript gegen Lean geprüft.
 lake exe legal-demo --rechner > "$scratch_dir/rechner.json"
 node scripts/check_rechner.js "$scratch_dir/rechner.json"
-python3 - "$scratch_dir/rechner.json" <<'PY'
+lake exe legal-demo --mietrechner > "$scratch_dir/mietrechner.json"
+node scripts/check_mietrechner.js "$scratch_dir/mietrechner.json"
+python3 - "$scratch_dir/rechner.json" "$scratch_dir/mietrechner.json" <<'PY'
 from pathlib import Path
 import json, sys
 
-report = json.loads(Path(sys.argv[1]).read_text())
-data = {**report["data"], "checkedProbes": len(report["probes"])}
-Path("reports/rechner.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
+for path in map(Path, sys.argv[1:]):
+    report = json.loads(path.read_text())
+    data = {**report["data"], "checkedProbes": len(report["probes"])}
+    Path("reports", path.name).write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
 PY
 
 # Verweisbefunde aus austrian-law-lean am eigenen RIS-Abruf nachgerechnet.

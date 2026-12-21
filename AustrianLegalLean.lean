@@ -10,6 +10,7 @@ import AustrianLegalLean.Statutes.BVergG2018.LotCases
 import AustrianLegalLean.Statutes.MRG.Lease
 import AustrianLegalLean.Analysis.Report
 import AustrianLegalLean.Analysis.Rechner
+import AustrianLegalLean.Analysis.Mietrechner
 import AustrianLegalLean.Verification.Trust
 import AustrianLegalLean.Statutes.References
 import AustrianLegalLean.Statutes.Generated.BVergG2018References

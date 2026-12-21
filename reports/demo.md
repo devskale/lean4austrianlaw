@@ -388,5 +388,5 @@ M-U-2008-36 · 1.5.2008 · 36 Monate
   Befristung aus 2008: Diese Fassung ist nicht codiert.
   → offen · Vereinbarungen vor dem 1.4.2009 sind nicht codiert
 
-Verwendung: lake exe legal-demo [--json | --rechner | --case FALL-ID [--json] | --los LOSFALL-ID | --inventory QUELL-ID DATEI]
+Verwendung: lake exe legal-demo [--json | --rechner | --mietrechner | --case FALL-ID [--json] | --los LOSFALL-ID | --inventory QUELL-ID DATEI]
 ```

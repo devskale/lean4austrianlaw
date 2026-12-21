@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Statische Website aus den Berichten erzeugen.
 
-Schreibt die Startseite (`docs/site/index.html`) mit dem Rechner aus `scripts/rechner.js`, die
+Schreibt die Startseite (`docs/site/index.html`) mit den Rechnern aus `scripts/rechner.js` und `scripts/mietrechner.js`, die
 Belegseite (`belege.html`) und die Dokumentationsseiten, alle ohne Fremdabhängigkeiten. Alle Zahlen stammen aus `reports/demo.json`, den Inventarberichten,
 dem Axiomprotokoll und dem Quellenmanifest.
 """
@@ -284,7 +284,7 @@ figcaption { color: var(--muted); font-size: .9rem; margin-top: .5rem; max-width
 .rechner label[hidden] { display: none; }
 .rechner select, .rechner input { font: inherit; font-weight: 400; color: var(--ink); background: var(--bg); border: 1px solid var(--muted);
   border-radius: .45rem; padding: .5rem .6rem; width: 100%; min-height: 2.75rem; }
-#rechner-ergebnis { border-top: 1px solid var(--line); margin-top: 1.2rem; padding-top: .6rem; min-height: 11rem; }
+.ergebnis { border-top: 1px solid var(--line); margin-top: 1.2rem; padding-top: .6rem; min-height: 11rem; }
 .rechner-kopf { margin: .5rem 0; } .rechner-kopf .badge { font-size: 1.15rem; padding: .3rem 1rem; }
 .rechner-fehler { color: var(--open); font-weight: 600; }
 @media (max-width: 640px) { .hero { padding: 2.25rem 0 1.75rem; } .cards { grid-template-columns: repeat(2, 1fr); } h2 { font-size: 1.3rem; } }
@@ -751,10 +751,8 @@ def history_section(manifest):
 CALCULATOR_RULE = ["bvergg2018.12.1.1.above-threshold-is-ober", "bvergg2018.12.3.below-threshold-is-unter"]
 
 
-def calculator_sources(manifest, data):
+def calculator_sources(manifest, wanted):
     """Zitat, Fundstelle und RIS-Adresse aller Quellen, die der Rechner nennt."""
-    wanted = {identity for period in data["periods"] for situation in period["situations"]
-              for candidate in situation["candidates"] for identity in candidate["sources"]} | set(CALCULATOR_RULE)
     laws = {item["id"]: item for item in manifest["sources"]}
     found = {}
     for section in manifest["sections"]:
@@ -767,6 +765,8 @@ def calculator_sources(manifest, data):
                 detail = " Fußnote Anm. " + re.search(r"anm(\d)", item["id"])[1]
             else:
                 detail = f" Abs. {item['absatz']}" + (f" Z {item['nummer']}" if item["nummer"] else "")
+                detail += f" lit. {item['buchstabe']}" if item.get("buchstabe") else ""
+                detail += " (Fassung bis 31.12.2025)" if item["id"].startswith("mrg2009.") else ""
             found[item["id"]] = {
                 "zitat": item["excerpt"], "stelle": f"{place} § {section['paragraph']}{detail}",
                 "url": f"https://www.ris.bka.gv.at/Dokumente/Bundesnormen/{section['documentId']}/{section['documentId']}.html"}
@@ -791,9 +791,33 @@ def calculator_form(data):
 <label>Stichtag (Zeitpunkt der Schätzung, § 13 Abs. 3)<input name="on" type="date" min="{data['periods'][0]['from']}"></label>
 </div>
 </form>
-<div id="rechner-ergebnis" aria-live="polite"></div>
+<div id="rechner-ergebnis" class="ergebnis" aria-live="polite"></div>
 <p class="reason">Gilt für öffentliche Auftraggeber nach dem 2. Teil des BVergG 2018, nicht für Sektorenauftraggeber, Konzessionen und Wettbewerbe. Bei Losen zählt der Gesamtwert; für kleine Lose gibt es <a href="#lose">Ausnahmen</a>.
 Die Beträge kommen aus dem Lean-Modell; den Vergleich im Browser gleichen wir bei jeder Veröffentlichung an {euro(data['checkedProbes'])} Prüffällen mit Lean ab. Keine Rechtsberatung.</p>
+</div>"""
+
+
+def lease_calculator_form(data):
+    """Formular des Befristungsrechners; ohne JavaScript bleibt der Hinweis auf die Fälle."""
+    def options(yes, no, chosen):
+        return "".join(f'<option value="{value}"{" selected" if value == chosen else ""}>{e(label)}</option>'
+                       for value, label in (("yes", yes), ("no", no), ("unknown", "weiß ich nicht")))
+    return f"""<div class="panel rechner">
+<noscript><p>Der Rechner braucht JavaScript. Durchgerechnete Beispiele stehen bei den <a href="#befristung">Mietfällen</a>.</p></noscript>
+<form id="mietrechner-form" hidden autocomplete="off">
+<div class="felder">
+<label>Was wird gemietet?<select name="dwelling">{options("eine Wohnung", "Geschäftsräume", "yes")}</select></label>
+<label>Ist die Befristung schriftlich vereinbart?<select name="written">{options("ja", "nein", "yes")}</select></label>
+<label id="feld-unternehmer">Ist der Vermieter Unternehmer im Sinn des Konsumentenschutzgesetzes?<select name="entrepreneur">{options("ja", "nein", "unknown")}</select></label>
+<label>Wann vereinbart? (Abschluss oder letzte vertragliche Verlängerung)<input name="agreedOn" type="date" min="{data['periods'][0]['from']}"></label>
+<label>Dauer: volle Jahre<input name="years" inputmode="numeric" value="3"></label>
+<label>und weitere volle Monate<input name="months" inputmode="numeric" value="0"></label>
+</div>
+</form>
+<div id="mietrechner-ergebnis" class="ergebnis" aria-live="polite"></div>
+<p class="reason">Vorausgesetzt ist, dass § 29 MRG für den Vertrag gilt. Ausgenommen sind nach § 1 Abs. 2 MRG zum Beispiel Häuser mit höchstens zwei Wohnungen, Dienstwohnungen und Ferienwohnungen.
+Ob der Vermieter Unternehmer ist, prüft der Rechner nicht. Bei einer Verlängerung zählt nur deren Dauer; war schon die frühere Befristung unwirksam, erfasst er das nicht.
+Die Fristen kommen aus dem Lean-Modell; den Vergleich im Browser gleichen wir bei jeder Veröffentlichung an {euro(data['checkedProbes'])} Prüffällen mit Lean ab. Unsere Lesart ist noch nicht juristisch geprüft. Keine Rechtsberatung.</p>
 </div>"""
 
 
@@ -964,8 +988,13 @@ def render(demo, manifest, inventories, axioms, generated):
 
     css = CSS
     rechner = json.loads((ROOT / "reports/rechner.json").read_text(encoding="utf-8"))
-    rechner["quellen"] = calculator_sources(manifest, rechner)
+    rechner["quellen"] = calculator_sources(manifest, set(CALCULATOR_RULE) | {
+        identity for period in rechner["periods"] for situation in period["situations"]
+        for candidate in situation["candidates"] for identity in candidate["sources"]})
     rechner["regel"] = CALCULATOR_RULE
+    mietrechner = json.loads((ROOT / "reports/mietrechner.json").read_text(encoding="utf-8"))
+    mietrechner["quellen"] = calculator_sources(
+        manifest, {identity for period in mietrechner["periods"] for identity in period["sources"]})
     faults = [item for item in demo["findings"] if item["claim"] == "fault"]
     finding_table = table(["Befund", "Grundlage", "Woher"], [(e(text), tag, e(basis)) for text, tag, basis in finding_rows])
     index_body = f"""
@@ -973,6 +1002,11 @@ def render(demo, manifest, inventories, axioms, generated):
 <p class="lede-text">Ab einem bestimmten Auftragswert gelten im Vergaberecht die strengeren, EU-weiten Regeln. Der Rechner sagt, in welchen Bereich ein Auftrag fällt
 und warum. Reichen die Angaben nicht, sagt er das auch.</p>
 {calculator_form(rechner)}
+
+<h2 id="mietrechner">Ist die Befristung des Mietvertrags wirksam?</h2>
+<p class="lede-text">Wohnungen dürfen nur schriftlich und nicht beliebig kurz befristet werden. Für Befristungen ab 1.1.2026 sind es mindestens fünf Jahre, wenn der Vermieter Unternehmer ist, sonst drei.
+Ist die Befristung zu kurz oder nur mündlich, gilt der Vertrag als unbefristet.</p>
+{lease_calculator_form(mietrechner)}
 
 <h2 id="befunde">Was wir im Gesetz gefunden haben</h2>
 <p class="lede-text">Wir haben die inneren Verweise in {len(audits)} Gesetzen geprüft, vom Vergaberecht über das ABGB bis zu Mietrecht und sechs Bauordnungen: Gibt es die genannte Stelle noch? {len(faults)} Befunde halten wir für mutmaßliche Fehler. Drei Beispiele:</p>
@@ -998,6 +1032,7 @@ Wie wir prüfen: <a href="#querverweise">Querverweise</a>.</p>
 <h2 id="daten">Weiterverwenden</h2>
 {table(["Was", "Format", "Wofür"], [
  ("Schwellenwerte je Zeitraum und Auftragslage", '<a href="../../reports/rechner.json">JSON</a>', "eigene Werkzeuge; jeder Betrag mit Kennung seiner Quelle"),
+ ("Mindestbefristung nach § 29 MRG je Zeitraum", '<a href="../../reports/mietrechner.json">JSON</a>', "eigene Werkzeuge; mit Kennung der Quellen"),
  (f"{len(cases)} Fälle und {len(lots)} Lose mit Ergebnis", '<a href="../../reports/demo.json">JSON</a>', "Vergleich mit eigenen Ergebnissen, auch von KI-Systemen"),
  (f"{len(finding_rows)} Befunde", '<a href="../../results/faults.csv">CSV</a>, <a href="../../results/faults.jsonl">JSONL</a>', "gemeinsames Format von awesome-formal-law"),
  ("Regeln und Beweise", '<a href="https://github.com/devskale/lean4austrianlaw">Lean 4 auf GitHub</a>', "prüfen, übernehmen, erweitern"),
@@ -1201,7 +1236,7 @@ Die Tabellen zeigen die gebundenen Paragraphen, die durch die Novelle BGBl. I Nr
 """
     footer = f"""<footer><div class="wrap">
 Erzeugt am {e(generated)} durch <code>scripts/render_site.py</code> aus den Berichten im Repository. Keine Rechtsberatung, keine amtliche Auskunft.
-Ohne Fremdressourcen; Eingaben im Rechner bleiben im Browser. Fehler melden: <a href="https://github.com/devskale/lean4austrianlaw/issues">Issues</a>. Quellcode: <a href="https://github.com/devskale/lean4austrianlaw">github.com/devskale/lean4austrianlaw</a>, Apache-2.0 mit Ausnahmen laut <a href="https://github.com/devskale/lean4austrianlaw/blob/main/NOTICE">NOTICE</a>; Rechtstexte aus dem RIS (CC BY 4.0).
+Ohne Fremdressourcen; Eingaben in den Rechnern bleiben im Browser. Fehler melden: <a href="https://github.com/devskale/lean4austrianlaw/issues">Issues</a>. Quellcode: <a href="https://github.com/devskale/lean4austrianlaw">github.com/devskale/lean4austrianlaw</a>, Apache-2.0 mit Ausnahmen laut <a href="https://github.com/devskale/lean4austrianlaw/blob/main/NOTICE">NOTICE</a>; Rechtstexte aus dem RIS (CC BY 4.0).
 </div></footer>"""
     index_hero = f"""<header class="hero">
 <div class="wrap">
@@ -1209,14 +1244,15 @@ Ohne Fremdressourcen; Eingaben im Rechner bleiben im Browser. Fehler melden: <a 
 <h1>Vergaberecht zum Nachrechnen</h1>
 <p class="lede">Wir übersetzen österreichisches Recht in geprüften Code. Jedes Ergebnis führt zurück zum Wortlaut im RIS, und was nicht feststeht, bleibt <strong>offen</strong>.</p>
 <p class="hero-links">
-<a class="button" href="#rechner">Rechner ausprobieren</a>
+<a class="button" href="#rechner">Vergaberechner</a>
+<a class="button" href="#mietrechner">Mietrechner</a>
 <a class="button ghost" href="#befunde">Befunde</a>
 <a class="button ghost" href="#daten">Daten</a>
 <a class="button ghost" href="https://github.com/devskale/lean4austrianlaw">GitHub</a>
 </p>
 </div>
 </header>"""
-    index_nav = """<a href="#rechner">Rechner</a><a href="#befunde">Befunde</a><a href="#beweis">Was „bewiesen“ heißt</a><a href="#daten">Daten</a>
+    index_nav = """<a href="#rechner">Vergaberechner</a><a href="#mietrechner">Mietrechner</a><a href="#befunde">Befunde</a><a href="#beweis">Was „bewiesen“ heißt</a><a href="#daten">Daten</a>
 <a href="#umfang">Umfang</a><a href="intro.html">Intro</a><a href="methodik.html">Methodik</a><a href="belege.html">Belege</a>"""
     evidence_hero = """<header class="hero hero-small">
 <div class="wrap">
@@ -1232,12 +1268,16 @@ Ohne Fremdressourcen; Eingaben im Rechner bleiben im Browser. Fehler melden: <a 
 <a href="#querverweise">Querverweise</a><a href="#aussagen">Aussagen</a><a href="#nachweise">Nachweise</a>
 <a href="#verlauf">Fassungsverlauf</a><a href="#beobachten">Beobachten</a><a href="methodik.html">Methodik</a>"""
     script = (ROOT / "scripts/rechner.js").read_text(encoding="utf-8")
-    data = json.dumps(rechner, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    lease_script = (ROOT / "scripts/mietrechner.js").read_text(encoding="utf-8")
+
+    def embedded(values):
+        return json.dumps(values, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     # Früher stand alles auf einer Seite: alte Sprungmarken führen auf die Belegseite.
     redirect = ('if(location.hash&&!document.getElementById(decodeURIComponent(location.hash.slice(1))))'
                 'location.replace("belege.html"+location.hash);')
-    index_tail = (f'<script type="application/json" id="rechner-daten">{data}</script>\n'
-                  f"<script>\n{script}</script>\n<script>{redirect}</script>")
+    index_tail = (f'<script type="application/json" id="rechner-daten">{embedded(rechner)}</script>\n'
+                  f'<script type="application/json" id="mietrechner-daten">{embedded(mietrechner)}</script>\n'
+                  f"<script>\n{script}</script>\n<script>\n{lease_script}</script>\n<script>{redirect}</script>")
     pages = {"index.html": ("AustrianLegalLean – Vergaberecht zum Nachrechnen", index_hero, index_nav, index_body, index_tail),
              "belege.html": ("Belege – AustrianLegalLean", evidence_hero, evidence_nav, evidence_body, "")}
     ids = {name: set(re.findall(r'\bid="([^"]+)"', page[3])) | {"top", "main"} for name, page in pages.items()}
@@ -1261,7 +1301,7 @@ Ohne Fremdressourcen; Eingaben im Rechner bleiben im Browser. Fehler melden: <a 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
-<meta name="description" content="Schwellenwert-Rechner zum BVergG 2018 und Fehlersuche in österreichischen Gesetzen: an das RIS gebunden, in Lean 4 geprüft.">
+<meta name="description" content="Rechner zu den Schwellenwerten des BVergG 2018 und zur Mindestbefristung von Mietverträgen, Fehlersuche in österreichischen Gesetzen: an das RIS gebunden, in Lean 4 geprüft.">
 <meta name="color-scheme" content="light dark">
 <style>{css}</style>
 </head>

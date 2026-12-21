@@ -1,5 +1,6 @@
 import AustrianLegalLean.Analysis.Report
 import AustrianLegalLean.Analysis.Rechner
+import AustrianLegalLean.Analysis.Mietrechner
 import AustrianLegalLean.Statutes.Inventory
 import AustrianLegalLean.Statutes.BVergG2018.Wortlaut
 import AustrianLegalLean.Statutes.Generated.Dates
@@ -219,7 +220,12 @@ open AustrianLegalLean AustrianLegalLean.BVergG2018
 #print axioms AustrianLegalLean.MRG.assessLease_open_witness
 #print axioms AustrianLegalLean.MRG.lease_cases_checked
 #print axioms AustrianLegalLean.MRG.lease_cases_ids_unique
--- Daten des Rechners auf der Website.
+-- Daten der Rechner auf der Website.
 #print axioms AustrianLegalLean.Rechner.thresholds_constant
 #print axioms AustrianLegalLean.Rechner.candidates_constant
 #print axioms AustrianLegalLean.Rechner.labelled_amounts
+#print axioms AustrianLegalLean.Mietrechner.newLaw_periodStart
+#print axioms AustrianLegalLean.Mietrechner.effects_period
+#print axioms AustrianLegalLean.Mietrechner.periodStart_usable
+#print axioms AustrianLegalLean.Mietrechner.all_effects
+#print axioms AustrianLegalLean.Mietrechner.assessLease_period

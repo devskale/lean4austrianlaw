@@ -36,6 +36,33 @@ function betrag(text) {
   return Number.isSafeInteger(zahl) ? zahl : null;
 }
 
+/** Datum JJJJ-MM-TT als T.M.JJJJ. */
+function tag(iso) {
+  return iso.split("-").reverse().map(Number).join(".");
+}
+
+/** Heutiger Tag im Format JJJJ-MM-TT. */
+function heute() {
+  const jetzt = new Date();
+  return [jetzt.getFullYear(), String(jetzt.getMonth() + 1).padStart(2, "0"), String(jetzt.getDate()).padStart(2, "0")].join("-");
+}
+
+function el(name, text, klasse) {
+  const knoten = document.createElement(name);
+  if (text !== undefined) knoten.textContent = text;
+  if (klasse) knoten.className = klasse;
+  return knoten;
+}
+
+function quelle(q) {
+  const punkt = el("li");
+  punkt.append("„" + q.zitat + "“ – ");
+  const verweis = el("a", q.stelle);
+  verweis.href = q.url;
+  punkt.append(verweis);
+  return punkt;
+}
+
 if (typeof module !== "undefined") module.exports = { bewerte, betrag, kalendertag };
 
 if (typeof document !== "undefined") (function () {
@@ -44,7 +71,6 @@ if (typeof document !== "undefined") (function () {
   const ausgabe = document.getElementById("rechner-ergebnis");
   const feld = (name) => form.elements[name];
   const euro = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, " ") + " Euro";
-  const tag = (iso) => iso.split("-").reverse().map(Number).join(".");
   const NAMEN = { ober: "Oberschwellenbereich", unter: "Unterschwellenbereich", open: "offen", invalid: "nicht auswertbar" };
 
   /** Bedingungen, unter denen eine von mehreren in Betracht kommenden Ziffern gilt. */
@@ -54,23 +80,6 @@ if (typeof document !== "undefined") (function () {
     if (fall.kind === "services" && fall.annexXVI !== "no") teile.push("die Dienstleistung nicht unter Anhang XVI fällt");
     if (fall.annexIII === "unknown") teile.push("der Auftraggeber " + (ziffer === 1 ? "" : "nicht ") + "in Anhang III genannt ist");
     return "wenn " + teile.join(" und ");
-  }
-
-  function el(name, text, klasse) {
-    const knoten = document.createElement(name);
-    if (text !== undefined) knoten.textContent = text;
-    if (klasse) knoten.className = klasse;
-    return knoten;
-  }
-
-  function quelle(id) {
-    const q = daten.quellen[id];
-    const punkt = el("li");
-    punkt.append("„" + q.zitat + "“ – ");
-    const verweis = el("a", q.stelle);
-    verweis.href = q.url;
-    punkt.append(verweis);
-    return punkt;
   }
 
   function vergleich(c, fall) {
@@ -125,7 +134,7 @@ if (typeof document !== "undefined") (function () {
     const belege = el("details");
     belege.append(el("summary", "Wortlaut und Fundstellen im RIS"));
     const quellen = el("ul");
-    for (const id of new Set(ergebnis.candidates.flatMap((c) => c.sources).concat(daten.regel))) quellen.append(quelle(id));
+    for (const id of new Set(ergebnis.candidates.flatMap((c) => c.sources).concat(daten.regel))) quellen.append(quelle(daten.quellen[id]));
     belege.append(quellen);
     if (ergebnis.from > daten.periods[0].from && ergebnis.candidates.some((c) => c.ziffer !== 2)) {
       belege.append(el("p", "Die Beträge im Gesetzestext sind durch Kundmachung neu festgesetzt. Für den Stichtag zählt der Betrag der Kundmachung.", "reason"));
@@ -133,8 +142,7 @@ if (typeof document !== "undefined") (function () {
     ausgabe.append(belege);
   }
 
-  const heute = new Date();
-  feld("on").value = [heute.getFullYear(), String(heute.getMonth() + 1).padStart(2, "0"), String(heute.getDate()).padStart(2, "0")].join("-");
+  feld("on").value = heute();
   form.addEventListener("input", zeige);
   form.addEventListener("submit", (ereignis) => ereignis.preventDefault());
   form.hidden = false;

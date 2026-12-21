@@ -18,7 +18,7 @@ Seit 21.12.2026 dazu das MRG (94) und sechs Bauordnungen aus dem Landesrecht: Wi
 
 ## Nachweise
 
-`bash scripts/verify.sh` baut, prüft die Axiomabhängigkeiten von 208 Theoremen (189 davon im Regelkatalog; nur `propext`, `Quot.sound`, `Classical.choice`), prüft Quellen und Quellenbindung, rechnet Tabelle, Fälle und Lose in einer zweiten Umsetzung nach (`scripts/gegenprobe.py`), vergleicht den Rechner der Website mit Lean (`scripts/check_rechner.js`, braucht Node), prüft Kalenderdaten und die nachgerechneten fremden Befunde, führt die Inventare aus, vergleicht die erzeugten Querverweis-Dateien mit dem Archiv und schreibt die Berichte.
+`bash scripts/verify.sh` baut, prüft die Axiomabhängigkeiten von 213 Theoremen (189 davon im Regelkatalog; nur `propext`, `Quot.sound`, `Classical.choice`), prüft Quellen und Quellenbindung, rechnet Tabelle, Fälle und Lose in einer zweiten Umsetzung nach (`scripts/gegenprobe.py`), vergleicht die beiden Rechner der Website mit Lean (`scripts/check_rechner.js`, `scripts/check_mietrechner.js`, brauchen Node), prüft Kalenderdaten und die nachgerechneten fremden Befunde, führt die Inventare aus, vergleicht die erzeugten Querverweis-Dateien mit dem Archiv und schreibt die Berichte.
 
 36 Fälle: 31 sicher (21 Oberschwellenbereich, 10 Unterschwellenbereich), 5 offen (zweimal ungeklärte, einmal strittige Auftraggeberkategorie, einmal Intervall, einmal ungeklärte Einstufung nach Anhang XVI). Ein Fall oder Losfall mit einem Stichtag, den es im Kalender nicht gibt oder der vor dem 21.8.2018 liegt, oder mit einem Intervall, dessen Untergrenze über der Obergrenze liegt, bleibt offen und nennt den Mangel (`assess_certain_wellFormed`, `lotFinding_wellFormed`). Jeder Fall nennt die Fußnote, auf der sein Schwellenwert am Stichtag beruht; jeder der zwölf Kundmachungseinträge hat mindestens einen Fall am Stichtag seiner Kundmachung. 10 Losfälle mit 33 Losen: 31 sicher, 2 offen (Gesamtwert zwischen den beiden Schwellenwerten bei ungeklärter Kategorie).
 
@@ -68,7 +68,7 @@ Aus der Beobachtung vom 15.12.2026 ([Notizen](NOTES.md), "Recht in Lean 4: die W
 ### Als Nächstes (klein)
 
 28. Baurecht vervollständigen: Salzburg (zwei Gesetze), Vorarlberg, Burgenland. Vorher den Abruf bei ris.it@bka.gv.at ankündigen; Befehle in [Quellen](docs/quellen.md#zugang-zu-rechtsdokumenten).
-29. Mietrecht ergänzen: Richtwertgesetz und Mieten-Wertsicherungsgesetz (seit 1.1.2026). Danach die Wertsicherung als Regel. Die Mindestbefristung (§ 29) ist seit 21.12.2026 codiert; ein Rechner dazu auf der Website fehlt.
+29. Mietrecht ergänzen: Richtwertgesetz und Mieten-Wertsicherungsgesetz (seit 1.1.2026). Danach die Wertsicherung als Regel. Die Mindestbefristung (§ 29) ist seit 21.12.2026 codiert, mit Rechner auf der Startseite (`scripts/mietrechner.js`, an 6.336 Prüffällen mit `assessLease` abgeglichen; `assessLease_period` zeigt, dass es nur auf den Zeitraum ankommt).
 30. Absatz- und Ziffernebene für die Bauordnungen: Gliederungen wie "Punkt C lit. d" und "lit. a Z 1" lesen.
 
 25. Lizenz der übernommenen Teile klären: den Autor von lean4germanlaw um eine Lizenz bitten oder die in `NOTICE` genannten Teile neu schreiben. Stand 16.12.2026: Im Issue #176 dort spricht sich der Autor für MIT aus; eine Lizenzdatei gibt es noch nicht.
