@@ -28,13 +28,15 @@ Zwei Glieder sind Interpretation: die Aussage (was gehört zur Regel) und die De
 
 | Ebene | Was geprüft wird | Wovon | Wie | Grenze |
 |---|---|---|---|---|
-| 1 Archiv | Jede Datei ist der abgerufene Stand; die Stichtagsliste passt zu den Zeitangaben | 4 Gesetze und 5 Kundmachungen, 3.641 XML-Dateien | SHA-256 je Datei, Sammelhash, Dokumentlisten, Kopfdaten; offline | Prüft Integrität, nicht rechtliche Verbindlichkeit |
-| 2 Inventar | Schlüssel eindeutig, Nummern aufsteigend und lückenlos, Status stimmig | Dieselben 4 Gesetze: 2.080 geltende, 583 außer Kraft getretene Stellen | Skript liest das XML, Lean prüft die Struktur; der Prüfer hat eigene Sätze und Gegenproben | Struktur, nicht Inhalt |
+| 1 Archiv | Jede Datei ist der abgerufene Stand; die Stichtagsliste passt zu den Zeitangaben | 11 Gesetze und 5 Kundmachungen, 5.967 XML-Dateien | SHA-256 je Datei, Sammelhash, Dokumentlisten, Kopfdaten; offline | Prüft Integrität, nicht rechtliche Verbindlichkeit |
+| 2 Inventar | Schlüssel eindeutig, Nummern aufsteigend und lückenlos, Status stimmig | Die vier Gesetze des ersten Korpus: 2.080 geltende, 583 außer Kraft getretene Stellen; dazu MRG und sechs Bauordnungen mit 740 geltenden Dokumenten | Skript liest das XML, Lean prüft die Struktur; der Prüfer hat eigene Sätze und Gegenproben | Struktur, nicht Inhalt |
 | 3 Aussagen | Jede Aussage steht wörtlich an ihrer Stelle; Betrag und Stichtag jedes Tabelleneintrags stehen im Text | 77 Aussagen in §§ 12–16 BVergG 2018 und in den Schwellenwert-Kundmachungen | Skript: Ausschnitt im XML; Regel-, Theorem- und Fallbezug gegen den Lean-Bericht | Die Auswahl der Aussagen ist Lesung |
-| 4 Modell | Fälle rechnen richtig; die Regeln haben bewiesene Eigenschaften | 36 Fälle, 33 Lose, 139 Sätze im Axiomaudit | Kernel rechnet die Fälle; allgemeine Sätze sind bewiesen; Axiomaudit; verbotene Konstrukte werden abgewiesen | Gilt unter der Lesart |
-| 5 Querverweise | Jeder innerer Verweis nennt eine geltende Stelle desselben Gesetzes | 3.724 innere Verweise in vier Gesetzen, bewiesen; drei ohne Ziel im ABGB (§ 870 → § 55, § 904 → § 704, § 953 → § 952). Dazu 2.445 Verweise auf Absätze, Ziffern und Buchstaben, 17 ohne Ziel | Skript sammelt und ordnet und setzt die Schlüssel der geltenden Stellen als Zahlen in einen Suchbaum; Lean beweist, dass der Baum sortiert ist und genau diese Stellen trägt, dass die Zahlen die Schlüssel unterscheiden und dass jeder Verweis sein Ziel findet oder in der bewiesenen Liste ohne Ziel steht | Die Einordnung als innerer Verweis ist Lesung; die äußeren, zeitlich bestimmten und Änderungsanweisungen zählt nur das Skript |
+| 4 Modell | Fälle rechnen richtig; die Regeln haben bewiesene Eigenschaften | 36 Fälle, 33 Lose, 194 Sätze im Axiomaudit | Kernel rechnet die Fälle; allgemeine Sätze sind bewiesen; Axiomaudit; verbotene Konstrukte werden abgewiesen | Gilt unter der Lesart |
+| 5 Querverweise | Jeder innerer Verweis nennt eine geltende Stelle desselben Gesetzes | 6.365 innere Verweise in elf Gesetzen, bewiesen; sechs ohne Ziel (ABGB § 870 → § 55, § 904 → § 704, § 953 → § 952; MRG § 37 → § 44, § 59 → § 29a; K-BO 1996 § 7 → § 7b). Dazu 2.839 Verweise auf Absätze, Ziffern und Buchstaben ohne die Bauordnungen, 17 ohne Ziel | Skript sammelt und ordnet und setzt die Schlüssel der geltenden Stellen als Zahlen in einen Suchbaum; Lean beweist, dass der Baum sortiert ist und genau diese Stellen trägt, dass die Zahlen die Schlüssel unterscheiden und dass jeder Verweis sein Ziel findet oder in der bewiesenen Liste ohne Ziel steht | Die Einordnung als innerer Verweis ist Lesung; die äußeren, zeitlich bestimmten und Änderungsanweisungen zählt nur das Skript |
 
-## 4. Korpus: warum diese vier Gesetze
+## 4. Korpus: warum diese Gesetze
+
+Die folgende Begründung betrifft die vier Gesetze des ersten Korpus. Miet- und Baurecht sind am 21.12.2026 auf Wunsch des Projektinhabers dazugekommen, siehe unten.
 
 ### Der Gesamtkorpus
 
@@ -75,6 +77,14 @@ Das ABGB ist das allgemeine Zivilrecht. Der Zuschlag ist ein Vertrag nach ABGB, 
 
 Ehrlicherweise: Im ABGB ist noch kein Paragraph inhaltlich bearbeitet. Sein Wert liegt bisher in Archiv, Inventar und Querverweisprüfung.
 
+### Mietrecht und Baurecht
+
+Das MRG ist Bundesrecht und führt Beträge, Fristen und Stichtage; es erfüllt die drei Kriterien. Zum Kern gehören noch das Richtwertgesetz und das Mieten-Wertsicherungsgesetz (seit 1.1.2026).
+
+Baurecht ist in Gesetzgebung Landessache. Statt eines Gesetzes gibt es je Land ein eigenes, in Salzburg zwei. Archiviert sind sechs Länder; Burgenland, Salzburg und Vorarlberg fehlen. Nicht erfasst sind Raumordnungsgesetze, Bautechnikverordnungen und OIB-Richtlinien.
+
+Beide Gebiete stehen auf den Ebenen 1, 2 und 5. Aussagen und Regeln (Ebenen 3 und 4) gibt es noch nicht. Bei den Bauordnungen ist nur geprüft, ob der genannte Paragraph besteht: Die Länder zeichnen Ziffern und Buchstaben im RIS uneinheitlich aus (Wien "Punkt C lit. d", Tirol "lit. a Z 1"), und eine Probe auf der feineren Ebene ergab überwiegend Lesefehler des Skripts.
+
 ### Warum nicht weniger
 
 Weniger als die drei Vergabegesetze hieße, den Gegenstand zu zerschneiden, weil sie ein Paket sind. Das ABGB streichen würde den Maßstab und den Härtetest kosten und die Vergleichbarkeit mit dem deutschen Projekt aufgeben.
@@ -114,7 +124,7 @@ Die Regel für die nächsten Paragraphen ist dieselbe wie für Gesetze: zuerst s
 - Ein offenes Ergebnis eines auswertbaren Falls hat in jede Richtung einen Zeugen.
 - Ein sicheres Ergebnis gibt es nur für einen Kalendertag ab dem Inkrafttreten des Gesetzes und ein gültiges Intervall.
 - Die Schwellenwert-Suche hat die zeitliche Semantik: vor der ersten Kundmachung der Gesetzestext, am Stichtag der neue Betrag, am Tag davor der alte.
-- Die Auflösung der inneren Verweise der vier Gesetze, im ABGB bis auf zwei.
+- Die Auflösung der inneren Verweise der elf Gesetze, bis auf sechs genannte.
 - Welche der gesammelten Verweise auf Absätze, Ziffern und Buchstaben in der Liste der geltenden Stellen fehlen (17). Dass verschiedene Stellen verschiedene Zahlen haben, prüft hier das Skript.
 - Die Eigenschaften des Inventarprüfers.
 
@@ -220,6 +230,7 @@ Neun von achtzehn Punkten sind erfüllt, sieben teilweise, zwei offen (Stand nac
 
 | Datum | Änderung |
 |---|---|
+| 21.12.2026 | Mietrecht (MRG) und Baurecht (sechs Bauordnungen) archiviert, inventarisiert, 2.641 innere Verweise geprüft, drei ohne Ziel. Abruf für Landesrecht erweitert, Nutzungsregeln des RIS eingebaut. 194 Sätze im Axiomaudit. |
 | 15.12.2026 | Berichtigt: Der Verweissammler überging die alte Schreibweise "§." im ABGB. 3.724 statt 3.654 innere Verweise, drei statt zwei ohne Ziel (neu § 953 → § 952, als Beobachtung geführt). Ein §-Zeichen, das nicht als Verweis gelesen wird, lässt das Skript jetzt scheitern. |
 | 15.12.2026 | Querverweise auf Absatz-, Ziffern- und Buchstabenebene: 2.445 innere Verweise, 17 ohne Ziel, acht neue Befunde (sieben mutmaßliche Fehler, eine Beobachtung). 139 Sätze im Axiomaudit. |
 | 15.12.2026 | Befunde nach dem Standards-Entwurf von awesome-formal-law (`results/`), Grundlagen `proved`, `mechanical`, `reading`; die 20-%-Grenze auf "gelesen" zurückgestuft. Kalenderdaten geprüft, 177 davon in Lean. Sechs fremde Verweisbefunde am eigenen Abruf bestätigt. Verweissammler erfasst Bereiche mit Gedankenstrich ("§§ 704 – 706"): 3.654 statt 3.652 innere Verweise. Apache-2.0, `NOTICE`, `formalisation.json`. 126 Sätze im Axiomaudit. |

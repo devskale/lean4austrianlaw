@@ -9,6 +9,8 @@ trap 'rm -rf -- "$scratch_dir"' EXIT
 python3 - "$scratch_dir" <<'PY'
 import json, subprocess, sys
 from pathlib import Path
+sys.path.insert(0, "scripts")
+from fetch_sources import slug
 scratch = Path(sys.argv[1])
 manifest = json.loads(Path("sources/manifest.json").read_text(encoding="utf-8"))
 for source in [item for item in manifest["sources"] if item["role"] == "normative_source"]:
@@ -20,7 +22,7 @@ for source in [item for item in manifest["sources"] if item["role"] == "normativ
         run = subprocess.run(["lake", "exe", "legal-demo", "--inventory", source_id, str(inventory)],
                              stdout=output, stderr=subprocess.PIPE, text=True)
     expected = source.get("inventoryExpectation", "complete")
-    name = source["abbreviation"].lower().replace(" ", "")
+    name = slug(source["abbreviation"])
     if run.returncode != 0:
         # Eine erwartete Ablehnung ist ein dokumentierter Befund, kein Fehler des Laufs.
         if expected != "incomplete" or "nicht lückenlos" not in run.stderr:

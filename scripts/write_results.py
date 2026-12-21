@@ -41,6 +41,16 @@ MECHANICAL = {"bvergg-12-amounts-in-footnotes": check_amounts, "kschw2026-retroa
               "kschw2026b-numbering": lambda demo, records: True}  # prüft scripts/check_normsets.sh
 
 
+# Kürzel der Abfrage im RIS je Bundesland.
+LAND_QUERY = {"Burgenland": "LrBgld", "Kärnten": "LrK", "Niederösterreich": "LrNO", "Oberösterreich": "LrOO", "Salzburg": "LrSbg",
+              "Steiermark": "LrStmk", "Tirol": "LrT", "Vorarlberg": "LrVbg", "Wien": "LrW"}
+
+
+def law_url(source):
+    query = LAND_QUERY[source["bundesland"]] if source.get("bundesland") else "Bundesnormen"
+    return f"https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage={query}&Gesetzesnummer={source['gesetzesnummer']}"
+
+
 def main():
     demo = json.loads((ROOT / "reports/demo.json").read_text(encoding="utf-8"))
     manifest = json.loads((ROOT / "sources/manifest.json").read_text(encoding="utf-8"))
@@ -89,13 +99,12 @@ def main():
     formalisation = {
         "jurisdiction": "AT", "scope": ["statutes", "regulations"], "as_of": demo["source"]["fassungVom"],
         "sources": [{"law": s["abbreviation"],
-                     "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer="
-                            + s["gesetzesnummer"],
+                     "url": law_url(s),
                      "retrieved": s["retrievedAt"][:10], "sha256": s["aggregateSha256"]} for s in laws],
         "sources_note": "sha256 is the aggregate over the hashes of all archived RIS documents of that law; "
                         "hashes per file are in the capture.json files listed in sources/manifest.json",
         "levels": ["structure", "references", "rules"],
-        "levels_note": "structure and references: ABGB, BVergG 2018, BVergGKonz 2018, BVergGVS 2012; "
+        "levels_note": "structure and references: " + ", ".join(audit["law"] for audit in demo["references"]) + "; "
                        "rules: BVergG 2018 §§ 12-16 only",
         "prover": "lean " + (ROOT / "lean-toolchain").read_text().strip().rsplit(":v", 1)[-1],
         "results": "results/", "licence": {"code": "Apache-2.0", "data": "CC-BY-4.0"},

@@ -1,0 +1,25 @@
+{
+ "plain": 234,
+ "inForce": 59,
+ "targets": 46,
+ "danglingTargets": [
+  "7b"
+ ],
+ "danglingReferences": [
+  {
+   "source": "§ 7",
+   "target": "7b",
+   "quote": ", die einem überörtlichen Entwicklungsprogramm im Sinne von § 7b oder dem überörtlichen Entwicklungsprog"
+  }
+ ],
+ "kinds": {
+  "external": 118,
+  "plain": 234,
+  "instruction": 7,
+  "historic": 15
+ },
+ "total": 374,
+ "sourceId": "ris-lrkons-kbo1996-20261210",
+ "abbreviation": "K-BO 1996",
+ "note": "Sammlung und Einordnung der Verweise trifft das Skript; die Auflösung der inneren Verweise prüft Lean (siehe die erzeugte Datei)."
+}

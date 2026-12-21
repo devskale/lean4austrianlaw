@@ -8,7 +8,7 @@ Unser erstes Beispiel ist das Vergaberecht: [§ 12 BVergG 2018](https://www.ris.
 
 ## Woher der Text kommt
 
-Aus dem [RIS](https://www.ris.bka.gv.at/), dem öffentlichen Rechtsinformationssystem des Bundes. Wir speichern die Gesetzestexte mit einer Prüfsumme ([SHA-256](https://de.wikipedia.org/wiki/SHA-2)), damit nachprüfbar ist, welche Fassung wir verwendet haben: vier Gesetze und die fünf [Kundmachungen zu den Schwellenwerten](https://www.ris.bka.gv.at/eli/bgbl/II/2026/214), Fassung vom 10.12.2026 samt Fassungsverlauf.
+Aus dem [RIS](https://www.ris.bka.gv.at/), dem öffentlichen Rechtsinformationssystem des Bundes. Wir speichern die Gesetzestexte mit einer Prüfsumme ([SHA-256](https://de.wikipedia.org/wiki/SHA-2)), damit nachprüfbar ist, welche Fassung wir verwendet haben: elf Gesetze und die fünf [Kundmachungen zu den Schwellenwerten](https://www.ris.bka.gv.at/eli/bgbl/II/2026/214), Fassung vom 10.12.2026 samt Fassungsverlauf.
 
 ## Was wir beweisen
 
@@ -34,4 +34,4 @@ Der Beweis zeigt, dass unser Modell fehlerfrei rechnet. Er zeigt nicht, dass wir
 
 ## Stand
 
-Archiviert und strukturell geprüft sind vier Gesetze ([BVergG 2018](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20010295), [BVergGKonz 2018](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20010294), [BVergGVS 2012](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20007693), [ABGB](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001622) und fünf Kundmachungen. Inhaltlich bearbeitet sind die §§ 12 bis 16 BVergG 2018, fünf von 382 Paragraphen. Was auf jeder der fünf Ebenen geprüft wird, wo die Grenzen sind und warum diese Gesetze, steht in der [Methodik](methodik.md); die Zahlen und Nachweise auf der [Startseite](https://devskale.github.io/lean4austrianlaw/docs/site/).
+Archiviert und strukturell geprüft sind elf Gesetze und fünf Kundmachungen. Vergabe- und Zivilrecht ([BVergG 2018](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20010295), [BVergGKonz 2018](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20010294), [BVergGVS 2012](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20007693), [ABGB](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001622) und fünf Kundmachungen. Inhaltlich bearbeitet sind die §§ 12 bis 16 BVergG 2018, fünf von 382 Paragraphen. Was auf jeder der fünf Ebenen geprüft wird, wo die Grenzen sind und warum diese Gesetze, steht in der [Methodik](methodik.md); die Zahlen und Nachweise auf der [Startseite](https://devskale.github.io/lean4austrianlaw/docs/site/).

@@ -1,0 +1,109 @@
+{
+ "schemaVersion": 1,
+ "sourceId": "ris-lrkons-stmkbaug-20261210",
+ "law": "Steiermärkisches Baugesetz",
+ "abbreviation": "Stmk. BauG",
+ "gesetzesnummer": "20000070",
+ "fassungVom": "2026-12-10",
+ "fassungAggregateSha256": "2ac55fc6963375db63b84675c86404d3187bb8e42b3dea29dd9c70364e452a47",
+ "documents": 147,
+ "inventoryStatus": "checked",
+ "inventoryMessage": "",
+ "inventoryNote": "",
+ "checked": {
+  "document": {
+   "records": 1,
+   "text": 0,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 0,
+   "coverage": {
+    "source": 0,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 1
+   }
+  },
+  "paragraph": {
+   "records": 146,
+   "text": 146,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 121,
+   "coverage": {
+    "source": 146,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 0
+   }
+  },
+  "annex": {
+   "records": 0,
+   "text": 0,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 0,
+   "coverage": {
+    "source": 0,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 0
+   }
+  },
+  "provision": {
+   "records": 0,
+   "text": 0,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 0,
+   "coverage": {
+    "source": 0,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 0
+   }
+  },
+  "lapsed": {
+   "records": 26,
+   "text": 0,
+   "empty": 0,
+   "repealed": 11,
+   "historic": 15,
+   "maxStem": 116,
+   "coverage": {
+    "source": 0,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 26
+   }
+  }
+ },
+ "statementCount": 0,
+ "boundSections": [],
+ "verlauf": {
+  "documents": 541,
+  "versions": {
+   "§ 120a": 30,
+   "§ 0": 25,
+   "§ 4": 14,
+   "§ 21": 14,
+   "§ 33": 13,
+   "§ 118a": 12,
+   "§ 3": 11,
+   "§ 20": 11,
+   "§ 118": 11,
+   "§ 13": 10,
+   "§ 19": 10,
+   "§ 23": 10
+  }
+ }
+}

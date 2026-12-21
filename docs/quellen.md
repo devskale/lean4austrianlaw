@@ -2,7 +2,7 @@
 
 ## Herkunft
 
-Alle Normtexte stammen aus dem **Rechtsinformationssystem des Bundes (RIS)**, abgerufen über die **OGD-RIS API v2.6**, Applikation `BrKons` (Bundesrecht konsolidiert). Grundlage ist das [OGD-RIS API Handbuch V2_6](sources/originals/ogd-ris-api-handbuch-v2_6/dokumentation_ogd-ris_api.pdf), archiviert unter der Kennung `ogd-ris-api-handbuch-v2_6`.
+Alle Normtexte stammen aus dem **Rechtsinformationssystem des Bundes (RIS)**, abgerufen über die **OGD-RIS API v2.6**, Applikationen `BrKons` (Bundesrecht konsolidiert) und `LrKons` (Landesrecht konsolidiert). Grundlage ist das [OGD-RIS API Handbuch V2_6](sources/originals/ogd-ris-api-handbuch-v2_6/dokumentation_ogd-ris_api.pdf), archiviert unter der Kennung `ogd-ris-api-handbuch-v2_6`.
 
 Die konsolidierte Fassung dient laut RIS der Information und ist rechtlich nicht verbindlich. Verbindlich sind die kundgemachten Fassungen im Bundesgesetzblatt; sie sind für die hier modellierten Aussagen nicht gesondert archiviert.
 
@@ -15,11 +15,46 @@ Die konsolidierte Fassung dient laut RIS der Information und ist rechtlich nicht
 | `ris-brkons-bverggvs2012-20261210` | BVergGVS 2012, BGBl. I Nr. 10/2012 | 20007693 | 10.12.2026 | 166 | 287 |
 | `ris-brkons-abgb-20261210` | ABGB, JGS Nr. 946/1811 | 10001622 | 10.12.2026 | 1.380 | 2.566 |
 
+| `ris-brkons-mrg-20261210` | MRG, BGBl. Nr. 520/1981 | 10002531 | 10.12.2026 | 94 | 220 |
+| `ris-lrkons-bofuerwien-20261210` | Bauordnung für Wien, LGBl. Nr. 11/1930 | Wien 20000006 | 10.12.2026 | 196 | 478 |
+| `ris-lrkons-noebo2014-20261210` | NÖ Bauordnung 2014, LGBl. Nr. 1/2015 | Niederösterreich 20001079 | 10.12.2026 | 88 | 404 |
+| `ris-lrkons-ooebauo1994-20261210` | Oö. Bauordnung 1994, LGBl. Nr. 66/1994 | Oberösterreich 10000411 | 10.12.2026 | 71 | 274 |
+| `ris-lrkons-stmkbaug-20261210` | Steiermärkisches Baugesetz, LGBl. Nr. 59/1995 | Steiermark 20000070 | 10.12.2026 | 147 | 541 |
+| `ris-lrkons-tbo2022-20261210` | Tiroler Bauordnung 2022, LGBl. Nr. 44/2022 | Tirol 20000911 | 10.12.2026 | 83 | 197 |
+| `ris-lrkons-kbo1996-20261210` | Kärntner Bauordnung 1996, LGBl. Nr. 62/1996 | Kärnten 10000201 | 10.12.2026 | 61 | 213 |
+
+Im Landesrecht ist die Gesetzesnummer nur je Bundesland eindeutig: 20000006 ist in Wien die Bauordnung, in Salzburg, Vorarlberg und im Burgenland eine andere Vorschrift. Abbildungen (NÖ Bauordnung) sind nicht archiviert, nur ihr Platz im Text.
+
 Je Abruf liegen gespeichert:
 
 - die XML-Dokumente aller Fassungen (eine Datei je Dokumentationseinheit und Fassung),
 - die Dokumentliste der Fassung vom Stichtag (`fassung/list-NN.json`) und des gesamten Verlaufs (`historie/list-NN.json`),
 - `capture.json` mit Abrufzeit, HTTP-Antwort, Prüfsumme und Zeitgrenzen (Inkrafttreten, Außerkrafttreten) jedes Dokuments.
+
+## Zugang zu Rechtsdokumenten
+
+Im Web geprüft am 21.12.2026.
+
+| Was | Wo | Verbindlich |
+|---|---|---|
+| Bundesrecht, geltend und frühere Fassungen | OGD-RIS API, `Bundesrecht`, Applikation `BrKons` | nein |
+| Landesrecht aller neun Länder, geltend; frühere Fassungen in vielen Ländern erst ab 2011 bis 2016 | `Landesrecht`, Applikation `LrKons`, Filter `Bundesland.SucheIn…` | nein |
+| Bundesgesetzblatt ab 2004 | `BgblAuth` | ja, das signierte PDF |
+| Landesgesetzblätter ab 2014 oder 2015 | `Landesrecht`, Applikation `LgblAuth` | ja, das signierte PDF |
+| Rechtsprechung (VfGH, VwGH, OGH, BVwG, LVwG) | `Judikatur` | – |
+| Technische Regeln zum Bauen (OIB-Richtlinien) | [oib.or.at](https://www.oib.or.at/); verbindlich erst durch die Bautechnikverordnung des Landes | nein |
+
+[Nutzungsregeln der Schnittstelle](https://data.bka.gv.at/ris/api/v2.6/): keine Registrierung, Lizenz CC BY 4.0. Höchstens 0,5 Anfragen je Sekunde, keine parallelen Verbindungen. Größere Abrufe nur von 20 bis 5 Uhr, an Wochenenden und Feiertagen, und nur nach Ankündigung an ris.it@bka.gv.at mit Zweck, Applikationen, User-Agent, IP-Adresse und Zeitraum. Sammeldownloads bietet das RIS nicht an; Änderungen liefert die Abfrage `History`.
+
+`fetch_sources.py` hält Pause und Uhrzeit seit 21.12.2026 selbst ein und lehnt größere Abrufe (mehr als 50 Dokumente, eigene Grenze) tagsüber ab. Davor arbeitete das Skript mit vier parallelen Verbindungen. Der Abruf des MRG und der sechs Bauordnungen am Vormittag des 21.12.2026 (Montag) lief so und ohne Ankündigung; er entsprach den Regeln nicht und wurde abgebrochen, als das auffiel. Es fehlen noch:
+
+```bash
+# nach Ankündigung, abends oder am Wochenende; zusammen rund eine halbe Stunde
+python3 scripts/fetch_sources.py capture --fassung-vom 2026-12-10 --typ LG --gesetz 10001005 --land Salzburg --abkuerzung "Sbg. BauPolG" --kundmachungsorgan "LGBl.Nr. 40/1997"
+python3 scripts/fetch_sources.py capture --fassung-vom 2026-12-10 --typ LG --gesetz 20001000 --land Salzburg --abkuerzung "Sbg. BauTG 2015" --kundmachungsorgan "LGBl Nr 1/2016"
+python3 scripts/fetch_sources.py capture --fassung-vom 2026-12-10 --typ LG --gesetz 20000734 --land Vorarlberg --abkuerzung "Vbg. BauG" --kundmachungsorgan "LGBl.Nr. 52/2001"
+python3 scripts/fetch_sources.py capture --fassung-vom 2026-12-10 --typ LG --gesetz 10000504 --land Burgenland --abkuerzung "Bgld. BauG" --kundmachungsorgan "LGBl.Nr. 10/1998"
+```
 
 ## Prüfung
 
@@ -40,7 +75,7 @@ bash scripts/update_sources.sh --stichtag 2027-01-01 # Fassung zu einem spätere
 bash scripts/update_sources.sh --only "BVergG 2018"  # nur ein Gesetz
 ```
 
-`fetch_sources.py refresh` ruft die Fassung am Stichtag erneut ab. Trägt die gespeicherte Fassung bereits diesen Stichtag, werden alle Dokumente der Fassung neu geladen und mit dem Archiv verglichen; das Ergebnis ist eine Angabe, wie viele Dokumente bytegleich sind. Liegt der Stichtag später, wird die neue Fassung als eigener Abruf mit eigener Kennung archiviert und im Manifest verzeichnet, mit einem Vergleich je Paragraph (abweichend, neu, entfernt, neue Fassungen im Verlauf). Der Normenstand des Modells bleibt dabei unverändert; der neue Abruf ist ein Prüfkandidat. Der Bericht steht in `reports/quellenabgleich.md`. Ein Lauf über alle vier Gesetze dauert wegen der etwa 3.600 Einzelabrufe einige Minuten.
+`fetch_sources.py refresh` ruft die Fassung am Stichtag erneut ab. Trägt die gespeicherte Fassung bereits diesen Stichtag, werden alle Dokumente der Fassung neu geladen und mit dem Archiv verglichen; das Ergebnis ist eine Angabe, wie viele Dokumente bytegleich sind. Liegt der Stichtag später, wird die neue Fassung als eigener Abruf mit eigener Kennung archiviert und im Manifest verzeichnet, mit einem Vergleich je Paragraph (abweichend, neu, entfernt, neue Fassungen im Verlauf). Der Normenstand des Modells bleibt dabei unverändert; der neue Abruf ist ein Prüfkandidat. Der Bericht steht in `reports/quellenabgleich.md`. Ein Lauf über alle Vorschriften dauert mit der vorgeschriebenen Pause von zwei Sekunden bei etwa 6.000 Einzelabrufen mehr als drei Stunden.
 
 Am 10.12.2026 wurde der Abgleich für BVergGKonz 2018 ausgeführt: 134 Dokumente der Fassung bytegleich, keine neuen Fassungen im Verlauf. Ein Abruf zum Stichtag 11.12.2026 war ebenfalls bytegleich und wurde nach der Probe wieder entfernt.
 

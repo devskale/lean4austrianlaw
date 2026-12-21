@@ -1,10 +1,12 @@
-# Arbeitsstand vom 16. Dezember 2026
+# Arbeitsstand vom 21. Dezember 2026
 
 Meilenstein 1 "Schwellenwerte und Bereiche nach §§ 12 bis 16 BVergG 2018" ist umgesetzt: Die Quellen sind archiviert und inventarisiert, die Aussagen sind an das Gesetzestext gebunden, die Rechtsfolgen sind bewiesen, und ein Gesamtlauf prüft alles offline.
 
 ## Quellen
 
 Neun Vorschriften aus dem RIS (Bundesrecht konsolidiert, OGD-RIS API v2.6), Fassung vom 10.12.2026 mit Fassungsverlauf, 3.641 XML-Dokumente: ABGB (1.380 Dokumente in der Fassung), BVergG 2018 (400), BVergGKonz 2018 (134), BVergGVS 2012 (166) und die fünf Schwellenwert-Kundmachungen BGBl. II Nr. 358/2019, 560/2021, 374/2023, 214/2026 und 215/2026 (17 Dokumente). `python3 scripts/fetch_sources.py verify` prüft Prüfsummen, Sammelhash, Zeitgrenzen und Dokumentköpfe.
+
+Seit 21.12.2026 dazu das MRG (94) und sechs Bauordnungen aus dem Landesrecht: Wien (196), Niederösterreich (88), Oberösterreich (71), Steiermark (147), Tirol (83), Kärnten (61); zusammen 16 Vorschriften und 5.967 XML-Dokumente.
 
 ## Inventare
 
@@ -16,7 +18,7 @@ Neun Vorschriften aus dem RIS (Bundesrecht konsolidiert, OGD-RIS API v2.6), Fass
 
 ## Nachweise
 
-`bash scripts/verify.sh` baut, prüft die Axiomabhängigkeiten von 142 Theoremen (123 davon im Regelkatalog; nur `propext`, `Quot.sound`, `Classical.choice`), prüft Quellen und Quellenbindung, rechnet Tabelle, Fälle und Lose in einer zweiten Umsetzung nach (`scripts/gegenprobe.py`), vergleicht den Rechner der Website mit Lean (`scripts/check_rechner.js`, braucht Node), prüft Kalenderdaten und die nachgerechneten fremden Befunde, führt die Inventare aus, vergleicht die erzeugten Querverweis-Dateien mit dem Archiv und schreibt die Berichte.
+`bash scripts/verify.sh` baut, prüft die Axiomabhängigkeiten von 194 Theoremen (175 davon im Regelkatalog; nur `propext`, `Quot.sound`, `Classical.choice`), prüft Quellen und Quellenbindung, rechnet Tabelle, Fälle und Lose in einer zweiten Umsetzung nach (`scripts/gegenprobe.py`), vergleicht den Rechner der Website mit Lean (`scripts/check_rechner.js`, braucht Node), prüft Kalenderdaten und die nachgerechneten fremden Befunde, führt die Inventare aus, vergleicht die erzeugten Querverweis-Dateien mit dem Archiv und schreibt die Berichte.
 
 36 Fälle: 31 sicher (21 Oberschwellenbereich, 10 Unterschwellenbereich), 5 offen (zweimal ungeklärte, einmal strittige Auftraggeberkategorie, einmal Intervall, einmal ungeklärte Einstufung nach Anhang XVI). Ein Fall oder Losfall mit einem Stichtag, den es im Kalender nicht gibt oder der vor dem 21.8.2018 liegt, oder mit einem Intervall, dessen Untergrenze über der Obergrenze liegt, bleibt offen und nennt den Mangel (`assess_certain_wellFormed`, `lotFinding_wellFormed`). Jeder Fall nennt die Fußnote, auf der sein Schwellenwert am Stichtag beruht; jeder der zwölf Kundmachungseinträge hat mindestens einen Fall am Stichtag seiner Kundmachung. 10 Losfälle mit 33 Losen: 31 sicher, 2 offen (Gesamtwert zwischen den beiden Schwellenwerten bei ungeklärter Kategorie).
 
@@ -29,6 +31,8 @@ Neun Vorschriften aus dem RIS (Bundesrecht konsolidiert, OGD-RIS API v2.6), Fass
   - Ziel gab es nie: BVergGVS 2012 § 112 Abs. 4 (→ § 30 Abs. 4 Z 1, vermutlich § 130 gemeint; Absatz 2026 angefügt) und § 95 Abs. 3 (→ § 31 Abs. 1 Z 3 und 4, § 25 Abs. 1).
   - Nur der Absatz falsch bezeichnet: BVergGVS 2012 § 3 Z 45, § 25 Z 6, § 57 Abs. 2.
   - Für vor der Novelle eingeleitete Verfahren gilt die frühere Rechtslage weiter. Ob die Stellen Fehler sind, entscheidet die fachjuristische Prüfung.
+
+- MRG und Bauordnungen: 2.641 innere Verweise auf Paragraphen, drei ohne Ziel. MRG § 59 weist den Ländern den seit 2000 aufgehobenen § 29a zu (mutmaßlicher Fehler). MRG § 37 nennt den ebenfalls aufgehobenen § 44, K-BO 1996 § 7 Abs. 3 einen § 7b, den es dort nie gab; vermutlich ist das K-ROG 2021 gemeint (beides Beobachtungen). Regeln aus Miet- und Baurecht sind nicht codiert.
 
 ## Nicht Bestandteil
 
@@ -61,6 +65,10 @@ Aus der Beobachtung vom 15.12.2026 ([Notizen](NOTES.md), "Recht in Lean 4: die W
 27. Erledigt am 15.12.2026: Fassungsverlauf zu 55 Bundes-Zeilen aus dem Gesamtlauf von `austrian-law-lean` (Abschnitt 3.1, Issue #1013 dort; ohne IESG und BVergG) am RIS abgefragt. 41 Ziele sind später weggefallen: 33 bestanden, als die Verweisworte in den Text kamen, 2 waren da schon außer Kraft (TabStG 2022 § 31, TNRSG § 10), bei 6 beginnt der Fassungsverlauf des Ziels zu spät. Von den übrigen 14 Zeilen, einzeln am Wortlaut gelesen, sind 4 keine toten Verweise (StVG § 106, KDV § 20, InvFG 2011 § 190, ErdgasAbgG § 6), 9 finden in keiner RIS-Fassung ein Ziel, 1 ist nicht entscheidbar. Gelesen hat ein KI-Agent, noch kein Mensch; die Abfrage liegt nicht als Skript im Repository. Dort noch nicht gemeldet.
 
 ### Als Nächstes (klein)
+
+28. Baurecht vervollständigen: Salzburg (zwei Gesetze), Vorarlberg, Burgenland. Vorher den Abruf bei ris.it@bka.gv.at ankündigen; Befehle in [Quellen](docs/quellen.md#zugang-zu-rechtsdokumenten).
+29. Mietrecht ergänzen: Richtwertgesetz und Mieten-Wertsicherungsgesetz (seit 1.1.2026). Danach eine erste Regel mit Beträgen und Fristen, etwa Mindestbefristung (MRG § 29) oder Wertsicherung.
+30. Absatz- und Ziffernebene für die Bauordnungen: Gliederungen wie "Punkt C lit. d" und "lit. a Z 1" lesen.
 
 25. Lizenz der übernommenen Teile klären: den Autor von lean4germanlaw um eine Lizenz bitten oder die in `NOTICE` genannten Teile neu schreiben. Stand 16.12.2026: Im Issue #176 dort spricht sich der Autor für MIT aus; eine Lizenzdatei gibt es noch nicht.
 

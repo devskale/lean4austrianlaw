@@ -53,12 +53,54 @@
    "law": "KSchw 2026b",
    "fassung": 2,
    "verlauf": 0
+  },
+  {
+   "sourceId": "ris-brkons-mrg-20261210",
+   "law": "MRG",
+   "fassung": 292,
+   "verlauf": 280
+  },
+  {
+   "sourceId": "ris-lrkons-bofuerwien-20261210",
+   "law": "BO für Wien",
+   "fassung": 133,
+   "verlauf": 286
+  },
+  {
+   "sourceId": "ris-lrkons-noebo2014-20261210",
+   "law": "NÖ BO 2014",
+   "fassung": 116,
+   "verlauf": 556
+  },
+  {
+   "sourceId": "ris-lrkons-ooebauo1994-20261210",
+   "law": "Oö. BauO 1994",
+   "fassung": 15,
+   "verlauf": 21
+  },
+  {
+   "sourceId": "ris-lrkons-stmkbaug-20261210",
+   "law": "Stmk. BauG",
+   "fassung": 89,
+   "verlauf": 681
+  },
+  {
+   "sourceId": "ris-lrkons-tbo2022-20261210",
+   "law": "TBO 2022",
+   "fassung": 47,
+   "verlauf": 71
+  },
+  {
+   "sourceId": "ris-lrkons-kbo1996-20261210",
+   "law": "K-BO 1996",
+   "fassung": 106,
+   "verlauf": 818
   }
  ],
  "total": {
-  "fassung": 501,
-  "verlauf": 2970
+  "fassung": 1299,
+  "verlauf": 5683
  },
- "distinctInForce": 177,
+ "distinctInForce": 432,
  "invalid": []
 }

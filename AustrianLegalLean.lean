@@ -20,4 +20,12 @@ import AustrianLegalLean.Statutes.Generated.BVergG2018Fine
 import AustrianLegalLean.Statutes.Generated.BVergGKonz2018Fine
 import AustrianLegalLean.Statutes.Generated.BVergGVS2012Fine
 import AustrianLegalLean.Statutes.Generated.ABGBFine
+import AustrianLegalLean.Statutes.Generated.MRGReferences
+import AustrianLegalLean.Statutes.Generated.BOfuerWienReferences
+import AustrianLegalLean.Statutes.Generated.NOeBO2014References
+import AustrianLegalLean.Statutes.Generated.OoeBauO1994References
+import AustrianLegalLean.Statutes.Generated.StmkBauGReferences
+import AustrianLegalLean.Statutes.Generated.TBO2022References
+import AustrianLegalLean.Statutes.Generated.KBO1996References
+import AustrianLegalLean.Statutes.Generated.MRGFine
 import AustrianLegalLean.Statutes.Generated.Dates

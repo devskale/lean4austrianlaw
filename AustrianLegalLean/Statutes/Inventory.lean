@@ -3,7 +3,7 @@ import Std
 namespace AustrianLegalLean.Inventory
 
 /-!
-Prüfung eines Inventars aus dem RIS (Bundesrecht konsolidiert). Jede Zeile ist
+Prüfung eines Inventars aus dem RIS (Bundes- und Landesrecht konsolidiert). Jede Zeile ist
 eine Dokumentationseinheit der Fassung vom Stichtag oder ein außer Kraft
 getretener Paragraph aus dem Fassungsverlauf.
 
@@ -68,6 +68,10 @@ structure CheckedInventory where
 private def allDigits (s : String) : Bool :=
   not (s.isEmpty) && s.toList.all Char.isDigit
 
+/-- Kennungen der RIS-Dokumentnummern: Bundesrecht und das Landesrecht der neun Länder. -/
+def documentPrefixes : List String :=
+  ["NOR", "LBG", "LKT", "LNO", "LOO", "LSB", "LST", "LTI", "LVB", "LWI"]
+
 private def hex64 (s : String) : Bool :=
   s.length == 64 && s.toList.all fun c => c.isDigit || ('a' ≤ c && c ≤ 'f')
 
@@ -124,7 +128,8 @@ private def parseRecord (expected : Nat) (line : String) : Except String Record 
       textLength, textSha256, noteCount, fileSha256, rawCoverage, structureTrail] =>
     if ordinal.toNat? != some expected then
       throw (rowError expected "Falscher Datensatzindex")
-    if !(documentId.startsWith "NOR" && documentId.length == 11 && allDigits (documentId.drop 3)) then
+    if !(documentPrefixes.contains (documentId.take 3) && documentId.length == 11
+        && allDigits (documentId.drop 3)) then
       throw (rowError expected "Ungültige RIS-Dokumentnummer")
     let some kind := parseKind rawKind | throw (rowError expected "Unbekannte Datensatzart")
     let some status := parseStatus rawStatus | throw (rowError expected "Unbekannter Quellenstatus")
@@ -164,8 +169,17 @@ def digitsValue (digits : List Char) : Option Nat :=
   if digits.isEmpty || digits.any (fun c => not c.isDigit) then none
   else some (digits.foldl (fun value digit => value * 10 + (digit.toNat - '0'.toNat)) 0)
 
-def provisionName (article : Nat) (paragraph : Option Nat) : String :=
-  "Art. " ++ toString article ++
+/-- Artikelnummer mit höchstens einem Buchstabenzusatz, etwa `5a`. -/
+def articleNumber (text : List Char) : Option String :=
+  let split := text.span Char.isDigit
+  match digitsValue split.1, split.2 with
+  | some number, [] => some (toString number)
+  | some number, [suffix] =>
+    if 'a' ≤ suffix && suffix ≤ 'z' then some (toString number ++ String.singleton suffix) else none
+  | _, _ => none
+
+def provisionName (article : String) (paragraph : Option Nat) : String :=
+  "Art. " ++ article ++
     match paragraph with
     | some number => " § " ++ toString number
     | none => ""
@@ -175,7 +189,7 @@ def provisionName (article : Nat) (paragraph : Option Nat) : String :=
 def provisionLabel (key : String) : Option String :=
   match splitChars 'P' (splitChars '/' key.toList).getLast! with
   | ('A' :: digits) :: tail =>
-    match digitsValue digits with
+    match articleNumber digits with
     | some article =>
       match tail with
       | [number] => (digitsValue number).map fun paragraph => provisionName article (some paragraph)
@@ -401,6 +415,10 @@ private def fixtureSummary : String :=
     "lapsed\t1\t0\t0\t1\t0\t3\t0\t0\t0\t0\t1"]
 
 #guard accepted fixture == some fixtureSummary
+#guard provisionLabel "lgbl/WI/1930/11/A5a" == some "Art. 5a"
+#guard provisionLabel "lgbl/WI/1930/11/A5ab" == none
+#guard rejected (fixture.replace "NOR00000002" "LXX00000002") == some "Datensatz 2 · Ungültige RIS-Dokumentnummer"
+#guard (accepted (fixture.replace "NOR00000002" "LWI00000002")).isSome
 #guard rejected (fixture.replace "paragraph\t2a\t§ 2a" "paragraph\t1\t§ 1") ==
   some "Datensatz 3 · Doppelter Schlüssel 1"
 #guard rejected (fixture.replace "\tlapsed\t3\t§ 3\t\t2018-08-21\t2026-02-28\trepealed\t5"

@@ -13,6 +13,8 @@ import sys
 from datetime import date
 from pathlib import Path
 
+from fetch_sources import slug
+
 ROOT = Path(__file__).resolve().parents[1]
 TARGET = ROOT / "docs/site/index.html"
 
@@ -326,6 +328,7 @@ def inline_markdown(text, base):
             escaped = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)",
                              lambda match: resolve_link(html.unescape(match.group(1)), html.unescape(match.group(2)),
                                                         base), escaped)
+            escaped = re.sub(r"&lt;(https?://[^\s<>]+?)&gt;", r'<a href="\1">\1</a>', escaped)  # <https://…>
             out += escaped
     return out
 
@@ -463,6 +466,10 @@ Quelle dieser Seite: <code>{e(path)}</code> im Repository, gerendert durch <code
 
 watch_list = "".join(
     f'<li><a href="{e(link)}">{e(name)}</a>: {e(text)}</li>' for name, link, text in [
+        ("Legalese / L4", "https://legalese.com/",
+         "Quelloffene Sprache L4 für Gesetze und Verträge als ausführbare Regeln, mit Web-IDE und Ausgabe als MCP-Werkzeug oder REST-API."),
+        ("Legal exploits may emerge at scale", "https://www.felixringe.com/legal-exploits/",
+         "Essay von Felix Ringe und Linus Folkerts (28.10.2026): Sprachmodelle finden Schwachstellen im deutschen Recht in großer Zahl, etwa eine Verordnungsänderung ohne Angabe ihrer Rechtsgrundlage."),
         ("offenesrecht.at", "https://offenesrecht.at",
          "Plattform mit Rechtsvorschriften aus dem RIS, Kommentaren, Änderungsvorschlägen und einer Law-as-Codierung in Lean; lesender API-Zugang frei."),
         ("lean4germanlaw", "https://github.com/lukaskawerau/lean4germanlaw",
@@ -615,7 +622,7 @@ def references_section(demo):
     """Querverweise: das Skript sammelt und ordnet ein, Lean prüft die inneren Verweise."""
     rows = []
     for audit in demo.get("references", []):
-        report = ROOT / "reports" / f"verweise-{audit['law'].lower().replace(' ', '')}.json"
+        report = ROOT / "reports" / f"verweise-{slug(audit['law'])}.json"
         kinds = json.loads(report.read_text(encoding="utf-8")).get("kinds", {}) if report.exists() else {}
         dangling = audit["dangling"]
         if dangling:
@@ -803,7 +810,7 @@ def render(demo, manifest, inventories, axioms, generated):
     theorems = sorted({name for rule in demo["rules"] for name in rule["theorems"]})
     audited = len(re.findall(r"^'[^']+' (?:does not depend on any axioms|depends on axioms:)", axioms, re.M))
     norm_sets = [item for item in manifest["sources"] if item["role"] == "normative_source"]
-    laws = [item for item in norm_sets if item.get("lawType") == "BG"]
+    laws = [item for item in norm_sets if item.get("lawType") in ("BG", "LG")]
     notices = [item for item in norm_sets if item.get("lawType") == "K"]
     ordinances = [item for item in norm_sets if item.get("lawType") == "V"]
     source = demo["source"]
@@ -880,7 +887,7 @@ def render(demo, manifest, inventories, axioms, generated):
                        + meter("Erfasste Aussagen als Regel modelliert", len(modeled), len(statements), "Aussagen")
                        + meter("Fälle sicher entschieden", len(certain), len(cases), "Fällen")
                        + meter("Innere Verweise mit geltendem Ziel", reference_total - reference_dangling, reference_total, "Verweisen")
-                       + '</div><figcaption>Abdeckung mit Nenner. Archiviert und strukturell geprüft sind alle vier Gesetze; inhaltlich modelliert ist ein kleiner Ausschnitt. '
+                       + f'</div><figcaption>Abdeckung mit Nenner. Archiviert und strukturell geprüft sind {len(audits)} Gesetze; inhaltlich modelliert ist ein kleiner Ausschnitt. '
                          'Der Rest der Aussagen ist dokumentiert, aber nicht als Regel gefasst.</figcaption></figure>')
     comparison_rows = [
         ("Website für Laien", "ja, mit Intro und Diagrammen", "nur README und Berichte", "README und Fehler-Explorer", "Web-App"),
@@ -933,10 +940,10 @@ def render(demo, manifest, inventories, axioms, generated):
         inventory = inventories.get(item["id"], {})
         lapsed = inventory.get("checked", {}).get("lapsed", {}).get("records")
         last = inventory.get("checked", {}).get("paragraph", {}).get("maxStem")
-        inventory_link = (f'<a href="{REPO}/reports/inventar-{item["abbreviation"].lower().replace(" ", "")}.md">'
+        inventory_link = (f'<a href="{REPO}/reports/inventar-{slug(item["abbreviation"])}.md">'
                           f'Inventar</a>') if inventory else "–"
         organ = item.get("stammfassung") or item.get("kundmachungsorgan") or ""
-        law = item["law"] if item.get("lawType") == "BG" else organ + " (" + item["law"][:60] + "…)"
+        law = item["law"] if item.get("lawType") in ("BG", "LG") else organ + " (" + item["law"][:60] + "…)"
         source_rows.append((
             e(item["abbreviation"]), e(item.get("lawTypeText") or "–"), e(law), f'<code>{e(item["gesetzesnummer"])}</code>',
             f'{item["fassungDocuments"]:,}'.replace(",", "\u00a0") + " / " + f'{item["documents"]:,}'.replace(",", "\u00a0"),
@@ -957,7 +964,7 @@ und warum. Reichen die Angaben nicht, sagt er das auch.</p>
 {calculator_form(rechner)}
 
 <h2 id="befunde">Was wir im Gesetz gefunden haben</h2>
-<p class="lede-text">Wir haben die inneren Verweise in vier Gesetzen geprüft: Gibt es die genannte Stelle noch? {len(faults)} Befunde halten wir für mutmaßliche Fehler. Drei Beispiele:</p>
+<p class="lede-text">Wir haben die inneren Verweise in {len(audits)} Gesetzen geprüft, vom Vergaberecht über das ABGB bis zu Mietrecht und sechs Bauordnungen: Gibt es die genannte Stelle noch? {len(faults)} Befunde halten wir für mutmaßliche Fehler. Drei Beispiele:</p>
 <ul>
 <li><b>BVergGVS 2012 § 112 Abs. 4</b> spricht von Rahmenvereinbarungen „gemäß § 30 Abs. 3 oder 4 Z 1“. § 30 Abs. 4 hat keine Z 1. Vermutlich ist § 130 gemeint, der genau das regelt.</li>
 <li><b>BVergG 2018 § 151 Abs. 8</b> erklärt § 64 Abs. 6 für anwendbar. Diesen Absatz hat die Novelle 2026 mit 1. Oktober aufgehoben.</li>
@@ -988,7 +995,8 @@ Wie wir prüfen: <a href="#querverweise">Querverweise</a>.</p>
 
 <h2 id="umfang">Was das Projekt kann und was nicht</h2>
 <ul>
-<li>Inhaltlich bearbeitet sind {bvergg_done} von {bvergg_last} Paragraphen des BVergG 2018: die Schwellenwerte, der geschätzte Auftragswert und die Lose (§§ 12 bis 16). Auf Verweise geprüft sind vier Gesetze.</li>
+<li>Inhaltlich bearbeitet sind {bvergg_done} von {bvergg_last} Paragraphen des BVergG 2018: die Schwellenwerte, der geschätzte Auftragswert und die Lose (§§ 12 bis 16). Auf Verweise geprüft sind {len(audits)} Gesetze.</li>
+<li>Mietrecht (MRG) und Baurecht (Bauordnungen von Wien, Niederösterreich, Oberösterreich, Steiermark, Tirol und Kärnten) sind archiviert und auf ihre Struktur geprüft; Regeln daraus sind noch keine codiert. Burgenland, Salzburg und Vorarlberg fehlen noch.</li>
 <li>Nicht erfasst sind Sektorenauftraggeber, Konzessionen, Aufträge im Verteidigungsbereich, Wettbewerbe und die Wahl des Vergabeverfahrens.</li>
 <li>Die juristische Durchsicht der Lesarten durch eine zweite Person steht aus. Wer das tun möchte: Der <a href="review-bogen.html">Review-Bogen</a> liegt bereit, Rückmeldungen gern als <a href="https://github.com/devskale/lean4austrianlaw/issues">Issue</a>.</li>
 </ul>
@@ -1014,7 +1022,7 @@ Jede Zahl auf dieser Seite stammt aus <a href="../../reports/demo.json">reports/
 {chain_figure()}
 <p class="lede-text">Bewiesen wird, was das Modell unter einer offen daliegenden Lesart folgt; nicht bewiesen wird die Lesart.
 Fünf Ebenen prüfen das Archiv, das Inventar, die Aussagen, das Modell und die Querverweise, jede mit eigener Maschine und eigener Grenze.
-Der Korpus folgt Regeln: die drei Vergabegesetze als Paket, das ABGB als Grundlage und Maßstab, weitere Vorschriften nur, wenn eine Frage sie verlangt.
+Der Korpus folgt Regeln: die drei Vergabegesetze als Paket, das ABGB als Grundlage und Maßstab, Miet- und Baurecht als nächste Gebiete, weitere Vorschriften nur, wenn eine Frage sie verlangt.
 Kurz und ohne Vorwissen: das <a href="intro.html">Intro</a>. Alles dazu in der <a href="methodik.html">Methodik</a>: Vertrauenskette, Korpusregeln und das, was ein schwächeres Modell übernehmen darf.</p>
 
 <h2 id="schwellenwerte">Schwellenwerte nach Stichtag</h2>
@@ -1090,7 +1098,7 @@ Bei Ehrlichkeit und Nachvollziehbarkeit sind wir gleichauf oder besser, bei Umfa
 
 <h2 id="pruefung">Was geprüft ist</h2>
 {table(["Gegenstand", "Stand"], [
- ("Quellen", f"{len(laws)} Gesetze und {len(notices) + len(ordinances)} weitere Vorschriften aus dem RIS (Bundesrecht konsolidiert, OGD-RIS API), Fassung vom {e(source['fassungVom'])} und Fassungsverlauf; jede Datei per SHA-256 gebunden, offline geprüft."),
+ ("Quellen", f"{len(laws)} Gesetze und {len(notices) + len(ordinances)} weitere Vorschriften aus dem RIS (Bundes- und Landesrecht konsolidiert, OGD-RIS API), Fassung vom {e(source['fassungVom'])} und Fassungsverlauf; jede Datei per SHA-256 gebunden, offline geprüft."),
  ("Inventare", "Alle Gesetze in Lean geprüft: eindeutige Schlüssel, aufsteigende und lückenlose Paragraphennummern, Status."),
  ("Aussagen", f"{len(statements)} Aussagen in §§ {', '.join(paragraphs[:-1])} und {paragraphs[-1] if len(paragraphs) > 1 else paragraphs[0]} BVergG 2018 und in den Schwellenwert-Kundmachungen mit Fundstelle und Quellausschnitt; {len(modeled)} an Regeln gebunden, {len(statements) - len(modeled)} nur dokumentiert."),
  ("Schwellenwerte", f"§ 12 Abs. 1 mit den Fußnoten Anm. 1 bis 3: {checked_facts} Einträge, jeder Betrag im Wortlaut nachgewiesen; Stichtagsabhängigkeit bewiesen. Lean liest Stichtag und Betrag selbst aus dem Wortlaut der Fußnoten und der Kundmachungen; ein Satz zeigt, dass die Tabelle dem Gelesenen gleicht."),
@@ -1109,7 +1117,7 @@ Bei Ehrlichkeit und Nachvollziehbarkeit sind wir gleichauf oder besser, bei Umfa
 {table(["Beispiel", "Angaben", "Geschätzter Wert"], estimation_rows, numeric=(2,))}
 
 <h2 id="quellen">Quellen</h2>
-<p class="lede-text">Alle Normtexte stammen aus dem Rechtsinformationssystem des Bundes, abgerufen über die OGD-RIS API v2.6 (Applikation <code>BrKons</code>).
+<p class="lede-text">Alle Normtexte stammen aus dem Rechtsinformationssystem des Bundes, abgerufen über die OGD-RIS API v2.6 (Applikationen <code>BrKons</code> für Bundesrecht und <code>LrKons</code> für Landesrecht).
 Je Gesetz sind die Fassung vom Stichtag und der gesamte Fassungsverlauf archiviert; außer Kraft getretene Paragraphen erklären die Nummernlücken der Fassung.</p>
 {table(["Abkürzung", "Art", "Vorschrift", "Gesetzesnummer", "Dokumente Fassung / Verlauf", "Fassung vom", "Stammnummern", "außer Kraft", "Bericht"], source_rows, numeric=(3, 4, 6))}
 <p class="reason">Die konsolidierte Fassung im RIS dient der Information und ist rechtlich nicht verbindlich.
@@ -1181,7 +1189,7 @@ Ohne Fremdressourcen; Eingaben im Rechner bleiben im Browser. Fehler melden: <a 
 <div class="wrap">
 <p class="eyebrow">AustrianLegalLean · Law as Code für Österreich</p>
 <h1>Vergaberecht zum Nachrechnen</h1>
-<p class="lede">Wir übersetzen österreichisches Bundesrecht in geprüften Code. Jedes Ergebnis führt zurück zum Wortlaut im RIS, und was nicht feststeht, bleibt <strong>offen</strong>.</p>
+<p class="lede">Wir übersetzen österreichisches Recht in geprüften Code. Jedes Ergebnis führt zurück zum Wortlaut im RIS, und was nicht feststeht, bleibt <strong>offen</strong>.</p>
 <p class="hero-links">
 <a class="button" href="#rechner">Rechner ausprobieren</a>
 <a class="button ghost" href="#befunde">Befunde</a>
@@ -1265,7 +1273,7 @@ def main():
     inventories = {}
     for item in manifest.get("sources", []):
         if item["role"] == "normative_source":
-            name = f'reports/inventar-{item["abbreviation"].lower().replace(" ", "")}.json'
+            name = f'reports/inventar-{slug(item["abbreviation"])}.json'
             inventories[item["id"]] = load(name, {})
     axioms = (ROOT / "reports/axioms.txt").read_text(encoding="utf-8") if (ROOT / "reports/axioms.txt").exists() else ""
     TARGET.parent.mkdir(parents=True, exist_ok=True)

@@ -25,9 +25,14 @@ from references import HISTORIC, INSTRUCTION, balanced_tree, external, key_numbe
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "reports/verweise-fein.json"
 LAWS = {"ABGB": "ABGB", "BVergG 2018": "BVergG2018", "BVergGKonz 2018": "BVergGKonz2018",
-        "BVergGVS 2012": "BVergGVS2012"}
+        "BVergGVS 2012": "BVergGVS2012", "MRG": "MRG"}
 # Schluss- und Übergangsbestimmungen: Sie zählen geänderte Stellen auf, oft in früheren Fassungen.
-COMMENCEMENT = {"ABGB": {"1503"}, "BVergG": {"376"}, "BVergGKonz": {"118"}, "BVergGVS": {"145"}}
+COMMENCEMENT = {"ABGB": {"1503"}, "BVergG": {"376"}, "BVergGKonz": {"118"}, "BVergGVS": {"145"},
+                # § 49i erklärt den aufgehobenen § 16 Abs. 6a für frühere Valorisierungen weiter anwendbar; § 58 regelt
+                # das Inkrafttreten, auch zu § 57 Abs. 2 (Änderung des EStG 1972), den das RIS nicht wiedergibt.
+                "MRG": {"49i", "58"}}
+# "die Bestimmungen des Abs. 2 Z 1 bis 4 des § 57": Der Paragraph steht hinter der Kette.
+PARAGRAPH_AFTER = re.compile(r"\s*des § (\d+[a-z]*)(?!\w)")
 
 HEAD = (r"§§?\.*|(?<!\w)(?:Abs(?:ätze[ns]?|atz(?:es)?|\.)|Z(?:iffern?)?(?=\s*\d)|lit\.?(?=\s*[a-z]\b)"
         r"|sublit\.?(?=\s*[a-z]))")
@@ -167,6 +172,9 @@ def collect(records, own):
                 chain, end = parse_chain(text, match.start(), units, reread)
                 position = max(end, match.end())
                 before, after = text[max(0, match.start() - 90):match.start()], text[end:end + 80]
+                behind = PARAGRAPH_AFTER.match(after)
+                if behind and behind[1] in units and chain and all(p[0] is None and p[1] for p in chain):
+                    chain = [(behind[1], *path[1:]) for path in chain]
                 for path in chain:
                     if path[1:] == (None, None, None):
                         continue  # ganzer Paragraph: references.py

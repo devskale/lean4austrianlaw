@@ -7,6 +7,14 @@ import AustrianLegalLean.Statutes.Generated.BVergG2018Fine
 import AustrianLegalLean.Statutes.Generated.BVergGKonz2018Fine
 import AustrianLegalLean.Statutes.Generated.BVergGVS2012Fine
 import AustrianLegalLean.Statutes.Generated.ABGBFine
+import AustrianLegalLean.Statutes.Generated.MRGReferences
+import AustrianLegalLean.Statutes.Generated.BOfuerWienReferences
+import AustrianLegalLean.Statutes.Generated.NOeBO2014References
+import AustrianLegalLean.Statutes.Generated.OoeBauO1994References
+import AustrianLegalLean.Statutes.Generated.StmkBauGReferences
+import AustrianLegalLean.Statutes.Generated.TBO2022References
+import AustrianLegalLean.Statutes.Generated.KBO1996References
+import AustrianLegalLean.Statutes.Generated.MRGFine
 
 /-!
 Bericht der Fallauswertung als Text und JSON. Die Rechtsfolgen stammen aus
@@ -348,7 +356,10 @@ def rules : List Rule :=
         "AustrianLegalLean.FineRefs.BVergGVS2012.everyReference",
         "AustrianLegalLean.FineRefs.ABGB.units_sorted",
         "AustrianLegalLean.FineRefs.ABGB.dangling_exact",
-        "AustrianLegalLean.FineRefs.ABGB.everyReference"] },
+        "AustrianLegalLean.FineRefs.ABGB.everyReference",
+        "AustrianLegalLean.FineRefs.MRG.units_sorted",
+        "AustrianLegalLean.FineRefs.MRG.dangling_exact",
+        "AustrianLegalLean.FineRefs.MRG.everyReference"] },
     { ruleId := "references", sources := [],
       theorems := ["AustrianLegalLean.Refs.Tree.ok_lt", "AustrianLegalLean.Refs.Tree.ok_gt",
         "AustrianLegalLean.Refs.Tree.contains_iff", "AustrianLegalLean.Refs.Tree.keys_eq",
@@ -370,7 +381,56 @@ def rules : List Rule :=
         "AustrianLegalLean.Refs.ABGB.inForce_sorted", "AustrianLegalLean.Refs.ABGB.inForce_keys",
         "AustrianLegalLean.Refs.ABGB.keys_distinct", "AustrianLegalLean.Refs.ABGB.dangling_refs",
         "AustrianLegalLean.Refs.ABGB.dangling_targets", "AustrianLegalLean.Refs.ABGB.dangling_sources",
-        "AustrianLegalLean.Refs.ABGB.everyReference"] } ]
+        "AustrianLegalLean.Refs.ABGB.everyReference",
+        "AustrianLegalLean.Refs.MRG.inForce_sorted",
+        "AustrianLegalLean.Refs.MRG.inForce_keys",
+        "AustrianLegalLean.Refs.MRG.keys_distinct",
+        "AustrianLegalLean.Refs.MRG.dangling_refs",
+        "AustrianLegalLean.Refs.MRG.dangling_targets",
+        "AustrianLegalLean.Refs.MRG.dangling_sources",
+        "AustrianLegalLean.Refs.MRG.everyReference",
+        "AustrianLegalLean.Refs.BOfuerWien.inForce_sorted",
+        "AustrianLegalLean.Refs.BOfuerWien.inForce_keys",
+        "AustrianLegalLean.Refs.BOfuerWien.keys_distinct",
+        "AustrianLegalLean.Refs.BOfuerWien.dangling_refs",
+        "AustrianLegalLean.Refs.BOfuerWien.dangling_targets",
+        "AustrianLegalLean.Refs.BOfuerWien.dangling_sources",
+        "AustrianLegalLean.Refs.BOfuerWien.allResolve",
+        "AustrianLegalLean.Refs.NOeBO2014.inForce_sorted",
+        "AustrianLegalLean.Refs.NOeBO2014.inForce_keys",
+        "AustrianLegalLean.Refs.NOeBO2014.keys_distinct",
+        "AustrianLegalLean.Refs.NOeBO2014.dangling_refs",
+        "AustrianLegalLean.Refs.NOeBO2014.dangling_targets",
+        "AustrianLegalLean.Refs.NOeBO2014.dangling_sources",
+        "AustrianLegalLean.Refs.NOeBO2014.allResolve",
+        "AustrianLegalLean.Refs.OoeBauO1994.inForce_sorted",
+        "AustrianLegalLean.Refs.OoeBauO1994.inForce_keys",
+        "AustrianLegalLean.Refs.OoeBauO1994.keys_distinct",
+        "AustrianLegalLean.Refs.OoeBauO1994.dangling_refs",
+        "AustrianLegalLean.Refs.OoeBauO1994.dangling_targets",
+        "AustrianLegalLean.Refs.OoeBauO1994.dangling_sources",
+        "AustrianLegalLean.Refs.OoeBauO1994.allResolve",
+        "AustrianLegalLean.Refs.StmkBauG.inForce_sorted",
+        "AustrianLegalLean.Refs.StmkBauG.inForce_keys",
+        "AustrianLegalLean.Refs.StmkBauG.keys_distinct",
+        "AustrianLegalLean.Refs.StmkBauG.dangling_refs",
+        "AustrianLegalLean.Refs.StmkBauG.dangling_targets",
+        "AustrianLegalLean.Refs.StmkBauG.dangling_sources",
+        "AustrianLegalLean.Refs.StmkBauG.allResolve",
+        "AustrianLegalLean.Refs.TBO2022.inForce_sorted",
+        "AustrianLegalLean.Refs.TBO2022.inForce_keys",
+        "AustrianLegalLean.Refs.TBO2022.keys_distinct",
+        "AustrianLegalLean.Refs.TBO2022.dangling_refs",
+        "AustrianLegalLean.Refs.TBO2022.dangling_targets",
+        "AustrianLegalLean.Refs.TBO2022.dangling_sources",
+        "AustrianLegalLean.Refs.TBO2022.allResolve",
+        "AustrianLegalLean.Refs.KBO1996.inForce_sorted",
+        "AustrianLegalLean.Refs.KBO1996.inForce_keys",
+        "AustrianLegalLean.Refs.KBO1996.keys_distinct",
+        "AustrianLegalLean.Refs.KBO1996.dangling_refs",
+        "AustrianLegalLean.Refs.KBO1996.dangling_targets",
+        "AustrianLegalLean.Refs.KBO1996.dangling_sources",
+        "AustrianLegalLean.Refs.KBO1996.everyReference"] } ]
 
 /-! ### Querverweise -/
 
@@ -385,7 +445,7 @@ structure ReferenceAudit where
   dangling : List Refs.Ref
   proof : String
 
-/-- Die Prüfungen der vier Vorschriften in der Reihenfolge des Manifests. -/
+/-- Die Prüfungen der Vorschriften in der Reihenfolge des Manifests. -/
 def referenceAudits : List ReferenceAudit :=
   [ { law := "BVergG 2018", sourceId := "ris-brkons-bvergg2018-20261210",
       inForce := Refs.BVergG2018.inForceKeys.length, references := Refs.BVergG2018.references.length,
@@ -398,7 +458,28 @@ def referenceAudits : List ReferenceAudit :=
       dangling := Refs.BVergGVS2012.danglingRefs, proof := "AustrianLegalLean.Refs.BVergGVS2012.allResolve" },
     { law := "ABGB", sourceId := "ris-brkons-abgb-20261210",
       inForce := Refs.ABGB.inForceKeys.length, references := Refs.ABGB.references.length,
-      dangling := Refs.ABGB.danglingRefs, proof := "AustrianLegalLean.Refs.ABGB.everyReference" } ]
+      dangling := Refs.ABGB.danglingRefs, proof := "AustrianLegalLean.Refs.ABGB.everyReference" },
+    { law := "MRG", sourceId := "ris-brkons-mrg-20261210",
+      inForce := Refs.MRG.inForceKeys.length, references := Refs.MRG.references.length,
+      dangling := Refs.MRG.danglingRefs, proof := "AustrianLegalLean.Refs.MRG.everyReference" },
+    { law := "BO für Wien", sourceId := "ris-lrkons-bofuerwien-20261210",
+      inForce := Refs.BOfuerWien.inForceKeys.length, references := Refs.BOfuerWien.references.length,
+      dangling := Refs.BOfuerWien.danglingRefs, proof := "AustrianLegalLean.Refs.BOfuerWien.allResolve" },
+    { law := "NÖ BO 2014", sourceId := "ris-lrkons-noebo2014-20261210",
+      inForce := Refs.NOeBO2014.inForceKeys.length, references := Refs.NOeBO2014.references.length,
+      dangling := Refs.NOeBO2014.danglingRefs, proof := "AustrianLegalLean.Refs.NOeBO2014.allResolve" },
+    { law := "Oö. BauO 1994", sourceId := "ris-lrkons-ooebauo1994-20261210",
+      inForce := Refs.OoeBauO1994.inForceKeys.length, references := Refs.OoeBauO1994.references.length,
+      dangling := Refs.OoeBauO1994.danglingRefs, proof := "AustrianLegalLean.Refs.OoeBauO1994.allResolve" },
+    { law := "Stmk. BauG", sourceId := "ris-lrkons-stmkbaug-20261210",
+      inForce := Refs.StmkBauG.inForceKeys.length, references := Refs.StmkBauG.references.length,
+      dangling := Refs.StmkBauG.danglingRefs, proof := "AustrianLegalLean.Refs.StmkBauG.allResolve" },
+    { law := "TBO 2022", sourceId := "ris-lrkons-tbo2022-20261210",
+      inForce := Refs.TBO2022.inForceKeys.length, references := Refs.TBO2022.references.length,
+      dangling := Refs.TBO2022.danglingRefs, proof := "AustrianLegalLean.Refs.TBO2022.allResolve" },
+    { law := "K-BO 1996", sourceId := "ris-lrkons-kbo1996-20261210",
+      inForce := Refs.KBO1996.inForceKeys.length, references := Refs.KBO1996.references.length,
+      dangling := Refs.KBO1996.danglingRefs, proof := "AustrianLegalLean.Refs.KBO1996.everyReference" } ]
 
 /-- Eine Zeile je Vorschrift: innere Verweise, geltende Stellen, Verweise ohne Ziel. -/
 def referenceText (audit : ReferenceAudit) : String :=
@@ -421,7 +502,9 @@ def fineAudits : List FineAudit :=
     { law := "BVergGVS 2012", references := FineRefs.BVergGVS2012.references.length, dangling := FineRefs.BVergGVS2012.dangling,
       proof := "AustrianLegalLean.FineRefs.BVergGVS2012.everyReference" },
     { law := "ABGB", references := FineRefs.ABGB.references.length, dangling := FineRefs.ABGB.dangling,
-      proof := "AustrianLegalLean.FineRefs.ABGB.everyReference" } ]
+      proof := "AustrianLegalLean.FineRefs.ABGB.everyReference" },
+    { law := "MRG", references := FineRefs.MRG.references.length, dangling := FineRefs.MRG.dangling,
+      proof := "AustrianLegalLean.FineRefs.MRG.everyReference" } ]
 
 def stelleText (s : Refs.Stelle) : String :=
   "§ " ++ s.paragraph ++ (if s.absatz.isEmpty then "" else " Abs. " ++ s.absatz) ++
@@ -562,6 +645,24 @@ def observations : List Observation :=
       citation := "BVergGVS 2012 § 3 Z 45", document := "NOR40275246",
       words := "andere als die in § 1 Abs. 1 Z 1 genannten Leistungsgegenstände", targetCitation := "BVergGVS 2012 § 1 Z 1",
       theorems := ["AustrianLegalLean.FineRefs.BVergGVS2012.dangling_exact", "AustrianLegalLean.FineRefs.BVergGVS2012.everyReference"] },
+    { id := "mrg-59-29a-repealed", family := "reference", kind := "refToInactive", claim := "fault", basis := "proved",
+      text := "Die Vollzugsklausel MRG § 59 weist den Landesregierungen den § 29a zu. § 29a ist seit der Novelle BGBl. I Nr. 36/2000 außer Kraft.",
+      evidence := "Querverweisprüfung in Lean; letzte Fassung des § 29a im Verlauf: NOR12037222, bis 30.6.2000",
+      citation := "MRG § 59", document := "NOR12039919",
+      words := "die Landesregierungen hinsichtlich des § 29a und des § 54", targetCitation := "MRG § 29a",
+      theorems := ["AustrianLegalLean.Refs.MRG.dangling_refs", "AustrianLegalLean.Refs.MRG.everyReference"] },
+    { id := "mrg-37-44-repealed", family := "reference", kind := "refToInactive", claim := "observation", basis := "proved",
+      text := "MRG § 37 zählt bei der Angemessenheit des Hauptmietzinses auch § 44 auf. § 44 ist seit der Novelle BGBl. I Nr. 36/2000 außer Kraft, § 37 wurde zuletzt mit 1.1.2026 geändert. Die Nennung kann Altfällen dienen; ob sie überholt ist, ist nicht geprüft.",
+      evidence := "Querverweisprüfung in Lean; letzte Fassung des § 44 im Verlauf: NOR12040723, bis 30.6.2000",
+      citation := "MRG § 37", document := "NOR40273696",
+      words := "(§§ 12a, 16, 43, 44, 45, 46, 46a, 46c)", targetCitation := "MRG § 44",
+      theorems := ["AustrianLegalLean.Refs.MRG.dangling_refs", "AustrianLegalLean.Refs.MRG.everyReference"] },
+    { id := "kbo-7-7b-unnamed-law", family := "reference", kind := "danglingRef", claim := "observation", basis := "proved",
+      text := "K-BO 1996 § 7 Abs. 3 spricht von einem überörtlichen Entwicklungsprogramm im Sinne von § 7b. Die Kärntner Bauordnung hat keinen § 7b, auch nicht im Fassungsverlauf des RIS. Gemeint ist vermutlich das K-ROG 2021, das der Satz erst danach nennt; dieses Gesetz ist hier nicht archiviert.",
+      evidence := "Querverweisprüfung in Lean; dass das K-ROG 2021 gemeint ist, ist gelesen",
+      citation := "K-BO 1996 § 7 Abs. 3", document := "LKT40020954",
+      words := "überörtlichen Entwicklungsprogramm im Sinne von § 7b", targetCitation := "K-BO 1996 § 7b",
+      theorems := ["AustrianLegalLean.Refs.KBO1996.dangling_refs", "AustrianLegalLean.Refs.KBO1996.everyReference"] },
     { id := "lots-twenty-percent-readings", family := "logic", kind := "ambiguousScope", claim := "observation",
       basis := "reading",
       text := "Die 20-%-Grenze bei Losen (§ 14 Abs. 3, § 15 Abs. 4, § 16 Abs. 5) lässt zwei Lesarten zu: ob ein " ++

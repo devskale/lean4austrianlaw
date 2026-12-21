@@ -17,6 +17,7 @@ from collections import Counter
 from pathlib import Path
 
 import ris_xml
+from fetch_sources import lean_name, slug
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "sources/manifest.json"
@@ -29,8 +30,15 @@ UNNUMBERED = {("ABGB", "§ 342")}
 STOP = {"Abs", "Z", "Satz", "Sätze", "Art", "Anl", "lit", "subpkt", "HG", "BG", "BGBl", "Nr", "S",
         "Fassung", "idF", "idgF", "ABl", "EU", "EWR", "Nr.", "Abs.", "Z.", "Art.", "Anl.", "lit.", "bzw", "a", "b",
         "c", "d", "e", "f", "g", "h", "Sa", "Hs", "Teil", "Kapitel", "Hauptstück", "Abschnitt", "Zeile", "Spalte"}
+SKIP = {"ff", "Oö", "NÖ", "Stmk", "Bgld", "Sbg", "Vbg"}
+# Einzeln gelesen: Das andere Gesetz steht erst am Ende einer langen Aufzählung.
+READ_EXTERNAL = {("MRG", "§ 37", "62"): "AußStrG", ("MRG", "§ 37", "65"): "AußStrG",
+                 **{("TBO 2022", "§ 34", key): "Tiroler Raumordnungsgesetz 2022" for key in ("44", "55", "75", "84", "120")},
+                 **{("TBO 2022", "§ 8", key): "Tiroler Raumordnungsgesetz 2022" for key in ("43", "47a", "48", "50")}}
+# Inkrafttreten von Novellen: Die Bestimmung zählt geänderte Stellen auf, auch später wieder entfallene.
+COMMENCEMENT = {("Stmk. BauG", "§ 120a")}
 LAW_ENDING = re.compile(
-    r"(gesetz|gesetzes|gesetzbuch|gesetzbuches|ordnung|buch|buches|blatt|abkommen|pakt|richtlinie|verordnung|"
+    r"(gesetz|gesetzes|gesetzbuch|gesetzbuchs|gesetzbuches|ordnung|buch|buches|blatt|abkommen|pakt|richtlinie|verordnung|"
     r"konvention|vertrag|code|statut)$", re.I)
 HISTORIC = re.compile(
     r"Fassung|Entfall|Aufhebung|aufgehoben|außer Kraft|außerkraft|galten|galt|Inkrafttreten|in Kraft|Übergang|"
@@ -55,8 +63,8 @@ def external(before, after, own):
     nach dem Verweis und im unmittelbar vorangestellten Wort."""
     for token in after.split()[:9]:
         word = token.strip(".,;:)„“\"'(")
-        if word in STOP or re.fullmatch(r"\d+[a-z]?|[1-9]", word):
-            continue
+        if word in STOP or word in SKIP or re.fullmatch(r"\d+[a-z]?|[1-9]", word):
+            continue  # "ff." und Länderkürzel wie "Oö." beenden den Satz nicht
         if law_token(token) and word != own:
             return True
         if token.endswith((".", ":", ";", "?", "!")) and not re.fullmatch(r"\d+\.", token):
@@ -134,12 +142,15 @@ def collect(source):
             before = text[max(0, match.start() - 90):match.start()]
             after = text[match.end():match.end() + 80]
             category = classify(kind, before, after, own)
+            if (source["abbreviation"], label) in COMMENCEMENT and category == "plain":
+                category = "historic"
             for key in expand(match.group(1)):
                 quote_start = max(0, match.start() - 60)
                 quote = text[quote_start:min(len(text), match.end() + 40)]
                 references.append({
                     "source": label, "sourceKind": kind, "documentId": record["id"], "target": key,
-                    "kind": category, "quote": quote,
+                    "kind": "external" if (source["abbreviation"], label, key) in READ_EXTERNAL else category,
+                    "quote": quote,
                 })
     return references, {record["paragraph"][2:] for record in records if kinds[record["id"]] == "paragraph"}
 
@@ -185,7 +196,7 @@ def write_lean(source, references, in_force, target):
     keys = sorted(in_force, key=lambda key: (int(re.sub(r"\D", "", key)), key))
     numbers = sorted({key_number(key) for key in keys})
     dangling_refs = [reference for reference in plain if reference["target"] not in in_force]
-    namespace = "AustrianLegalLean.Refs." + source["abbreviation"].replace(" ", "")
+    namespace = "AustrianLegalLean.Refs." + lean_name(source["abbreviation"])
     lines = ["import AustrianLegalLean.Statutes.References", "", "/-!",
              f"ERZEUGT durch scripts/references.py aus {source['id']} – nicht von Hand ändern.",
              f"Innere Verweise ({len(plain)}), geprüft gegen die {len(keys)} geltenden Stellen der Fassung.",
@@ -264,7 +275,7 @@ def main():
                     "note": "Sammlung und Einordnung der Verweise trifft das Skript; die Auflösung der inneren "
                             "Verweise prüft Lean (siehe die erzeugte Datei)."})
     dangling = [reference["target"] for reference in summary["danglingReferences"]]
-    report = Path("reports") / f"verweise-{source['abbreviation'].lower().replace(' ', '')}.json"
+    report = Path("reports") / f"verweise-{slug(source['abbreviation'])}.json"
     report.write_text(json.dumps(summary, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     kinds = summary["kinds"]
     print(f"{source['abbreviation']}: {summary['total']} Einzelverweise, davon {kinds.get('external', 0)} äußere, "

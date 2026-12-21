@@ -17,7 +17,7 @@ Alle vier Projekte halten dieselbe Disziplin ein:
 | lean4germanlaw | Regelmaschine mit bewiesener Semantik (`grounded_iff`, `conflict_iff`), erschöpfende Suche über 144 Fälle, Gegenbeispiele, Inventar, Normpakete per `decide` | Zuordnung der 631 Pakete zu den Vorschriften (Lesung) | Unabhängige Gegenprüfungen dokumentiert; Axiomaudit je Paket |
 | Lexifina `lean-us-law` | Struktur, 1 214 903 Querverweise (Ziel existiert und ist in Kraft), Abdeckung jeder Stelle; 26 186 Befunde | 33 486 Befunde nur durch Lesen | Lean-Daten werden aus dem amtlichen XML erzeugt; `tools/audit.sh` verbietet `sorry`, `native_decide`, `axiom`, `implemented_by`, `extern` |
 | offenesrecht.at | 114 geprüfte Paragraphen; Befundarten Widerspruch, Lücke, Leerlauf, Redundanz; formal belegt nur mit Theorem ohne `sorry` | Bewertung als Fehler im Gesetz (Abstimmung) | Bei Mehrdeutigkeit beide Lesarten codieren; unabhängiger Prüf-Bot; `unsafe`, `partial`, `IO` verboten |
-| Dieses Projekt | 139 Sätze: Soundness der Auswertung, Schwellenwert-Suche, Bereich, Lose, Schätzung, Inventarprüfer; 36 Fälle und 33 Lose per `decide` | Lesart des Gesetzes; Übereinstimmung der Zeichenketten mit dem Archiv (Skript) | Quellenbindung mit Prüfsummen und Quellausschnitten; Inventar aller vier Gesetze |
+| Dieses Projekt | 194 Sätze: Soundness der Auswertung, Schwellenwert-Suche, Bereich, Lose, Schätzung, Inventarprüfer; 36 Fälle und 33 Lose per `decide` | Lesart des Gesetzes; Übereinstimmung der Zeichenketten mit dem Archiv (Skript) | Quellenbindung mit Prüfsummen und Quellausschnitten; Inventar aller vier Gesetze |
 
 ## Was wir richtig machen
 

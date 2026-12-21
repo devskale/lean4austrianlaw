@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Inventar eines Normenstands (RIS, Bundesrecht konsolidiert) vorbereiten und berichten.
+"""Inventar eines Normenstands (RIS, Bundes- und Landesrecht konsolidiert) vorbereiten und berichten.
 
 ``prepare`` liest die archivierten RIS-XML-Dokumente einer Fassung und schreibt
 eine tabulatorgetrennte Datei für die Strukturprüfung in Lean. ``report`` führt
@@ -27,9 +27,9 @@ ROLES = {"mvp", "dependency", "interface"}
 LEVELS = {"Teil": 1, "Buch": 1, "Kapitel": 2, "Titel": 2, "Hauptstück": 3, "Abschnitt": 4,
           "Unterabschnitt": 5, "Unterabsatz": 5}
 KEY_PATTERN = re.compile(r"([1-9][0-9]*)([a-z]*)")
-PROVISION_PATTERN = re.compile(r"Art\. ([1-9][0-9]*)(?: § ([1-9][0-9]*))?$")
+PROVISION_PATTERN = re.compile(r"Art\. ([1-9][0-9]*[a-z]?)(?: § ([1-9][0-9]*))?$")
 ELI_PATTERN = re.compile(
-    r"(?:https?://(?:www\.)?ris\.bka\.gv\.at/eli/)?([a-z]+/(?:[ivx]+/)?[0-9]{4}/[0-9]+/A[0-9]+(?:P[0-9]+)?)/NOR[0-9]+")
+    r"(?:https?://(?:www\.)?ris\.bka\.gv\.at/eli/)?([a-z]+/(?:(?:[ivx]+|[A-Z]{2})/)?[0-9]{4}/[0-9]+/A[0-9]+[a-z]?(?:P[0-9]+)?)/(?:NOR|L[A-Z]{2})[0-9]+")
 
 
 def sha256(data):
@@ -161,7 +161,7 @@ def prepare(source_id, destination):
             if not match:
                 raise ValueError(f'Keine ELI-Adresse für die angefügte Bestimmung {record["id"]}.')
             path = match.group(1)
-            tail = re.fullmatch(r"A([1-9][0-9]*)(?:P([1-9][0-9]*))?", path.rsplit("/", 1)[1])
+            tail = re.fullmatch(r"A([1-9][0-9]*[a-z]?)(?:P([1-9][0-9]*))?", path.rsplit("/", 1)[1])
             expected = f"Art. {tail[1]}" + (f" § {tail[2]}" if tail[2] else "")
             if expected != label:
                 raise ValueError(f'ELI-Adresse {record["eli"]} passt nicht zu {label!r}.')
@@ -170,6 +170,12 @@ def prepare(source_id, destination):
         else:
             raise ValueError(f'Unbekannte Bezeichnung {label!r} bei {record["id"]}.')
         groups[kind].append((key, record))
+
+    # Mehrere Novellen können je einen "Art. 2" unter derselben ELI-Adresse anfügen (Oö. BauO 1994):
+    # Dann gehört die Dokumentnummer zum Schlüssel.
+    shared = {key for key, count in Counter(key for key, _ in groups["provision"]).items() if count > 1}
+    groups["provision"] = [(f"{key.rsplit('/', 1)[0]}/{record['id']}/{key.rsplit('/', 1)[1]}" if key in shared else key, record)
+                           for key, record in groups["provision"]]
 
     rows = []
     trail = Trail()

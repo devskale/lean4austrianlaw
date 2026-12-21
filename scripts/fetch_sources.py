@@ -1,11 +1,20 @@
 #!/usr/bin/env python3
-"""Bundesrecht konsolidiert (RIS-Applikation BrKons) über die OGD-RIS API erfassen und prüfen.
+"""Konsolidiertes Bundes- und Landesrecht (RIS-Applikationen BrKons und LrKons) über die OGD-RIS API erfassen und prüfen.
 
 Die Dokumentation der Schnittstelle ist das OGD-RIS API Handbuch (siehe
 sources/manifest.json). Ein Abruf bindet sich an eine Gesetzesnummer und einen
 Fassungsstichtag. Die Dokumentliste liefert für jede Dokumentationseinheit
 (Paragraph, Artikel, Anlage) Metadaten und die Adresse des RIS-XML. Jede Datei
 wird bytegenau gespeichert und über SHA-256 im Manifest nachgewiesen.
+
+Im Landesrecht ist die Gesetzesnummer nur je Bundesland eindeutig: 20000006 ist in
+Wien die Bauordnung, in Salzburg, Vorarlberg und im Burgenland eine andere
+Vorschrift. Ein Abruf von Landesrecht nennt deshalb immer das Bundesland.
+
+Nutzungsregeln des RIS (https://data.bka.gv.at/ris/api/v2.6/, gelesen am 21.12.2026):
+höchstens 0,5 Anfragen je Sekunde, keine parallelen Verbindungen, größere Abrufe nur
+von 20 bis 5 Uhr, an Wochenenden und Feiertagen und nur nach Ankündigung an
+ris.it@bka.gv.at. Pause und Uhrzeit hält das Skript ein; ankündigen muss ein Mensch.
 """
 
 import argparse
@@ -13,27 +22,34 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import sys
 import tempfile
 import threading
 import time
 import xml.etree.ElementTree as ET
-from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "sources/manifest.json"
 API = "https://data.bka.gv.at/ris/api/v2.6"
 USER_AGENT = "lean4austrianlaw/0.1 (Archivierung des Bundesrechts konsolidiert für Quellenprüfungen)"
+# Bundesland: Name des Suchparameters der Schnittstelle (Bundesland.SucheIn…).
+LAENDER = {"Burgenland": "Burgenland", "Kärnten": "Kaernten", "Niederösterreich": "Niederoesterreich",
+           "Oberösterreich": "Oberoesterreich", "Salzburg": "Salzburg", "Steiermark": "Steiermark",
+           "Tirol": "Tirol", "Vorarlberg": "Vorarlberg", "Wien": "Wien"}
 PAGE_SIZE = "OneHundred"
-WORKERS = 4
+PAUSE = 2.0  # Sekunden zwischen zwei Anfragen, Vorgabe des RIS
+SMALL = 50  # bis zu so vielen Dokumenten gilt ein Abruf als klein und ist jederzeit erlaubt (eigene Auslegung)
 NAMESPACE = "{http://www.bka.gv.at}"
 RETRY_STATUS = (429, 500, 502, 503, 504)
 _print_lock = threading.Lock()
+_last_request = 0.0
 
 
 def sha256(data):
@@ -49,9 +65,25 @@ def log(message):
         print(message, flush=True)
 
 
+def wait_turn():
+    """Die Pause seit der letzten Anfrage abwarten."""
+    global _last_request
+    time.sleep(max(0.0, _last_request + PAUSE - time.monotonic()))
+    _last_request = time.monotonic()
+
+
+def check_hours(documents, holiday=False, moment=None):
+    """Größere Abrufe während der Bürozeiten (Mo–Fr, 5 bis 20 Uhr, Wien) ablehnen."""
+    moment = moment or datetime.now(ZoneInfo("Europe/Vienna"))
+    if documents > SMALL and not holiday and moment.weekday() < 5 and 5 <= moment.hour < 20:
+        raise ValueError(f"{documents} Dokumente sind ein größerer Abruf. Das RIS erlaubt ihn nur von 20 bis 5 Uhr, "
+                         "an Wochenenden und an Feiertagen (--feiertag), nach Ankündigung an ris.it@bka.gv.at.")
+
+
 def fetch(url, attempts=5):
-    """Eine RIS-Datei mit zurückhaltender Wiederholung abrufen."""
+    """Eine RIS-Datei mit Pause und zurückhaltender Wiederholung abrufen, nie parallel."""
     for attempt in range(1, attempts + 1):
+        wait_turn()
         request = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"})
         try:
             with urlopen(request, timeout=90) as response:
@@ -88,23 +120,25 @@ def in_force_on(document, day):
     return True
 
 
-def capture_list(gesetzesnummer, fassung_vom, target):
+def capture_list(gesetzesnummer, fassung_vom, target, land=None):
     """Die paginierte Dokumentliste abrufen: einer Fassung oder dem gesamten Fassungsverlauf."""
-    parameters = {"Applikation": "BrKons", "Gesetzesnummer": gesetzesnummer,
+    parameters = {"Applikation": "LrKons" if land else "BrKons", "Gesetzesnummer": gesetzesnummer,
                   "DokumenteProSeite": PAGE_SIZE}
+    if land:
+        parameters[f"Bundesland.SucheIn{LAENDER[land]}"] = "true"
     if fassung_vom:
         parameters["Fassung.FassungVom"] = fassung_vom
     documents = []
     pages = []
     page = 1
     while True:
-        url = query_url("Bundesrecht", Seitennummer=page, **parameters)
+        url = query_url("Landesrecht" if land else "Bundesrecht", Seitennummer=page, **parameters)
         data, headers = fetch(url)
         path = target / f"list-{page:02d}.json"
         path.write_bytes(data)
         result = json.loads(data)["OgdSearchResult"]["OgdDocumentResults"]
         hits = int(result["Hits"]["#text"])
-        references = result["OgdDocumentReference"]
+        references = reference_list(result)
         pages.append({"path": relative(path), "url": url, "sha256": sha256(data),
                       "bytes": len(data), "retrievedAt": now(), "httpDate": headers["date"],
                       "documents": len(references), "hits": hits})
@@ -121,13 +155,25 @@ def capture_list(gesetzesnummer, fassung_vom, target):
     return documents, pages
 
 
+def reference_list(result):
+    """Die Einträge einer Seite; einen einzelnen Eintrag liefert die Schnittstelle ohne Liste."""
+    references = result["OgdDocumentReference"]
+    return [references] if isinstance(references, dict) else references
+
+
 def document_metadata(reference):
     metadata = reference["Data"]["Metadaten"]
     technical = metadata["Technisch"]
     general = metadata.get("Allgemein", {})
-    law = metadata["Bundesrecht"]
-    brkons = law["BrKons"]
-    urls = reference["Data"]["Dokumentliste"]["ContentReference"]["Urls"]["ContentUrl"]
+    law = metadata.get("Landesrecht") or metadata["Bundesrecht"]
+    brkons = law.get("LrKons") or law["BrKons"]
+    contents = reference["Data"]["Dokumentliste"]["ContentReference"]
+    if isinstance(contents, dict):
+        contents = [contents]
+    main_documents = [entry for entry in contents if entry["ContentType"] == "MainDocument"]
+    if len(main_documents) != 1:
+        raise ValueError(f'Kein eindeutiges Hauptdokument für {technical["ID"]}.')
+    urls = main_documents[0]["Urls"]["ContentUrl"]
     if isinstance(urls, dict):
         urls = [urls]
     xml_urls = [entry["Url"] for entry in urls if entry["DataType"] == "Xml"]
@@ -135,6 +181,7 @@ def document_metadata(reference):
         raise ValueError(f'Keine eindeutige XML-Adresse für {technical["ID"]}.')
     return {
         "id": technical["ID"],
+        **({"bundesland": law["Bundesland"]} if "Bundesland" in law else {}),
         "xmlUrl": xml_urls[0],
         "eli": brkons.get("Eli", law.get("Eli", "")),
         "dokumentUrl": general.get("DokumentUrl", ""),
@@ -162,27 +209,23 @@ def capture_documents(documents, target):
     records = {}
     total = len(documents)
 
-    def download(metadata):
+    for index, metadata in enumerate(documents, start=1):
         data, headers = fetch(metadata["xmlUrl"])
-        return metadata, data, headers
-
-    with ThreadPoolExecutor(max_workers=WORKERS) as pool:
-        for index, (metadata, data, headers) in enumerate(pool.map(download, documents), start=1):
-            path = target / f"{metadata['id']}.xml"
-            path.write_bytes(data)
-            records[metadata["id"]] = {
-                **metadata,
-                "path": relative(path),
-                "sha256": sha256(data),
-                "bytes": len(data),
-                "retrievedAt": now(),
-                "httpDate": headers["date"],
-                "lastModified": headers["lastModified"],
-                "etag": headers["etag"],
-                "contentType": headers["contentType"],
-            }
-            if index % 100 == 0 or index == total:
-                log(f"  Dokument {index} von {total}")
+        path = target / f"{metadata['id']}.xml"
+        path.write_bytes(data)
+        records[metadata["id"]] = {
+            **metadata,
+            "path": relative(path),
+            "sha256": sha256(data),
+            "bytes": len(data),
+            "retrievedAt": now(),
+            "httpDate": headers["date"],
+            "lastModified": headers["lastModified"],
+            "etag": headers["etag"],
+            "contentType": headers["contentType"],
+        }
+        if index % 100 == 0 or index == total:
+            log(f"  Dokument {index} von {total}")
     return [records[metadata["id"]] for metadata in documents]
 
 
@@ -192,12 +235,28 @@ def aggregate_digest(records):
     return sha256(payload.encode("utf-8"))
 
 
-def capture_id(abkuerzung, fassung_vom):
+def slug(abkuerzung):
+    """Abkürzung als Dateiname: Kleinbuchstaben und Ziffern, Umlaute ausgeschrieben."""
+    text = abkuerzung.lower()
+    for umlaut, plain in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss")):
+        text = text.replace(umlaut, plain)
+    return re.sub(r"[^a-z0-9]", "", text)
+
+
+def lean_name(abkuerzung):
+    """Abkürzung als Lean-Bezeichner: "Stmk. BauG" wird zu "StmkBauG", "BO für Wien" zu "BOfuerWien"."""
+    text = abkuerzung
+    for umlaut, plain in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss"), ("Ä", "Ae"), ("Ö", "Oe"), ("Ü", "Ue")):
+        text = text.replace(umlaut, plain)
+    return re.sub(r"[^A-Za-z0-9]", "", text)
+
+
+def capture_id(abkuerzung, fassung_vom, land=None):
     """Kennung eines Abrufs: Quelle, Abkürzung ohne Leerzeichen und Stichtag."""
-    compact = re.sub(r"[^a-z0-9]", "", abkuerzung.lower())
+    compact = slug(abkuerzung)
     if not compact:
         raise ValueError("Die Abkürzung darf nicht leer sein.")
-    return f"ris-brkons-{compact}-{fassung_vom.replace('-', '')}"
+    return f"ris-{'lrkons' if land else 'brkons'}-{compact}-{fassung_vom.replace('-', '')}"
 
 
 def relative(path, base=ROOT):
@@ -208,7 +267,7 @@ def relative(path, base=ROOT):
         return os.path.relpath(path, base)
 
 
-def capture(gesetzesnummer, abkuerzung, fassung_vom, destination, kundmachungsorgan):
+def capture(gesetzesnummer, abkuerzung, fassung_vom, destination, kundmachungsorgan, land=None, holiday=False):
     """Gesamten Fassungsverlauf sowie die Dokumentliste der Fassung vom Stichtag abrufen."""
     version_data, _ = fetch(f"{API}/version")
     (destination / "api").mkdir(parents=True, exist_ok=False)
@@ -216,11 +275,13 @@ def capture(gesetzesnummer, abkuerzung, fassung_vom, destination, kundmachungsor
     log("  API-Version gespeichert")
     (destination / "fassung").mkdir()
     (destination / "historie").mkdir()
-    current, current_pages = capture_list(gesetzesnummer, fassung_vom, destination / "fassung")
-    history, history_pages = capture_list(gesetzesnummer, None, destination / "historie")
+    current, current_pages = capture_list(gesetzesnummer, fassung_vom, destination / "fassung", land)
+    history, history_pages = capture_list(gesetzesnummer, None, destination / "historie", land)
     numbers = {document["gesetzesnummer"] for document in history}
     if numbers != {gesetzesnummer}:
         raise ValueError(f"Die Dokumentliste enthält fremde Gesetzesnummern: {sorted(numbers)}")
+    if land and {document["bundesland"] for document in history} != {land}:
+        raise ValueError(f"Die Dokumentliste enthält Vorschriften anderer Länder als {land}.")
     history_ids = {document["id"] for document in history}
     current_ids = {document["id"] for document in current}
     if not current_ids <= history_ids:
@@ -231,6 +292,7 @@ def capture(gesetzesnummer, abkuerzung, fassung_vom, destination, kundmachungsor
                          f"nur Zeitgrenzen {sorted(dated - current_ids)[:5]}, nur Fassung {sorted(current_ids - dated)[:5]}")
     for document in history:
         document["inFassung"] = document["id"] in current_ids
+    check_hours(len(history), holiday)
     records = capture_documents(history, destination)
     # Eingefügte Paragraphen nennen das Kundmachungsorgan ihrer Einführungsnovelle,
     # nicht die Stammfassung. Die Verteilung wird festgehalten und nicht erzwungen.
@@ -243,7 +305,8 @@ def capture(gesetzesnummer, abkuerzung, fassung_vom, destination, kundmachungsor
     capture_record = {
         "schemaVersion": 2,
         "provider": "RIS – Rechtsinformationssystem des Bundes, OGD-RIS API",
-        "application": "BrKons",
+        "application": "LrKons" if land else "BrKons",
+        **({"bundesland": land} if land else {}),
         "apiVersion": json.loads(version_data)["OgdSearchResult"]["Version"],
         "gesetzesnummer": gesetzesnummer,
         "abkuerzung": abkuerzung,
@@ -266,7 +329,7 @@ def capture(gesetzesnummer, abkuerzung, fassung_vom, destination, kundmachungsor
     return capture_record
 
 
-LAW_TYPES = {"BG": "Bundesgesetz", "V": "Verordnung", "K": "Kundmachung"}
+LAW_TYPES = {"BG": "Bundesgesetz", "LG": "Landesgesetz", "V": "Verordnung", "K": "Kundmachung"}
 
 
 def write_manifest_entry(capture_record, law_type=None):
@@ -274,7 +337,8 @@ def write_manifest_entry(capture_record, law_type=None):
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else {
         "schemaVersion": 1, "normSet": "", "sources": []}
     destination = (ROOT / capture_record["records"][0]["path"]).parent
-    source_id = capture_id(capture_record['abkuerzung'], capture_record['fassungVom'])
+    land = capture_record.get("bundesland")
+    source_id = capture_id(capture_record['abkuerzung'], capture_record['fassungVom'], land)
     if any(source["id"] == source_id for source in manifest["sources"]):
         raise ValueError(f"Der Abruf {source_id} ist bereits im Manifest verzeichnet.")
     capture_path = destination / "capture.json"
@@ -288,7 +352,8 @@ def write_manifest_entry(capture_record, law_type=None):
         "id": source_id,
         "role": "normative_source",
         "provider": capture_record["provider"],
-        "application": "Bundesrecht konsolidiert (BrKons)",
+        "application": "Landesrecht konsolidiert (LrKons)" if land else "Bundesrecht konsolidiert (BrKons)",
+        **({"bundesland": land} if land else {}),
         "apiVersion": capture_record["apiVersion"],
         "lawType": law_type or "",
         "lawTypeText": LAW_TYPES.get(law_type or "", ""),
@@ -339,6 +404,7 @@ def verify(manifest):
         raise ValueError("Der Normenstand des Manifests ist keine verzeichnete normative Quelle.")
     for source_id in norm_sets:
         source = sources[source_id]
+        land = source.get("bundesland")
         capture_record = load_capture(source)
         records = capture_record["records"]
         if len(records) != source["documents"] or len(records) != capture_record["documents"]:
@@ -363,7 +429,7 @@ def verify(manifest):
                 if sha256(data) != page["sha256"]:
                     raise ValueError(f'Abweichende Prüfsumme der Dokumentliste {page["path"]}.')
                 result = json.loads(data)["OgdSearchResult"]["OgdDocumentResults"]
-                references = result["OgdDocumentReference"]
+                references = reference_list(result)
                 if len(references) != page["documents"]:
                     raise ValueError(f'Dokumentzahl der Seite weicht ab: {page["path"]}.')
                 group_ids.extend(reference["Data"]["Metadaten"]["Technisch"]["ID"] for reference in references)
@@ -385,8 +451,12 @@ def verify(manifest):
             if root.tag != f"{NAMESPACE}risdok":
                 raise ValueError(f'Kein RIS-Dokument: {record["id"]}.')
             fields = metadata_fields(root)
-            if fields.get("artikel_anlage") != record["paragraph"]:
+            # Alten Dokumentköpfen (§ 0) des Landesrechts fehlt die Bezeichnung; geltenden nicht.
+            old_head = land and record["paragraph"] == "§ 0" and not record["inFassung"]
+            if fields.get("artikel_anlage", "§ 0" if old_head else None) != record["paragraph"]:
                 raise ValueError(f'Paragrafenbezeichnung weicht ab: {record["id"]}.')
+            if land and not fields.get("bundesland", land) == record["bundesland"] == land:  # fehlt in alten Dokumenten
+                raise ValueError(f'Bundesland weicht ab: {record["id"]}.')
             # Die 2015 konvertierten Dokumente führen Dokumentnummer und Gesetzesnummer
             # nicht im Kopf; bei den später konvertierten sind beide vorhanden.
             for field, expected in (("doknr", record["id"]), ("gesnr", source["gesetzesnummer"])):
@@ -433,7 +503,7 @@ def render_labels(labels, limit=60):
     return ", ".join(shown) + (" …" if len(labels) > limit else "")
 
 
-def refresh(manifest, stichtag, only, report_path):
+def refresh(manifest, stichtag, only, report_path, holiday=False):
     """Quellenarchiv aktualisieren: am Stichtag neu abrufen, mit der gespeicherten Fassung vergleichen
     und eine neuere Fassung als eigenen Abruf archivieren. Der Normenstand des Modells bleibt unverändert."""
     needle = only.lower().replace(" ", "") if only else None
@@ -443,7 +513,7 @@ def refresh(manifest, stichtag, only, report_path):
     if not sources:
         raise ValueError("Keine normative Quelle ausgewählt.")
     lines = [f"# Quellenabgleich vom {stichtag}", "",
-             "Abruf über die OGD-RIS API (BrKons) am Stichtag, verglichen mit der gespeicherten Fassung. "
+             "Abruf über die OGD-RIS API (BrKons, LrKons) am Stichtag, verglichen mit der gespeicherten Fassung. "
              "Der Normenstand des Modells wird dadurch nicht geändert.", ""]
     changed_any = False
     for source in sources:
@@ -453,7 +523,8 @@ def refresh(manifest, stichtag, only, report_path):
                       "Erneuter Abruf aller Dokumente der Fassung zum Vergleich.", ""]
             with tempfile.TemporaryDirectory() as scratch:
                 record = capture(source["gesetzesnummer"], source["abbreviation"], stichtag,
-                                 Path(scratch), source.get("stammfassung", source.get("kundmachungsorgan", "")))
+                                 Path(scratch), source.get("stammfassung", source.get("kundmachungsorgan", "")),
+                                 source.get("bundesland"), holiday)
                 stored = load_capture(source)["records"]
                 result = compare_snapshots(stored, record["records"])
             byte_equal = (not result["changed"] and not result["added"] and not result["removed"]
@@ -475,14 +546,18 @@ def refresh(manifest, stichtag, only, report_path):
         if stichtag < source["fassungVom"]:
             lines += [f"Der Stichtag {stichtag} liegt vor der gespeicherten Fassung vom {source['fassungVom']}; kein Abruf.", ""]
             continue
-        new_id = capture_id(source["abbreviation"], stichtag)
+        new_id = capture_id(source["abbreviation"], stichtag, source.get("bundesland"))
         destination = ROOT / "sources/originals" / new_id
         if destination.exists() or any(item["id"] == new_id for item in manifest["sources"]):
             lines += [f"Ein Abruf {new_id} existiert bereits; kein erneuter Abruf.", ""]
             continue
         destination.mkdir(parents=True)
-        record = capture(source["gesetzesnummer"], source["abbreviation"], stichtag, destination,
-                         source.get("stammfassung", source.get("kundmachungsorgan", "")))
+        try:
+            record = capture(source["gesetzesnummer"], source["abbreviation"], stichtag, destination,
+                             source.get("stammfassung", source.get("kundmachungsorgan", "")), source.get("bundesland"), holiday)
+        except BaseException:
+            shutil.rmtree(destination)  # eben angelegt und unvollständig
+            raise
         entry = write_manifest_entry(record, source.get("lawType"))
         entry["replacesForReview"] = source["id"]
         manifest["sources"] = [item for item in manifest["sources"] if item["id"] != entry["id"]] + [entry]
@@ -551,7 +626,8 @@ def main():
     capture_command.add_argument("--abkuerzung", required=True)
     capture_command.add_argument("--fassung-vom", required=True, help="Stichtag JJJJ-MM-TT")
     capture_command.add_argument("--kundmachungsorgan", required=True, help="Stammfassung, z. B. JGS Nr. 946/1811")
-    capture_command.add_argument("--typ", choices=sorted(LAW_TYPES), help="BG, V oder K")
+    capture_command.add_argument("--typ", choices=sorted(LAW_TYPES), help="BG, LG, V oder K")
+    capture_command.add_argument("--land", choices=sorted(LAENDER), help="Bundesland; nur und immer bei Landesrecht")
     capture_command.add_argument("--destination", type=Path, default=ROOT / "sources/originals")
     verify_command = commands.add_parser("verify", help="Prüfsummen, Dokumentnummern und Metadaten im Offline-Archiv prüfen")
     verify_command.add_argument("--demo", type=Path, help="JSON-Bericht der Auswertung; prüft zusätzlich Regel- und Fallbezüge")
@@ -559,17 +635,23 @@ def main():
     refresh_command.add_argument("--stichtag", help="Tag der abzurufenden Fassung JJJJ-MM-TT; heute, wenn nicht angegeben")
     refresh_command.add_argument("--only", help="Abkürzung oder Kennung einer normativen Quelle")
     refresh_command.add_argument("--report", type=Path, help="Vergleichsbericht als Markdown")
+    for command in (capture_command, refresh_command):
+        command.add_argument("--feiertag", action="store_true", help="Heute ist österreichischer Feiertag: großer Abruf auch tagsüber")
     args = parser.parse_args()
     try:
         if args.command == "capture":
             if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", args.fassung_vom):
                 raise ValueError("Der Fassungsstichtag hat die Form JJJJ-MM-TT.")
-            name = capture_id(args.abkuerzung, args.fassung_vom)
+            name = capture_id(args.abkuerzung, args.fassung_vom, args.land)
             destination = args.destination / name
             destination.mkdir(parents=True, exist_ok=False)
             log(f"Abruf {name}")
-            capture_record = capture(args.gesetz, args.abkuerzung, args.fassung_vom, destination,
-                                     args.kundmachungsorgan)
+            try:
+                capture_record = capture(args.gesetz, args.abkuerzung, args.fassung_vom, destination,
+                                         args.kundmachungsorgan, args.land, args.feiertag)
+            except BaseException:
+                shutil.rmtree(destination)  # eben angelegt und unvollständig
+                raise
             entry = write_manifest_entry(capture_record, args.typ)
             print(f"{entry['id']}: {entry['documents']} Dokumente archiviert, "
                   f"Sammelhash {entry['aggregateSha256']}.")
@@ -580,7 +662,7 @@ def main():
             stichtag = args.stichtag or datetime.now(timezone.utc).date().isoformat()
             if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", stichtag):
                 raise ValueError("Der Stichtag hat die Form JJJJ-MM-TT.")
-            return refresh(manifest, stichtag, args.only, args.report)
+            return refresh(manifest, stichtag, args.only, args.report, args.feiertag)
         else:
             manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
             verify(manifest)

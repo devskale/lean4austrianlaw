@@ -59,6 +59,48 @@
    "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20013246",
    "retrieved": "2026-12-10",
    "sha256": "753e61916a3fa8d30326faa0bfa3e164248b292f1a20b8098e99718668b15605"
+  },
+  {
+   "law": "MRG",
+   "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10002531",
+   "retrieved": "2026-12-21",
+   "sha256": "c3d89abf50a97634e8aa115e664dd78b68df8ada5a7db8a2b278c18020546792"
+  },
+  {
+   "law": "BO für Wien",
+   "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrW&Gesetzesnummer=20000006",
+   "retrieved": "2026-12-21",
+   "sha256": "5ad7d9a01d73b1f39f56074027eb104044e8d8a67935f47bf093edc5e4f7f69b"
+  },
+  {
+   "law": "NÖ BO 2014",
+   "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrNO&Gesetzesnummer=20001079",
+   "retrieved": "2026-12-21",
+   "sha256": "2b489c2a813271afd26e483aa3f13f5822ca4bb36e3a977439a9e93925800f34"
+  },
+  {
+   "law": "Oö. BauO 1994",
+   "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&Gesetzesnummer=10000411",
+   "retrieved": "2026-12-21",
+   "sha256": "c6a5cb8b6cf386ef38a349cae2f0cb302ac0dc6709c3a3e33c8e82f9c59d7758"
+  },
+  {
+   "law": "Stmk. BauG",
+   "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000070",
+   "retrieved": "2026-12-21",
+   "sha256": "355d817bdf784f3208084059d2cb25aced0fc2d115e79f19d83b9cfa29e0a3c9"
+  },
+  {
+   "law": "TBO 2022",
+   "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrT&Gesetzesnummer=20000911",
+   "retrieved": "2026-12-21",
+   "sha256": "a30529d6ecb203dd02b7c798718eb92b4fb523fe11a306c37a80b9ec3ce7e258"
+  },
+  {
+   "law": "K-BO 1996",
+   "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrK&Gesetzesnummer=10000201",
+   "retrieved": "2026-12-21",
+   "sha256": "0cd9c3a0bfe4a48c70ea446d64eded0697ace77bb1b4f5d202782bb6c057aab9"
   }
  ],
  "sources_note": "sha256 is the aggregate over the hashes of all archived RIS documents of that law; hashes per file are in the capture.json files listed in sources/manifest.json",
@@ -67,7 +109,7 @@
   "references",
   "rules"
  ],
- "levels_note": "structure and references: ABGB, BVergG 2018, BVergGKonz 2018, BVergGVS 2012; rules: BVergG 2018 §§ 12-16 only",
+ "levels_note": "structure and references: BVergG 2018, BVergGKonz 2018, BVergGVS 2012, ABGB, MRG, BO für Wien, NÖ BO 2014, Oö. BauO 1994, Stmk. BauG, TBO 2022, K-BO 1996; rules: BVergG 2018 §§ 12-16 only",
  "prover": "lean 4.19.0",
  "results": "results/",
  "licence": {

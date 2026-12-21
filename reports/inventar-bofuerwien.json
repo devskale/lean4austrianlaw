@@ -1,0 +1,109 @@
+{
+ "schemaVersion": 1,
+ "sourceId": "ris-lrkons-bofuerwien-20261210",
+ "law": "Bauordnung für Wien",
+ "abbreviation": "BO für Wien",
+ "gesetzesnummer": "20000006",
+ "fassungVom": "2026-12-10",
+ "fassungAggregateSha256": "cec2eff568d0f643ca7f79c8dd872ca1a5edb3b17d12968d791b5d1060830176",
+ "documents": 196,
+ "inventoryStatus": "checked",
+ "inventoryMessage": "",
+ "inventoryNote": "",
+ "checked": {
+  "document": {
+   "records": 1,
+   "text": 0,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 0,
+   "coverage": {
+    "source": 0,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 1
+   }
+  },
+  "paragraph": {
+   "records": 185,
+   "text": 185,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 140,
+   "coverage": {
+    "source": 185,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 0
+   }
+  },
+  "annex": {
+   "records": 0,
+   "text": 0,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 0,
+   "coverage": {
+    "source": 0,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 0
+   }
+  },
+  "provision": {
+   "records": 10,
+   "text": 10,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 0,
+   "coverage": {
+    "source": 10,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 0
+   }
+  },
+  "lapsed": {
+   "records": 0,
+   "text": 0,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 0,
+   "coverage": {
+    "source": 0,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 0
+   }
+  }
+ },
+ "statementCount": 0,
+ "boundSections": [],
+ "verlauf": {
+  "documents": 478,
+  "versions": {
+   "§ 140": 11,
+   "§ 128": 10,
+   "§ 62": 8,
+   "§ 62a": 8,
+   "§ 63": 8,
+   "§ 118": 8,
+   "§ 135": 8,
+   "§ 6": 7,
+   "§ 60": 7,
+   "§ 64": 7,
+   "§ 70a": 7,
+   "§ 119": 7
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "plain": 170,
+ "inForce": 146,
+ "targets": 56,
+ "danglingTargets": [],
+ "danglingReferences": [],
+ "kinds": {
+  "external": 64,
+  "plain": 170,
+  "historic": 270,
+  "instruction": 113
+ },
+ "total": 617,
+ "sourceId": "ris-lrkons-stmkbaug-20261210",
+ "abbreviation": "Stmk. BauG",
+ "note": "Sammlung und Einordnung der Verweise trifft das Skript; die Auflösung der inneren Verweise prüft Lean (siehe die erzeugte Datei)."
+}

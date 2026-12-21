@@ -1,0 +1,109 @@
+{
+ "schemaVersion": 1,
+ "sourceId": "ris-lrkons-tbo2022-20261210",
+ "law": "Bauordnung 2022, Tiroler",
+ "abbreviation": "TBO 2022",
+ "gesetzesnummer": "20000911",
+ "fassungVom": "2026-12-10",
+ "fassungAggregateSha256": "9ef60cdc4bd05c40a3217b20c4dbcc86b196efd419bdbbe8b462d0c0df063242",
+ "documents": 83,
+ "inventoryStatus": "checked",
+ "inventoryMessage": "",
+ "inventoryNote": "",
+ "checked": {
+  "document": {
+   "records": 1,
+   "text": 0,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 0,
+   "coverage": {
+    "source": 0,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 1
+   }
+  },
+  "paragraph": {
+   "records": 82,
+   "text": 82,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 72,
+   "coverage": {
+    "source": 82,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 0
+   }
+  },
+  "annex": {
+   "records": 0,
+   "text": 0,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 0,
+   "coverage": {
+    "source": 0,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 0
+   }
+  },
+  "provision": {
+   "records": 0,
+   "text": 0,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 0,
+   "coverage": {
+    "source": 0,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 0
+   }
+  },
+  "lapsed": {
+   "records": 1,
+   "text": 0,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 1,
+   "maxStem": 55,
+   "coverage": {
+    "source": 0,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 1
+   }
+  }
+ },
+ "statementCount": 0,
+ "boundSections": [],
+ "verlauf": {
+  "documents": 197,
+  "versions": {
+   "§ 2": 7,
+   "§ 54": 7,
+   "§ 67": 7,
+   "§ 72": 7,
+   "§ 34": 6,
+   "§ 28": 5,
+   "§ 31": 5,
+   "§ 44": 5,
+   "§ 71": 5,
+   "§ 5": 4,
+   "§ 6": 4,
+   "§ 16": 4
+  }
+ }
+}

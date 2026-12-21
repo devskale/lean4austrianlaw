@@ -1,0 +1,109 @@
+{
+ "schemaVersion": 1,
+ "sourceId": "ris-brkons-mrg-20261210",
+ "law": "Mietrechtsgesetz",
+ "abbreviation": "MRG",
+ "gesetzesnummer": "10002531",
+ "fassungVom": "2026-12-10",
+ "fassungAggregateSha256": "daea9d084651458310b87d1b3fe78bcbd8b86babfaa072cb50e2c0d62ffc082f",
+ "documents": 94,
+ "inventoryStatus": "checked",
+ "inventoryMessage": "",
+ "inventoryNote": "",
+ "checked": {
+  "document": {
+   "records": 1,
+   "text": 0,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 0,
+   "coverage": {
+    "source": 0,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 1
+   }
+  },
+  "paragraph": {
+   "records": 83,
+   "text": 83,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 59,
+   "coverage": {
+    "source": 83,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 0
+   }
+  },
+  "annex": {
+   "records": 0,
+   "text": 0,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 0,
+   "coverage": {
+    "source": 0,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 0
+   }
+  },
+  "provision": {
+   "records": 10,
+   "text": 10,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 0,
+   "coverage": {
+    "source": 10,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 0
+   }
+  },
+  "lapsed": {
+   "records": 2,
+   "text": 0,
+   "empty": 0,
+   "repealed": 2,
+   "historic": 0,
+   "maxStem": 44,
+   "coverage": {
+    "source": 0,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 2
+   }
+  }
+ },
+ "statementCount": 0,
+ "boundSections": [],
+ "verlauf": {
+  "documents": 220,
+  "versions": {
+   "§ 16": 13,
+   "§ 37": 13,
+   "§ 20": 11,
+   "§ 29": 7,
+   "§ 45": 7,
+   "§ 1": 5,
+   "§ 2": 5,
+   "§ 3": 5,
+   "§ 18": 5,
+   "§ 8": 4,
+   "§ 10": 4,
+   "§ 12a": 4
+  }
+ }
+}

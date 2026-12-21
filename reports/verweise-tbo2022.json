@@ -1,0 +1,17 @@
+{
+ "plain": 461,
+ "inForce": 82,
+ "targets": 68,
+ "danglingTargets": [],
+ "danglingReferences": [],
+ "kinds": {
+  "external": 179,
+  "plain": 461,
+  "historic": 20,
+  "instruction": 2
+ },
+ "total": 662,
+ "sourceId": "ris-lrkons-tbo2022-20261210",
+ "abbreviation": "TBO 2022",
+ "note": "Sammlung und Einordnung der Verweise trifft das Skript; die Auflösung der inneren Verweise prüft Lean (siehe die erzeugte Datei)."
+}

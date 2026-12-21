@@ -1,4 +1,4 @@
-"""Lesen der RIS-XML-Dokumente (Bundesrecht konsolidiert).
+"""Lesen der RIS-XML-Dokumente (Bundes- und Landesrecht konsolidiert).
 
 Ein Dokument entspricht einer Dokumentationseinheit (Paragraph, Anlage,
 angefügte Bestimmung). Die Nutzdaten stehen in einem einzigen ``abschnitt``.
@@ -18,9 +18,13 @@ NAMESPACE = "{http://www.bka.gv.at}"
 # Blockelemente des Normtexts in einem abschnitt.
 BLOCKS = {"ueberschrift", "absatz", "abstand", "liste", "table", "schluss", "schlussteil"}
 # Inline-Auszeichnung im Fließtext.
-INLINE = {"gldsym", "b", "i", "super", "sub", "tab", "span", "nbsp", "br", "gdash", "n", "link", "symbol"}
+INLINE = {"gldsym", "b", "i", "super", "sub", "tab", "span", "nbsp", "br", "gdash", "n", "link", "symbol", "en", "bdash", "u", "feld"}
+# Leere Elemente, die für einen Zwischenraum stehen.
+SPACES = {"nbsp", "tab", "en"}
 # Kopffelder und redaktionelle Hinweise außerhalb des Normtexts.
 OTHER = {"kzinhalt", "fzinhalt", "inhaltsvz"}
+# Vorspann im Dokumentkopf (§ 0) des Landesrechts: Inhaltsverzeichnis, Promulgationsklausel.
+VORSPANN = {"Sonstige textteile", "prae_promul"}
 ABSATZ_TYPEN = {"abs", "erltext", "satz", "promkleinlsatz"}
 UEBERSCHRIFT_TYPEN = {"para", "g1", "g2", "g1min", "art", "kap", "anlage", "erll"}
 GLIEDERUNG = {"g1": 1, "kap": 2, "g1min": 3, "g2": 4}
@@ -57,7 +61,7 @@ def _inline_text(element, skip_symbol=False):
         if tag not in INLINE:
             raise ValueError(f"Unbekannte Textauszeichnung <{tag}> in einem Textknoten.")
         if not (skip_symbol and tag == "symbol"):
-            parts.append(" " if tag in {"nbsp", "tab"} else _inline_text(child))
+            parts.append(" " if tag in SPACES else "-" if tag == "bdash" else _inline_text(child))
         parts.append(child.tail or "")
     return "".join(parts)
 
@@ -137,7 +141,7 @@ def read_blocks(abschnitt):
     for element in abschnitt:
         tag = local(element.tag)
         ct = element.get("ct")
-        if tag in OTHER or (ct is None and tag not in {"liste", "table"}) \
+        if tag in OTHER or ct in VORSPANN or (ct is None and tag not in {"liste", "table"}) \
                 or (tag == "absatz" and ct not in {"text", "beachte", "anmerkung"}):
             continue  # Kopfdaten wie Kurztitel, Inkrafttretensdatum, Dokumentnummer
         if tag == "abstand":
@@ -153,6 +157,14 @@ def read_blocks(abschnitt):
             blocks.append(Block("heading", element_text(element), typ))
         elif tag == "absatz" and ct == "text":
             typ = element.get("typ")
+            if typ == "abbobj":  # Abbildung: Die Bilddatei wird nicht archiviert, eine Beschriftung ist Normtext.
+                blocks.append(Block("figure", ""))
+                for binary in element.findall(f"{NAMESPACE}binary"):
+                    binary.clear()
+                    binary.tag = f"{NAMESPACE}nbsp"
+                typ = "satz"
+                if not element_text(element):
+                    continue
             if typ not in ABSATZ_TYPEN:
                 raise ValueError(f"Unbekannter Absatztyp {typ!r}.")
             blocks.append(Block("absatz", _inline_text(element), typ, align=element.get("halign")))
@@ -219,7 +231,9 @@ def structure(document):
 
 
 def paragraph_heading(document):
-    headings = [block.text for block in document["blocks"] if block.kind == "heading" and block.typ == "para"]
+    # Im Landesrecht steht die Paragraphenbezeichnung ("§ 14") als eigene Überschrift vor dem Titel.
+    headings = [block.text for block in document["blocks"] if block.kind == "heading" and block.typ == "para"
+                and not re.fullmatch(r"§ ?[0-9]+ ?[a-z]*\.?", block.text)]
     return normalized(headings[0]) if headings else ""
 
 
@@ -259,7 +273,14 @@ def absaetze(document):
         elif block.kind in {"liste", "table", "schluss"} and current is not None:
             if block.text:
                 current[2].append(Item(0, "", block.text, block.text))
-            current[2].extend(block.items)
+            for item in block.items:
+                # MRG § 29: "(3) a)" steht als Listennummer; damit beginnt ein neuer Absatz.
+                match = re.fullmatch(r"\((\d+[a-z]?)\) ([a-z0-9]+[.)])", item.symbol)
+                if match:
+                    current = (match[1], "", [])
+                    result.append(current)
+                    item = Item(item.level, match[2], item.text, item.raw)
+                current[2].append(item)
     return result
 
 

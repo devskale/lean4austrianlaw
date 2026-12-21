@@ -1,0 +1,17 @@
+{
+ "plain": 410,
+ "inForce": 87,
+ "targets": 71,
+ "danglingTargets": [],
+ "danglingReferences": [],
+ "kinds": {
+  "external": 119,
+  "plain": 410,
+  "historic": 21,
+  "instruction": 45
+ },
+ "total": 595,
+ "sourceId": "ris-lrkons-noebo2014-20261210",
+ "abbreviation": "NÖ BO 2014",
+ "note": "Sammlung und Einordnung der Verweise trifft das Skript; die Auflösung der inneren Verweise prüft Lean (siehe die erzeugte Datei)."
+}

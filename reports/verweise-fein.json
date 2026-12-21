@@ -7,7 +7,7 @@
    "sourceId": "ris-brkons-abgb-20261210",
    "total": 327,
    "plain": 212,
-   "units": 1056,
+   "units": 1057,
    "kinds": {
     "plain": 212,
     "external": 18,
@@ -259,6 +259,22 @@
      "sameNumberElsewhere": null
     }
    ]
+  },
+  {
+   "law": "MRG",
+   "sourceId": "ris-brkons-mrg-20261210",
+   "total": 557,
+   "plain": 394,
+   "units": 493,
+   "kinds": {
+    "plain": 394,
+    "external": 102,
+    "historic": 21,
+    "instruction": 30,
+    "commencement": 10
+   },
+   "readAsParagraph": 1,
+   "dangling": []
   }
  ]
 }

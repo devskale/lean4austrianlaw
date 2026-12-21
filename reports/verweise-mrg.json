@@ -1,0 +1,31 @@
+{
+ "plain": 387,
+ "inForce": 83,
+ "targets": 74,
+ "danglingTargets": [
+  "44",
+  "29a"
+ ],
+ "danglingReferences": [
+  {
+   "source": "§ 37",
+   "target": "44",
+   "quote": "messenheit des vereinbarten oder begehrten Hauptmietzinses (§§ 12a, 16, 43, 44, 45, 46, 46a, 46c), Untermietzinses (§ 26) und Anrechnung"
+  },
+  {
+   "source": "§ 59",
+   "target": "29a",
+   "quote": "ich des § 39 Abs. 2; die Landesregierungen hinsichtlich des § 29a und des § 54, wobei der Bundesminister "
+  }
+ ],
+ "kinds": {
+  "plain": 387,
+  "external": 157,
+  "historic": 36,
+  "instruction": 188
+ },
+ "total": 768,
+ "sourceId": "ris-brkons-mrg-20261210",
+ "abbreviation": "MRG",
+ "note": "Sammlung und Einordnung der Verweise trifft das Skript; die Auflösung der inneren Verweise prüft Lean (siehe die erzeugte Datei)."
+}

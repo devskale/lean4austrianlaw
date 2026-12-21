@@ -1,0 +1,109 @@
+{
+ "schemaVersion": 1,
+ "sourceId": "ris-lrkons-noebo2014-20261210",
+ "law": "NÖ Bauordnung 2014",
+ "abbreviation": "NÖ BO 2014",
+ "gesetzesnummer": "20001079",
+ "fassungVom": "2026-12-10",
+ "fassungAggregateSha256": "99344e5f7510b004b194de684ae30bc608bad19f5101fd747a9b4c63030575ac",
+ "documents": 88,
+ "inventoryStatus": "checked",
+ "inventoryMessage": "",
+ "inventoryNote": "",
+ "checked": {
+  "document": {
+   "records": 1,
+   "text": 0,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 0,
+   "coverage": {
+    "source": 0,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 1
+   }
+  },
+  "paragraph": {
+   "records": 87,
+   "text": 86,
+   "empty": 1,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 72,
+   "coverage": {
+    "source": 87,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 0
+   }
+  },
+  "annex": {
+   "records": 0,
+   "text": 0,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 0,
+   "coverage": {
+    "source": 0,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 0
+   }
+  },
+  "provision": {
+   "records": 0,
+   "text": 0,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 0,
+   "coverage": {
+    "source": 0,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 0
+   }
+  },
+  "lapsed": {
+   "records": 1,
+   "text": 0,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 1,
+   "maxStem": 59,
+   "coverage": {
+    "source": 0,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 1
+   }
+  }
+ },
+ "statementCount": 0,
+ "boundSections": [],
+ "verlauf": {
+  "documents": 404,
+  "versions": {
+   "§ 0": 25,
+   "§ 4": 14,
+   "§ 70": 12,
+   "§ 69": 11,
+   "§ 5": 10,
+   "§ 15": 10,
+   "§ 37": 10,
+   "§ 17": 9,
+   "§ 19": 8,
+   "§ 23": 8,
+   "§ 6": 7,
+   "§ 10": 7
+  }
+ }
+}

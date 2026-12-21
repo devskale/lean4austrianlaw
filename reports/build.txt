@@ -1,4 +1,4 @@
-ℹ [24/49] Replayed AustrianLegalLean.Verification.Trust
+ℹ [32/65] Replayed AustrianLegalLean.Verification.Trust
 info: ././././AustrianLegalLean/Verification/Trust.lean:14:0: 'AustrianLegalLean.Date.le_refl' depends on axioms: [propext]
 info: ././././AustrianLegalLean/Verification/Trust.lean:15:0: 'AustrianLegalLean.Date.valid_of_calendar' depends on axioms: [propext]
 info: ././././AustrianLegalLean/Verification/Trust.lean:16:0: 'AustrianLegalLean.Date.le_antisymm' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -123,22 +123,74 @@ info: ././././AustrianLegalLean/Verification/Trust.lean:135:0: 'AustrianLegalLea
 info: ././././AustrianLegalLean/Verification/Trust.lean:136:0: 'AustrianLegalLean.Refs.ABGB.dangling_targets' depends on axioms: [propext]
 info: ././././AustrianLegalLean/Verification/Trust.lean:137:0: 'AustrianLegalLean.Refs.ABGB.dangling_sources' depends on axioms: [propext]
 info: ././././AustrianLegalLean/Verification/Trust.lean:138:0: 'AustrianLegalLean.Refs.ABGB.everyReference' depends on axioms: [propext, Quot.sound]
-info: ././././AustrianLegalLean/Verification/Trust.lean:139:0: 'AustrianLegalLean.Dates.citedDates_calendar' does not depend on any axioms
-info: ././././AustrianLegalLean/Verification/Trust.lean:140:0: 'AustrianLegalLean.Dates.september31_rejected' does not depend on any axioms
-info: ././././AustrianLegalLean/Verification/Trust.lean:142:0: 'AustrianLegalLean.Refs.resolved_or_dangling' depends on axioms: [propext]
-info: ././././AustrianLegalLean/Verification/Trust.lean:143:0: 'AustrianLegalLean.FineRefs.BVergG2018.units_sorted' does not depend on any axioms
-info: ././././AustrianLegalLean/Verification/Trust.lean:144:0: 'AustrianLegalLean.FineRefs.BVergG2018.dangling_exact' depends on axioms: [propext]
-info: ././././AustrianLegalLean/Verification/Trust.lean:145:0: 'AustrianLegalLean.FineRefs.BVergG2018.everyReference' depends on axioms: [propext]
-info: ././././AustrianLegalLean/Verification/Trust.lean:146:0: 'AustrianLegalLean.FineRefs.BVergGKonz2018.units_sorted' does not depend on any axioms
-info: ././././AustrianLegalLean/Verification/Trust.lean:147:0: 'AustrianLegalLean.FineRefs.BVergGKonz2018.dangling_exact' depends on axioms: [propext]
-info: ././././AustrianLegalLean/Verification/Trust.lean:148:0: 'AustrianLegalLean.FineRefs.BVergGKonz2018.everyReference' depends on axioms: [propext]
-info: ././././AustrianLegalLean/Verification/Trust.lean:149:0: 'AustrianLegalLean.FineRefs.BVergGVS2012.units_sorted' does not depend on any axioms
-info: ././././AustrianLegalLean/Verification/Trust.lean:150:0: 'AustrianLegalLean.FineRefs.BVergGVS2012.dangling_exact' depends on axioms: [propext]
-info: ././././AustrianLegalLean/Verification/Trust.lean:151:0: 'AustrianLegalLean.FineRefs.BVergGVS2012.everyReference' depends on axioms: [propext]
-info: ././././AustrianLegalLean/Verification/Trust.lean:152:0: 'AustrianLegalLean.FineRefs.ABGB.units_sorted' does not depend on any axioms
-info: ././././AustrianLegalLean/Verification/Trust.lean:153:0: 'AustrianLegalLean.FineRefs.ABGB.dangling_exact' depends on axioms: [propext]
-info: ././././AustrianLegalLean/Verification/Trust.lean:154:0: 'AustrianLegalLean.FineRefs.ABGB.everyReference' depends on axioms: [propext]
-info: ././././AustrianLegalLean/Verification/Trust.lean:156:0: 'AustrianLegalLean.Rechner.thresholds_constant' depends on axioms: [propext]
-info: ././././AustrianLegalLean/Verification/Trust.lean:157:0: 'AustrianLegalLean.Rechner.candidates_constant' depends on axioms: [propext, Quot.sound]
-info: ././././AustrianLegalLean/Verification/Trust.lean:158:0: 'AustrianLegalLean.Rechner.labelled_amounts' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:139:0: 'AustrianLegalLean.Refs.MRG.inForce_sorted' does not depend on any axioms
+info: ././././AustrianLegalLean/Verification/Trust.lean:140:0: 'AustrianLegalLean.Refs.MRG.inForce_keys' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:141:0: 'AustrianLegalLean.Refs.MRG.keys_distinct' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:142:0: 'AustrianLegalLean.Refs.MRG.dangling_refs' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:143:0: 'AustrianLegalLean.Refs.MRG.dangling_targets' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:144:0: 'AustrianLegalLean.Refs.MRG.dangling_sources' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:145:0: 'AustrianLegalLean.Refs.MRG.everyReference' depends on axioms: [propext, Quot.sound]
+info: ././././AustrianLegalLean/Verification/Trust.lean:146:0: 'AustrianLegalLean.Refs.BOfuerWien.inForce_sorted' does not depend on any axioms
+info: ././././AustrianLegalLean/Verification/Trust.lean:147:0: 'AustrianLegalLean.Refs.BOfuerWien.inForce_keys' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:148:0: 'AustrianLegalLean.Refs.BOfuerWien.keys_distinct' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:149:0: 'AustrianLegalLean.Refs.BOfuerWien.dangling_refs' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:150:0: 'AustrianLegalLean.Refs.BOfuerWien.dangling_targets' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:151:0: 'AustrianLegalLean.Refs.BOfuerWien.dangling_sources' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:152:0: 'AustrianLegalLean.Refs.BOfuerWien.allResolve' depends on axioms: [propext, Quot.sound]
+info: ././././AustrianLegalLean/Verification/Trust.lean:153:0: 'AustrianLegalLean.Refs.NOeBO2014.inForce_sorted' does not depend on any axioms
+info: ././././AustrianLegalLean/Verification/Trust.lean:154:0: 'AustrianLegalLean.Refs.NOeBO2014.inForce_keys' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:155:0: 'AustrianLegalLean.Refs.NOeBO2014.keys_distinct' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:156:0: 'AustrianLegalLean.Refs.NOeBO2014.dangling_refs' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:157:0: 'AustrianLegalLean.Refs.NOeBO2014.dangling_targets' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:158:0: 'AustrianLegalLean.Refs.NOeBO2014.dangling_sources' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:159:0: 'AustrianLegalLean.Refs.NOeBO2014.allResolve' depends on axioms: [propext, Quot.sound]
+info: ././././AustrianLegalLean/Verification/Trust.lean:160:0: 'AustrianLegalLean.Refs.OoeBauO1994.inForce_sorted' does not depend on any axioms
+info: ././././AustrianLegalLean/Verification/Trust.lean:161:0: 'AustrianLegalLean.Refs.OoeBauO1994.inForce_keys' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:162:0: 'AustrianLegalLean.Refs.OoeBauO1994.keys_distinct' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:163:0: 'AustrianLegalLean.Refs.OoeBauO1994.dangling_refs' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:164:0: 'AustrianLegalLean.Refs.OoeBauO1994.dangling_targets' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:165:0: 'AustrianLegalLean.Refs.OoeBauO1994.dangling_sources' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:166:0: 'AustrianLegalLean.Refs.OoeBauO1994.allResolve' depends on axioms: [propext, Quot.sound]
+info: ././././AustrianLegalLean/Verification/Trust.lean:167:0: 'AustrianLegalLean.Refs.StmkBauG.inForce_sorted' does not depend on any axioms
+info: ././././AustrianLegalLean/Verification/Trust.lean:168:0: 'AustrianLegalLean.Refs.StmkBauG.inForce_keys' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:169:0: 'AustrianLegalLean.Refs.StmkBauG.keys_distinct' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:170:0: 'AustrianLegalLean.Refs.StmkBauG.dangling_refs' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:171:0: 'AustrianLegalLean.Refs.StmkBauG.dangling_targets' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:172:0: 'AustrianLegalLean.Refs.StmkBauG.dangling_sources' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:173:0: 'AustrianLegalLean.Refs.StmkBauG.allResolve' depends on axioms: [propext, Quot.sound]
+info: ././././AustrianLegalLean/Verification/Trust.lean:174:0: 'AustrianLegalLean.Refs.TBO2022.inForce_sorted' does not depend on any axioms
+info: ././././AustrianLegalLean/Verification/Trust.lean:175:0: 'AustrianLegalLean.Refs.TBO2022.inForce_keys' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:176:0: 'AustrianLegalLean.Refs.TBO2022.keys_distinct' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:177:0: 'AustrianLegalLean.Refs.TBO2022.dangling_refs' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:178:0: 'AustrianLegalLean.Refs.TBO2022.dangling_targets' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:179:0: 'AustrianLegalLean.Refs.TBO2022.dangling_sources' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:180:0: 'AustrianLegalLean.Refs.TBO2022.allResolve' depends on axioms: [propext, Quot.sound]
+info: ././././AustrianLegalLean/Verification/Trust.lean:181:0: 'AustrianLegalLean.Refs.KBO1996.inForce_sorted' does not depend on any axioms
+info: ././././AustrianLegalLean/Verification/Trust.lean:182:0: 'AustrianLegalLean.Refs.KBO1996.inForce_keys' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:183:0: 'AustrianLegalLean.Refs.KBO1996.keys_distinct' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:184:0: 'AustrianLegalLean.Refs.KBO1996.dangling_refs' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:185:0: 'AustrianLegalLean.Refs.KBO1996.dangling_targets' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:186:0: 'AustrianLegalLean.Refs.KBO1996.dangling_sources' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:187:0: 'AustrianLegalLean.Refs.KBO1996.everyReference' depends on axioms: [propext, Quot.sound]
+info: ././././AustrianLegalLean/Verification/Trust.lean:188:0: 'AustrianLegalLean.Dates.citedDates_calendar' does not depend on any axioms
+info: ././././AustrianLegalLean/Verification/Trust.lean:189:0: 'AustrianLegalLean.Dates.september31_rejected' does not depend on any axioms
+info: ././././AustrianLegalLean/Verification/Trust.lean:191:0: 'AustrianLegalLean.Refs.resolved_or_dangling' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:192:0: 'AustrianLegalLean.FineRefs.BVergG2018.units_sorted' does not depend on any axioms
+info: ././././AustrianLegalLean/Verification/Trust.lean:193:0: 'AustrianLegalLean.FineRefs.BVergG2018.dangling_exact' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:194:0: 'AustrianLegalLean.FineRefs.BVergG2018.everyReference' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:195:0: 'AustrianLegalLean.FineRefs.BVergGKonz2018.units_sorted' does not depend on any axioms
+info: ././././AustrianLegalLean/Verification/Trust.lean:196:0: 'AustrianLegalLean.FineRefs.BVergGKonz2018.dangling_exact' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:197:0: 'AustrianLegalLean.FineRefs.BVergGKonz2018.everyReference' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:198:0: 'AustrianLegalLean.FineRefs.BVergGVS2012.units_sorted' does not depend on any axioms
+info: ././././AustrianLegalLean/Verification/Trust.lean:199:0: 'AustrianLegalLean.FineRefs.BVergGVS2012.dangling_exact' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:200:0: 'AustrianLegalLean.FineRefs.BVergGVS2012.everyReference' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:201:0: 'AustrianLegalLean.FineRefs.ABGB.units_sorted' does not depend on any axioms
+info: ././././AustrianLegalLean/Verification/Trust.lean:202:0: 'AustrianLegalLean.FineRefs.ABGB.dangling_exact' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:203:0: 'AustrianLegalLean.FineRefs.ABGB.everyReference' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:204:0: 'AustrianLegalLean.FineRefs.MRG.units_sorted' does not depend on any axioms
+info: ././././AustrianLegalLean/Verification/Trust.lean:205:0: 'AustrianLegalLean.FineRefs.MRG.dangling_exact' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:206:0: 'AustrianLegalLean.FineRefs.MRG.everyReference' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:208:0: 'AustrianLegalLean.Rechner.thresholds_constant' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:209:0: 'AustrianLegalLean.Rechner.candidates_constant' depends on axioms: [propext, Quot.sound]
+info: ././././AustrianLegalLean/Verification/Trust.lean:210:0: 'AustrianLegalLean.Rechner.labelled_amounts' depends on axioms: [propext]
 Build completed successfully.

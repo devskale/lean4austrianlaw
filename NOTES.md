@@ -23,6 +23,18 @@ Abfrage der GitHub-API (Repository-Daten, Commits, Issues, Dateien) und zwei Web
 - Die Welle: Die Landkarte nimmt täglich 2 bis 7 Einträge auf (Läufe 14 bis 20, [Commit-Verlauf](https://github.com/lszoszk/lean-law-map/commits/main)), deutlich weniger als am 8. und 9.12. Die Kritik bleibt bei der Treue der Übersetzung: bewiesen wird die Codierung, nicht das Gesetz ([`SYNTHESIS.md`](https://github.com/lszoszk/lean-law-map/blob/main/SYNTHESIS.md); Sammlung der Kritik unter [`LOG.md#commentary-maaz`](https://github.com/lszoszk/lean-law-map/blob/main/LOG.md#commentary-maaz)).
 - Offen: bei austrian-law-lean anregen, dieses Projekt unter "Verwandte Projekte" aufzunehmen.
 
+## Legalese und die Sprache L4
+
+- Adresse: <https://legalese.com/> · Sprache: <https://legalese.com/l4> · Quellcode: <https://github.com/legalese/l4-ide> · Web-IDE: <https://play.legalese.com> (Startseite am 21.12.2026 gelesen; das Repository nicht, seine Lizenz ist offen)
+- Was es ist: Firma aus Singapur (Legalese Pte. Ltd.) mit L4, einer Sprache für Gesetze und Verträge als ausführbare Regeln. Verträge lassen sich gegen Szenarien testen, Regeln als MCP-Werkzeug oder REST-API bereitstellen. Eine Sammlung "Commons" soll Gesetze als Code führen.
+- Bezug zu diesem Projekt: anderer Weg zum selben Ziel. L4 ist auf Anwender und Bereitstellung zugeschnitten, hier zählt der Beweis und die Bindung an den Wortlaut. Interessant sind die Ausgabe als MCP-Werkzeug und der Blogbeitrag vom 27.5.2026, warum es trotz KI eine eigene Sprache braucht.
+
+## Legal exploits may emerge at scale
+
+- Adresse: <https://www.felixringe.com/legal-exploits/> (Felix Ringe und Linus Folkerts, 28.10.2026; am 21.12.2026 die ersten zwei Fünftel im Wortlaut gelesen, der Rest nur zusammengefasst)
+- Was es ist: Essay mit der These, dass Sprachmodelle Schwachstellen in Gesetzen in großer Zahl finden, wie Fehler in Software. Die Autoren haben das am deutschen Recht versucht und veröffentlichen nur eine Auswahl, deren Ausnutzung keinen ernsten Schaden anrichtet. Fall 1: eine Bestimmung der Berufskrankheiten-Verordnung, die nichtig sei, weil die Änderungsverordnung ihre Rechtsgrundlage nicht nennt. Fall 2: ein Eintrag zu Mali in der Aufenthaltsverordnung.
+- Bezug zu diesem Projekt: Ob eine Verordnung ihre Rechtsgrundlage nennt, ist wie ein Querverweis mechanisch prüfbar. Für Österreich wäre das eine neue Prüfart; ob dieselbe Rechtsfolge gilt, wäre vorher zu klären. Offen ist auch, wie man mit ausnutzbaren Funden umgeht: hier bisher ungeregelt.
+
 ## offenesrecht.at
 
 - Adresse: <https://offenesrecht.at> · API-Beschreibung: <https://offenesrecht.at/api/v1/openapi.json> · Quellcode: <https://github.com/cpramhofer/offenes-recht> (AGPL-3.0, Python-Standardbibliothek und SQLite)

@@ -1,0 +1,17 @@
+{
+ "plain": 272,
+ "inForce": 66,
+ "targets": 59,
+ "danglingTargets": [],
+ "danglingReferences": [],
+ "kinds": {
+  "plain": 272,
+  "external": 66,
+  "historic": 15,
+  "instruction": 14
+ },
+ "total": 367,
+ "sourceId": "ris-lrkons-ooebauo1994-20261210",
+ "abbreviation": "Oö. BauO 1994",
+ "note": "Sammlung und Einordnung der Verweise trifft das Skript; die Auflösung der inneren Verweise prüft Lean (siehe die erzeugte Datei)."
+}

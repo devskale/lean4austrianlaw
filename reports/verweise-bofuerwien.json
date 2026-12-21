@@ -1,0 +1,17 @@
+{
+ "plain": 707,
+ "inForce": 185,
+ "targets": 177,
+ "danglingTargets": [],
+ "danglingReferences": [],
+ "kinds": {
+  "instruction": 57,
+  "plain": 707,
+  "external": 63,
+  "historic": 12
+ },
+ "total": 839,
+ "sourceId": "ris-lrkons-bofuerwien-20261210",
+ "abbreviation": "BO für Wien",
+ "note": "Sammlung und Einordnung der Verweise trifft das Skript; die Auflösung der inneren Verweise prüft Lean (siehe die erzeugte Datei)."
+}

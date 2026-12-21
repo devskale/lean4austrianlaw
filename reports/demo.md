@@ -9,7 +9,7 @@ Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach §§ 12 bis 1
 - 36 Fälle, davon 31 sicher entschieden und 5 offen.
 - 10 Losfälle mit 33 Losen, davon 2 offen.
 - 16 Einträge der Schwellenwert-Tabelle, jeder gestützt auf Fußnote, Betrag und Anwendungstag der Kundmachung.
-- 8 Regeln mit 123 geprüften Nachweisen.
+- 8 Regeln mit 175 geprüften Nachweisen.
 
 ## Offene Ergebnisse
 
@@ -54,6 +54,13 @@ Querverweise (innere Verweise, vom Skript gesammelt, von Lean geprüft):
   BVergGKonz 2018: 327 innere Verweise gegen 124 geltende Stellen, alle lösen sich auf.
   BVergGVS 2012: 470 innere Verweise gegen 155 geltende Stellen, alle lösen sich auf.
   ABGB: 1820 innere Verweise gegen 1333 geltende Stellen, § 870 → § 55 ohne geltende Stelle; § 904 → § 704 ohne geltende Stelle; § 953 → § 952 ohne geltende Stelle.
+  MRG: 387 innere Verweise gegen 83 geltende Stellen, § 37 → § 44 ohne geltende Stelle; § 59 → § 29a ohne geltende Stelle.
+  BO für Wien: 707 innere Verweise gegen 185 geltende Stellen, alle lösen sich auf.
+  NÖ BO 2014: 410 innere Verweise gegen 87 geltende Stellen, alle lösen sich auf.
+  Oö. BauO 1994: 272 innere Verweise gegen 66 geltende Stellen, alle lösen sich auf.
+  Stmk. BauG: 170 innere Verweise gegen 146 geltende Stellen, alle lösen sich auf.
+  TBO 2022: 461 innere Verweise gegen 82 geltende Stellen, alle lösen sich auf.
+  K-BO 1996: 234 innere Verweise gegen 59 geltende Stellen, § 7 → § 7b ohne geltende Stelle.
 
 Z1-2026-150k · Lieferauftrag · in Anhang III genannt · Stichtag 10.12.2026 · 150 000 Euro
   Lieferauftrag eines in Anhang III genannten Auftraggebers, geschätzter Wert 150 000 Euro, Stichtag 10.12.2026.
