@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gegenprobe: rechnet Schwellenwerte, Fälle und Lose unabhängig von Lean nach.
+"""Gegenprobe: rechnet Schwellenwerte, Fälle, Lose und Mietfälle unabhängig von Lean nach.
 
 Die Beträge und Stichtage werden hier aus den Quellausschnitten des Manifests gelesen,
 nicht aus dem Lean-Bericht. Aus dem Bericht stammen nur die Tatsachen der Fälle
@@ -102,6 +102,42 @@ def expect_lot(amounts, works, lots, lot):
     return (results.pop() if len(results) == 1 else None), total, chosen, limit
 
 
+WORTZAHL = {"drei": 3, "fünf": 5}
+
+
+def lease_rules():
+    """Mindestjahre beider Fassungen des § 29 MRG und letzter Tag des alten Rechts, aus dem Wortlaut gelesen."""
+    manifest = json.loads((ROOT / "sources/manifest.json").read_text())
+    excerpts = {s["id"]: s["excerpt"] for section in manifest["sections"] for s in section["statements"]}
+    def years(identity):
+        return [WORTZAHL[word] for word in re.findall(r"(drei|fünf) Jahre", excerpts[identity])]
+    new, old = years("mrg.29.1.z3.b.minimum"), years("mrg2009.29.1.z3.b.minimum")
+    if years("mrg.29.4.renewal") != new or years("mrg.29.3.b.statutory-renewal") != new:
+        raise SystemExit("MRG § 29: Abs. 1, 3 und 4 nennen verschiedene Fristen")
+    day, year = re.search(r"nach dem (\d+)\. Dezember (\d{4})", excerpts["mrg.49k.4.new-law"]).groups()
+    return {"business": new[0], "private": new[1], "old": old[0]}, datetime.date(int(year), 12, int(day))
+
+
+def expect_lease(rules, last_old_day, case):
+    """Alle Belegungen der offenen Tatsachen durchspielen; ein Ergebnis gilt nur, wenn es einheitlich ist."""
+    try:
+        agreed = datetime.date.fromisoformat(case["agreedOn"])
+    except ValueError:
+        return None
+    if case["applies"] != "yes" or agreed < datetime.date(2009, 4, 1) or not case["months"]:
+        return None
+    values = {"yes": (True,), "no": (False,)}
+    results = set()
+    for written in values.get(case["written"], (True, False)):
+        for dwelling in values.get(case["dwelling"], (True, False)):
+            for business in values.get(case["entrepreneur"], (True, False)):
+                years = 0
+                if dwelling:
+                    years = rules["old"] if agreed <= last_old_day else rules["business" if business else "private"]
+                results.add("expires" if written and case["months"] >= 12 * years else "indefinite")
+    return results.pop() if len(results) == 1 else None
+
+
 def outcome(finding):
     return finding["range"] if finding["status"] == "certain" else None
 
@@ -144,10 +180,17 @@ def main():
                 errors.append(f"Losfall {case['id']}, Los {index}: {result or 'offen'} erwartet, "
                               f"Lean meldet {outcome(lot['finding']) or 'offen'}")
 
+    rules, last_old_day = lease_rules()
+    for case in demo["leaseCases"]:
+        result = expect_lease(rules, last_old_day, case)
+        if result != case["finding"]["effect"]:
+            errors.append(f"Mietfall {case['id']}: {result or 'offen'} erwartet, "
+                          f"Lean meldet {case['finding']['effect'] or 'offen'}")
+
     if errors:
         print("\n".join(errors), file=sys.stderr)
         raise SystemExit(1)
-    print(f"Gegenprobe: {len(expected)} Tabellenzeilen, {len(demo['cases'])} Fälle und {lots_checked} Lose "
+    print(f"Gegenprobe: {len(expected)} Tabellenzeilen, {len(demo['cases'])} Fälle, {lots_checked} Lose und {len(demo['leaseCases'])} Mietfälle "
           "unabhängig nachgerechnet, alle Ergebnisse stimmen mit Lean überein.")
 
 

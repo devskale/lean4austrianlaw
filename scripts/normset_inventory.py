@@ -44,10 +44,13 @@ def load_capture(source):
     return json.loads(data.decode("utf-8"))
 
 
-def bound_sections(manifest, source):
+def bound_sections(manifest, source, in_force):
     bound = OrderedDict()
     for section in manifest.get("sections", []):
         if section["sourceId"] != source["id"]:
+            continue
+        # Aussagen aus früheren Fassungen (Übergangsrecht) gehören nicht zum Inventar der geltenden.
+        if section["documentId"] not in in_force:
             continue
         if section["paragraph"] in bound or section["role"] not in ROLES:
             raise ValueError(f'Mehrdeutige oder ungültige Manifestbindung für § {section["paragraph"]}.')
@@ -135,8 +138,8 @@ def prepare(source_id, destination):
     source = next(item for item in manifest["sources"] if item["id"] == source_id)
     capture = load_capture(source)
     directory = ROOT / source["directory"]
-    bound = bound_sections(manifest, source)
     records = capture["records"]
+    bound = bound_sections(manifest, source, {record["id"] for record in records if record["inFassung"]})
     in_force = [record for record in records if record["inFassung"]]
     documents = {}
     for record in in_force:

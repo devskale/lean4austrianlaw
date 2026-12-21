@@ -267,6 +267,10 @@ def absaetze(document):
                 else:
                     current = (None, text, [])
                 result.append(current)
+            elif current is not None and re.match(r"^\((\d+[a-z]?)\) a\) ", "(" + str(current[0]) + ") " + current[1]) \
+                    and re.match(r"^[b-z]\) ", text):
+                # MRG § 29 Abs. 3 bis 2025: "(3) a) …" im Absatz, "b) …" als eigener Text danach.
+                current[2].append(Item(0, text[:2], text[3:], text[3:]))
             else:
                 current = ("fn", text, [])
                 result.append(current)

@@ -1,4 +1,4 @@
-ℹ [32/65] Replayed AustrianLegalLean.Verification.Trust
+ℹ [33/67] Replayed AustrianLegalLean.Verification.Trust
 info: ././././AustrianLegalLean/Verification/Trust.lean:14:0: 'AustrianLegalLean.Date.le_refl' depends on axioms: [propext]
 info: ././././AustrianLegalLean/Verification/Trust.lean:15:0: 'AustrianLegalLean.Date.valid_of_calendar' depends on axioms: [propext]
 info: ././././AustrianLegalLean/Verification/Trust.lean:16:0: 'AustrianLegalLean.Date.le_antisymm' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -190,7 +190,21 @@ info: ././././AustrianLegalLean/Verification/Trust.lean:203:0: 'AustrianLegalLea
 info: ././././AustrianLegalLean/Verification/Trust.lean:204:0: 'AustrianLegalLean.FineRefs.MRG.units_sorted' does not depend on any axioms
 info: ././././AustrianLegalLean/Verification/Trust.lean:205:0: 'AustrianLegalLean.FineRefs.MRG.dangling_exact' depends on axioms: [propext]
 info: ././././AustrianLegalLean/Verification/Trust.lean:206:0: 'AustrianLegalLean.FineRefs.MRG.everyReference' depends on axioms: [propext]
-info: ././././AustrianLegalLean/Verification/Trust.lean:208:0: 'AustrianLegalLean.Rechner.thresholds_constant' depends on axioms: [propext]
-info: ././././AustrianLegalLean/Verification/Trust.lean:209:0: 'AustrianLegalLean.Rechner.candidates_constant' depends on axioms: [propext, Quot.sound]
-info: ././././AustrianLegalLean/Verification/Trust.lean:210:0: 'AustrianLegalLean.Rechner.labelled_amounts' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:208:0: 'AustrianLegalLean.MRG.effect_expires_iff' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:209:0: 'AustrianLegalLean.MRG.effect_indefinite_iff' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:210:0: 'AustrianLegalLean.MRG.old_law_three_years' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:211:0: 'AustrianLegalLean.MRG.new_law_minimum' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:212:0: 'AustrianLegalLean.MRG.transition_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././AustrianLegalLean/Verification/Trust.lean:213:0: 'AustrianLegalLean.MRG.five_years_suffice' depends on axioms: [propext, Quot.sound]
+info: ././././AustrianLegalLean/Verification/Trust.lean:214:0: 'AustrianLegalLean.MRG.under_three_years_never' depends on axioms: [propext, Quot.sound]
+info: ././././AustrianLegalLean/Verification/Trust.lean:215:0: 'AustrianLegalLean.MRG.entrepreneur_decisive_iff' depends on axioms: [propext, Quot.sound]
+info: ././././AustrianLegalLean/Verification/Trust.lean:216:0: 'AustrianLegalLean.MRG.statutory_renewal_eq_minimum' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:217:0: 'AustrianLegalLean.MRG.assessLease_sound' depends on axioms: [propext, Quot.sound]
+info: ././././AustrianLegalLean/Verification/Trust.lean:218:0: 'AustrianLegalLean.MRG.assessLease_usable' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:219:0: 'AustrianLegalLean.MRG.assessLease_open_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././AustrianLegalLean/Verification/Trust.lean:220:0: 'AustrianLegalLean.MRG.lease_cases_checked' does not depend on any axioms
+info: ././././AustrianLegalLean/Verification/Trust.lean:221:0: 'AustrianLegalLean.MRG.lease_cases_ids_unique' does not depend on any axioms
+info: ././././AustrianLegalLean/Verification/Trust.lean:223:0: 'AustrianLegalLean.Rechner.thresholds_constant' depends on axioms: [propext]
+info: ././././AustrianLegalLean/Verification/Trust.lean:224:0: 'AustrianLegalLean.Rechner.candidates_constant' depends on axioms: [propext, Quot.sound]
+info: ././././AustrianLegalLean/Verification/Trust.lean:225:0: 'AustrianLegalLean.Rechner.labelled_amounts' depends on axioms: [propext]
 Build completed successfully.

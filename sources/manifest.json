@@ -3457,6 +3457,460 @@
           }
         }
       ]
+    },
+    {
+      "sourceId": "ris-brkons-mrg-20261210",
+      "paragraph": "29",
+      "documentId": "NOR40273695",
+      "fileSha256": "0f9247d3f6d92da138caccf51a4a7a4006c285a6e603897bedfddda2aae9f548",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "mrg.29.1.z3.expiry",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": "3",
+          "excerpt": "durch Ablauf der vereinbarten Vertragsdauer, jedoch nur wenn",
+          "status": "modeled",
+          "premises": [
+            "Dass § 29 auf den Vertrag anzuwenden ist (§ 1 MRG), ist eine Fallfeststellung."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "leaseTerm"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.MRG.assessLease_open_witness",
+              "AustrianLegalLean.MRG.assessLease_sound",
+              "AustrianLegalLean.MRG.assessLease_usable",
+              "AustrianLegalLean.MRG.effect_expires_iff",
+              "AustrianLegalLean.MRG.effect_indefinite_iff",
+              "AustrianLegalLean.MRG.entrepreneur_decisive_iff",
+              "AustrianLegalLean.MRG.five_years_suffice",
+              "AustrianLegalLean.MRG.lease_cases_checked",
+              "AustrianLegalLean.MRG.lease_cases_ids_unique",
+              "AustrianLegalLean.MRG.new_law_minimum",
+              "AustrianLegalLean.MRG.old_law_three_years",
+              "AustrianLegalLean.MRG.transition_exact",
+              "AustrianLegalLean.MRG.under_three_years_never"
+            ],
+            "caseIds": [
+              "M-A?-2026-24",
+              "M-G-2026-12",
+              "M-P-2026-35",
+              "M-P-2026-36",
+              "M-S?-2026-60",
+              "M-U-2008-36",
+              "M-U-2025-36",
+              "M-U-2026-36",
+              "M-U-2026-59",
+              "M-U-2026-60",
+              "M-U-2026-verl-36",
+              "M-U?-2024-36",
+              "M-U?-2026-24",
+              "M-U?-2026-48",
+              "M-U?-2026-60",
+              "M-W?-2026-24",
+              "M-mdl-2026-60"
+            ]
+          }
+        },
+        {
+          "id": "mrg.29.1.z3.a.written",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": "3",
+          "buchstabe": "a",
+          "excerpt": "im Haupt- oder Untermietvertrag schriftlich vereinbart wurde, dass er durch den Ablauf der bedungenen Zeit erlischt",
+          "status": "modeled",
+          "premises": [
+            "Ob die Schriftform eingehalten ist, ist eine Fallfeststellung."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "leaseTerm"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.MRG.assessLease_open_witness",
+              "AustrianLegalLean.MRG.assessLease_sound",
+              "AustrianLegalLean.MRG.assessLease_usable",
+              "AustrianLegalLean.MRG.effect_expires_iff",
+              "AustrianLegalLean.MRG.effect_indefinite_iff",
+              "AustrianLegalLean.MRG.entrepreneur_decisive_iff",
+              "AustrianLegalLean.MRG.five_years_suffice",
+              "AustrianLegalLean.MRG.lease_cases_checked",
+              "AustrianLegalLean.MRG.lease_cases_ids_unique",
+              "AustrianLegalLean.MRG.new_law_minimum",
+              "AustrianLegalLean.MRG.old_law_three_years",
+              "AustrianLegalLean.MRG.transition_exact",
+              "AustrianLegalLean.MRG.under_three_years_never"
+            ],
+            "caseIds": [
+              "M-A?-2026-24",
+              "M-G-2026-12",
+              "M-P-2026-35",
+              "M-P-2026-36",
+              "M-S?-2026-60",
+              "M-U-2008-36",
+              "M-U-2025-36",
+              "M-U-2026-36",
+              "M-U-2026-59",
+              "M-U-2026-60",
+              "M-U-2026-verl-36",
+              "M-U?-2024-36",
+              "M-U?-2026-24",
+              "M-U?-2026-48",
+              "M-U?-2026-60",
+              "M-W?-2026-24",
+              "M-mdl-2026-60"
+            ]
+          }
+        },
+        {
+          "id": "mrg.29.1.z3.b.minimum",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": "3",
+          "buchstabe": "b",
+          "excerpt": "bei Wohnungen die ursprünglich vereinbarte Vertragsdauer oder die Verlängerung der Vertragsdauer (Abs. 4) jeweils mindestens fünf Jahre oder, sofern der Vermieter zum Zeitpunkt der Befristung kein Unternehmer im Sinn des Konsumentenschutzgesetzes, BGBl. Nr. 140/1979, in der jeweils geltenden Fassung war, mindestens drei Jahre beträgt",
+          "status": "modeled",
+          "premises": [
+            "Ob der Vermieter Unternehmer im Sinn des KSchG ist, ist eine Fallfeststellung; das Modell prüft § 1 KSchG nicht.",
+            "Ob eine Wohnung vermietet ist, ist eine Fallfeststellung.",
+            "Dauer in vollen Monaten; fünf Jahre sind 60, drei Jahre 36 Monate."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "leaseTerm"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.MRG.assessLease_open_witness",
+              "AustrianLegalLean.MRG.assessLease_sound",
+              "AustrianLegalLean.MRG.assessLease_usable",
+              "AustrianLegalLean.MRG.effect_expires_iff",
+              "AustrianLegalLean.MRG.effect_indefinite_iff",
+              "AustrianLegalLean.MRG.entrepreneur_decisive_iff",
+              "AustrianLegalLean.MRG.five_years_suffice",
+              "AustrianLegalLean.MRG.lease_cases_checked",
+              "AustrianLegalLean.MRG.lease_cases_ids_unique",
+              "AustrianLegalLean.MRG.new_law_minimum",
+              "AustrianLegalLean.MRG.old_law_three_years",
+              "AustrianLegalLean.MRG.transition_exact",
+              "AustrianLegalLean.MRG.under_three_years_never"
+            ],
+            "caseIds": [
+              "M-A?-2026-24",
+              "M-G-2026-12",
+              "M-P-2026-35",
+              "M-P-2026-36",
+              "M-S?-2026-60",
+              "M-U-2026-36",
+              "M-U-2026-59",
+              "M-U-2026-60",
+              "M-U-2026-verl-36",
+              "M-U?-2026-24",
+              "M-U?-2026-48",
+              "M-U?-2026-60",
+              "M-W?-2026-24",
+              "M-mdl-2026-60"
+            ]
+          }
+        },
+        {
+          "id": "mrg.29.2.tenant-notice",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "hat der Mieter nach Ablauf eines Jahres der ursprünglich vereinbarten oder verlängerten Dauer des Mietverhältnisses das unverzichtbare und unbeschränkbare Recht, den Mietvertrag vor Ablauf der bedungenen Zeit jeweils zum Monatsletzten gerichtlich oder schriftlich unter Einhaltung einer dreimonatigen Kündigungsfrist zu kündigen",
+          "status": "documented",
+          "premises": [
+            "Das Kündigungsrecht des Mieters ist nur dokumentiert."
+          ],
+          "formalizationLinks": {
+            "leanRules": [],
+            "leanTheorems": [],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "mrg.29.3.a.indefinite",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Mietverträge auf bestimmte Zeit, deren Ablauf wegen eines Verstoßes gegen die Regelungen des Abs. 1 Z 3 oder des Abs. 4 nicht durchgesetzt werden kann, gelten als auf unbestimmte Zeit abgeschlossen oder erneuert.",
+          "status": "modeled",
+          "premises": [],
+          "formalizationLinks": {
+            "leanRules": [
+              "leaseTerm"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.MRG.assessLease_open_witness",
+              "AustrianLegalLean.MRG.assessLease_sound",
+              "AustrianLegalLean.MRG.assessLease_usable",
+              "AustrianLegalLean.MRG.effect_expires_iff",
+              "AustrianLegalLean.MRG.effect_indefinite_iff",
+              "AustrianLegalLean.MRG.entrepreneur_decisive_iff",
+              "AustrianLegalLean.MRG.five_years_suffice",
+              "AustrianLegalLean.MRG.lease_cases_checked",
+              "AustrianLegalLean.MRG.lease_cases_ids_unique",
+              "AustrianLegalLean.MRG.new_law_minimum",
+              "AustrianLegalLean.MRG.old_law_three_years",
+              "AustrianLegalLean.MRG.transition_exact",
+              "AustrianLegalLean.MRG.under_three_years_never"
+            ],
+            "caseIds": [
+              "M-A?-2026-24",
+              "M-G-2026-12",
+              "M-P-2026-35",
+              "M-P-2026-36",
+              "M-S?-2026-60",
+              "M-U-2008-36",
+              "M-U-2025-36",
+              "M-U-2026-36",
+              "M-U-2026-59",
+              "M-U-2026-60",
+              "M-U-2026-verl-36",
+              "M-U?-2024-36",
+              "M-U?-2026-24",
+              "M-U?-2026-48",
+              "M-U?-2026-60",
+              "M-W?-2026-24",
+              "M-mdl-2026-60"
+            ]
+          }
+        },
+        {
+          "id": "mrg.29.3.b.statutory-renewal",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "gelten einmalig als auf fünf Jahre oder, sofern der Vermieter kein Unternehmer im Sinn des Konsumentenschutzgesetzes ist, als auf drei Jahre erneuert",
+          "status": "modeled",
+          "premises": [
+            "Ob der Vermieter Unternehmer im Sinn des KSchG ist, ist eine Fallfeststellung; das Modell prüft § 1 KSchG nicht.",
+            "Maßgeblich ist der Tag der Erneuerung (Lesart, Review-Bogen L16)."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "leaseStatutoryRenewal"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.MRG.statutory_renewal_eq_minimum"
+            ],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "mrg.29.4.renewal",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Nach Abs. 1 Z 3 befristete Mietverträge können schriftlich beliebig oft um jede – bei Wohnungen jedoch fünf Jahre oder, sofern der Vermieter kein Unternehmer im Sinn des Konsumentenschutzgesetzes ist, drei Jahre jeweils nicht unterschreitende – Vertragsdauer erneuert werden.",
+          "status": "modeled",
+          "premises": [
+            "Ob der Vermieter Unternehmer im Sinn des KSchG ist, ist eine Fallfeststellung; das Modell prüft § 1 KSchG nicht.",
+            "Ob eine Wohnung vermietet ist, ist eine Fallfeststellung.",
+            "Dauer in vollen Monaten; fünf Jahre sind 60, drei Jahre 36 Monate."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "leaseTerm"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.MRG.assessLease_open_witness",
+              "AustrianLegalLean.MRG.assessLease_sound",
+              "AustrianLegalLean.MRG.assessLease_usable",
+              "AustrianLegalLean.MRG.effect_expires_iff",
+              "AustrianLegalLean.MRG.effect_indefinite_iff",
+              "AustrianLegalLean.MRG.entrepreneur_decisive_iff",
+              "AustrianLegalLean.MRG.five_years_suffice",
+              "AustrianLegalLean.MRG.lease_cases_checked",
+              "AustrianLegalLean.MRG.lease_cases_ids_unique",
+              "AustrianLegalLean.MRG.new_law_minimum",
+              "AustrianLegalLean.MRG.old_law_three_years",
+              "AustrianLegalLean.MRG.transition_exact",
+              "AustrianLegalLean.MRG.under_three_years_never"
+            ],
+            "caseIds": [
+              "M-A?-2026-24",
+              "M-G-2026-12",
+              "M-P-2026-35",
+              "M-P-2026-36",
+              "M-S?-2026-60",
+              "M-U-2026-36",
+              "M-U-2026-59",
+              "M-U-2026-60",
+              "M-U-2026-verl-36",
+              "M-U?-2026-24",
+              "M-U?-2026-48",
+              "M-U?-2026-60",
+              "M-W?-2026-24",
+              "M-mdl-2026-60"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "ris-brkons-mrg-20261210",
+      "paragraph": "29",
+      "documentId": "NOR40105102",
+      "fileSha256": "8b9e4a62e90dd9ada600c3f45fa4cc8bb7c56c6fc3af5698ca83bae24756bbda",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "mrg2009.29.1.z3.b.minimum",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": "3",
+          "buchstabe": "b",
+          "excerpt": "bei Wohnungen die ursprünglich vereinbarte Vertragsdauer oder die Verlängerung der Vertragsdauer (Abs. 4) jeweils mindestens drei Jahre beträgt",
+          "status": "modeled",
+          "premises": [
+            "Ob eine Wohnung vermietet ist, ist eine Fallfeststellung.",
+            "Dauer in vollen Monaten; fünf Jahre sind 60, drei Jahre 36 Monate.",
+            "Fassung in Kraft von 1.4.2009 bis 31.12.2025."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "leaseTerm"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.MRG.assessLease_open_witness",
+              "AustrianLegalLean.MRG.assessLease_sound",
+              "AustrianLegalLean.MRG.assessLease_usable",
+              "AustrianLegalLean.MRG.effect_expires_iff",
+              "AustrianLegalLean.MRG.effect_indefinite_iff",
+              "AustrianLegalLean.MRG.entrepreneur_decisive_iff",
+              "AustrianLegalLean.MRG.five_years_suffice",
+              "AustrianLegalLean.MRG.lease_cases_checked",
+              "AustrianLegalLean.MRG.lease_cases_ids_unique",
+              "AustrianLegalLean.MRG.new_law_minimum",
+              "AustrianLegalLean.MRG.old_law_three_years",
+              "AustrianLegalLean.MRG.transition_exact",
+              "AustrianLegalLean.MRG.under_three_years_never"
+            ],
+            "caseIds": [
+              "M-U-2008-36",
+              "M-U-2025-36",
+              "M-U?-2024-36"
+            ]
+          }
+        },
+        {
+          "id": "mrg2009.29.3.b.statutory-renewal",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "gelten einmalig als auf drei Jahre erneuert",
+          "status": "modeled",
+          "premises": [
+            "Fassung in Kraft von 1.4.2009 bis 31.12.2025."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "leaseStatutoryRenewal"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.MRG.statutory_renewal_eq_minimum"
+            ],
+            "caseIds": []
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "ris-brkons-mrg-20261210",
+      "paragraph": "49k",
+      "documentId": "NOR40273697",
+      "fileSha256": "a504979cc77a4b884915e78589f6fd12ba1d0c3d9abd7f98894e6ffcb80915d3",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "mrg.49k.4.new-law",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ist auf Mietverträge anzuwenden, die nach dem 31. Dezember 2025 geschlossen oder vertraglich oder gesetzlich erneuert werden",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Abschlusses oder der Verlängerung ist eine Fallfeststellung."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "leaseStatutoryRenewal",
+              "leaseTerm"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.MRG.assessLease_open_witness",
+              "AustrianLegalLean.MRG.assessLease_sound",
+              "AustrianLegalLean.MRG.assessLease_usable",
+              "AustrianLegalLean.MRG.effect_expires_iff",
+              "AustrianLegalLean.MRG.effect_indefinite_iff",
+              "AustrianLegalLean.MRG.entrepreneur_decisive_iff",
+              "AustrianLegalLean.MRG.five_years_suffice",
+              "AustrianLegalLean.MRG.lease_cases_checked",
+              "AustrianLegalLean.MRG.lease_cases_ids_unique",
+              "AustrianLegalLean.MRG.new_law_minimum",
+              "AustrianLegalLean.MRG.old_law_three_years",
+              "AustrianLegalLean.MRG.statutory_renewal_eq_minimum",
+              "AustrianLegalLean.MRG.transition_exact",
+              "AustrianLegalLean.MRG.under_three_years_never"
+            ],
+            "caseIds": [
+              "M-A?-2026-24",
+              "M-G-2026-12",
+              "M-P-2026-35",
+              "M-P-2026-36",
+              "M-S?-2026-60",
+              "M-U-2026-36",
+              "M-U-2026-59",
+              "M-U-2026-60",
+              "M-U-2026-verl-36",
+              "M-U?-2026-24",
+              "M-U?-2026-48",
+              "M-U?-2026-60",
+              "M-W?-2026-24",
+              "M-mdl-2026-60"
+            ]
+          }
+        },
+        {
+          "id": "mrg.49k.4.old-law",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "für vor dem 1. Jänner 2026 vereinbarte Befristungen bleibt die bisherige Rechtslage weiter anwendbar",
+          "status": "modeled",
+          "premises": [],
+          "formalizationLinks": {
+            "leanRules": [
+              "leaseTerm"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.MRG.assessLease_open_witness",
+              "AustrianLegalLean.MRG.assessLease_sound",
+              "AustrianLegalLean.MRG.assessLease_usable",
+              "AustrianLegalLean.MRG.effect_expires_iff",
+              "AustrianLegalLean.MRG.effect_indefinite_iff",
+              "AustrianLegalLean.MRG.entrepreneur_decisive_iff",
+              "AustrianLegalLean.MRG.five_years_suffice",
+              "AustrianLegalLean.MRG.lease_cases_checked",
+              "AustrianLegalLean.MRG.lease_cases_ids_unique",
+              "AustrianLegalLean.MRG.new_law_minimum",
+              "AustrianLegalLean.MRG.old_law_three_years",
+              "AustrianLegalLean.MRG.transition_exact",
+              "AustrianLegalLean.MRG.under_three_years_never"
+            ],
+            "caseIds": [
+              "M-U-2008-36",
+              "M-U-2025-36",
+              "M-U?-2024-36"
+            ]
+          }
+        }
+      ]
     }
   ]
 }

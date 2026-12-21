@@ -65,13 +65,14 @@ python3 scripts/fetch_sources.py verify --demo reports/demo.json   # nur Quellen
 |---|---|
 | Quellen | ABGB, BVergG 2018, BVergGKonz 2018, BVergGVS 2012, MRG, sechs Bauordnungen (Wien, NÖ, OÖ, Steiermark, Tirol, Kärnten) und die fünf Schwellenwert-Kundmachungen: Fassung vom 10.12.2026 und Fassungsverlauf, 5.967 RIS-XML-Dokumente, Sammelhash je Normenstand |
 | Inventare | Alle elf Gesetze in Lean geprüft: Schlüssel, Reihenfolge, lückenlose Paragraphennummern, Status |
-| Aussagen | 77 Aussagen in §§ 12–16 BVergG 2018 und in den Schwellenwert-Kundmachungen, davon 55 modelliert und 22 nur dokumentiert; jeder Quellausschnitt am XML geprüft |
+| Aussagen | 88 Aussagen in §§ 12–16 BVergG 2018, in den Schwellenwert-Kundmachungen und in §§ 29 und 49k MRG, davon 65 modelliert und 23 nur dokumentiert; jeder Quellausschnitt am XML geprüft |
 | Schwellenwerte | § 12 Abs. 1 mit den Fußnoten Anm. 1 bis 3: 16 Einträge, jeder gestützt auf Fußnote, Betrag und Anwendungstag der Kundmachung, Stichtagsabhängigkeit bewiesen |
 | Bereich | § 12 Abs. 1 und 3: Ober- und Unterschwellenbereich, erschöpfend und ausschließend, Grenzfälle "mindestens" und "nicht erreicht" |
 | Schätzung | § 13 Abs. 1 und 3, § 15 Abs. 1, § 16 Abs. 2: Wert ohne Umsatzsteuer, Stichtag der Schätzung, 12- und 48-Monats-Grenzen |
 | Lose | §§ 14 Abs. 3–4, 15 Abs. 4–5, 16 Abs. 5–6: Kumulierung, Losgrenzen, 20-%-Grenze ohne Rundung |
 | Fälle | 36 Fälle (31 sicher, 5 offen) und 10 Losfälle mit 33 Losen (31 sicher, 2 offen), Ergebnisse per `decide` geprüft; jeder Tabelleneintrag der Schwellenwerte hat einen Grenzfall am Stichtag seiner Kundmachung |
-| Nachweise | 194 Theoreme im Axiomaudit, nur `propext`, `Quot.sound` und `Classical.choice` |
+| Mindestbefristung | § 29 MRG mit Übergangsrecht: 17 Fälle (12 sicher, 5 offen); bewiesen ist unter anderem, wann es darauf ankommt, ob der Vermieter Unternehmer ist |
+| Nachweise | 208 Theoreme im Axiomaudit, nur `propext`, `Quot.sound` und `Classical.choice` |
 | Gegenprobe | Schwellenwert-Tabelle in Lean aus dem Wortlaut von Fußnoten und Kundmachungen gelesen und mit der Tabelle verglichen; zweite Schwellenwert-Funktion mit Übereinstimmungssatz; 16 Tabellenzeilen, 36 Fälle und 33 Lose in Python unabhängig nachgerechnet |
 | Querverweise | 6.365 innere Verweise in elf Gesetzen geprüft; ohne geltendes Ziel sind sechs: im ABGB § 870 → § 55, § 904 → § 704, § 953 → § 952, im MRG § 37 → § 44 und § 59 → § 29a, in der K-BO 1996 § 7 → § 7b, bewiesen |
 | Absätze und Ziffern | 2.839 innere Verweise auf Absätze, Ziffern und Buchstaben geprüft (Vergabegesetze, ABGB, MRG; nicht die Bauordnungen); 17 ohne geltendes Ziel (6 im BVergG 2018, 11 im BVergGVS 2012), in Lean geprüft ([Bericht](reports/verweise-fein.json)) |

@@ -34,8 +34,8 @@
    "historic": 0,
    "maxStem": 59,
    "coverage": {
-    "source": 83,
-    "mvp": 0,
+    "source": 81,
+    "mvp": 2,
     "dependency": 0,
     "interface": 0,
     "structure": 0
@@ -87,8 +87,27 @@
    }
   }
  },
- "statementCount": 0,
- "boundSections": [],
+ "statementCount": 11,
+ "boundSections": [
+  {
+   "paragraph": "29",
+   "documentId": "NOR40273695",
+   "role": "mvp",
+   "statements": 7
+  },
+  {
+   "paragraph": "29",
+   "documentId": "NOR40105102",
+   "role": "mvp",
+   "statements": 2
+  },
+  {
+   "paragraph": "49k",
+   "documentId": "NOR40273697",
+   "role": "mvp",
+   "statements": 2
+  }
+ ],
  "verlauf": {
   "documents": 220,
   "versions": {

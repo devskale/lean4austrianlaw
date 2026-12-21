@@ -49,6 +49,22 @@ Bei Losen einer Dienstleistung gemäß Anhang XVI kommt nur der Schwellenwert vo
 - Leasing, Miete, Pacht, Ratenkauf: bis zwölf Monate die Entgelte, darüber einschließlich Restwert, unbefristet oder unklar das 48-fache Monatsentgelt.
 - Dienstleistungen ohne Gesamtpreis: bis 48 Monaten der Laufzeitwert, sonst das 48-fache Monatsentgelt.
 
+## Mindestbefristung (§ 29 Abs. 1 Z 3, Abs. 3 und 4, § 49k Abs. 4 MRG)
+
+Frage: Endet ein befristeter Mietvertrag durch Zeitablauf, oder gilt er als unbefristet?
+
+| Vereinbart | Vermieter | Mindestdauer bei Wohnungen |
+|---|---|---|
+| 1.4.2009 bis 31.12.2025 | jeder | 3 Jahre |
+| ab 1.1.2026 | Unternehmer im Sinn des KSchG | 5 Jahre |
+| ab 1.1.2026 | kein Unternehmer | 3 Jahre |
+
+Die Befristung ist durchsetzbar, wenn sie schriftlich vereinbart ist und bei Wohnungen die Mindestdauer erreicht (`effect_expires_iff`). Sonst gilt der Vertrag als unbefristet. Schriftform, Wohnung und Unternehmereigenschaft können ungeklärt oder strittig sein; das Ergebnis ist nur sicher, wenn jede Möglichkeit dazu führt (`assessLease_sound`), und offen nur, wenn beide Ergebnisse möglich sind (`assessLease_open_witness`).
+
+Nachgewiesen: Fünf Jahre genügen bei Schriftform immer (`five_years_suffice`), unter drei Jahren nie (`under_three_years_never`). Die Unternehmereigenschaft entscheidet genau dann, wenn eine Wohnung nach dem 31.12.2025 schriftlich auf mindestens drei und weniger als fünf Jahre vermietet wird (`entrepreneur_decisive_iff`). Der Übergang hat keine Lücke (`transition_exact`).
+
+Nicht modelliert: ob § 29 MRG gilt (§ 1 MRG; Fallfeststellung), wer Unternehmer ist, Vereinbarungen vor dem 1.4.2009, das Kündigungsrecht des Mieters (§ 29 Abs. 2), Mietzins und Wertsicherung.
+
 ## Was nicht modelliert ist
 
 - Die Auftragsart (§§ 5–8), die Einstufung nach Anhang XVI, die Auftraggeberkategorie und der geschätzte Wert sind Fallprämissen. Die Schätzregeln (§ 13 Abs. 1, § 15 Abs. 1, § 16 Abs. 2) sind eigene Funktionen mit eigenen Sätzen; der Wert eines Falls wird nicht aus ihnen berechnet, sondern eingegeben. Eine sachkundige Schätzung, die Verarbeitung von Prämien, wiederkehrenden Aufträgen und Organisationseinheiten (§ 13 Abs. 2 und 4, § 15 Abs. 2 und 3, § 16 Abs. 1 und 3 und 4) ist nur dokumentiert.
@@ -61,7 +77,7 @@ Bei Losen einer Dienstleistung gemäß Anhang XVI kommt nur der Schwellenwert vo
 
 ## Nachweise
 
-Die Ergebnisse aller Fälle und Lose sind durch `decide` geprüft (`cases_checked`, `lot_cases_checked`). Die allgemeinen Sätze über Schwellenwerte, Bereich, Auswertung, Lose und Schätzung sind bewiesen; das Axiomprotokoll weist nur `propext`, `Quot.sound` und `Classical.choice` aus. Die Quellenbindung prüft ein Skript: Fundstelle jeder Aussage im XML, Betrag und Stichtag jedes Tabelleneintrags im Wortlaut, Regel- und Fallbezug jeder Aussagen gegen den Bericht.
+Die Ergebnisse aller Fälle und Lose sind durch `decide` geprüft (`cases_checked`, `lot_cases_checked`, `lease_cases_checked`). Die allgemeinen Sätze über Schwellenwerte, Bereich, Auswertung, Lose und Schätzung sind bewiesen; das Axiomprotokoll weist nur `propext`, `Quot.sound` und `Classical.choice` aus. Die Quellenbindung prüft ein Skript: Fundstelle jeder Aussage im XML, Betrag und Stichtag jedes Tabelleneintrags im Wortlaut, Regel- und Fallbezug jeder Aussagen gegen den Bericht.
 
 Die Schwellenwert-Tabelle ist zusätzlich in Lean selbst an den Wortlaut gebunden (`Wortlaut.lean`): Der Text der zwölf Fußnoten, der vier Kundmachungen und der vier Ziffern steht dort als Zeichenkette; Lean liest Stichtag und Betrag daraus, und die Sätze `kundmachungen_from_footnotes`, `kundmachungen_from_notices` und `statutory_from_text` zeigen, dass die gelesenen Zeilen der Tabelle gleichen. Ein Skript prüft, dass die Zeichenketten dem Manifest gleichen. Welche Fußnote zu welcher Ziffer gehört, steht nicht im Zitat und bleibt Lesart.
 

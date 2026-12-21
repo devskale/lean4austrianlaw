@@ -36,6 +36,11 @@ def bind(section_file, demo_path):
         if label not in by_paragraph:
             raise ValueError(f'{label} gehört nicht zur Fassung {source_id}.')
         record = by_paragraph[label]
+        # Eine frühere Fassung nennt ihr Dokument ausdrücklich (Übergangsrecht).
+        if definition.get("documentId"):
+            record = next(item for item in load_capture(source)["records"] if item["id"] == definition["documentId"])
+            if record["paragraph"] != label:
+                raise ValueError(f'{record["id"]} ist nicht {label}.')
         document = ris_xml.parse((ROOT / record["path"]).read_bytes())
         bound = []
         for statement in definition["statements"]:
@@ -57,9 +62,9 @@ def bind(section_file, demo_path):
             "role": definition["role"],
             "statements": bound,
         })
-    replaced = {(s["sourceId"], s["paragraph"]) for s in sections}
+    replaced = {(s["sourceId"], s["documentId"]) for s in sections}
     others = [section for section in manifest.get("sections", [])
-              if (section["sourceId"], section["paragraph"]) not in replaced]
+              if (section["sourceId"], section["documentId"]) not in replaced]
     manifest["sections"] = others + sections
     MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     statements.check_statements(manifest, demo)

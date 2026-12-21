@@ -1,4 +1,5 @@
 import AustrianLegalLean.Statutes.BVergG2018.LotCases
+import AustrianLegalLean.Statutes.MRG.Lease
 import AustrianLegalLean.Statutes.Generated.BVergG2018References
 import AustrianLegalLean.Statutes.Generated.BVergGKonz2018References
 import AustrianLegalLean.Statutes.Generated.BVergGVS2012References
@@ -341,6 +342,25 @@ def rules : List Rule :=
         "AustrianLegalLean.BVergG2018.relevantDate_with_notice",
         "AustrianLegalLean.BVergG2018.relevantDate_without_notice",
         "AustrianLegalLean.BVergG2018.central_at_relevant_date"] },
+    { ruleId := "leaseTerm", sources := [MRG.Statement.expiry, MRG.Statement.written, MRG.Statement.minimum,
+        MRG.Statement.oldMinimum, MRG.Statement.indefinite, MRG.Statement.renewal, MRG.Statement.newLaw,
+        MRG.Statement.oldLaw],
+      theorems := ["AustrianLegalLean.MRG.effect_expires_iff",
+        "AustrianLegalLean.MRG.effect_indefinite_iff",
+        "AustrianLegalLean.MRG.old_law_three_years",
+        "AustrianLegalLean.MRG.new_law_minimum",
+        "AustrianLegalLean.MRG.transition_exact",
+        "AustrianLegalLean.MRG.five_years_suffice",
+        "AustrianLegalLean.MRG.under_three_years_never",
+        "AustrianLegalLean.MRG.entrepreneur_decisive_iff",
+        "AustrianLegalLean.MRG.assessLease_sound",
+        "AustrianLegalLean.MRG.assessLease_usable",
+        "AustrianLegalLean.MRG.assessLease_open_witness",
+        "AustrianLegalLean.MRG.lease_cases_checked",
+        "AustrianLegalLean.MRG.lease_cases_ids_unique"] },
+    { ruleId := "leaseStatutoryRenewal", sources := [MRG.Statement.statutoryRenewal,
+        MRG.Statement.oldStatutoryRenewal, MRG.Statement.newLaw],
+      theorems := ["AustrianLegalLean.MRG.statutory_renewal_eq_minimum"] },
     { ruleId := "dates", sources := [],
       theorems := ["AustrianLegalLean.Dates.citedDates_calendar", "AustrianLegalLean.Dates.september31_rejected"] },
     { ruleId := "fineReferences", sources := [],
@@ -719,6 +739,39 @@ def scope := "Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach
   "keine Konzessionen, keine Aufträge nach dem BVergGVS 2012). Wettbewerbe (§ 12 Abs. 2), die Einschränkung für das " ++
   "Bundesministerium für Landesverteidigung und das Übergangsrecht der Novellen sind nicht Teil des Modells."
 
+def tagTermEffect : MRG.TermEffect → String
+  | .expires => "expires"
+  | .indefinite => "indefinite"
+
+def termEffectText : MRG.TermEffect → String
+  | .expires => "endet durch Zeitablauf"
+  | .indefinite => "gilt als unbefristet"
+
+def leaseScope := "Geprüft wird, ob eine Befristung nach § 29 Abs. 1 Z 3 MRG durchsetzbar ist (Schriftform, " ++
+  "Mindestdauer bei Wohnungen, Übergangsrecht des § 49k Abs. 4). Dass § 29 MRG gilt (§ 1 MRG), die Schriftform, die " ++
+  "Eigenschaft als Wohnung und die Unternehmereigenschaft des Vermieters sind Fallfeststellungen. Nicht modelliert " ++
+  "sind Vereinbarungen vor dem 1.4.2009, das Kündigungsrecht des Mieters, Mietzins und Wertsicherung."
+
+def leaseCaseJson (c : MRG.LeaseCase) : String :=
+  let finding := MRG.assessLease c
+  obj [
+    ("id", str c.id), ("description", str c.description), ("applies", str (tagEvidence c.applies)),
+    ("written", str (tagEvidence c.written)), ("dwelling", str (tagEvidence c.dwelling)),
+    ("entrepreneur", str (tagEvidence c.entrepreneur)), ("agreedOn", str c.agreedOn.render),
+    ("months", num c.months),
+    ("sources", strings (MRG.leaseSources c)),
+    ("finding", match finding with
+      | .certain outcome => obj [("status", str "certain"), ("effect", str (tagTermEffect outcome)),
+          ("text", str (termEffectText outcome)), ("reasons", array [])]
+      | .open reason => obj [("status", str "open"), ("effect", "null"), ("text", str "offen"),
+          ("reasons", strings (reason.splitOn "; "))])]
+
+def leaseCaseText (c : MRG.LeaseCase) : String :=
+  s!"{c.id} · {c.agreedOn.short} · {c.months} Monate\n  {c.description}\n  → " ++
+    match MRG.assessLease c with
+    | .certain outcome => termEffectText outcome
+    | .open reason => "offen · " ++ reason
+
 def demoJson : String :=
   obj [
     ("schemaVersion", num 1),
@@ -727,6 +780,8 @@ def demoJson : String :=
     ("thresholds", arrayOf factJson thresholdFacts),
     ("cases", arrayOf caseJson cases),
     ("lotCases", arrayOf lotCaseJson lotCases),
+    ("leaseScope", str leaseScope),
+    ("leaseCases", arrayOf leaseCaseJson MRG.leaseCases),
     ("estimations", arrayOf estimationJson estimations),
     ("references", arrayOf referenceAuditJson referenceAudits),
     ("fineReferences", arrayOf fineAuditJson fineAudits),

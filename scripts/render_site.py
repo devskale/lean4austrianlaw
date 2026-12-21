@@ -733,6 +733,7 @@ def history_section(manifest):
                     numeric=(1,)))
         chosen = {
             "BVergG 2018": ["§ 12", "§ 13", "§ 14", "§ 15", "§ 16", "§ 94", "§ 182"],
+            "MRG": ["§ 29"],
             "ABGB": ["§ 21", "§ 24", "§ 274", "§ 275", "§ 1503"],
         }.get(abbrev, [])
         for paragraph in chosen:
@@ -815,7 +816,7 @@ def render(demo, manifest, inventories, axioms, generated):
     ordinances = [item for item in norm_sets if item.get("lawType") == "V"]
     source = demo["source"]
     paragraphs = sorted({section["paragraph"] for section in manifest.get("sections", [])
-                         if "kschw" not in section["sourceId"]}, key=int)
+                         if "bvergg2018" in section["sourceId"]}, key=int)
     facts = demo["thresholds"]
     checked_facts = len([fact for fact in facts])
 
@@ -893,7 +894,7 @@ def render(demo, manifest, inventories, axioms, generated):
         ("Website für Laien", "ja, mit Intro und Diagrammen", "nur README und Berichte", "README und Fehler-Explorer", "Web-App"),
         ("Grenzen ausdrücklich genannt", "ja", "ja", "ja", "im Leitfaden für Bots"),
         ("Weg vom Ergebnis zur Quelle", "je Fall und je Aussage", "Quellenakte je Paragraph", "wörtliches Zitat je Befund", "Schlüssel je Stelle"),
-        ("Umfang", "5 Paragraphen inhaltlich, 4 Gesetze strukturell", "BGB §§ 1–2385 inventarisiert, 631 Normpakete", "3 235 128 Vorschriften", "114 geprüfte Paragraphen"),
+        ("Umfang", f"6 Paragraphen inhaltlich, {len(audits)} Gesetze strukturell", "BGB §§ 1–2385 inventarisiert, 631 Normpakete", "3 235 128 Vorschriften", "114 geprüfte Paragraphen"),
         ("Befundverzeichnis", f"{len(demo.get('findings', []))} Einträge mit Grundlage", "eigene Berichte", "65 233 Befunde in fünf Familien", "Befundarten mit Schweregrad"),
         ("Suche, API, Datenformate", "nein; JSON-Bericht", "JSON-Berichte", "CSV, JSON, SQLite, MCP", "API und MCP"),
         ("Unabhängige Gegenprüfung", "zweite Umsetzung, dieselbe Hand", "dokumentiert", "zweites Lesen", "Prüf-Bot"),
@@ -934,6 +935,16 @@ def render(demo, manifest, inventories, axioms, generated):
 
     estimation_rows = [(f'<code>{e(item["id"])}</code>', e(item["description"]),
                         euro(item["value"]) + " Euro") for item in demo["estimations"]]
+
+    proof = {"yes": "ja", "no": "nein", "unknown": "ungeklärt", "disputed": "strittig"}
+    leases = demo["leaseCases"]
+    lease_open = sum(case["finding"]["status"] == "open" for case in leases)
+    lease_badge = {"expires": "unter", "indefinite": "ober", None: "open"}
+    lease_rows = [(f'<code>{e(case["id"])}</code>', e(case["description"]), e(day(case["agreedOn"])), e(str(case["months"])),
+                   e(proof[case["entrepreneur"]]),
+                   f'<span class="badge {lease_badge[case["finding"]["effect"]]}">{e(case["finding"]["text"])}</span>'
+                   + "".join(f'<div class="reason">{e(reason)}</div>' for reason in case["finding"]["reasons"]))
+                  for case in leases]
 
     source_rows = []
     for item in norm_sets:
@@ -996,7 +1007,7 @@ Wie wir prüfen: <a href="#querverweise">Querverweise</a>.</p>
 <h2 id="umfang">Was das Projekt kann und was nicht</h2>
 <ul>
 <li>Inhaltlich bearbeitet sind {bvergg_done} von {bvergg_last} Paragraphen des BVergG 2018: die Schwellenwerte, der geschätzte Auftragswert und die Lose (§§ 12 bis 16). Auf Verweise geprüft sind {len(audits)} Gesetze.</li>
-<li>Mietrecht (MRG) und Baurecht (Bauordnungen von Wien, Niederösterreich, Oberösterreich, Steiermark, Tirol und Kärnten) sind archiviert und auf ihre Struktur geprüft; Regeln daraus sind noch keine codiert. Burgenland, Salzburg und Vorarlberg fehlen noch.</li>
+<li>Mietrecht (MRG) und Baurecht (Bauordnungen von Wien, Niederösterreich, Oberösterreich, Steiermark, Tirol und Kärnten) sind archiviert und auf ihre Struktur geprüft. Codiert ist daraus eine Regel: die <a href="belege.html#befristung">Mindestbefristung von Mietverträgen</a> (§ 29 MRG). Burgenland, Salzburg und Vorarlberg fehlen noch.</li>
 <li>Nicht erfasst sind Sektorenauftraggeber, Konzessionen, Aufträge im Verteidigungsbereich, Wettbewerbe und die Wahl des Vergabeverfahrens.</li>
 <li>Die juristische Durchsicht der Lesarten durch eine zweite Person steht aus. Wer das tun möchte: Der <a href="review-bogen.html">Review-Bogen</a> liegt bereit, Rückmeldungen gern als <a href="https://github.com/devskale/lean4austrianlaw/issues">Issue</a>.</li>
 </ul>
@@ -1045,6 +1056,13 @@ jeden in Betracht kommenden Schwellenwert und jeden Wert des Intervalls gleich l
 <p class="lede-text">Erreicht der kumulierte Wert aller Lose den Schwellenwert, gelten alle Lose als im Oberschwellenbereich, außer den vom Auftraggeber ausgewählten
 Losen unter der Losgrenze (Bauaufträge 1 000 000 Euro, sonst 80 000 Euro), sofern ihr Wert 20 % des Gesamtwerts nicht übersteigt.</p>
 <div class="lotgrid">{''.join(lot_sections)}</div>
+
+<h2 id="befristung">Mietrecht: Mindestbefristung</h2>
+<p class="lede-text">Endet ein befristeter Mietvertrag mit Ablauf der Zeit, oder gilt er als unbefristet? Bei Wohnungen verlangt § 29 MRG Schriftform und mindestens drei Jahre.
+Für Befristungen, die seit 1.1.2026 vereinbart werden, sind es fünf Jahre, wenn der Vermieter Unternehmer ist. {len(leases)} Fälle, davon {lease_open} offen.</p>
+{table(["Fall", "Sachverhalt", "vereinbart am", "Monate", "Vermieter Unternehmer", "Ergebnis"], lease_rows, numeric=(2, 3))}
+<p class="reason">Bewiesen ist unter anderem: Ob der Vermieter Unternehmer ist, entscheidet genau dann, wenn eine Wohnung nach dem 31.12.2025 schriftlich auf mindestens drei und weniger als fünf Jahre vermietet wird.
+{e(demo["leaseScope"])} Keine Rechtsberatung. Die Lesarten stehen im <a href="review-bogen.html">Review-Bogen</a> (L14 bis L16).</p>
 
 <h2 id="fremde-befunde">Fremde Befunde nachgerechnet</h2>
 <p class="lede-text">Das Projekt <a href="https://github.com/haraldschilly/austrian-law-lean">austrian-law-lean</a> führt eine Liste mutmaßlicher Fehler in österreichischen Gesetzen.
@@ -1100,9 +1118,9 @@ Bei Ehrlichkeit und Nachvollziehbarkeit sind wir gleichauf oder besser, bei Umfa
 {table(["Gegenstand", "Stand"], [
  ("Quellen", f"{len(laws)} Gesetze und {len(notices) + len(ordinances)} weitere Vorschriften aus dem RIS (Bundes- und Landesrecht konsolidiert, OGD-RIS API), Fassung vom {e(source['fassungVom'])} und Fassungsverlauf; jede Datei per SHA-256 gebunden, offline geprüft."),
  ("Inventare", "Alle Gesetze in Lean geprüft: eindeutige Schlüssel, aufsteigende und lückenlose Paragraphennummern, Status."),
- ("Aussagen", f"{len(statements)} Aussagen in §§ {', '.join(paragraphs[:-1])} und {paragraphs[-1] if len(paragraphs) > 1 else paragraphs[0]} BVergG 2018 und in den Schwellenwert-Kundmachungen mit Fundstelle und Quellausschnitt; {len(modeled)} an Regeln gebunden, {len(statements) - len(modeled)} nur dokumentiert."),
+ ("Aussagen", f"{len(statements)} Aussagen in §§ {', '.join(paragraphs[:-1])} und {paragraphs[-1] if len(paragraphs) > 1 else paragraphs[0]} BVergG 2018, in den Schwellenwert-Kundmachungen und in §§ 29 und 49k MRG mit Fundstelle und Quellausschnitt; {len(modeled)} an Regeln gebunden, {len(statements) - len(modeled)} nur dokumentiert."),
  ("Schwellenwerte", f"§ 12 Abs. 1 mit den Fußnoten Anm. 1 bis 3: {checked_facts} Einträge, jeder Betrag im Wortlaut nachgewiesen; Stichtagsabhängigkeit bewiesen. Lean liest Stichtag und Betrag selbst aus dem Wortlaut der Fußnoten und der Kundmachungen; ein Satz zeigt, dass die Tabelle dem Gelesenen gleicht."),
- ("Gegenprobe", f"Zweite Schwellenwert-Funktion in Lean, für jeden gültigen Tag gleich der ersten (bewiesen). Ein Python-Skript liest die Beträge aus dem Quellenmanifest und rechnet {len(demo['thresholds'])} Tabellenzeilen, {len(cases)} Fälle und {len(lots)} Lose unabhängig von Lean nach; alle Ergebnisse stimmen überein. Beide Fassungen stammen von derselben Hand."),
+ ("Gegenprobe", f"Zweite Schwellenwert-Funktion in Lean, für jeden gültigen Tag gleich der ersten (bewiesen). Ein Python-Skript liest die Beträge aus dem Quellenmanifest und rechnet {len(demo['thresholds'])} Tabellenzeilen, {len(cases)} Fälle, {len(lots)} Lose und {len(leases)} Mietfälle unabhängig von Lean nach; alle Ergebnisse stimmen überein. Beide Fassungen stammen von derselben Hand."),
  ("Bereich", "§ 12 Abs. 1 und 3: Ober- und Unterschwellenbereich, erschöpfend und gegenseitig ausschließend, Grenzfälle „mindestens“ und „nicht erreicht“."),
  ("Schätzung", "§ 13 Abs. 1 und 3, § 15 Abs. 1, § 16 Abs. 2: Wert ohne Umsatzsteuer, Stichtag der Schätzung, 12- und 48-Monats-Grenzen."),
  ("Lose", "§ 14 Abs. 3 und 4, § 15 Abs. 4 und 5, § 16 Abs. 5 und 6: Kumulierung, Losgrenzen, 20-%-Grenze ohne Rundung."),

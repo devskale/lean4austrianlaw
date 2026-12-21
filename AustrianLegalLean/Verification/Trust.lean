@@ -204,6 +204,21 @@ open AustrianLegalLean AustrianLegalLean.BVergG2018
 #print axioms AustrianLegalLean.FineRefs.MRG.units_sorted
 #print axioms AustrianLegalLean.FineRefs.MRG.dangling_exact
 #print axioms AustrianLegalLean.FineRefs.MRG.everyReference
+-- Mindestbefristung nach § 29 MRG.
+#print axioms AustrianLegalLean.MRG.effect_expires_iff
+#print axioms AustrianLegalLean.MRG.effect_indefinite_iff
+#print axioms AustrianLegalLean.MRG.old_law_three_years
+#print axioms AustrianLegalLean.MRG.new_law_minimum
+#print axioms AustrianLegalLean.MRG.transition_exact
+#print axioms AustrianLegalLean.MRG.five_years_suffice
+#print axioms AustrianLegalLean.MRG.under_three_years_never
+#print axioms AustrianLegalLean.MRG.entrepreneur_decisive_iff
+#print axioms AustrianLegalLean.MRG.statutory_renewal_eq_minimum
+#print axioms AustrianLegalLean.MRG.assessLease_sound
+#print axioms AustrianLegalLean.MRG.assessLease_usable
+#print axioms AustrianLegalLean.MRG.assessLease_open_witness
+#print axioms AustrianLegalLean.MRG.lease_cases_checked
+#print axioms AustrianLegalLean.MRG.lease_cases_ids_unique
 -- Daten des Rechners auf der Website.
 #print axioms AustrianLegalLean.Rechner.thresholds_constant
 #print axioms AustrianLegalLean.Rechner.candidates_constant

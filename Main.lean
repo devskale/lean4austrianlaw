@@ -53,6 +53,7 @@ def main (args : List String) : IO UInt32 := do
     IO.println ""
     BVergG2018.cases.forM (fun c => do IO.println (Report.caseText c); IO.println "")
     BVergG2018.lotCases.forM (fun c => do IO.println (Report.lotCaseText c); IO.println "")
+    MRG.leaseCases.forM (fun c => do IO.println (Report.leaseCaseText c); IO.println "")
     IO.println usage
     return 0
   | ["--help"] =>

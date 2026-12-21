@@ -1,4 +1,4 @@
-# Schwellenwerte und Bereiche nach §§ 12 bis 16 BVergG 2018
+# Schwellenwerte nach §§ 12 bis 16 BVergG 2018 und Mindestbefristung nach § 29 MRG
 
 Quelle: `ris-brkons-bvergg2018-20261210`, Fassung vom 2026-12-10, Sammelhash `760c6bf9b93559b172119ae06d4596765c8ebd0bf15a7cd05ff61c340fffac29`.
 
@@ -8,8 +8,9 @@ Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach §§ 12 bis 1
 
 - 36 Fälle, davon 31 sicher entschieden und 5 offen.
 - 10 Losfälle mit 33 Losen, davon 2 offen.
+- 17 Mietfälle zur Mindestbefristung nach § 29 MRG, davon 5 offen. Geprüft wird, ob eine Befristung nach § 29 Abs. 1 Z 3 MRG durchsetzbar ist (Schriftform, Mindestdauer bei Wohnungen, Übergangsrecht des § 49k Abs. 4). Dass § 29 MRG gilt (§ 1 MRG), die Schriftform, die Eigenschaft als Wohnung und die Unternehmereigenschaft des Vermieters sind Fallfeststellungen. Nicht modelliert sind Vereinbarungen vor dem 1.4.2009, das Kündigungsrecht des Mieters, Mietzins und Wertsicherung.
 - 16 Einträge der Schwellenwert-Tabelle, jeder gestützt auf Fußnote, Betrag und Anwendungstag der Kundmachung.
-- 8 Regeln mit 175 geprüften Nachweisen.
+- 10 Regeln mit 189 geprüften Nachweisen.
 
 ## Offene Ergebnisse
 
@@ -18,6 +19,11 @@ Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach §§ 12 bis 1
 - **Z1-2026-135-145k**: Schwellenwert 140000 Euro von der Untergrenze 135000 Euro nicht sicher erreicht; Geschätzter Auftragswert nur zwischen 135000 und 145000 Euro belegt.
 - **D?-2026-150k**: Schwellenwert 216000 Euro von der Untergrenze 150000 Euro nicht sicher erreicht; Auftraggeberkategorie nach Anhang III ungeklärt.
 - **SXVI?-2026-300k**: Schwellenwert 750000 Euro von der Untergrenze 300000 Euro nicht sicher erreicht; Einstufung als Dienstleistung gemäß Anhang XVI ungeklärt.
+- **M-U?-2026-48**: Vermieter Unternehmer im Sinn des KSchG oder nicht.
+- **M-S?-2026-60**: Schriftform der Befristung.
+- **M-W?-2026-24**: Mietgegenstand eine Wohnung oder nicht.
+- **M-A?-2026-24**: Anwendbarkeit des § 29 MRG (§ 1 MRG) nicht festgestellt.
+- **M-U-2008-36**: Vereinbarungen vor dem 1.4.2009 sind nicht codiert.
 
 ## Schwellenwerte nach Stichtag
 
@@ -313,6 +319,74 @@ L-S-2026 · Dienstleistungsauftrag gemäß Anhang XVI · Stichtag 10.12.2026 · 
   Los 150 000 Euro → Unterschwellenbereich
   Los 90 000 Euro → Unterschwellenbereich
   Los 60 000 Euro, ausgewählt → Unterschwellenbereich
+
+M-U-2026-60 · 1.1.2026 · 60 Monate
+  Wohnung, Vermieter ist Unternehmer, am 1.1.2026 auf genau fünf Jahre befristet.
+  → endet durch Zeitablauf
+
+M-U-2026-59 · 1.1.2026 · 59 Monate
+  Wie zuvor, einen Monat kürzer.
+  → gilt als unbefristet
+
+M-U-2026-36 · 1.1.2026 · 36 Monate
+  Wohnung, Vermieter ist Unternehmer, am 1.1.2026 auf drei Jahre befristet.
+  → gilt als unbefristet
+
+M-U-2025-36 · 31.12.2025 · 36 Monate
+  Derselbe Vertrag, einen Tag früher vereinbart: Es gilt die bisherige Rechtslage.
+  → endet durch Zeitablauf
+
+M-P-2026-36 · 15.3.2026 · 36 Monate
+  Wohnung, Vermieter ist kein Unternehmer, auf genau drei Jahre befristet.
+  → endet durch Zeitablauf
+
+M-P-2026-35 · 15.3.2026 · 35 Monate
+  Wie zuvor, einen Monat kürzer.
+  → gilt als unbefristet
+
+M-U-2026-verl-36 · 1.9.2026 · 36 Monate
+  Wohnungsmiete aus 2023, am 1.9.2026 vertraglich um drei Jahre verlängert; Vermieter ist Unternehmer.
+  → gilt als unbefristet
+
+M-U?-2026-48 · 1.6.2026 · 48 Monate
+  Wohnung auf vier Jahre; ob der Vermieter Unternehmer ist, ist ungeklärt.
+  → offen · Vermieter Unternehmer im Sinn des KSchG oder nicht
+
+M-U?-2026-60 · 1.6.2026 · 60 Monate
+  Wohnung auf fünf Jahre; die Unternehmereigenschaft ist strittig, aber ohne Belang.
+  → endet durch Zeitablauf
+
+M-U?-2026-24 · 1.6.2026 · 24 Monate
+  Wohnung auf zwei Jahre; die Unternehmereigenschaft ist ungeklärt, aber ohne Belang.
+  → gilt als unbefristet
+
+M-U?-2024-36 · 1.5.2024 · 36 Monate
+  Wohnung, 2024 auf drei Jahre befristet; die Unternehmereigenschaft spielte damals keine Rolle.
+  → endet durch Zeitablauf
+
+M-mdl-2026-60 · 1.6.2026 · 60 Monate
+  Wohnung auf fünf Jahre, die Befristung ist nur mündlich vereinbart.
+  → gilt als unbefristet
+
+M-S?-2026-60 · 1.6.2026 · 60 Monate
+  Wohnung auf fünf Jahre, die Schriftform ist strittig.
+  → offen · Schriftform der Befristung
+
+M-G-2026-12 · 1.6.2026 · 12 Monate
+  Geschäftslokal auf ein Jahr: Für Geschäftsräume gibt es keine Mindestdauer.
+  → endet durch Zeitablauf
+
+M-W?-2026-24 · 1.6.2026 · 24 Monate
+  Zwei Jahre; strittig ist, ob eine Wohnung oder ein Geschäftsraum vermietet ist.
+  → offen · Mietgegenstand eine Wohnung oder nicht
+
+M-A?-2026-24 · 1.6.2026 · 24 Monate
+  Wohnung, vielleicht in einem Haus mit nur zwei Wohnungen (§ 1 Abs. 2 Z 5): Ob § 29 gilt, ist ungeklärt.
+  → offen · Anwendbarkeit des § 29 MRG (§ 1 MRG) nicht festgestellt
+
+M-U-2008-36 · 1.5.2008 · 36 Monate
+  Befristung aus 2008: Diese Fassung ist nicht codiert.
+  → offen · Vereinbarungen vor dem 1.4.2009 sind nicht codiert
 
 Verwendung: lake exe legal-demo [--json | --rechner | --case FALL-ID [--json] | --los LOSFALL-ID | --inventory QUELL-ID DATEI]
 ```

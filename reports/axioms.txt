@@ -189,6 +189,20 @@
 'AustrianLegalLean.FineRefs.MRG.units_sorted' does not depend on any axioms
 'AustrianLegalLean.FineRefs.MRG.dangling_exact' depends on axioms: [propext]
 'AustrianLegalLean.FineRefs.MRG.everyReference' depends on axioms: [propext]
+'AustrianLegalLean.MRG.effect_expires_iff' depends on axioms: [propext]
+'AustrianLegalLean.MRG.effect_indefinite_iff' depends on axioms: [propext]
+'AustrianLegalLean.MRG.old_law_three_years' depends on axioms: [propext]
+'AustrianLegalLean.MRG.new_law_minimum' depends on axioms: [propext]
+'AustrianLegalLean.MRG.transition_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AustrianLegalLean.MRG.five_years_suffice' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.MRG.under_three_years_never' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.MRG.entrepreneur_decisive_iff' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.MRG.statutory_renewal_eq_minimum' depends on axioms: [propext]
+'AustrianLegalLean.MRG.assessLease_sound' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.MRG.assessLease_usable' depends on axioms: [propext]
+'AustrianLegalLean.MRG.assessLease_open_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AustrianLegalLean.MRG.lease_cases_checked' does not depend on any axioms
+'AustrianLegalLean.MRG.lease_cases_ids_unique' does not depend on any axioms
 'AustrianLegalLean.Rechner.thresholds_constant' depends on axioms: [propext]
 'AustrianLegalLean.Rechner.candidates_constant' depends on axioms: [propext, Quot.sound]
 'AustrianLegalLean.Rechner.labelled_amounts' depends on axioms: [propext]

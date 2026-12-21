@@ -1,12 +1,12 @@
 # Review-Bogen: Lesarten für die juristische Durchsicht
 
-Stand: 11. Dezember 2026. Dieser Bogen listet jede Stelle, an der das Modell den Gesetzestext auslegt oder eine Annahme trifft. Er ist die Vorlage für eine Durchsicht durch eine Juristin oder einen Juristen; eine solche Durchsicht hat bisher nicht stattgefunden.
+Stand: 21. Dezember 2026. Dieser Bogen listet jede Stelle, an der das Modell den Gesetzestext auslegt oder eine Annahme trifft. Er ist die Vorlage für eine Durchsicht durch eine Juristin oder einen Juristen; eine solche Durchsicht hat bisher nicht stattgefunden.
 
 **So ist der Bogen zu lesen:** Der Wortlaut ist wörtlich aus dem archivierten RIS-Dokument übernommen; ein Skript prüft bei jedem Gesamtlauf, dass er mit dem Quellenmanifest übereinstimmt. Unter jedem Punkt steht, was das Modell daraus macht, welche andere Lesart wir sehen, und was davon abhängt. Der Lean-Beweis sichert nur, dass das Modell unter der angegebenen Lesart richtig rechnet.
 
 **Was wir erbitten:** je Punkt ein Ergebnis (zutreffend, anders zu lesen, strittig), möglichst mit Beleg aus Kommentar oder Rechtsprechung. Rückmeldungen nimmt das [Issue-Verzeichnis](https://github.com/devskale/lean4austrianlaw/issues) entgegen.
 
-Die 13 Punkte sind nach Gewicht geordnet: L2, L3, L5 und L6 entscheiden Fälle; L9 bis L11 betreffen nur die Beispiele zur Schätzung.
+L1 bis L13 betreffen das Vergaberecht: L2, L3, L5 und L6 entscheiden Fälle, L9 bis L11 betreffen nur die Beispiele zur Schätzung. L14 bis L16 betreffen die Mindestbefristung im Mietrecht.
 
 ## L1. „mindestens“ und „nicht erreicht“
 
@@ -231,6 +231,60 @@ Kein einzelnes Zitat; es geht um den Anwendungsbereich des Modells.
 - **Auswirkung:** Fünf der 36 Fälle und zwei der 33 Lose bleiben offen.
 - **In Lean:** `assess`, `assess_certain_ober_iff`, `assess_certain_unter_iff`, `assess_open_witness`.
 - **Frage an die Durchsicht:** Ist „offen“ die richtige Auskunft, oder verlangt die Praxis eine Vermutungsregel?
+
+Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
+
+## L14. Mindestbefristung bei Wohnungen: fünf oder drei Jahre
+
+§ 29 MRG Abs. 1 Z 3 lit. b, RIS-Dokument `NOR40273695`:
+
+Wortlaut [mrg.29.1.z3.b.minimum]: „bei Wohnungen die ursprünglich vereinbarte Vertragsdauer oder die Verlängerung der Vertragsdauer (Abs. 4) jeweils mindestens fünf Jahre oder, sofern der Vermieter zum Zeitpunkt der Befristung kein Unternehmer im Sinn des Konsumentenschutzgesetzes, BGBl. Nr. 140/1979, in der jeweils geltenden Fassung war, mindestens drei Jahre beträgt“
+
+§ 29 MRG Abs. 3 lit. a, RIS-Dokument `NOR40273695`:
+
+Wortlaut [mrg.29.3.a.indefinite]: „Mietverträge auf bestimmte Zeit, deren Ablauf wegen eines Verstoßes gegen die Regelungen des Abs. 1 Z 3 oder des Abs. 4 nicht durchgesetzt werden kann, gelten als auf unbestimmte Zeit abgeschlossen oder erneuert.“
+
+- **Unsere Lesart:** Fünf Jahre gelten, wenn der Vermieter bei Vereinbarung der Befristung Unternehmer im Sinn des KSchG war, sonst drei. Gerechnet wird in vollen Monaten (60 und 36). Wird die Frist oder die Schriftform verfehlt, gilt der Vertrag als unbefristet. Bei Geschäftsräumen gibt es keine Mindestdauer.
+- **Andere mögliche Lesart:** Keine zur Frist. Ob ein privater Vermieter Unternehmer ist, prüft das Modell nicht; das ist Tatfrage mit eigener Rechtsprechung.
+- **Auswirkung:** Alle Mietfälle; `M-U?-2026-48` bleibt wegen dieser Frage offen.
+- **In Lean:** `minimumMonths`, `effect`, `entrepreneur_decisive_iff`.
+- **Frage an die Durchsicht:** Kommt es bei mehreren Vermietern oder beim Eigentümerwechsel auf eine andere Person an? Gibt es Mietverträge über Wohnungen, für die § 29 gilt, die Mindestdauer aber nicht?
+
+Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
+
+## L15. Übergang zum neuen Recht am 1.1.2026
+
+§ 49k MRG Abs. 4, RIS-Dokument `NOR40273697`:
+
+Wortlaut [mrg.49k.4.new-law]: „ist auf Mietverträge anzuwenden, die nach dem 31. Dezember 2025 geschlossen oder vertraglich oder gesetzlich erneuert werden“
+
+§ 49k MRG Abs. 4, RIS-Dokument `NOR40273697`:
+
+Wortlaut [mrg.49k.4.old-law]: „für vor dem 1. Jänner 2026 vereinbarte Befristungen bleibt die bisherige Rechtslage weiter anwendbar“
+
+- **Unsere Lesart:** Maßgeblich ist der Tag, an dem die Befristung vereinbart wurde, nicht der Beginn der Miete. Ein am 31.12.2025 geschlossener Vertrag mit Mietbeginn 2026 fällt unter das alte Recht. Eine vertragliche Verlängerung ab 1.1.2026 fällt unter das neue, auch bei einem alten Vertrag.
+- **Andere mögliche Lesart:** Keine ersichtlich.
+- **Auswirkung:** Fälle `M-U-2025-36` und `M-U-2026-36` (ein Tag Unterschied), `M-U-2026-verl-36`.
+- **In Lean:** `reformDate`, `newLaw`, `transition_exact`.
+- **Frage an die Durchsicht:** Welcher Tag zählt, wenn die Parteien an verschiedenen Tagen unterschreiben?
+
+Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
+
+## L16. Gesetzliche Erneuerung alter Verträge nach dem 31.12.2025
+
+§ 29 MRG Abs. 3 lit. b, RIS-Dokument `NOR40273695`:
+
+Wortlaut [mrg.29.3.b.statutory-renewal]: „gelten einmalig als auf fünf Jahre oder, sofern der Vermieter kein Unternehmer im Sinn des Konsumentenschutzgesetzes ist, als auf drei Jahre erneuert“
+
+§ 29 MRG Abs. 3 lit. b in der bis 31.12.2025 geltenden Fassung, RIS-Dokument `NOR40105102`:
+
+Wortlaut [mrg2009.29.3.b.statutory-renewal]: „gelten einmalig als auf drei Jahre erneuert“
+
+- **Unsere Lesart:** Läuft ein vor 2026 befristeter Vertrag nach dem 31.12.2025 ab und wird er weder verlängert noch aufgelöst, zählt der Tag der Erneuerung: Bei einem Unternehmer als Vermieter verlängert er sich um fünf Jahre. § 49k Abs. 4 nennt die gesetzliche Erneuerung ausdrücklich.
+- **Andere mögliche Lesart:** Der zweite Halbsatz des § 49k Abs. 4 belässt es für „vor dem 1. Jänner 2026 vereinbarte Befristungen“ bei der bisherigen Rechtslage; dann wären es drei Jahre.
+- **Auswirkung:** Alle vor 2026 befristeten Verträge mit Unternehmern, die ab 2026 stillschweigend weiterlaufen. Kein Fall rechnet damit, nur die Funktion.
+- **In Lean:** `statutoryRenewalMonths`, `statutory_renewal_eq_minimum`.
+- **Frage an die Durchsicht:** Gibt es dazu Entscheidungen? Nach dem Wortlaut gilt die gesetzliche Erneuerung auch für Geschäftsräume; trifft das zu?
 
 Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
 

@@ -17,7 +17,7 @@ Alle vier Projekte halten dieselbe Disziplin ein:
 | lean4germanlaw | Regelmaschine mit bewiesener Semantik (`grounded_iff`, `conflict_iff`), erschöpfende Suche über 144 Fälle, Gegenbeispiele, Inventar, Normpakete per `decide` | Zuordnung der 631 Pakete zu den Vorschriften (Lesung) | Unabhängige Gegenprüfungen dokumentiert; Axiomaudit je Paket |
 | Lexifina `lean-us-law` | Struktur, 1 214 903 Querverweise (Ziel existiert und ist in Kraft), Abdeckung jeder Stelle; 26 186 Befunde | 33 486 Befunde nur durch Lesen | Lean-Daten werden aus dem amtlichen XML erzeugt; `tools/audit.sh` verbietet `sorry`, `native_decide`, `axiom`, `implemented_by`, `extern` |
 | offenesrecht.at | 114 geprüfte Paragraphen; Befundarten Widerspruch, Lücke, Leerlauf, Redundanz; formal belegt nur mit Theorem ohne `sorry` | Bewertung als Fehler im Gesetz (Abstimmung) | Bei Mehrdeutigkeit beide Lesarten codieren; unabhängiger Prüf-Bot; `unsafe`, `partial`, `IO` verboten |
-| Dieses Projekt | 194 Sätze: Soundness der Auswertung, Schwellenwert-Suche, Bereich, Lose, Schätzung, Inventarprüfer; 36 Fälle und 33 Lose per `decide` | Lesart des Gesetzes; Übereinstimmung der Zeichenketten mit dem Archiv (Skript) | Quellenbindung mit Prüfsummen und Quellausschnitten; Inventar aller vier Gesetze |
+| Dieses Projekt | 208 Sätze: Soundness der Auswertung, Schwellenwert-Suche, Bereich, Lose, Schätzung, Mindestbefristung, Inventarprüfer; 36 Fälle, 33 Lose und 17 Mietfälle per `decide` | Lesart des Gesetzes; Übereinstimmung der Zeichenketten mit dem Archiv (Skript) | Quellenbindung mit Prüfsummen und Quellausschnitten; Inventar aller vier Gesetze |
 
 ## Was wir richtig machen
 
@@ -44,7 +44,7 @@ Stand: 11. Dezember 2026. Verglichen ist, was ein Besucher ohne Vorwissen vorfin
 | Website für Laien | ja, mit Intro und Diagrammen | nur README und Berichte | README und Fehler-Explorer | Web-App |
 | Grenzen ausdrücklich genannt | ja | ja | ja | im Leitfaden für Bots |
 | Weg vom Ergebnis zur Quelle | je Fall und je Aussage | Quellenakte je Paragraph | wörtliches Zitat je Befund | Schlüssel je Stelle |
-| Umfang | 5 Paragraphen inhaltlich, 4 Gesetze strukturell | BGB §§ 1–2385 inventarisiert, 631 Normpakete | 3 235 128 Vorschriften | 114 geprüfte Paragraphen |
+| Umfang | 6 Paragraphen inhaltlich, 11 Gesetze strukturell | BGB §§ 1–2385 inventarisiert, 631 Normpakete | 3 235 128 Vorschriften | 114 geprüfte Paragraphen |
 | Befundverzeichnis | 14 Einträge mit Grundlage | eigene Berichte | 65 233 Befunde in fünf Familien | Befundarten mit Schweregrad |
 | Suche, API, Datenformate | nein; JSON-Bericht | JSON-Berichte | CSV, JSON, SQLite, MCP | API und MCP |
 | Unabhängige Gegenprüfung | zweite Umsetzung, dieselbe Hand | dokumentiert | zweites Lesen | Prüf-Bot |

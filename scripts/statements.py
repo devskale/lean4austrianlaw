@@ -28,7 +28,7 @@ def demo_links(demo):
             rules[source].add(rule["ruleId"])
             theorems[source].update(rule["theorems"])
     cases = defaultdict(set)
-    for case in demo["cases"] + demo["lotCases"]:
+    for case in demo["cases"] + demo["lotCases"] + demo["leaseCases"]:
         for source in case["sources"]:
             cases[source].add(case["id"])
     return rules, theorems, cases
