@@ -101,6 +101,30 @@
    "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrK&Gesetzesnummer=10000201",
    "retrieved": "2026-12-21",
    "sha256": "0cd9c3a0bfe4a48c70ea446d64eded0697ace77bb1b4f5d202782bb6c057aab9"
+  },
+  {
+   "law": "Sbg. BauPolG",
+   "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=10001005",
+   "retrieved": "2026-12-21",
+   "sha256": "7829a1c33859c449257ae90cb0c7c1561cfe6e5f1cc7a4cfba5a49400cd47454"
+  },
+  {
+   "law": "Sbg. BauTG 2015",
+   "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=20001000",
+   "retrieved": "2026-12-21",
+   "sha256": "056965b0b9271a1e79463a6697436ed890d5e0701a3b5aa6a1947808bc36a8ff"
+  },
+  {
+   "law": "Vbg. BauG",
+   "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrVbg&Gesetzesnummer=20000734",
+   "retrieved": "2026-12-21",
+   "sha256": "5b6b24929e9e22e8667713915997d926dfdd7b6672538386e570728e2e6841cf"
+  },
+  {
+   "law": "Bgld. BauG",
+   "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&Gesetzesnummer=10000504",
+   "retrieved": "2026-12-21",
+   "sha256": "acc4d75d6189f4fca1ef10685ed4b27d01f6fb5326569990457434bd8f6c1144"
   }
  ],
  "sources_note": "sha256 is the aggregate over the hashes of all archived RIS documents of that law; hashes per file are in the capture.json files listed in sources/manifest.json",
@@ -109,7 +133,7 @@
   "references",
   "rules"
  ],
- "levels_note": "structure and references: BVergG 2018, BVergGKonz 2018, BVergGVS 2012, ABGB, MRG, BO für Wien, NÖ BO 2014, Oö. BauO 1994, Stmk. BauG, TBO 2022, K-BO 1996; rules: BVergG 2018 §§ 12-16 only",
+ "levels_note": "structure and references: BVergG 2018, BVergGKonz 2018, BVergGVS 2012, ABGB, MRG, BO für Wien, NÖ BO 2014, Oö. BauO 1994, Stmk. BauG, TBO 2022, K-BO 1996, Sbg. BauPolG, Sbg. BauTG 2015, Vbg. BauG, Bgld. BauG; rules: BVergG 2018 §§ 12-16 only",
  "prover": "lean 4.19.0",
  "results": "results/",
  "licence": {

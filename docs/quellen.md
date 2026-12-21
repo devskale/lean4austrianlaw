@@ -22,6 +22,10 @@ Die konsolidierte Fassung dient laut RIS der Information und ist rechtlich nicht
 | `ris-lrkons-stmkbaug-20261210` | Steiermärkisches Baugesetz, LGBl. Nr. 59/1995 | Steiermark 20000070 | 10.12.2026 | 147 | 541 |
 | `ris-lrkons-tbo2022-20261210` | Tiroler Bauordnung 2022, LGBl. Nr. 44/2022 | Tirol 20000911 | 10.12.2026 | 83 | 197 |
 | `ris-lrkons-kbo1996-20261210` | Kärntner Bauordnung 1996, LGBl. Nr. 62/1996 | Kärnten 10000201 | 10.12.2026 | 61 | 213 |
+| `ris-lrkons-sbgbaupolg-20261210` | Salzburger Baupolizeigesetz 1997, LGBl. Nr. 40/1997 | Salzburg 10001005 | 10.12.2026 | 40 | 224 |
+| `ris-lrkons-sbgbautg2015-20261210` | Salzburger Bautechnikgesetz 2015, LGBl. Nr. 1/2016 | Salzburg 20001000 | 10.12.2026 | 67 | 100 |
+| `ris-lrkons-vbgbaug-20261210` | Vorarlberger Baugesetz, LGBl. Nr. 52/2001 | Vorarlberg 20000734 | 10.12.2026 | 79 | 273 |
+| `ris-lrkons-bgldbaug-20261210` | Burgenländisches Baugesetz 1997, LGBl. Nr. 10/1998 | Burgenland 10000504 | 10.12.2026 | 47 | 158 |
 
 Im Landesrecht ist die Gesetzesnummer nur je Bundesland eindeutig: 20000006 ist in Wien die Bauordnung, in Salzburg, Vorarlberg und im Burgenland eine andere Vorschrift. Abbildungen (NÖ Bauordnung) sind nicht archiviert, nur ihr Platz im Text.
 
@@ -46,10 +50,10 @@ Im Web geprüft am 21.12.2026.
 
 [Nutzungsregeln der Schnittstelle](https://data.bka.gv.at/ris/api/v2.6/): keine Registrierung, Lizenz CC BY 4.0. Höchstens 0,5 Anfragen je Sekunde, keine parallelen Verbindungen. Größere Abrufe nur von 20 bis 5 Uhr, an Wochenenden und Feiertagen, und nur nach Ankündigung an ris.it@bka.gv.at mit Zweck, Applikationen, User-Agent, IP-Adresse und Zeitraum. Sammeldownloads bietet das RIS nicht an; Änderungen liefert die Abfrage `History`.
 
-`fetch_sources.py` hält Pause und Uhrzeit seit 21.12.2026 selbst ein und lehnt größere Abrufe (mehr als 50 Dokumente, eigene Grenze) tagsüber ab. Davor arbeitete das Skript mit vier parallelen Verbindungen. Der Abruf des MRG und der sechs Bauordnungen am Vormittag des 21.12.2026 (Montag) lief so und ohne Ankündigung; er entsprach den Regeln nicht und wurde abgebrochen, als das auffiel. Es fehlen noch:
+`fetch_sources.py` hält Pause und Uhrzeit seit 21.12.2026 selbst ein und lehnt größere Abrufe (mehr als 50 Dokumente, eigene Grenze) tagsüber ab. Davor arbeitete das Skript mit vier parallelen Verbindungen. Der Abruf des MRG und der sechs Bauordnungen am Vormittag des 21.12.2026 (Montag) lief so und ohne Ankündigung; er entsprach den Regeln nicht und wurde abgebrochen, als das auffiel. Die übrigen drei Länder folgten am selben Abend, angekündigt, mit einer Verbindung und zwei Sekunden Pause, von 20:03 bis 20:29 Uhr:
 
 ```bash
-# nach Ankündigung, abends oder am Wochenende; zusammen rund eine halbe Stunde
+# größere Abrufe nur nach Ankündigung, abends oder am Wochenende; hier zusammen 26 Minuten
 python3 scripts/fetch_sources.py capture --fassung-vom 2026-12-10 --typ LG --gesetz 10001005 --land Salzburg --abkuerzung "Sbg. BauPolG" --kundmachungsorgan "LGBl.Nr. 40/1997"
 python3 scripts/fetch_sources.py capture --fassung-vom 2026-12-10 --typ LG --gesetz 20001000 --land Salzburg --abkuerzung "Sbg. BauTG 2015" --kundmachungsorgan "LGBl Nr 1/2016"
 python3 scripts/fetch_sources.py capture --fassung-vom 2026-12-10 --typ LG --gesetz 20000734 --land Vorarlberg --abkuerzung "Vbg. BauG" --kundmachungsorgan "LGBl.Nr. 52/2001"

@@ -1,7 +1,7 @@
 {
- "plain": 387,
+ "plain": 317,
  "inForce": 83,
- "targets": 74,
+ "targets": 59,
  "danglingTargets": [
   "44",
   "29a"
@@ -19,12 +19,12 @@
   }
  ],
  "kinds": {
-  "plain": 387,
   "external": 157,
-  "historic": 36,
-  "instruction": 188
+  "plain": 317,
+  "historic": 30,
+  "instruction": 181
  },
- "total": 768,
+ "total": 685,
  "sourceId": "ris-brkons-mrg-20261210",
  "abbreviation": "MRG",
  "note": "Sammlung und Einordnung der Verweise trifft das Skript; die Auflösung der inneren Verweise prüft Lean (siehe die erzeugte Datei)."

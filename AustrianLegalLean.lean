@@ -29,5 +29,9 @@ import AustrianLegalLean.Statutes.Generated.OoeBauO1994References
 import AustrianLegalLean.Statutes.Generated.StmkBauGReferences
 import AustrianLegalLean.Statutes.Generated.TBO2022References
 import AustrianLegalLean.Statutes.Generated.KBO1996References
+import AustrianLegalLean.Statutes.Generated.SbgBauPolGReferences
+import AustrianLegalLean.Statutes.Generated.SbgBauTG2015References
+import AustrianLegalLean.Statutes.Generated.VbgBauGReferences
+import AustrianLegalLean.Statutes.Generated.BgldBauGReferences
 import AustrianLegalLean.Statutes.Generated.MRGFine
 import AustrianLegalLean.Statutes.Generated.Dates

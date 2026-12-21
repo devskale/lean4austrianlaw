@@ -1,6 +1,6 @@
 # AustrianLegalLean
 
-AustrianLegalLean formalisiert österreichisches Recht in Lean 4 und bindet jede Aussage an den im RIS archivierten Gesetzestext. Erster Gegenstand ist das **Vergaberecht 2018**: Schwellenwerte und Bereichsbestimmung nach §§ 12 bis 16 BVergG 2018. Als allgemeines Zivilrecht ist daneben das ABGB archiviert und inventarisiert, seit 21.12.2026 auch das Mietrechtsgesetz und sechs Bauordnungen der Länder.
+AustrianLegalLean formalisiert österreichisches Recht in Lean 4 und bindet jede Aussage an den im RIS archivierten Gesetzestext. Erster Gegenstand ist das **Vergaberecht 2018**: Schwellenwerte und Bereichsbestimmung nach §§ 12 bis 16 BVergG 2018. Als allgemeines Zivilrecht ist daneben das ABGB archiviert und inventarisiert, seit 21.12.2026 auch das Mietrechtsgesetz und das Baurecht aller neun Länder (zehn Gesetze).
 
 Die Quellen sind öffentlich zugänglich über die OGD-RIS API des Rechtsinformationssystems des Bundes (Bundes- und Landesrecht konsolidiert). Jede Datei ist über SHA-256 im Manifest gebunden, jeder Quellausschnitt wird gegen das archivierte XML geprüft, und jede Rechtsfolge ist ein von Lean bewiesener Satz. Unbekannte oder strittige Tatsachen bleiben als "offen" sichtbar.
 
@@ -14,7 +14,7 @@ Unser erstes Beispiel ist das Vergaberecht: [§ 12 BVergG 2018](https://www.ris.
 
 ### Woher der Text kommt
 
-Aus dem [RIS](https://www.ris.bka.gv.at/), dem öffentlichen Rechtsinformationssystem des Bundes. Wir speichern die Gesetzestexte mit einer Prüfsumme ([SHA-256](https://de.wikipedia.org/wiki/SHA-2)), damit nachprüfbar ist, welche Fassung wir verwendet haben: elf Gesetze und die fünf [Kundmachungen zu den Schwellenwerten](https://www.ris.bka.gv.at/eli/bgbl/II/2026/214), Fassung vom 10.12.2026 samt Fassungsverlauf.
+Aus dem [RIS](https://www.ris.bka.gv.at/), dem öffentlichen Rechtsinformationssystem des Bundes. Wir speichern die Gesetzestexte mit einer Prüfsumme ([SHA-256](https://de.wikipedia.org/wiki/SHA-2)), damit nachprüfbar ist, welche Fassung wir verwendet haben: 15 Gesetze und die fünf [Kundmachungen zu den Schwellenwerten](https://www.ris.bka.gv.at/eli/bgbl/II/2026/214), Fassung vom 10.12.2026 samt Fassungsverlauf.
 
 ### Was wir beweisen
 
@@ -40,7 +40,7 @@ Der Beweis zeigt, dass unser Modell fehlerfrei rechnet. Er zeigt nicht, dass wir
 
 ### Stand
 
-Archiviert und strukturell geprüft sind elf Gesetze und fünf Kundmachungen. Vergabe- und Zivilrecht ([BVergG 2018](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20010295), [BVergGKonz 2018](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20010294), [BVergGVS 2012](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20007693), [ABGB](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001622)). Dazu das Mietrechtsgesetz ([MRG](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10002531)) und die Bauordnungen von [Wien](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrW&Gesetzesnummer=20000006), Niederösterreich, Oberösterreich, der Steiermark, Tirol und Kärnten. Baurecht ist Landesrecht, ein österreichisches Baugesetz gibt es nicht; Burgenland, Salzburg und Vorarlberg fehlen noch. Inhaltlich bearbeitet sind die §§ 12 bis 16 BVergG 2018, fünf von 382 Paragraphen. Was auf jeder der fünf Ebenen geprüft wird, wo die Grenzen sind und warum diese Gesetze, steht in der [Methodik](docs/methodik.md); die Zahlen und Nachweise auf der [Startseite](https://devskale.github.io/lean4austrianlaw/docs/site/).
+Archiviert und strukturell geprüft sind 15 Gesetze und fünf Kundmachungen. Vergabe- und Zivilrecht ([BVergG 2018](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20010295), [BVergGKonz 2018](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20010294), [BVergGVS 2012](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20007693), [ABGB](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001622)). Dazu das Mietrechtsgesetz ([MRG](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10002531)) und die Bauordnungen von [Wien](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrW&Gesetzesnummer=20000006), Niederösterreich, Oberösterreich, der Steiermark, Tirol, Kärnten, Salzburg (zwei Gesetze), Vorarlberg und dem Burgenland. Baurecht ist Landesrecht, ein österreichisches Baugesetz gibt es nicht; alle neun Länder sind erfasst. Inhaltlich bearbeitet sind die §§ 12 bis 16 BVergG 2018, fünf von 382 Paragraphen. Was auf jeder der fünf Ebenen geprüft wird, wo die Grenzen sind und warum diese Gesetze, steht in der [Methodik](docs/methodik.md); die Zahlen und Nachweise auf der [Startseite](https://devskale.github.io/lean4austrianlaw/docs/site/).
 
 Auf der Website ist dieser Text die Seite „Intro“; die Zahlen und Nachweise zeigt die [Startseite](https://devskale.github.io/lean4austrianlaw/docs/site/).
 
@@ -63,8 +63,8 @@ python3 scripts/fetch_sources.py verify --demo reports/demo.json   # nur Quellen
 
 | Gegenstand | Stand |
 |---|---|
-| Quellen | ABGB, BVergG 2018, BVergGKonz 2018, BVergGVS 2012, MRG, sechs Bauordnungen (Wien, NÖ, OÖ, Steiermark, Tirol, Kärnten) und die fünf Schwellenwert-Kundmachungen: Fassung vom 10.12.2026 und Fassungsverlauf, 5.967 RIS-XML-Dokumente, Sammelhash je Normenstand |
-| Inventare | Alle elf Gesetze in Lean geprüft: Schlüssel, Reihenfolge, lückenlose Paragraphennummern, Status |
+| Quellen | ABGB, BVergG 2018, BVergGKonz 2018, BVergGVS 2012, MRG, zehn Baugesetze der neun Länder und die fünf Schwellenwert-Kundmachungen: Fassung vom 10.12.2026 und Fassungsverlauf, 6.722 RIS-XML-Dokumente, Sammelhash je Normenstand |
+| Inventare | Alle 15 Gesetze in Lean geprüft: Schlüssel, Reihenfolge, lückenlose Paragraphennummern, Status |
 | Aussagen | 88 Aussagen in §§ 12–16 BVergG 2018, in den Schwellenwert-Kundmachungen und in §§ 29 und 49k MRG, davon 65 modelliert und 23 nur dokumentiert; jeder Quellausschnitt am XML geprüft |
 | Schwellenwerte | § 12 Abs. 1 mit den Fußnoten Anm. 1 bis 3: 16 Einträge, jeder gestützt auf Fußnote, Betrag und Anwendungstag der Kundmachung, Stichtagsabhängigkeit bewiesen |
 | Bereich | § 12 Abs. 1 und 3: Ober- und Unterschwellenbereich, erschöpfend und ausschließend, Grenzfälle "mindestens" und "nicht erreicht" |
@@ -72,11 +72,11 @@ python3 scripts/fetch_sources.py verify --demo reports/demo.json   # nur Quellen
 | Lose | §§ 14 Abs. 3–4, 15 Abs. 4–5, 16 Abs. 5–6: Kumulierung, Losgrenzen, 20-%-Grenze ohne Rundung |
 | Fälle | 36 Fälle (31 sicher, 5 offen) und 10 Losfälle mit 33 Losen (31 sicher, 2 offen), Ergebnisse per `decide` geprüft; jeder Tabelleneintrag der Schwellenwerte hat einen Grenzfall am Stichtag seiner Kundmachung |
 | Mindestbefristung | § 29 MRG mit Übergangsrecht: 17 Fälle (12 sicher, 5 offen); bewiesen ist unter anderem, wann es darauf ankommt, ob der Vermieter Unternehmer ist |
-| Nachweise | 213 Theoreme im Axiomaudit, nur `propext`, `Quot.sound` und `Classical.choice` |
+| Nachweise | 241 Theoreme im Axiomaudit, nur `propext`, `Quot.sound` und `Classical.choice` |
 | Gegenprobe | Schwellenwert-Tabelle in Lean aus dem Wortlaut von Fußnoten und Kundmachungen gelesen und mit der Tabelle verglichen; zweite Schwellenwert-Funktion mit Übereinstimmungssatz; 16 Tabellenzeilen, 36 Fälle und 33 Lose in Python unabhängig nachgerechnet |
-| Querverweise | 6.365 innere Verweise in elf Gesetzen geprüft; ohne geltendes Ziel sind sechs: im ABGB § 870 → § 55, § 904 → § 704, § 953 → § 952, im MRG § 37 → § 44 und § 59 → § 29a, in der K-BO 1996 § 7 → § 7b, bewiesen |
+| Querverweise | 4.518 innere Verweise in 15 Gesetzen geprüft; ohne geltendes Ziel sind sechs: im ABGB § 870 → § 55, § 904 → § 704, § 953 → § 952, im MRG § 37 → § 44 und § 59 → § 29a, in der K-BO 1996 § 7 → § 7b, bewiesen |
 | Absätze und Ziffern | 2.839 innere Verweise auf Absätze, Ziffern und Buchstaben geprüft (Vergabegesetze, ABGB, MRG; nicht die Bauordnungen); 17 ohne geltendes Ziel (6 im BVergG 2018, 11 im BVergGVS 2012), in Lean geprüft ([Bericht](reports/verweise-fein.json)) |
-| Kalenderdaten | 1.299 Nennungen in den geltenden Fassungen und 5.683 im Fassungsverlauf geprüft, kein unmöglicher Tag; die 432 verschiedenen geltenden Daten prüft Lean |
+| Kalenderdaten | 1.450 Nennungen in den geltenden Fassungen und 6.305 im Fassungsverlauf geprüft, kein unmöglicher Tag; die 473 verschiedenen geltenden Daten prüft Lean |
 | Fremde Befunde | Sechs Verweisstellen aus [austrian-law-lean](https://github.com/haraldschilly/austrian-law-lean) (AußStrG, EPG, TEG, ArbVG) am eigenen RIS-Abruf nachgerechnet, alle bestätigt ([Bericht](reports/fremdbefunde.json)) |
 
 Berichte: [Fallbericht](reports/demo.md) · [JSON](reports/demo.json) · [Axiomprotokoll](reports/axioms.txt) · [Inventar BVergG 2018](reports/inventar-bvergg2018.md) · [Inventar ABGB](reports/inventar-abgb.md)

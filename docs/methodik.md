@@ -28,11 +28,11 @@ Zwei Glieder sind Interpretation: die Aussage (was gehört zur Regel) und die De
 
 | Ebene | Was geprüft wird | Wovon | Wie | Grenze |
 |---|---|---|---|---|
-| 1 Archiv | Jede Datei ist der abgerufene Stand; die Stichtagsliste passt zu den Zeitangaben | 11 Gesetze und 5 Kundmachungen, 5.967 XML-Dateien | SHA-256 je Datei, Sammelhash, Dokumentlisten, Kopfdaten; offline | Prüft Integrität, nicht rechtliche Verbindlichkeit |
-| 2 Inventar | Schlüssel eindeutig, Nummern aufsteigend und lückenlos, Status stimmig | Die vier Gesetze des ersten Korpus: 2.080 geltende, 583 außer Kraft getretene Stellen; dazu MRG und sechs Bauordnungen mit 740 geltenden Dokumenten | Skript liest das XML, Lean prüft die Struktur; der Prüfer hat eigene Sätze und Gegenproben | Struktur, nicht Inhalt |
+| 1 Archiv | Jede Datei ist der abgerufene Stand; die Stichtagsliste passt zu den Zeitangaben | 15 Gesetze und 5 Kundmachungen, 6.722 XML-Dateien | SHA-256 je Datei, Sammelhash, Dokumentlisten, Kopfdaten; offline | Prüft Integrität, nicht rechtliche Verbindlichkeit |
+| 2 Inventar | Schlüssel eindeutig, Nummern aufsteigend und lückenlos, Status stimmig | Die vier Gesetze des ersten Korpus: 2.080 geltende, 583 außer Kraft getretene Stellen; dazu MRG und zehn Baugesetze mit 973 geltenden Dokumenten | Skript liest das XML, Lean prüft die Struktur; der Prüfer hat eigene Sätze und Gegenproben | Struktur, nicht Inhalt |
 | 3 Aussagen | Jede Aussage steht wörtlich an ihrer Stelle; Betrag und Stichtag jedes Tabelleneintrags stehen im Text | 88 Aussagen in §§ 12–16 BVergG 2018, in den Schwellenwert-Kundmachungen und in §§ 29 und 49k MRG | Skript: Ausschnitt im XML; Regel-, Theorem- und Fallbezug gegen den Lean-Bericht | Die Auswahl der Aussagen ist Lesung |
-| 4 Modell | Fälle rechnen richtig; die Regeln haben bewiesene Eigenschaften | 36 Fälle, 33 Lose, 17 Mietfälle, 213 Sätze im Axiomaudit | Kernel rechnet die Fälle; allgemeine Sätze sind bewiesen; Axiomaudit; verbotene Konstrukte werden abgewiesen | Gilt unter der Lesart |
-| 5 Querverweise | Jeder innerer Verweis nennt eine geltende Stelle desselben Gesetzes | 6.365 innere Verweise in elf Gesetzen, bewiesen; sechs ohne Ziel (ABGB § 870 → § 55, § 904 → § 704, § 953 → § 952; MRG § 37 → § 44, § 59 → § 29a; K-BO 1996 § 7 → § 7b). Dazu 2.839 Verweise auf Absätze, Ziffern und Buchstaben ohne die Bauordnungen, 17 ohne Ziel | Skript sammelt und ordnet und setzt die Schlüssel der geltenden Stellen als Zahlen in einen Suchbaum; Lean beweist, dass der Baum sortiert ist und genau diese Stellen trägt, dass die Zahlen die Schlüssel unterscheiden und dass jeder Verweis sein Ziel findet oder in der bewiesenen Liste ohne Ziel steht | Die Einordnung als innerer Verweis ist Lesung; die äußeren, zeitlich bestimmten und Änderungsanweisungen zählt nur das Skript |
+| 4 Modell | Fälle rechnen richtig; die Regeln haben bewiesene Eigenschaften | 36 Fälle, 33 Lose, 17 Mietfälle, 241 Sätze im Axiomaudit | Kernel rechnet die Fälle; allgemeine Sätze sind bewiesen; Axiomaudit; verbotene Konstrukte werden abgewiesen | Gilt unter der Lesart |
+| 5 Querverweise | Jeder innerer Verweis nennt eine geltende Stelle desselben Gesetzes | 4.518 innere Verweise in 15 Gesetzen, bewiesen; sechs ohne Ziel (ABGB § 870 → § 55, § 904 → § 704, § 953 → § 952; MRG § 37 → § 44, § 59 → § 29a; K-BO 1996 § 7 → § 7b). Dazu 2.839 Verweise auf Absätze, Ziffern und Buchstaben ohne die Bauordnungen, 17 ohne Ziel | Skript sammelt und ordnet und setzt die Schlüssel der geltenden Stellen als Zahlen in einen Suchbaum; Lean beweist, dass der Baum sortiert ist und genau diese Stellen trägt, dass die Zahlen die Schlüssel unterscheiden und dass jeder Verweis sein Ziel findet oder in der bewiesenen Liste ohne Ziel steht | Die Einordnung als innerer Verweis ist Lesung; die äußeren, zeitlich bestimmten und Änderungsanweisungen zählt nur das Skript |
 
 ## 4. Korpus: warum diese Gesetze
 
@@ -81,7 +81,7 @@ Ehrlicherweise: Im ABGB ist noch kein Paragraph inhaltlich bearbeitet. Sein Wert
 
 Das MRG ist Bundesrecht und führt Beträge, Fristen und Stichtage; es erfüllt die drei Kriterien. Zum Kern gehören noch das Richtwertgesetz und das Mieten-Wertsicherungsgesetz (seit 1.1.2026).
 
-Baurecht ist in Gesetzgebung Landessache. Statt eines Gesetzes gibt es je Land ein eigenes, in Salzburg zwei. Archiviert sind sechs Länder; Burgenland, Salzburg und Vorarlberg fehlen. Nicht erfasst sind Raumordnungsgesetze, Bautechnikverordnungen und OIB-Richtlinien.
+Baurecht ist in Gesetzgebung Landessache. Statt eines Gesetzes gibt es je Land ein eigenes, in Salzburg zwei. Archiviert sind alle neun Länder. Nicht erfasst sind Raumordnungsgesetze, Bautechnikverordnungen und OIB-Richtlinien.
 
 Beide Gebiete stehen auf den Ebenen 1, 2 und 5. Aussagen und eine Regel (Ebenen 3 und 4) gibt es bisher nur im Mietrecht: die Mindestbefristung nach § 29 MRG. Bei den Bauordnungen ist nur geprüft, ob der genannte Paragraph besteht: Die Länder zeichnen Ziffern und Buchstaben im RIS uneinheitlich aus (Wien "Punkt C lit. d", Tirol "lit. a Z 1"), und eine Probe auf der feineren Ebene ergab überwiegend Lesefehler des Skripts.
 
@@ -124,7 +124,7 @@ Die Regel für die nächsten Paragraphen ist dieselbe wie für Gesetze: zuerst s
 - Ein offenes Ergebnis eines auswertbaren Falls hat in jede Richtung einen Zeugen.
 - Ein sicheres Ergebnis gibt es nur für einen Kalendertag ab dem Inkrafttreten des Gesetzes und ein gültiges Intervall.
 - Die Schwellenwert-Suche hat die zeitliche Semantik: vor der ersten Kundmachung der Gesetzestext, am Stichtag der neue Betrag, am Tag davor der alte.
-- Die Auflösung der inneren Verweise der elf Gesetze, bis auf sechs genannte.
+- Die Auflösung der inneren Verweise der 15 Gesetze, bis auf sechs genannte.
 - Welche der gesammelten Verweise auf Absätze, Ziffern und Buchstaben in der Liste der geltenden Stellen fehlen (17). Dass verschiedene Stellen verschiedene Zahlen haben, prüft hier das Skript.
 - Die Eigenschaften des Inventarprüfers.
 
@@ -232,6 +232,8 @@ Neun von achtzehn Punkten sind erfüllt, sieben teilweise, zwei offen (Stand nac
 |---|---|
 | 21.12.2026 | Erste Regel aus dem Mietrecht: Mindestbefristung (§ 29 MRG) mit Übergang zum 1.1.2026. Aussagen dürfen seither auch aus einer früheren Fassung stammen, wenn das Übergangsrecht sie weiter anwendet. 208 Sätze im Axiomaudit. |
 | 21.12.2026 | Rechner zur Mindestbefristung auf der Startseite. Lean gibt die Fristen je Zeitraum aus, der Vergleich im Browser ist an 6.336 Prüffällen samt Begründung offener Ergebnisse mit Lean abgeglichen. 213 Sätze im Axiomaudit. |
+| 21.12.2026 | Baurecht vollständig: Salzburg (zwei Gesetze), Vorarlberg und Burgenland archiviert, inventarisiert, 375 innere Verweise geprüft, alle mit Ziel. 241 Sätze im Axiomaudit. |
+| 21.12.2026 | Berichtigt: Der Verweissammler zählte die eigene Paragraphenzahl am Textanfang ("§ 1. Der Inbegriff …") als inneren Verweis. In den elf früheren Gesetzen sind es 4.143 statt 6.365 (ABGB 502 statt 1.820, BVergG 2018 729 statt 1.107). Verweise ohne Ziel und Befunde bleiben gleich. Ältere Zahlen in dieser Tabelle sind entsprechend zu hoch. |
 | 21.12.2026 | Mietrecht (MRG) und Baurecht (sechs Bauordnungen) archiviert, inventarisiert, 2.641 innere Verweise geprüft, drei ohne Ziel. Abruf für Landesrecht erweitert, Nutzungsregeln des RIS eingebaut. 194 Sätze im Axiomaudit. |
 | 15.12.2026 | Berichtigt: Der Verweissammler überging die alte Schreibweise "§." im ABGB. 3.724 statt 3.654 innere Verweise, drei statt zwei ohne Ziel (neu § 953 → § 952, als Beobachtung geführt). Ein §-Zeichen, das nicht als Verweis gelesen wird, lässt das Skript jetzt scheitern. |
 | 15.12.2026 | Querverweise auf Absatz-, Ziffern- und Buchstabenebene: 2.445 innere Verweise, 17 ohne Ziel, acht neue Befunde (sieben mutmaßliche Fehler, eine Beobachtung). 139 Sätze im Axiomaudit. |

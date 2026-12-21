@@ -1,0 +1,109 @@
+{
+ "schemaVersion": 1,
+ "sourceId": "ris-lrkons-bgldbaug-20261210",
+ "law": "Burgenländisches Baugesetz 1997",
+ "abbreviation": "Bgld. BauG",
+ "gesetzesnummer": "10000504",
+ "fassungVom": "2026-12-10",
+ "fassungAggregateSha256": "08a93680f59da26a5eaa70b3a3308ba1db6c39a946868af52fbfc08c81964ec5",
+ "documents": 47,
+ "inventoryStatus": "checked",
+ "inventoryMessage": "",
+ "inventoryNote": "",
+ "checked": {
+  "document": {
+   "records": 1,
+   "text": 0,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 0,
+   "coverage": {
+    "source": 0,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 1
+   }
+  },
+  "paragraph": {
+   "records": 43,
+   "text": 43,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 36,
+   "coverage": {
+    "source": 43,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 0
+   }
+  },
+  "annex": {
+   "records": 1,
+   "text": 0,
+   "empty": 1,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 0,
+   "coverage": {
+    "source": 1,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 0
+   }
+  },
+  "provision": {
+   "records": 2,
+   "text": 2,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 0,
+   "coverage": {
+    "source": 2,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 0
+   }
+  },
+  "lapsed": {
+   "records": 1,
+   "text": 0,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 1,
+   "maxStem": 33,
+   "coverage": {
+    "source": 0,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 1
+   }
+  }
+ },
+ "statementCount": 0,
+ "boundSections": [],
+ "verlauf": {
+  "documents": 158,
+  "versions": {
+   "§ 35": 15,
+   "§ 0": 10,
+   "§ 2": 10,
+   "§ 17": 8,
+   "§ 1": 7,
+   "§ 18": 7,
+   "§ 34": 7,
+   "§ 4": 6,
+   "§ 36": 6,
+   "§ 21": 5,
+   "§ 27": 5,
+   "§ 9": 4
+  }
+ }
+}

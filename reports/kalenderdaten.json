@@ -95,12 +95,36 @@
    "law": "K-BO 1996",
    "fassung": 106,
    "verlauf": 818
+  },
+  {
+   "sourceId": "ris-lrkons-sbgbaupolg-20261210",
+   "law": "Sbg. BauPolG",
+   "fassung": 55,
+   "verlauf": 257
+  },
+  {
+   "sourceId": "ris-lrkons-sbgbautg2015-20261210",
+   "law": "Sbg. BauTG 2015",
+   "fassung": 22,
+   "verlauf": 27
+  },
+  {
+   "sourceId": "ris-lrkons-vbgbaug-20261210",
+   "law": "Vbg. BauG",
+   "fassung": 28,
+   "verlauf": 178
+  },
+  {
+   "sourceId": "ris-lrkons-bgldbaug-20261210",
+   "law": "Bgld. BauG",
+   "fassung": 46,
+   "verlauf": 160
   }
  ],
  "total": {
-  "fassung": 1299,
-  "verlauf": 5683
+  "fassung": 1450,
+  "verlauf": 6305
  },
- "distinctInForce": 432,
+ "distinctInForce": 473,
  "invalid": []
 }

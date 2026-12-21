@@ -1,5 +1,5 @@
 {
- "plain": 234,
+ "plain": 231,
  "inForce": 59,
  "targets": 46,
  "danglingTargets": [
@@ -14,11 +14,11 @@
  ],
  "kinds": {
   "external": 118,
-  "plain": 234,
+  "plain": 231,
   "instruction": 7,
   "historic": 15
  },
- "total": 374,
+ "total": 371,
  "sourceId": "ris-lrkons-kbo1996-20261210",
  "abbreviation": "K-BO 1996",
  "note": "Sammlung und Einordnung der Verweise trifft das Skript; die Auflösung der inneren Verweise prüft Lean (siehe die erzeugte Datei)."

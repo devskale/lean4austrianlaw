@@ -1,0 +1,109 @@
+{
+ "schemaVersion": 1,
+ "sourceId": "ris-lrkons-sbgbautg2015-20261210",
+ "law": "Salzburger Bautechnikgesetz 2015 ",
+ "abbreviation": "Sbg. BauTG 2015",
+ "gesetzesnummer": "20001000",
+ "fassungVom": "2026-12-10",
+ "fassungAggregateSha256": "bb66ac5631ffcb30b462cfda72ef4efa8892c392670f3d49397d152c93ca3df4",
+ "documents": 67,
+ "inventoryStatus": "checked",
+ "inventoryMessage": "",
+ "inventoryNote": "",
+ "checked": {
+  "document": {
+   "records": 1,
+   "text": 0,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 0,
+   "coverage": {
+    "source": 0,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 1
+   }
+  },
+  "paragraph": {
+   "records": 64,
+   "text": 64,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 57,
+   "coverage": {
+    "source": 64,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 0
+   }
+  },
+  "annex": {
+   "records": 2,
+   "text": 0,
+   "empty": 2,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 0,
+   "coverage": {
+    "source": 2,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 0
+   }
+  },
+  "provision": {
+   "records": 0,
+   "text": 0,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 0,
+   "coverage": {
+    "source": 0,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 0
+   }
+  },
+  "lapsed": {
+   "records": 0,
+   "text": 0,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 0,
+   "coverage": {
+    "source": 0,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 0
+   }
+  }
+ },
+ "statementCount": 0,
+ "boundSections": [],
+ "verlauf": {
+  "documents": 100,
+  "versions": {
+   "§ 0": 6,
+   "§ 57": 5,
+   "§ 35": 3,
+   "§ 35a": 3,
+   "§ 38": 3,
+   "§ 55": 3,
+   "§ 2": 2,
+   "§ 3": 2,
+   "§ 6": 2,
+   "§ 25": 2,
+   "§ 31": 2,
+   "§ 33": 2
+  }
+ }
+}

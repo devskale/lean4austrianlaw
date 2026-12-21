@@ -6,7 +6,7 @@ Meilenstein 1 "Schwellenwerte und Bereiche nach §§ 12 bis 16 BVergG 2018" ist 
 
 Neun Vorschriften aus dem RIS (Bundesrecht konsolidiert, OGD-RIS API v2.6), Fassung vom 10.12.2026 mit Fassungsverlauf, 3.641 XML-Dokumente: ABGB (1.380 Dokumente in der Fassung), BVergG 2018 (400), BVergGKonz 2018 (134), BVergGVS 2012 (166) und die fünf Schwellenwert-Kundmachungen BGBl. II Nr. 358/2019, 560/2021, 374/2023, 214/2026 und 215/2026 (17 Dokumente). `python3 scripts/fetch_sources.py verify` prüft Prüfsummen, Sammelhash, Zeitgrenzen und Dokumentköpfe.
 
-Seit 21.12.2026 dazu das MRG (94) und sechs Bauordnungen aus dem Landesrecht: Wien (196), Niederösterreich (88), Oberösterreich (71), Steiermark (147), Tirol (83), Kärnten (61); zusammen 16 Vorschriften und 5.967 XML-Dokumente.
+Seit 21.12.2026 dazu das MRG (94) und sechs Bauordnungen aus dem Landesrecht: Wien (196), Niederösterreich (88), Oberösterreich (71), Steiermark (147), Tirol (83), Kärnten (61). Am Abend desselben Tages, nach Ankündigung beim RIS, die übrigen drei Länder: Salzburg mit Baupolizeigesetz (40) und Bautechnikgesetz (67), Vorarlberg (79), Burgenland (47); zusammen 20 Vorschriften und 6.722 XML-Dokumente.
 
 ## Inventare
 
@@ -18,21 +18,22 @@ Seit 21.12.2026 dazu das MRG (94) und sechs Bauordnungen aus dem Landesrecht: Wi
 
 ## Nachweise
 
-`bash scripts/verify.sh` baut, prüft die Axiomabhängigkeiten von 213 Theoremen (189 davon im Regelkatalog; nur `propext`, `Quot.sound`, `Classical.choice`), prüft Quellen und Quellenbindung, rechnet Tabelle, Fälle und Lose in einer zweiten Umsetzung nach (`scripts/gegenprobe.py`), vergleicht die beiden Rechner der Website mit Lean (`scripts/check_rechner.js`, `scripts/check_mietrechner.js`, brauchen Node), prüft Kalenderdaten und die nachgerechneten fremden Befunde, führt die Inventare aus, vergleicht die erzeugten Querverweis-Dateien mit dem Archiv und schreibt die Berichte.
+`bash scripts/verify.sh` baut, prüft die Axiomabhängigkeiten von 241 Theoremen (217 davon im Regelkatalog; nur `propext`, `Quot.sound`, `Classical.choice`), prüft Quellen und Quellenbindung, rechnet Tabelle, Fälle und Lose in einer zweiten Umsetzung nach (`scripts/gegenprobe.py`), vergleicht die beiden Rechner der Website mit Lean (`scripts/check_rechner.js`, `scripts/check_mietrechner.js`, brauchen Node), prüft Kalenderdaten und die nachgerechneten fremden Befunde, führt die Inventare aus, vergleicht die erzeugten Querverweis-Dateien mit dem Archiv und schreibt die Berichte.
 
 36 Fälle: 31 sicher (21 Oberschwellenbereich, 10 Unterschwellenbereich), 5 offen (zweimal ungeklärte, einmal strittige Auftraggeberkategorie, einmal Intervall, einmal ungeklärte Einstufung nach Anhang XVI). Ein Fall oder Losfall mit einem Stichtag, den es im Kalender nicht gibt oder der vor dem 21.8.2018 liegt, oder mit einem Intervall, dessen Untergrenze über der Obergrenze liegt, bleibt offen und nennt den Mangel (`assess_certain_wellFormed`, `lotFinding_wellFormed`). Jeder Fall nennt die Fußnote, auf der sein Schwellenwert am Stichtag beruht; jeder der zwölf Kundmachungseinträge hat mindestens einen Fall am Stichtag seiner Kundmachung. 10 Losfälle mit 33 Losen: 31 sicher, 2 offen (Gesamtwert zwischen den beiden Schwellenwerten bei ungeklärter Kategorie).
 
 ## Befunde
 
 - Die Kundmachung BGBl. II Nr. 215/2026 führt im RIS nur § 3. Die Inventarprüfung lehnt sie erwartungsgemäß ab (Bericht `reports/inventar-kschw2026b.md`).
-- Im ABGB verweisen § 870 auf den 1938 aufgehobenen § 55, § 904 auf den aufgehobenen § 704 und § 953 auf den aufgehobenen § 952. Das ist bewiesen: Von 1.820 inneren Verweisen des ABGB lösen sich alle auf bis auf diese drei; im BVergG 2018 (1.107), im BVergGKonz 2018 (327) und im BVergGVS 2012 (470) löst sich jeder auf. Das Skript sammelt und ordnet die Verweise (3.724 innerliche, dazu 635 äußere, 72 zeitlich bestimmte und 509 in Änderungsanweisungen, gelesen); Lean prüft an einem Suchbaum über die Schlüsselzahlen, dass er sortiert ist, genau die geltenden Stellen trägt und jeder innere Verweis sein Ziel findet oder in der bewiesenen Liste ohne Ziel steht.
+- Im ABGB verweisen § 870 auf den 1938 aufgehobenen § 55, § 904 auf den aufgehobenen § 704 und § 953 auf den aufgehobenen § 952. Das ist bewiesen: Von 502 inneren Verweisen des ABGB lösen sich alle auf bis auf diese drei; im BVergG 2018 (729), im BVergGKonz 2018 (206) und im BVergGVS 2012 (315) löst sich jeder auf. Das Skript sammelt und ordnet die Verweise (1.752 innerliche, dazu 635 äußere, 58 zeitlich bestimmte und 504 in Änderungsanweisungen, gelesen); Lean prüft an einem Suchbaum über die Schlüsselzahlen, dass er sortiert ist, genau die geltenden Stellen trägt und jeder innere Verweis sein Ziel findet oder in der bewiesenen Liste ohne Ziel steht.
 - Auf Absatz- und Ziffernebene haben 17 von 2.445 inneren Verweisen kein geltendes Ziel; sieben Befunde daraus sind als mutmaßliche Fehler geführt, einer als Beobachtung.
   - Durch die Novelle BGBl. I Nr. 8/2026 ins Leere gefallen: BVergG 2018 §§ 64 Abs. 4, 131 Abs. 3 und 143 Abs. 2 Z 2 (→ § 44 Abs. 2 Z 2), § 151 Abs. 8 (→ § 64 Abs. 6), § 312 Abs. 8 (→ § 234 Abs. 6), § 380 Abs. 1 Z 7 (→ § 340 Abs. 1 Z 2); BVergGVS 2012 § 30 Abs. 2 (→ Abs. 9).
   - Ziel gab es nie: BVergGVS 2012 § 112 Abs. 4 (→ § 30 Abs. 4 Z 1, vermutlich § 130 gemeint; Absatz 2026 angefügt) und § 95 Abs. 3 (→ § 31 Abs. 1 Z 3 und 4, § 25 Abs. 1).
   - Nur der Absatz falsch bezeichnet: BVergGVS 2012 § 3 Z 45, § 25 Z 6, § 57 Abs. 2.
   - Für vor der Novelle eingeleitete Verfahren gilt die frühere Rechtslage weiter. Ob die Stellen Fehler sind, entscheidet die fachjuristische Prüfung.
 
-- MRG und Bauordnungen: 2.641 innere Verweise auf Paragraphen, drei ohne Ziel. MRG § 59 weist den Ländern den seit 2000 aufgehobenen § 29a zu (mutmaßlicher Fehler). MRG § 37 nennt den ebenfalls aufgehobenen § 44, K-BO 1996 § 7 Abs. 3 einen § 7b, den es dort nie gab; vermutlich ist das K-ROG 2021 gemeint (beides Beobachtungen). Aus dem Baurecht ist keine Regel codiert.
+- MRG und zehn Baugesetze: 2.766 innere Verweise auf Paragraphen, drei ohne Ziel. MRG § 59 weist den Ländern den seit 2000 aufgehobenen § 29a zu (mutmaßlicher Fehler). MRG § 37 nennt den ebenfalls aufgehobenen § 44, K-BO 1996 § 7 Abs. 3 einen § 7b, den es dort nie gab; vermutlich ist das K-ROG 2021 gemeint (beides Beobachtungen). In Salzburg, Vorarlberg und im Burgenland löst sich jeder auf. Aus dem Baurecht ist keine Regel codiert.
+- Berichtigt am 21.12.2026: Bis dahin zählte der Verweissammler in Gesetzen, deren Text mit der eigenen Paragraphenzahl beginnt ("§ 1. Der Inbegriff …"), diese Zahl als inneren Verweis mit. Statt 6.365 sind es in den elf früheren Gesetzen 4.143 innere Verweise (ABGB 502 statt 1.820). Die Verweise ohne Ziel und die Befunde bleiben gleich; die Ebene der Absätze und Ziffern war nicht betroffen.
 - Mindestbefristung nach § 29 MRG mit Übergangsrecht (§ 49k Abs. 4): 11 Aussagen, 17 Fälle (12 sicher, 5 offen), 14 Sätze, Gegenprobe in Python. Offene Lesarten L14 bis L16 im Review-Bogen; die wichtigste: ob ein alter Vertrag, der ab 2026 stillschweigend weiterläuft, sich um fünf oder drei Jahre erneuert.
 
 ## Nicht Bestandteil
@@ -67,7 +68,7 @@ Aus der Beobachtung vom 15.12.2026 ([Notizen](NOTES.md), "Recht in Lean 4: die W
 
 ### Als Nächstes (klein)
 
-28. Baurecht vervollständigen: Salzburg (zwei Gesetze), Vorarlberg, Burgenland. Vorher den Abruf bei ris.it@bka.gv.at ankündigen; Befehle in [Quellen](docs/quellen.md#zugang-zu-rechtsdokumenten).
+28. Erledigt am 21.12.2026: Baurecht vervollständigt (Salzburg, Vorarlberg, Burgenland), nach Ankündigung bei ris.it@bka.gv.at abgerufen. Offen: Verweise zwischen Baugesetz und Raumordnungsgesetz; Bgld. BauG § 33 nennt noch das Raumplanungsgesetz von 1969, § 2 schon das Bgld. RPG 2019.
 29. Mietrecht ergänzen: Richtwertgesetz und Mieten-Wertsicherungsgesetz (seit 1.1.2026). Danach die Wertsicherung als Regel. Die Mindestbefristung (§ 29) ist seit 21.12.2026 codiert, mit Rechner auf der Startseite (`scripts/mietrechner.js`, an 6.336 Prüffällen mit `assessLease` abgeglichen; `assessLease_period` zeigt, dass es nur auf den Zeitraum ankommt).
 30. Absatz- und Ziffernebene für die Bauordnungen: Gliederungen wie "Punkt C lit. d" und "lit. a Z 1" lesen.
 

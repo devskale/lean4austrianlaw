@@ -2,7 +2,7 @@ import AustrianLegalLean.Statutes.References
 
 /-!
 ERZEUGT durch scripts/references.py aus ris-lrkons-kbo1996-20261210 – nicht von Hand ändern.
-Innere Verweise (234), geprüft gegen die 59 geltenden Stellen der Fassung.
+Innere Verweise (231), geprüft gegen die 59 geltenden Stellen der Fassung.
 Die Auswahl der Verweise und ihre Einordnung als innerlich trifft das Skript; die
 Zahlen und den Baum setzt das Skript, die Prüfungen trifft Lean.
 -/
@@ -44,7 +44,6 @@ def references : List Ref :=
 ⟨"§ 7", "27", "n. Vorhaben nach Abs. 1 lit. j müssen den Anforderungen der §§ 26 und 27 entsprechen. (4) Vorhaben nach Abs. 1 s"⟩,
 ⟨"§ 7", "26", "e Vorhaben müssen der Bewilligung und den Anforderungen der §§ 26 und 27 entsprechen."⟩,
 ⟨"§ 7", "27", "e Vorhaben müssen der Bewilligung und den Anforderungen der §§ 26 und 27 entsprechen."⟩,
-⟨"§ 9", "9", "§ 9 Antrag (1) Die Erteilung der Baubewilli"⟩,
 ⟨"§ 9", "6", "(2) Der Antrag hat Art, Lage und Umfang - bei Vorhaben nach § 6 lit a bis c auch die Verwendung - des V"⟩,
 ⟨"§ 9", "6", "chtet, bei Anträgen auf Erteilung einer Baubewilligung nach § 6 lit a bis d den Namen des Bewilligungsw"⟩,
 ⟨"§ 11", "6", "(1) Bei Vorhaben nach § 6 lit. a bis c sind dem Antrag nur die Be"⟩,
@@ -187,7 +186,6 @@ def references : List Ref :=
 ⟨"§ 40", "39", "- nach Ablauf von einer Woche ab Einlangen der Meldung nach § 39 Abs. 1 benützt werden, sofern den Bestä"⟩,
 ⟨"§ 40", "39", "h § 39 Abs. 1 benützt werden, sofern den Bestätigungen nach § 39 Abs. 2 die Qualität öffentlicher Urkund"⟩,
 ⟨"§ 40", "39", "der Belege nach Abs. 1 lit. a bis c ist auf Antrag des nach § 39 Abs. 1 zur Meldung Verpflichteten durch"⟩,
-⟨"§ 43", "43", "§ 43 Erhaltungspflicht (1) Die Eigentümer vo"⟩,
 ⟨"§ 43", "18", "bewilligung notwendig ist, oder die auf Grund von Auflagen (§ 18 Abs 4 und 5) hergestellt worden sind, m"⟩,
 ⟨"§ 43", "26", " diese in einem Zustand erhalten, der den Anforderungen des § 26 unter Bedachtnahme auf ihre Verwendung "⟩,
 ⟨"§ 43", "7", "dung entspricht. (2) Abs 1 gilt sinngemäß für Vorhaben nach § 7."⟩,
@@ -197,7 +195,6 @@ def references : List Ref :=
 ⟨"§ 45", "18", "odukten (§ 27 Abs. 1) zu verfügen. (2) Die Bestimmungen der §§ 18 Abs. 8, 29 bis 31, 34, 36, 38 bis 40 un"⟩,
 ⟨"§ 47", "44", "(1) Im Verfahren nach §§ 44 und 45 ist den Eigentümern und den Anrainern G"⟩,
 ⟨"§ 47", "45", "(1) Im Verfahren nach §§ 44 und 45 ist den Eigentümern und den Anrainern G"⟩,
-⟨"§ 48", "48", "§ 48 Benützung (1) Die Grundeigentümer haben"⟩,
 ⟨"§ 50", "35", "hne Baubewilligung ausführt oder ausführen lässt oder gemäß § 35 Abs. 1 und 2 eingestellte Arbeiten fort"⟩,
 ⟨"§ 50", "29", "sie erstellt zu haben; als Unternehmer die Bestimmungen des § 29 Abs. 4, ausgenommen unwesentliche Abwei"⟩,
 ⟨"§ 50", "36", "Abs. 4, ausgenommen unwesentliche Abweichungen im Sinne des § 36 Abs. 1a, oder des § 29 Abs. 5 übertritt"⟩,

@@ -1,7 +1,7 @@
 {
- "plain": 1820,
+ "plain": 502,
  "inForce": 1333,
- "targets": 1321,
+ "targets": 324,
  "danglingTargets": [
   "55",
   "704",
@@ -25,12 +25,12 @@
   }
  ],
  "kinds": {
-  "plain": 1820,
+  "plain": 502,
   "external": 257,
-  "historic": 64,
-  "instruction": 426
+  "historic": 52,
+  "instruction": 423
  },
- "total": 2567,
+ "total": 1234,
  "sourceId": "ris-brkons-abgb-20261210",
  "abbreviation": "ABGB",
  "note": "Sammlung und Einordnung der Verweise trifft das Skript; die Auflösung der inneren Verweise prüft Lean (siehe die erzeugte Datei)."

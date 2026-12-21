@@ -10,7 +10,7 @@ Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach §§ 12 bis 1
 - 10 Losfälle mit 33 Losen, davon 2 offen.
 - 17 Mietfälle zur Mindestbefristung nach § 29 MRG, davon 5 offen. Geprüft wird, ob eine Befristung nach § 29 Abs. 1 Z 3 MRG durchsetzbar ist (Schriftform, Mindestdauer bei Wohnungen, Übergangsrecht des § 49k Abs. 4). Dass § 29 MRG gilt (§ 1 MRG), die Schriftform, die Eigenschaft als Wohnung und die Unternehmereigenschaft des Vermieters sind Fallfeststellungen. Nicht modelliert sind Vereinbarungen vor dem 1.4.2009, das Kündigungsrecht des Mieters, Mietzins und Wertsicherung.
 - 16 Einträge der Schwellenwert-Tabelle, jeder gestützt auf Fußnote, Betrag und Anwendungstag der Kundmachung.
-- 10 Regeln mit 189 geprüften Nachweisen.
+- 10 Regeln mit 217 geprüften Nachweisen.
 
 ## Offene Ergebnisse
 
@@ -56,17 +56,21 @@ Normenstand ris-brkons-bvergg2018-20261210, Fassung vom 2026-12-10
 Fall-IDs: Z1-2026-150k, Z1-2026-139999, Z1-2026-140k, Z3-2026-216k, Z3-2026-215999, B-2026-5404k, B-2026-5403999, S-2026-750k, S-2026-749999, Z1-2024-141k, Z1-2026-141k, Z3-2024-217k, Z3-2026-217k, Z1-2019-143500, Z1-2019-144k, Z1-2025-143k, Z1-2026-143k, Z?-2026-150k, Z?-2026-220k, Z?-2026-100k, Z!-2026-150k, Z1-2026-135-145k, Z1-2026-150-160k, B-2024-5538k, B-2026-5300-5400k, S?-2026-800k, D?-2026-150k, Z1-2020-139k, Z3-2020-214k, B-2020-5350k, Z1-2021-139500, Z1-2022-140k, Z1-2022-139500, Z3-2022-215k, B-2022-5382k, SXVI?-2026-300k
 Losfall-IDs: L-B-2026, L-B-2026-toomuch, L-B-2026-limit, L-B-2026-below, L-L-2026, L-L-2026-toomuch, L-L-2026-below, L-L?-2026, L-L?-2026-mid, L-S-2026
 Querverweise (innere Verweise, vom Skript gesammelt, von Lean geprüft):
-  BVergG 2018: 1107 innere Verweise gegen 380 geltende Stellen, alle lösen sich auf.
-  BVergGKonz 2018: 327 innere Verweise gegen 124 geltende Stellen, alle lösen sich auf.
-  BVergGVS 2012: 470 innere Verweise gegen 155 geltende Stellen, alle lösen sich auf.
-  ABGB: 1820 innere Verweise gegen 1333 geltende Stellen, § 870 → § 55 ohne geltende Stelle; § 904 → § 704 ohne geltende Stelle; § 953 → § 952 ohne geltende Stelle.
-  MRG: 387 innere Verweise gegen 83 geltende Stellen, § 37 → § 44 ohne geltende Stelle; § 59 → § 29a ohne geltende Stelle.
-  BO für Wien: 707 innere Verweise gegen 185 geltende Stellen, alle lösen sich auf.
+  BVergG 2018: 729 innere Verweise gegen 380 geltende Stellen, alle lösen sich auf.
+  BVergGKonz 2018: 206 innere Verweise gegen 124 geltende Stellen, alle lösen sich auf.
+  BVergGVS 2012: 315 innere Verweise gegen 155 geltende Stellen, alle lösen sich auf.
+  ABGB: 502 innere Verweise gegen 1333 geltende Stellen, § 870 → § 55 ohne geltende Stelle; § 904 → § 704 ohne geltende Stelle; § 953 → § 952 ohne geltende Stelle.
+  MRG: 317 innere Verweise gegen 83 geltende Stellen, § 37 → § 44 ohne geltende Stelle; § 59 → § 29a ohne geltende Stelle.
+  BO für Wien: 530 innere Verweise gegen 185 geltende Stellen, alle lösen sich auf.
   NÖ BO 2014: 410 innere Verweise gegen 87 geltende Stellen, alle lösen sich auf.
   Oö. BauO 1994: 272 innere Verweise gegen 66 geltende Stellen, alle lösen sich auf.
   Stmk. BauG: 170 innere Verweise gegen 146 geltende Stellen, alle lösen sich auf.
   TBO 2022: 461 innere Verweise gegen 82 geltende Stellen, alle lösen sich auf.
-  K-BO 1996: 234 innere Verweise gegen 59 geltende Stellen, § 7 → § 7b ohne geltende Stelle.
+  K-BO 1996: 231 innere Verweise gegen 59 geltende Stellen, § 7 → § 7b ohne geltende Stelle.
+  Sbg. BauPolG: 126 innere Verweise gegen 38 geltende Stellen, alle lösen sich auf.
+  Sbg. BauTG 2015: 31 innere Verweise gegen 64 geltende Stellen, alle lösen sich auf.
+  Vbg. BauG: 175 innere Verweise gegen 78 geltende Stellen, alle lösen sich auf.
+  Bgld. BauG: 43 innere Verweise gegen 43 geltende Stellen, alle lösen sich auf.
 
 Z1-2026-150k · Lieferauftrag · in Anhang III genannt · Stichtag 10.12.2026 · 150 000 Euro
   Lieferauftrag eines in Anhang III genannten Auftraggebers, geschätzter Wert 150 000 Euro, Stichtag 10.12.2026.

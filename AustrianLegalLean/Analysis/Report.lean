@@ -15,6 +15,10 @@ import AustrianLegalLean.Statutes.Generated.OoeBauO1994References
 import AustrianLegalLean.Statutes.Generated.StmkBauGReferences
 import AustrianLegalLean.Statutes.Generated.TBO2022References
 import AustrianLegalLean.Statutes.Generated.KBO1996References
+import AustrianLegalLean.Statutes.Generated.SbgBauPolGReferences
+import AustrianLegalLean.Statutes.Generated.SbgBauTG2015References
+import AustrianLegalLean.Statutes.Generated.VbgBauGReferences
+import AustrianLegalLean.Statutes.Generated.BgldBauGReferences
 import AustrianLegalLean.Statutes.Generated.MRGFine
 
 /-!
@@ -450,7 +454,35 @@ def rules : List Rule :=
         "AustrianLegalLean.Refs.KBO1996.dangling_refs",
         "AustrianLegalLean.Refs.KBO1996.dangling_targets",
         "AustrianLegalLean.Refs.KBO1996.dangling_sources",
-        "AustrianLegalLean.Refs.KBO1996.everyReference"] } ]
+        "AustrianLegalLean.Refs.KBO1996.everyReference",
+        "AustrianLegalLean.Refs.SbgBauPolG.inForce_sorted",
+        "AustrianLegalLean.Refs.SbgBauPolG.inForce_keys",
+        "AustrianLegalLean.Refs.SbgBauPolG.keys_distinct",
+        "AustrianLegalLean.Refs.SbgBauPolG.dangling_refs",
+        "AustrianLegalLean.Refs.SbgBauPolG.dangling_targets",
+        "AustrianLegalLean.Refs.SbgBauPolG.dangling_sources",
+        "AustrianLegalLean.Refs.SbgBauPolG.allResolve",
+        "AustrianLegalLean.Refs.SbgBauTG2015.inForce_sorted",
+        "AustrianLegalLean.Refs.SbgBauTG2015.inForce_keys",
+        "AustrianLegalLean.Refs.SbgBauTG2015.keys_distinct",
+        "AustrianLegalLean.Refs.SbgBauTG2015.dangling_refs",
+        "AustrianLegalLean.Refs.SbgBauTG2015.dangling_targets",
+        "AustrianLegalLean.Refs.SbgBauTG2015.dangling_sources",
+        "AustrianLegalLean.Refs.SbgBauTG2015.allResolve",
+        "AustrianLegalLean.Refs.VbgBauG.inForce_sorted",
+        "AustrianLegalLean.Refs.VbgBauG.inForce_keys",
+        "AustrianLegalLean.Refs.VbgBauG.keys_distinct",
+        "AustrianLegalLean.Refs.VbgBauG.dangling_refs",
+        "AustrianLegalLean.Refs.VbgBauG.dangling_targets",
+        "AustrianLegalLean.Refs.VbgBauG.dangling_sources",
+        "AustrianLegalLean.Refs.VbgBauG.allResolve",
+        "AustrianLegalLean.Refs.BgldBauG.inForce_sorted",
+        "AustrianLegalLean.Refs.BgldBauG.inForce_keys",
+        "AustrianLegalLean.Refs.BgldBauG.keys_distinct",
+        "AustrianLegalLean.Refs.BgldBauG.dangling_refs",
+        "AustrianLegalLean.Refs.BgldBauG.dangling_targets",
+        "AustrianLegalLean.Refs.BgldBauG.dangling_sources",
+        "AustrianLegalLean.Refs.BgldBauG.allResolve"] } ]
 
 /-! ### Querverweise -/
 
@@ -499,7 +531,19 @@ def referenceAudits : List ReferenceAudit :=
       dangling := Refs.TBO2022.danglingRefs, proof := "AustrianLegalLean.Refs.TBO2022.allResolve" },
     { law := "K-BO 1996", sourceId := "ris-lrkons-kbo1996-20261210",
       inForce := Refs.KBO1996.inForceKeys.length, references := Refs.KBO1996.references.length,
-      dangling := Refs.KBO1996.danglingRefs, proof := "AustrianLegalLean.Refs.KBO1996.everyReference" } ]
+      dangling := Refs.KBO1996.danglingRefs, proof := "AustrianLegalLean.Refs.KBO1996.everyReference" },
+    { law := "Sbg. BauPolG", sourceId := "ris-lrkons-sbgbaupolg-20261210",
+      inForce := Refs.SbgBauPolG.inForceKeys.length, references := Refs.SbgBauPolG.references.length,
+      dangling := Refs.SbgBauPolG.danglingRefs, proof := "AustrianLegalLean.Refs.SbgBauPolG.allResolve" },
+    { law := "Sbg. BauTG 2015", sourceId := "ris-lrkons-sbgbautg2015-20261210",
+      inForce := Refs.SbgBauTG2015.inForceKeys.length, references := Refs.SbgBauTG2015.references.length,
+      dangling := Refs.SbgBauTG2015.danglingRefs, proof := "AustrianLegalLean.Refs.SbgBauTG2015.allResolve" },
+    { law := "Vbg. BauG", sourceId := "ris-lrkons-vbgbaug-20261210",
+      inForce := Refs.VbgBauG.inForceKeys.length, references := Refs.VbgBauG.references.length,
+      dangling := Refs.VbgBauG.danglingRefs, proof := "AustrianLegalLean.Refs.VbgBauG.allResolve" },
+    { law := "Bgld. BauG", sourceId := "ris-lrkons-bgldbaug-20261210",
+      inForce := Refs.BgldBauG.inForceKeys.length, references := Refs.BgldBauG.references.length,
+      dangling := Refs.BgldBauG.danglingRefs, proof := "AustrianLegalLean.Refs.BgldBauG.allResolve" } ]
 
 /-- Eine Zeile je Vorschrift: innere Verweise, geltende Stellen, Verweise ohne Ziel. -/
 def referenceText (audit : ReferenceAudit) : String :=

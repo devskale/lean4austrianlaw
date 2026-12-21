@@ -1,0 +1,17 @@
+{
+ "plain": 126,
+ "inForce": 38,
+ "targets": 24,
+ "danglingTargets": [],
+ "danglingReferences": [],
+ "kinds": {
+  "instruction": 105,
+  "plain": 126,
+  "external": 80,
+  "historic": 41
+ },
+ "total": 352,
+ "sourceId": "ris-lrkons-sbgbaupolg-20261210",
+ "abbreviation": "Sbg. BauPolG",
+ "note": "Sammlung und Einordnung der Verweise trifft das Skript; die Auflösung der inneren Verweise prüft Lean (siehe die erzeugte Datei)."
+}

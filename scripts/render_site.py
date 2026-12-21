@@ -13,7 +13,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from fetch_sources import slug
+from fetch_sources import slug as file_slug
 
 ROOT = Path(__file__).resolve().parents[1]
 TARGET = ROOT / "docs/site/index.html"
@@ -622,8 +622,8 @@ def references_section(demo):
     """Querverweise: das Skript sammelt und ordnet ein, Lean prüft die inneren Verweise."""
     rows = []
     for audit in demo.get("references", []):
-        report = ROOT / "reports" / f"verweise-{slug(audit['law'])}.json"
-        kinds = json.loads(report.read_text(encoding="utf-8")).get("kinds", {}) if report.exists() else {}
+        report = ROOT / "reports" / f"verweise-{file_slug(audit['law'])}.json"
+        kinds = json.loads(report.read_text(encoding="utf-8"))["kinds"]
         dangling = audit["dangling"]
         if dangling:
             cell = "<br>".join(f'<span title="{e(ref["quote"])}">{e(ref["source"])} → § {e(ref["target"])}</span>'
@@ -975,7 +975,7 @@ def render(demo, manifest, inventories, axioms, generated):
         inventory = inventories.get(item["id"], {})
         lapsed = inventory.get("checked", {}).get("lapsed", {}).get("records")
         last = inventory.get("checked", {}).get("paragraph", {}).get("maxStem")
-        inventory_link = (f'<a href="{REPO}/reports/inventar-{slug(item["abbreviation"])}.md">'
+        inventory_link = (f'<a href="{REPO}/reports/inventar-{file_slug(item["abbreviation"])}.md">'
                           f'Inventar</a>') if inventory else "–"
         organ = item.get("stammfassung") or item.get("kundmachungsorgan") or ""
         law = item["law"] if item.get("lawType") in ("BG", "LG") else organ + " (" + item["law"][:60] + "…)"
@@ -1009,7 +1009,7 @@ Ist die Befristung zu kurz oder nur mündlich, gilt der Vertrag als unbefristet.
 {lease_calculator_form(mietrechner)}
 
 <h2 id="befunde">Was wir im Gesetz gefunden haben</h2>
-<p class="lede-text">Wir haben die inneren Verweise in {len(audits)} Gesetzen geprüft, vom Vergaberecht über das ABGB bis zu Mietrecht und sechs Bauordnungen: Gibt es die genannte Stelle noch? {len(faults)} Befunde halten wir für mutmaßliche Fehler. Drei Beispiele:</p>
+<p class="lede-text">Wir haben die inneren Verweise in {len(audits)} Gesetzen geprüft, vom Vergaberecht über das ABGB bis zu Mietrecht und dem Baurecht aller neun Länder: Gibt es die genannte Stelle noch? {len(faults)} Befunde halten wir für mutmaßliche Fehler. Drei Beispiele:</p>
 <ul>
 <li><b>BVergGVS 2012 § 112 Abs. 4</b> spricht von Rahmenvereinbarungen „gemäß § 30 Abs. 3 oder 4 Z 1“. § 30 Abs. 4 hat keine Z 1. Vermutlich ist § 130 gemeint, der genau das regelt.</li>
 <li><b>BVergG 2018 § 151 Abs. 8</b> erklärt § 64 Abs. 6 für anwendbar. Diesen Absatz hat die Novelle 2026 mit 1. Oktober aufgehoben.</li>
@@ -1042,7 +1042,7 @@ Wie wir prüfen: <a href="#querverweise">Querverweise</a>.</p>
 <h2 id="umfang">Was das Projekt kann und was nicht</h2>
 <ul>
 <li>Inhaltlich bearbeitet sind {bvergg_done} von {bvergg_last} Paragraphen des BVergG 2018: die Schwellenwerte, der geschätzte Auftragswert und die Lose (§§ 12 bis 16). Auf Verweise geprüft sind {len(audits)} Gesetze.</li>
-<li>Mietrecht (MRG) und Baurecht (Bauordnungen von Wien, Niederösterreich, Oberösterreich, Steiermark, Tirol und Kärnten) sind archiviert und auf ihre Struktur geprüft. Codiert ist daraus eine Regel: die <a href="belege.html#befristung">Mindestbefristung von Mietverträgen</a> (§ 29 MRG). Burgenland, Salzburg und Vorarlberg fehlen noch.</li>
+<li>Mietrecht (MRG) und Baurecht (zehn Gesetze der neun Länder) sind archiviert und auf ihre Struktur geprüft. Codiert ist daraus eine Regel: die <a href="belege.html#befristung">Mindestbefristung von Mietverträgen</a> (§ 29 MRG).</li>
 <li>Nicht erfasst sind Sektorenauftraggeber, Konzessionen, Aufträge im Verteidigungsbereich, Wettbewerbe und die Wahl des Vergabeverfahrens.</li>
 <li>Die juristische Durchsicht der Lesarten durch eine zweite Person steht aus. Wer das tun möchte: Der <a href="review-bogen.html">Review-Bogen</a> liegt bereit, Rückmeldungen gern als <a href="https://github.com/devskale/lean4austrianlaw/issues">Issue</a>.</li>
 </ul>
@@ -1331,7 +1331,7 @@ def main():
     inventories = {}
     for item in manifest.get("sources", []):
         if item["role"] == "normative_source":
-            name = f'reports/inventar-{slug(item["abbreviation"])}.json'
+            name = f'reports/inventar-{file_slug(item["abbreviation"])}.json'
             inventories[item["id"]] = load(name, {})
     axioms = (ROOT / "reports/axioms.txt").read_text(encoding="utf-8") if (ROOT / "reports/axioms.txt").exists() else ""
     TARGET.parent.mkdir(parents=True, exist_ok=True)

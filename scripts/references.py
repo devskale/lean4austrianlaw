@@ -23,7 +23,8 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "sources/manifest.json"
 
 REFERENCE = re.compile(
-    r"§§?\.*\s*((?:\d+[a-z]?)(?:\s*(?:bis|und|u\.|oder|bzw|sowie|,|–|—|-)\s*\d+[a-z]?)*)")
+    r"§§?\.*\)?\s*((?:\d+[a-z]?)(?:\s*(?:bis|und|u\.|oder|bzw|sowie|,|–|—|-)\s*\d+[a-z]?)*)")
+# "§§ 2 Abs 2, (§) 3": das eingeklammerte Zeichen steht im Salzburger Baupolizeigesetz so.
 CONNECTOR = re.compile(r"\s*(bis|und|u\.|oder|bzw|sowie|,|–|—|-)\s*")
 # §-Zeichen ohne Nummer, gelesen: "in den vorhergehenden §§.in Rücksicht einer neuen Bauführung".
 UNNUMBERED = {("ABGB", "§ 342")}
@@ -34,9 +35,16 @@ SKIP = {"ff", "Oö", "NÖ", "Stmk", "Bgld", "Sbg", "Vbg"}
 # Einzeln gelesen: Das andere Gesetz steht erst am Ende einer langen Aufzählung.
 READ_EXTERNAL = {("MRG", "§ 37", "62"): "AußStrG", ("MRG", "§ 37", "65"): "AußStrG",
                  **{("TBO 2022", "§ 34", key): "Tiroler Raumordnungsgesetz 2022" for key in ("44", "55", "75", "84", "120")},
-                 **{("TBO 2022", "§ 8", key): "Tiroler Raumordnungsgesetz 2022" for key in ("43", "47a", "48", "50")}}
+                 **{("TBO 2022", "§ 8", key): "Tiroler Raumordnungsgesetz 2022" for key in ("43", "47a", "48", "50")},
+                 ("Sbg. BauPolG", "§ 2", "36"): "Salzburger Raumordnungsgesetz 2009",
+                 ("Vbg. BauG", "§ 26", "12"): "Raumplanungsgesetz", ("Vbg. BauG", "§ 26a", "12"): "Raumplanungsgesetz",
+                 ("Vbg. BauG", "§ 38", "36"): "Bauproduktegesetz",
+                 ("Bgld. BauG", "§ 30", "81"): "Eisenstädter Stadtrecht",
+                 **{("Bgld. BauG", "§ 33", key): "Burgenländisches Raumplanungsgesetz" for key in ("14b", "20", "25")},
+                 ("Bgld. BauG", "§ 35", "52"): "Burgenländische Bauordnung 1969"}
 # Inkrafttreten von Novellen: Die Bestimmung zählt geänderte Stellen auf, auch später wieder entfallene.
-COMMENCEMENT = {("Stmk. BauG", "§ 120a")}
+COMMENCEMENT = {("Stmk. BauG", "§ 120a"), ("Sbg. BauPolG", "§ 24"), ("Sbg. BauPolG", "§ 24a"),
+                ("Sbg. BauPolG", "§ 24b"), ("Sbg. BauTG 2015", "§ 57"), ("Bgld. BauG", "§ 35")}
 LAW_ENDING = re.compile(
     r"(gesetz|gesetzes|gesetzbuch|gesetzbuchs|gesetzbuches|ordnung|buch|buches|blatt|abkommen|pakt|richtlinie|verordnung|"
     r"konvention|vertrag|code|statut)$", re.I)
@@ -144,6 +152,8 @@ def collect(source):
             category = classify(kind, before, after, own)
             if (source["abbreviation"], label) in COMMENCEMENT and category == "plain":
                 category = "historic"
+            if match.start() == 0 and label == "§ " + match.group(1):
+                continue  # Der Text beginnt mit der eigenen Paragraphenzahl (Sbg. BauPolG), kein Verweis.
             for key in expand(match.group(1)):
                 quote_start = max(0, match.start() - 60)
                 quote = text[quote_start:min(len(text), match.end() + 40)]
