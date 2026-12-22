@@ -6,7 +6,7 @@ Stand: 22. Dezember 2026. Dieser Bogen listet jede Stelle, an der das Modell den
 
 **Was wir erbitten:** je Punkt ein Ergebnis (zutreffend, anders zu lesen, strittig), möglichst mit Beleg aus Kommentar oder Rechtsprechung. Rückmeldungen nimmt das [Issue-Verzeichnis](https://github.com/devskale/lean4austrianlaw/issues) entgegen.
 
-L1 bis L13 betreffen die Schwellenwerte: L2, L3, L5 und L6 entscheiden Fälle, L9 bis L11 betreffen nur die Beispiele zur Schätzung. L14 bis L16 betreffen die Mindestbefristung im Mietrecht, L17 bis L20 das Datum von Eignungsnachweisen im Vergaberecht, L21 und L22 Signatur und Unterschrift, L23 bis L29 strittige Punkte der Eignungsprüfung.
+L1 bis L13 betreffen die Schwellenwerte: L2, L3, L5 und L6 entscheiden Fälle, L9 bis L11 betreffen nur die Beispiele zur Schätzung. L14 bis L16 betreffen die Mindestbefristung im Mietrecht, L17 bis L20 das Datum von Eignungsnachweisen im Vergaberecht, L21 und L22 Signatur und Unterschrift, L23 bis L30 strittige Punkte der Eignungsprüfung.
 
 ## L1. „mindestens“ und „nicht erreicht“
 
@@ -455,7 +455,7 @@ Wortlaut [bvergg2018.78.4.z2.minor]: „nur ein geringfügiger Rückstand hinsic
 
 Wortlaut [bvergg2018.78.4.z3.disproportionate]: „der Ausschluss aus anderen Gründen offensichtlich unverhältnismäßig wäre“
 
-- **Unsere Lesart:** Ob ein Rückstand geringfügig ist, ist Angabe des Falls. Ein fester Betrag kann die Regel nicht wiedergeben. Nach den Erläuterungen (69 BlgNR 26. GP, zu § 78) kommt es auf den Einzelfall an: laufender oder eben beendeter Zeitraum, Zeitpunkt des Entstehens, Höhe im Verhältnis zum Unternehmen, etwa zum Umsatz. LVwG Niederösterreich 25.7.2020, LVwG-VG-6/001-2020, hielt rund 9 und 10 % der jährlichen sozialen Aufwendungen für nicht geringfügig.
+- **Unsere Lesart:** Ob ein Rückstand geringfügig ist, ist in den Fällen `E-R-…` Angabe des Falls; wie man es beurteilt, steht in L30. Ein fester Betrag kann die Regel nicht wiedergeben. Nach den Erläuterungen (69 BlgNR 26. GP, zu § 78) kommt es auf den Einzelfall an: laufender oder eben beendeter Zeitraum, Zeitpunkt des Entstehens, Höhe im Verhältnis zum Unternehmen, etwa zum Umsatz. LVwG Niederösterreich 25.7.2020, LVwG-VG-6/001-2020, hielt rund 9 und 10 % der jährlichen sozialen Aufwendungen für nicht geringfügig.
 - **Fremder Rückstand:** Bei Z 6 zählt nach den Erläuterungen nur der Verstoß des Unternehmens selbst.
 - **Auswirkung:** Fälle `E-R-…`. Eine Bagatellgrenze in einem Prüfprogramm ist eine Arbeitsregel, keine Rechtsregel.
 - **In Lean:** `mustExclude`, `no_fixed_amount`, `settled_never_excluded`, `foreign_never_excluded`.
@@ -529,3 +529,26 @@ Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Komme
 | Datum | Wer | Punkte | Ergebnis |
 |---|---|---|---|
 | – | – | – | Noch keine Durchsicht. |
+
+## L30. Maßstab für „geringfügig“
+
+Der Wortlaut steht bei L25 (§ 78 Abs. 4 Z 2 BVergG 2018). Eine Grenze nennt er nicht, und eine Entscheidung des VwGH dazu haben wir nicht gefunden (Suche im RIS am 22.12.2026). Die folgenden Quellen sind gelesen, aber nicht archiviert.
+
+| Quelle | Was sie sagt | Grenze der Aussagekraft |
+|---|---|---|
+| EuGH 10.7.2014, C-358/12 | Ein Ausschluss erst über 100 Euro und zugleich über 5 % des Geschuldeten je Zeitraum ist zulässig. | Italienische Regel. Der Gerichtshof erlaubt sie, schreibt sie aber nicht vor. |
+| BVwG 25.7.2014, W187 2008585-2 | Zieht das Urteil auch für Steuern heran. 12.968,75 Euro sind hoch, weil sie den Großteil der Quartalsschuld von 16.843,06 Euro ausmachen, auch wenn sie neben der Bilanzsumme gering sind. | Zum BVergG 2006; entscheidend war auch der fehlende Nachweis zum Stichtag. |
+| LVwG Niederösterreich 25.7.2020, LVwG-VG-6/001-2020 | 9,1 % und 9,88 % der sozialen Aufwendungen eines Jahres sind nicht geringfügig. | Ein Gericht erster Instanz. |
+| LVwG Vorarlberg 28.5.2020, LVwG-314-1/2020-S1 | Rund 17.600 Euro an Beiträgen für einen Monat, zwei Tage überfällig, sind „beträchtlich“ und tragen den Ausschluss mit. | „Geringfügig“ wird nicht erörtert; die Bewerbung scheiterte auch an den Referenzen. |
+| § 67b Abs. 1 ASVG | Rückstände bis 10 % der Beiträge eines Monats bleiben für die Liste der haftungsfreistellenden Unternehmen außer Betracht. | Anderer Zweck. |
+| Erläuterungen, 69 BlgNR 26. GP, zu § 78 | Einzelfall: laufender oder eben beendeter Zeitraum, Entstehung, Höhe im Verhältnis zum Unternehmen, etwa zum Umsatz. | Keine Zahl. |
+
+- **Unsere Lesart:** Drei Maßstäbe gelten nebeneinander: höchstens 100 Euro oder 5 % eines Monats (`european`), höchstens 10 % eines Monats (`socialInsurance`), unter 9,1 % eines Jahres (`decided`). Dazu die offene Frage, ob ein älterer kleiner Rückstand noch geringfügig ist. Sicher ist nur, was nach allen gleich ausgeht.
+- **Ergebnis:**
+  - Sicher geringfügig: laufender oder eben beendeter Zeitraum, höchstens 10 % eines Monats und dabei höchstens 5 % oder höchstens 100 Euro.
+  - Sicher nicht geringfügig: über 100 Euro und mindestens 9,1 % eines Jahres, also etwas mehr als ein voller Monatsbeitrag.
+  - Dazwischen: offen, zu begründen im Einzelfall.
+- **Annahmen:** „Sicher“ heißt hier nur: nach diesen drei Maßstäben. Bezugsgröße ist das im Durchschnitt je Monat Geschuldete derselben Art; die Entscheidungen verwenden Monat, Quartal oder Jahr. Das LVwG Niederösterreich rechnet mit den sozialen Aufwendungen laut Gewinn- und Verlustrechnung. Ein Vergleich mit dem Umsatz ist nicht modelliert.
+- **Auswirkung:** Fälle `E-G-…`. Eine feste Grenze in Euro trifft es nie: Über jeder Grenze gibt es sicher geringfügige Rückstände. Bis 100 Euro ist ein Rückstand aber nie sicher schädlich.
+- **In Lean:** `ArrearsSize`, `Scale`, `minorUnder`, `certainly_minor_iff`, `certainly_not_minor_iff`, `above_any_limit_minor`, `below_limit_not_minor`, `hundred_euro_never_certainly_not_minor`, `minor_monotone`.
+- **Frage an die Durchsicht:** Ist ein voller, eben erst fälliger Monatsbeitrag noch geringfügig? Das Modell lässt es offen; das LVwG Vorarlberg spricht dagegen.

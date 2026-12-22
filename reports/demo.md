@@ -11,9 +11,9 @@ Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach §§ 12 bis 1
 - 17 Mietfälle zur Mindestbefristung nach § 29 MRG, davon 5 offen. Geprüft wird, ob eine Befristung nach § 29 Abs. 1 Z 3 MRG durchsetzbar ist (Schriftform, Mindestdauer bei Wohnungen, Übergangsrecht des § 49k Abs. 4). Dass § 29 MRG gilt (§ 1 MRG), die Schriftform, die Eigenschaft als Wohnung und die Unternehmereigenschaft des Vermieters sind Fallfeststellungen. Nicht modelliert sind Vereinbarungen vor dem 1.4.2009, das Kündigungsrecht des Mieters, Mietzins und Wertsicherung.
 - 20 Fälle zum Datum von Eignungsnachweisen, davon 8 offen. Geprüft wird nur, ob ein Eignungsnachweis nach seinem Datum verwendbar ist (§§ 46, 47, 79, 81, 82 BVergG 2018, für öffentliche Auftraggeber nach dem 2. Teil). Das Gesetz nennt ein Höchstalter nur für Auskünfte, die der Auftraggeber selbst einholt; für Nachweise der Bieter kommt es aus der Ausschreibung und ist Angabe des Falls. Verfahrensart, Tage und Inhalt des Nachweises sind Fallfeststellungen. Nicht modelliert sind Rahmenvereinbarungen und dynamische Beschaffungssysteme, der spätere Verlust der Eignung, die Nachforderung fehlender Nachweise, Form und Unterschrift, Verfahren vor 2020.
 - 20 Fälle zu Signatur und Unterschrift, davon 7 offen. Geprüft wird, ob eine Unterlage die Signatur oder Unterschrift trägt, die das BVergG 2018 oder die Ausschreibung verlangt (§§ 48, 80, 126, 127, 141, 165, für öffentliche Auftraggeber nach dem 2. Teil). Ob eine Signatur technisch gültig ist, wer unterschrieben hat und ob er das Unternehmen zivilrechtlich binden kann, sind Fallfeststellungen. Nicht modelliert sind die Prüfung von Zertifikaten, Vertretungsregeln im Einzelnen, Bietergemeinschaften, Subunternehmer, Vorgaben der Ausschreibung zur Form der Vollmacht, Papierangebote im Oberschwellenbereich und Sektorenauftraggeber.
-- 39 Fälle zu strittigen Punkten der Eignungsprüfung, davon 12 offen. Sieben Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 78, 79, 80, 87 und 109 BVergG 2018). Ob ein Rückstand geringfügig ist, ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden.
+- 47 Fälle zu strittigen Punkten der Eignungsprüfung, davon 16 offen. Acht Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 78, 79, 80, 87 und 109 BVergG 2018). Für „geringfügig“ nennt das Gesetz keine Grenze; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander. Ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden, nur E-G-BVwG hat Zahlen aus einer veröffentlichten Entscheidung.
 - 16 Einträge der Schwellenwert-Tabelle, jeder gestützt auf Fußnote, Betrag und Anwendungstag der Kundmachung.
-- 13 Regeln mit 277 geprüften Nachweisen.
+- 13 Regeln mit 285 geprüften Nachweisen.
 
 ## Offene Ergebnisse
 
@@ -49,6 +49,10 @@ Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach §§ 12 bis 1
 - **E-P-Aufsichtsrat-tätig**: ob „in der Geschäftsführung tätig“ so weit reicht wie § 78 Abs. 2 Z 1.
 - **E-P-Vollmacht**: ob Vollmacht oder Beteiligung „Vertretungs-, Entscheidungs- oder Kontrollbefugnisse“ gibt.
 - **E-R-klein**: ob der Rückstand für dieses Unternehmen geringfügig ist.
+- **E-G-klein**: welcher Maßstab für „geringfügig“ gilt.
+- **E-G-800**: welcher Maßstab für „geringfügig“ gilt.
+- **E-G-alt**: ob ein älterer kleiner Rückstand noch geringfügig ist.
+- **E-G-Monat**: welcher Maßstab für „geringfügig“ gilt.
 - **E-M-zwischen**: welche der widersprüchlichen Mindestsummen gilt.
 - **E-D-Insolvenz-Person**: ob der Verwendung personenbezogener Daten zugestimmt wurde.
 - **E-D-Firmenbuch**: ob der Auftraggeber die Datenbank direkt und kostenlos abfragen kann.
@@ -665,6 +669,38 @@ E-R-hoch · Ist wegen des Rückstands auszuschließen?
 E-R-fremd · Ist wegen des Rückstands auszuschließen?
   Der Rückstand auf dem vorgelegten Kontoauszug betrifft ein anderes Unternehmen.
   → kein Ausschluss
+
+E-G-Rest · Ist der Rückstand geringfügig?
+  Restbetrag von 60 Euro aus dem letzten Monat; laufend fallen 3.500 Euro Beiträge im Monat an.
+  → geringfügig
+
+E-G-300 · Ist der Rückstand geringfügig?
+  Rückstand von 300 Euro aus dem letzten Monat bei 10.000 Euro Beiträgen im Monat.
+  → geringfügig
+
+E-G-klein · Ist der Rückstand geringfügig?
+  Rückstand von 90 Euro aus dem letzten Monat bei nur 500 Euro Beiträgen im Monat.
+  → offen · welcher Maßstab für „geringfügig“ gilt
+
+E-G-800 · Ist der Rückstand geringfügig?
+  Rückstand von 800 Euro aus dem letzten Monat bei 10.000 Euro Beiträgen im Monat.
+  → offen · welcher Maßstab für „geringfügig“ gilt
+
+E-G-alt · Ist der Rückstand geringfügig?
+  Rückstand von 300 Euro bei 10.000 Euro Beiträgen im Monat, seit einem Jahr offen.
+  → offen · ob ein älterer kleiner Rückstand noch geringfügig ist
+
+E-G-Monat · Ist der Rückstand geringfügig?
+  Ein voller Monatsbeitrag von 10.000 Euro ist seit wenigen Tagen überfällig.
+  → offen · welcher Maßstab für „geringfügig“ gilt
+
+E-G-zwei · Ist der Rückstand geringfügig?
+  Zwei volle Monatsbeiträge von je 10.000 Euro sind offen.
+  → nicht geringfügig
+
+E-G-BVwG · Ist der Rückstand geringfügig?
+  Zahlen aus BVwG 25.7.2014, W187 2008585-2: Abgabenrückstand von 12.968,75 Euro bei 16.843,06 Euro Steuerschuld im Quartal, seit sechs Wochen fällig. Das Gericht sah den Betrag als hoch an.
+  → nicht geringfügig
 
 E-M-unter · Ist die Mindestsumme erreicht?
   Die Ausschreibung nennt als Deckungssumme an einer Stelle 500.000, an einer anderen 1.500.000 Euro; versichert sind 400.000 Euro.

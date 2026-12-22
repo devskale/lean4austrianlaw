@@ -3,7 +3,7 @@
  "sourceId": "ris-brkons-bvergg2018-20261210",
  "fassungVom": "2026-12-10",
  "fassungAggregateSha256": "760c6bf9b93559b172119ae06d4596765c8ebd0bf15a7cd05ff61c340fffac29",
- "scope": "Sieben Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 78, 79, 80, 87 und 109 BVergG 2018). Ob ein Rückstand geringfügig ist, ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden.",
+ "scope": "Acht Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 78, 79, 80, 87 und 109 BVergG 2018). Für „geringfügig“ nennt das Gesetz keine Grenze; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander. Ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden, nur E-G-BVwG hat Zahlen aus einer veröffentlichten Entscheidung.",
  "persons": [
   {
    "demand": "statutory",
@@ -203,9 +203,34 @@
    "review": "L24"
   },
   {
+   "id": "minor",
+   "text": "Maßstab für „geringfügig“ und Bedeutung des Zeitraums",
+   "review": "L30"
+  },
+  {
    "id": "minimum",
    "text": "Widersprüchliche Mindestsummen in der Ausschreibung",
    "review": "L26"
+  }
+ ],
+ "minorArrears": [
+  {
+   "id": "european",
+   "minorIf": "höchstens 100 Euro oder höchstens 5 % des im Monat Geschuldeten",
+   "source": "EuGH 10.7.2014, C-358/12",
+   "binding": false
+  },
+  {
+   "id": "socialInsurance",
+   "minorIf": "höchstens 10 % des im Monat Geschuldeten",
+   "source": "§ 67b Abs. 1 ASVG",
+   "binding": false
+  },
+  {
+   "id": "decided",
+   "minorIf": "unter 9,1 % des im Jahr Geschuldeten",
+   "source": "LVwG Niederösterreich 25.7.2020, LVwG-VG-6/001-2020",
+   "binding": false
   }
  ],
  "cases": [
@@ -922,6 +947,182 @@
     "status": "certain",
     "answer": false,
     "text": "kein Ausschluss",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-G-Rest",
+   "description": "Restbetrag von 60 Euro aus dem letzten Monat; laufend fallen 3.500 Euro Beiträge im Monat an.",
+   "question": "minor",
+   "questionText": "Ist der Rückstand geringfügig?",
+   "facts": {
+    "cents": 6000,
+    "monthlyDueCents": 350000,
+    "running": "yes"
+   },
+   "sources": [
+    "bvergg2018.78.4.refrain",
+    "bvergg2018.78.4.z2.minor"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "geringfügig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-G-300",
+   "description": "Rückstand von 300 Euro aus dem letzten Monat bei 10.000 Euro Beiträgen im Monat.",
+   "question": "minor",
+   "questionText": "Ist der Rückstand geringfügig?",
+   "facts": {
+    "cents": 30000,
+    "monthlyDueCents": 1000000,
+    "running": "yes"
+   },
+   "sources": [
+    "bvergg2018.78.4.refrain",
+    "bvergg2018.78.4.z2.minor"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "geringfügig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-G-klein",
+   "description": "Rückstand von 90 Euro aus dem letzten Monat bei nur 500 Euro Beiträgen im Monat.",
+   "question": "minor",
+   "questionText": "Ist der Rückstand geringfügig?",
+   "facts": {
+    "cents": 9000,
+    "monthlyDueCents": 50000,
+    "running": "yes"
+   },
+   "sources": [
+    "bvergg2018.78.4.refrain",
+    "bvergg2018.78.4.z2.minor"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "welcher Maßstab für „geringfügig“ gilt"
+    ]
+   }
+  },
+  {
+   "id": "E-G-800",
+   "description": "Rückstand von 800 Euro aus dem letzten Monat bei 10.000 Euro Beiträgen im Monat.",
+   "question": "minor",
+   "questionText": "Ist der Rückstand geringfügig?",
+   "facts": {
+    "cents": 80000,
+    "monthlyDueCents": 1000000,
+    "running": "yes"
+   },
+   "sources": [
+    "bvergg2018.78.4.refrain",
+    "bvergg2018.78.4.z2.minor"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "welcher Maßstab für „geringfügig“ gilt"
+    ]
+   }
+  },
+  {
+   "id": "E-G-alt",
+   "description": "Rückstand von 300 Euro bei 10.000 Euro Beiträgen im Monat, seit einem Jahr offen.",
+   "question": "minor",
+   "questionText": "Ist der Rückstand geringfügig?",
+   "facts": {
+    "cents": 30000,
+    "monthlyDueCents": 1000000,
+    "running": "no"
+   },
+   "sources": [
+    "bvergg2018.78.4.refrain",
+    "bvergg2018.78.4.z2.minor"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob ein älterer kleiner Rückstand noch geringfügig ist"
+    ]
+   }
+  },
+  {
+   "id": "E-G-Monat",
+   "description": "Ein voller Monatsbeitrag von 10.000 Euro ist seit wenigen Tagen überfällig.",
+   "question": "minor",
+   "questionText": "Ist der Rückstand geringfügig?",
+   "facts": {
+    "cents": 1000000,
+    "monthlyDueCents": 1000000,
+    "running": "yes"
+   },
+   "sources": [
+    "bvergg2018.78.4.refrain",
+    "bvergg2018.78.4.z2.minor"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "welcher Maßstab für „geringfügig“ gilt"
+    ]
+   }
+  },
+  {
+   "id": "E-G-zwei",
+   "description": "Zwei volle Monatsbeiträge von je 10.000 Euro sind offen.",
+   "question": "minor",
+   "questionText": "Ist der Rückstand geringfügig?",
+   "facts": {
+    "cents": 2000000,
+    "monthlyDueCents": 1000000,
+    "running": "yes"
+   },
+   "sources": [
+    "bvergg2018.78.4.refrain",
+    "bvergg2018.78.4.z2.minor"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht geringfügig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-G-BVwG",
+   "description": "Zahlen aus BVwG 25.7.2014, W187 2008585-2: Abgabenrückstand von 12.968,75 Euro bei 16.843,06 Euro Steuerschuld im Quartal, seit sechs Wochen fällig. Das Gericht sah den Betrag als hoch an.",
+   "question": "minor",
+   "questionText": "Ist der Rückstand geringfügig?",
+   "facts": {
+    "cents": 1296875,
+    "monthlyDueCents": 561435,
+    "running": "yes"
+   },
+   "sources": [
+    "bvergg2018.78.4.refrain",
+    "bvergg2018.78.4.z2.minor"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht geringfügig",
     "reasons": []
    }
   },

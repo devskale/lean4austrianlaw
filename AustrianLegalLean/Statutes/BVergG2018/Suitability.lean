@@ -6,7 +6,7 @@ import AustrianLegalLean.Statutes.BVergG2018.Certificates
 Quelle: RIS, Bundesrecht konsolidiert, Fassung vom 10.12.2026. Die herangezogenen Stellen der
 §§ 78 und 80 lauteten bis 28.2.2026 gleich; die §§ 87 und 109 gelten seit 21.8.2018 unverändert.
 
-Sieben Fragen, die bei der Prüfung von Angeboten strittig sind, jede mit Ja oder Nein zu
+Acht Fragen, die bei der Prüfung von Angeboten strittig sind, jede mit Ja oder Nein zu
 beantworten. Zu jeder werden alle Antworten gesammelt, die nach Beleglage und Lesart möglich
 sind. Stimmen sie überein, ist das Ergebnis sicher, sonst offen.
 -/
@@ -133,6 +133,63 @@ theorem minor_never_excluded (a : Arrears) (h : a.minor = true) : mustExclude a 
 theorem foreign_never_excluded (a : Arrears) (h : a.own = false) : mustExclude a = false := by
   simp [mustExclude, h]
 
+/-! ### Wann ein Rückstand geringfügig ist
+
+Das Gesetz nennt keine Grenze. Statt eine zu erfinden, stehen hier drei Maßstäbe aus Quellen
+nebeneinander (Review-Bogen L30). Keiner davon ist für § 78 Abs. 4 Z 2 verbindlich. Die
+Entscheidungen und § 67b ASVG sind im RIS und auf EUR-Lex gelesen, aber nicht archiviert. -/
+
+/-- Höhe eines Rückstands im Verhältnis zu dem, was das Unternehmen laufend schuldet. -/
+structure ArrearsSize where
+  /-- Fälliger Rückstand in Cent. -/
+  cents : Nat
+  /-- Durchschnittlich je Monat geschuldete Beiträge oder Abgaben derselben Art in Cent. -/
+  month : Nat
+  deriving DecidableEq, Repr
+
+inductive Scale where
+  /-- Bis 100 Euro oder bis 5 % des im Zeitraum Geschuldeten: italienische Regel, die der EuGH
+      gebilligt hat (10.7.2014, C-358/12). Sie gilt in Österreich nicht unmittelbar; das BVwG hat
+      sich daran orientiert (25.7.2014, W187 2008585-2). Zeitraum ist hier der Monat. -/
+  | european
+  /-- Bis 10 % der Beiträge eines Monats: Bagatellgrenze des § 67b Abs. 1 ASVG für die Liste der
+      haftungsfreistellenden Unternehmen, also für einen anderen Zweck. -/
+  | socialInsurance
+  /-- Alles unter der kleinsten Quote, die ein Gericht als nicht geringfügig beurteilt hat: 9,1 %
+      eines Jahres (LVwG Niederösterreich 25.7.2020, LVwG-VG-6/001-2020). Das ist der
+      großzügigste Maßstab, der mit dieser Entscheidung noch vereinbar ist. -/
+  | decided
+  deriving DecidableEq, Repr
+
+def Scale.all : List Scale := [.european, .socialInsurance, .decided]
+
+/-- 9,1 % von zwölf Monaten sind 109,2 % eines Monats. -/
+def Scale.within (s : ArrearsSize) : Scale → Bool
+  | .european => decide (s.cents ≤ 10000) || decide (20 * s.cents ≤ s.month)
+  | .socialInsurance => decide (10 * s.cents ≤ s.month)
+  | .decided => decide (1000 * s.cents < 1092 * s.month)
+
+/-- Nach den Erläuterungen zählt auch, ob der Rückstand aus einem laufenden oder eben beendeten
+    Zeitraum stammt (`running`). Ob ein alter kleiner Rückstand deshalb nicht mehr geringfügig
+    ist, bleibt offen: `periodMatters` ist die strenge Lesart. -/
+def minorUnder (size : ArrearsSize) (running : Bool) (scale : Scale) (periodMatters : Bool) : Bool :=
+  scale.within size && (!periodMatters || running)
+
+/-- Wird der Rückstand kleiner oder das laufend Geschuldete größer, wird das Urteil nach keinem
+    Maßstab strenger. -/
+theorem minor_monotone (a b : ArrearsSize) (running : Bool) (scale : Scale) (strict : Bool)
+    (h1 : b.cents ≤ a.cents) (h2 : a.month ≤ b.month) (h : minorUnder a running scale strict = true) :
+    minorUnder b running scale strict = true := by
+  simp only [minorUnder, Bool.and_eq_true] at h ⊢
+  refine ⟨?_, h.2⟩
+  cases scale <;> simp only [Scale.within, Bool.or_eq_true, decide_eq_true_eq] at h ⊢ <;> omega
+
+/-- Ist der Rückstand der eigene, nachgewiesen, unbezahlt und der Ausschluss sonst
+    verhältnismäßig, hängt alles an der Geringfügigkeit. -/
+theorem exclusion_iff_not_minor (cents : Nat) (h : 0 < cents) (minor : Bool) :
+    mustExclude ⟨cents, true, true, false, minor, false⟩ = !minor := by
+  simp [mustExclude, h]
+
 /-! ### Nachweis aus einer Datenbank -/
 
 /-- Muss der Bieter den Nachweis selbst vorlegen?
@@ -216,6 +273,8 @@ inductive Question where
   | person (role : Role) (demand : Demand)
   /-- Muss wegen eines Rückstands ausgeschlossen werden? -/
   | arrears (cents : Nat) (own established settled minor disproportionate : Evidence)
+  /-- Ist der Rückstand geringfügig? `running`: aus einem laufenden oder eben beendeten Zeitraum. -/
+  | minor (size : ArrearsSize) (running : Evidence)
   /-- Ist die Mindestsumme erreicht? Nennt die Ausschreibung mehrere, zählt jede als Lesart
       (Review-Bogen L26). -/
   | minimum (demanded : List Nat) (offered : Nat)
@@ -236,6 +295,8 @@ def answers : Question → List Bool
   | .arrears cents own established settled minor disproportionate =>
     own.options.flatMap fun o => established.options.flatMap fun e => settled.options.flatMap fun s =>
       minor.options.flatMap fun m => disproportionate.options.map fun d => mustExclude ⟨cents, o, e, s, m, d⟩
+  | .minor size running =>
+    running.options.flatMap fun r => Scale.all.flatMap fun scale => both.map (minorUnder size r scale)
   | .minimum demanded offered => demanded.map fun least => decide (least ≤ offered)
   | .database free personal consent =>
     free.options.flatMap fun f => consent.options.map fun c => mustSubmit f personal c
@@ -260,6 +321,12 @@ def openPoints : Question → List String
     doubt settled "ob bezahlt oder eine Vereinbarung geschlossen wurde" ++
     doubt minor "ob der Rückstand für dieses Unternehmen geringfügig ist" ++
     doubt disproportionate "ob der Ausschluss offensichtlich unverhältnismäßig wäre"
+  | .minor size running =>
+    (if (Scale.all.map (Scale.within size)).eraseDups.length != 1 then ["welcher Maßstab für „geringfügig“ gilt"] else []) ++
+    (match running with
+      | .yes => []
+      | .no => ["ob ein älterer kleiner Rückstand noch geringfügig ist"]
+      | _ => ["ob der Rückstand aus einem laufenden oder eben beendeten Zeitraum stammt"])
   | .minimum _ _ => ["welche der widersprüchlichen Mindestsummen gilt"]
   | .database free personal consent =>
     doubt free "ob der Auftraggeber die Datenbank direkt und kostenlos abfragen kann" ++
@@ -313,6 +380,75 @@ theorem assess_open_witness (q : Question) (some : answers q ≠ []) {reason : S
 /-- Eine einzige verneinende Antwort schließt ein sicheres Ja aus. -/
 theorem not_certain_of_mem {q : Question} (h : false ∈ answers q) : assess q ≠ .certain true :=
   fun finding => Bool.noConfusion (assess_sound q finding false h)
+
+theorem mem_minor_answers (size : ArrearsSize) (running x : Bool) (e : Evidence) (he : running ∈ e.options)
+    (scale : Scale) (strict : Bool) (hx : minorUnder size running scale strict = x) : x ∈ answers (.minor size e) := by
+  simp only [answers, List.mem_flatMap, List.mem_map]
+  exact ⟨running, he, scale, by cases scale <;> simp [Scale.all], strict, by cases strict <;> simp [both], hx⟩
+
+/-- Sicher geringfügig ist ein Rückstand genau dann, wenn er aus einem laufenden oder eben
+    beendeten Zeitraum stammt, höchstens 10 % eines Monats ausmacht und dabei höchstens 5 %
+    oder höchstens 100 Euro. -/
+theorem certainly_minor_iff (size : ArrearsSize) (e : Evidence) :
+    (∀ x ∈ answers (.minor size e), x = true) ↔
+      e = .yes ∧ 10 * size.cents ≤ size.month ∧ (0 < size.month) ∧ (size.cents ≤ 10000 ∨ 20 * size.cents ≤ size.month) := by
+  constructor
+  · intro h
+    have all : ∀ r ∈ e.options, ∀ scale strict, minorUnder size r scale strict = true :=
+      fun r hr scale strict => h _ (mem_minor_answers size r _ e hr scale strict rfl)
+    have yes : e = .yes := by
+      cases e with
+      | yes => rfl
+      | _ =>
+        have := all false (by simp [Evidence.options]) .european true
+        simp [minorUnder] at this
+    subst yes
+    have a := all true (by simp [Evidence.options]) .european false
+    have b := all true (by simp [Evidence.options]) .socialInsurance false
+    have c := all true (by simp [Evidence.options]) .decided false
+    simp [minorUnder, Scale.within] at a b c
+    exact ⟨rfl, b, by omega, a⟩
+  · rintro ⟨rfl, h1, h0, h2⟩ x hx
+    simp only [answers, List.mem_flatMap, List.mem_map] at hx
+    obtain ⟨r, hr, scale, -, strict, -, rfl⟩ := hx
+    have : r = true := by simpa [Evidence.options] using hr
+    subst this
+    cases scale <;> simp [minorUnder, Scale.within] <;> omega
+
+/-- Sicher nicht geringfügig ist er genau dann, wenn er über 100 Euro liegt und mindestens 9,1 %
+    des in einem Jahr Geschuldeten erreicht. Das Alter spielt dann keine Rolle. -/
+theorem certainly_not_minor_iff (size : ArrearsSize) (e : Evidence) :
+    (∀ x ∈ answers (.minor size e), x = false) ↔
+      10000 < size.cents ∧ 1092 * size.month ≤ 1000 * size.cents := by
+  constructor
+  · intro h
+    obtain ⟨r, hr⟩ : ∃ r, r ∈ e.options := by cases e <;> simp [Evidence.options]
+    have a := h _ (mem_minor_answers size r _ e hr .european false rfl)
+    have c := h _ (mem_minor_answers size r _ e hr .decided false rfl)
+    simp [minorUnder, Scale.within] at a c
+    omega
+  · rintro ⟨h1, h2⟩ x hx
+    simp only [answers, List.mem_flatMap, List.mem_map] at hx
+    obtain ⟨r, -, scale, -, strict, -, rfl⟩ := hx
+    cases scale <;> simp [minorUnder, Scale.within] <;> omega
+
+/-- Keine feste Grenze in Euro ist nötig: Über jeder gibt es einen sicher geringfügigen Rückstand. -/
+theorem above_any_limit_minor (limit : Nat) :
+    ∃ size : ArrearsSize, limit < size.cents ∧ ∀ x ∈ answers (.minor size .yes), x = true :=
+  ⟨⟨limit + 1, 20 * (limit + 1)⟩, Nat.lt_succ_self _, (certainly_minor_iff _ _).mpr ⟨rfl, by simp only; omega, by simp only; omega, .inr (Nat.le_refl _)⟩⟩
+
+/-- Und unter keiner Grenze über 100 Euro ist ein Rückstand immer geringfügig. -/
+theorem below_limit_not_minor (limit : Nat) (h : 10000 < limit) (e : Evidence) :
+    ∃ size : ArrearsSize, size.cents ≤ limit ∧ ∀ x ∈ answers (.minor size e), x = false :=
+  ⟨⟨limit, 0⟩, Nat.le_refl _, (certainly_not_minor_iff _ _).mpr ⟨h, by simp only; omega⟩⟩
+
+/-- Bis 100 Euro ist ein Rückstand nie sicher schädlich; sicher geringfügig ist er deshalb noch nicht
+    (Fall `E-G-klein`). -/
+theorem hundred_euro_never_certainly_not_minor (size : ArrearsSize) (h : size.cents ≤ 10000) (e : Evidence) :
+    assess (.minor size e) ≠ .certain false := by
+  intro finding
+  have := (certainly_not_minor_iff size e).mp (assess_sound _ finding)
+  omega
 
 /-- In vor dem 1.3.2026 eingeleiteten Verfahren ist ein nach dem maßgeblichen Ereignis
     ausgestellter Nachweis des Bieters nie sicher verwendbar, auch nicht nach Aufforderung zur
@@ -392,7 +528,8 @@ private def evidenceCase (kind : Certificates.Kind) (initiatedOn eventOn : Date)
 private def d2025 : Date := ⟨2025, 8, 1⟩
 private def open2025 : Date := ⟨2025, 10, 15⟩
 
-/-- Erfundene Beispiele zu Streitfragen aus der Prüfpraxis. -/
+/-- Erfundene Beispiele zu Streitfragen aus der Prüfpraxis; nur `E-G-BVwG` hat Zahlen aus einer
+    veröffentlichten Entscheidung. -/
 def suitabilityCases : List SuitabilityCase :=
   [ { id := "E-N-spät", description := "Verfahren aus 2025. Strafregisterbescheinigung sechs Tage nach der Angebotsöffnung ausgestellt und fristgerecht nachgereicht; was sie über den Tag der Öffnung aussagt, ist ungeklärt.",
       question := .evidence (evidenceCase .criminalRecord d2025 open2025 none ⟨2025, 10, 21⟩ .unknown) none },
@@ -436,6 +573,22 @@ def suitabilityCases : List SuitabilityCase :=
       question := .arrears 4000000 .yes .yes .no .no .no },
     { id := "E-R-fremd", description := "Der Rückstand auf dem vorgelegten Kontoauszug betrifft ein anderes Unternehmen.",
       question := .arrears 9500 .no .yes .no .no .no },
+    { id := "E-G-Rest", description := "Restbetrag von 60 Euro aus dem letzten Monat; laufend fallen 3.500 Euro Beiträge im Monat an.",
+      question := .minor ⟨6000, 350000⟩ .yes },
+    { id := "E-G-300", description := "Rückstand von 300 Euro aus dem letzten Monat bei 10.000 Euro Beiträgen im Monat.",
+      question := .minor ⟨30000, 1000000⟩ .yes },
+    { id := "E-G-klein", description := "Rückstand von 90 Euro aus dem letzten Monat bei nur 500 Euro Beiträgen im Monat.",
+      question := .minor ⟨9000, 50000⟩ .yes },
+    { id := "E-G-800", description := "Rückstand von 800 Euro aus dem letzten Monat bei 10.000 Euro Beiträgen im Monat.",
+      question := .minor ⟨80000, 1000000⟩ .yes },
+    { id := "E-G-alt", description := "Rückstand von 300 Euro bei 10.000 Euro Beiträgen im Monat, seit einem Jahr offen.",
+      question := .minor ⟨30000, 1000000⟩ .no },
+    { id := "E-G-Monat", description := "Ein voller Monatsbeitrag von 10.000 Euro ist seit wenigen Tagen überfällig.",
+      question := .minor ⟨1000000, 1000000⟩ .yes },
+    { id := "E-G-zwei", description := "Zwei volle Monatsbeiträge von je 10.000 Euro sind offen.",
+      question := .minor ⟨2000000, 1000000⟩ .yes },
+    { id := "E-G-BVwG", description := "Zahlen aus BVwG 25.7.2014, W187 2008585-2: Abgabenrückstand von 12.968,75 Euro bei 16.843,06 Euro Steuerschuld im Quartal, seit sechs Wochen fällig. Das Gericht sah den Betrag als hoch an.",
+      question := .minor ⟨1296875, 561435⟩ .yes },
     { id := "E-M-unter", description := "Die Ausschreibung nennt als Deckungssumme an einer Stelle 500.000, an einer anderen 1.500.000 Euro; versichert sind 400.000 Euro.",
       question := .minimum [500000, 1500000] 400000 },
     { id := "E-M-zwischen", description := "Wie zuvor, versichert ist 1.000.000 Euro.",
@@ -496,6 +649,7 @@ def Question.sources : Question → List String
   | .evidence c _ => Certificates.certificateSources c
   | .person _ _ => [Statement.persons]
   | .arrears .. => [Statement.arrears, Statement.refrain, Statement.settled, Statement.minor, Statement.disproportionate]
+  | .minor .. => [Statement.refrain, Statement.minor]
   | .minimum _ _ | .insurance .. => []
   | .database _ personal _ => Statement.database :: (if personal then [Statement.consent] else [])
   | .product d => [if d.validUntil.isSome then Statement.quality else Statement.certificates]
@@ -505,6 +659,7 @@ def suitabilityExpected : List (Finding Bool) :=
   [.open "", .certain false, .open "", .certain true, .open "", .certain false, .open "",
    .certain true, .certain true, .certain true, .certain false, .certain false, .certain true, .open "", .open "",
    .certain false, .certain false, .open "", .certain false, .certain true, .certain false,
+   .certain true, .certain true, .open "", .open "", .open "", .open "", .certain false, .certain false,
    .certain false, .open "", .certain true,
    .certain false, .open "", .open "", .certain true,
    .certain true, .open "", .certain false, .certain true, .certain true, .certain false,

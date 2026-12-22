@@ -4532,6 +4532,488 @@
     },
     {
       "sourceId": "ris-brkons-bvergg2018-20261210",
+      "paragraph": "78",
+      "documentId": "NOR40276063",
+      "fileSha256": "abd5873ebc0af8f7a9803704344ec8913c233dfce1daa0603cec482f156a6126",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.78.1.z6.arrears",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": "6",
+          "excerpt": "der Unternehmer seine Verpflichtungen zur Entrichtung der Sozialversicherungsbeiträge oder der Steuern und Abgaben in Österreich oder nach den Vorschriften des Landes, in dem er seinen Sitz hat, nicht erfüllt hat",
+          "status": "modeled",
+          "premises": [
+            "Ob der Rückstand festgestellt oder nachgewiesen ist (lit. a und b), ist eine Fallfeststellung.",
+            "Die bis 28.2.2026 geltende Fassung lautet an dieser Stelle gleich."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "suitability"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Suitability.above_any_limit_minor",
+              "AustrianLegalLean.BVergG2018.Suitability.age_irrelevant_without_limit",
+              "AustrianLegalLean.BVergG2018.Suitability.all_demands_met",
+              "AustrianLegalLean.BVergG2018.Suitability.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Suitability.assess_sound",
+              "AustrianLegalLean.BVergG2018.Suitability.below_limit_not_minor",
+              "AustrianLegalLean.BVergG2018.Suitability.between_demands_open",
+              "AustrianLegalLean.BVergG2018.Suitability.certainly_minor_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.certainly_not_minor_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.exclusion_iff_not_minor",
+              "AustrianLegalLean.BVergG2018.Suitability.expired_never_current",
+              "AustrianLegalLean.BVergG2018.Suitability.expired_never_insured",
+              "AustrianLegalLean.BVergG2018.Suitability.foreign_never_excluded",
+              "AustrianLegalLean.BVergG2018.Suitability.former_never_needed",
+              "AustrianLegalLean.BVergG2018.Suitability.free_database_waives",
+              "AustrianLegalLean.BVergG2018.Suitability.hundred_euro_never_certainly_not_minor",
+              "AustrianLegalLean.BVergG2018.Suitability.insured_within_term",
+              "AustrianLegalLean.BVergG2018.Suitability.late_old_law_never_certain",
+              "AustrianLegalLean.BVergG2018.Suitability.mem_minor_answers",
+              "AustrianLegalLean.BVergG2018.Suitability.minor_monotone",
+              "AustrianLegalLean.BVergG2018.Suitability.minor_never_excluded",
+              "AustrianLegalLean.BVergG2018.Suitability.no_access_must_submit",
+              "AustrianLegalLean.BVergG2018.Suitability.no_fixed_amount",
+              "AustrianLegalLean.BVergG2018.Suitability.not_certain_of_mem",
+              "AustrianLegalLean.BVergG2018.Suitability.procuration_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.settled_never_excluded",
+              "AustrianLegalLean.BVergG2018.Suitability.signature_never_cures",
+              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_checked",
+              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique"
+            ],
+            "caseIds": [
+              "E-R-Cent",
+              "E-R-Raten",
+              "E-R-fremd",
+              "E-R-hoch",
+              "E-R-klein",
+              "E-R-null"
+            ]
+          }
+        },
+        {
+          "id": "bvergg2018.78.2.z1.persons",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": "1",
+          "excerpt": "die Voraussetzung des Abs. 1 Z 1 in Bezug auf eine Person erfüllt ist, die Mitglied im Verwaltungs-, Leitungs- oder Aufsichtsorgan des Unternehmers ist oder die darin Vertretungs-, Entscheidungs- oder Kontrollbefugnisse hat",
+          "status": "modeled",
+          "premises": [
+            "Prokuristen haben Vertretungsbefugnis; bei anderen Vollmachten sind zwei Lesarten codiert (Review-Bogen L24).",
+            "Die bis 28.2.2026 geltende Fassung lautet an dieser Stelle gleich."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "suitability"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Suitability.above_any_limit_minor",
+              "AustrianLegalLean.BVergG2018.Suitability.age_irrelevant_without_limit",
+              "AustrianLegalLean.BVergG2018.Suitability.all_demands_met",
+              "AustrianLegalLean.BVergG2018.Suitability.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Suitability.assess_sound",
+              "AustrianLegalLean.BVergG2018.Suitability.below_limit_not_minor",
+              "AustrianLegalLean.BVergG2018.Suitability.between_demands_open",
+              "AustrianLegalLean.BVergG2018.Suitability.certainly_minor_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.certainly_not_minor_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.exclusion_iff_not_minor",
+              "AustrianLegalLean.BVergG2018.Suitability.expired_never_current",
+              "AustrianLegalLean.BVergG2018.Suitability.expired_never_insured",
+              "AustrianLegalLean.BVergG2018.Suitability.foreign_never_excluded",
+              "AustrianLegalLean.BVergG2018.Suitability.former_never_needed",
+              "AustrianLegalLean.BVergG2018.Suitability.free_database_waives",
+              "AustrianLegalLean.BVergG2018.Suitability.hundred_euro_never_certainly_not_minor",
+              "AustrianLegalLean.BVergG2018.Suitability.insured_within_term",
+              "AustrianLegalLean.BVergG2018.Suitability.late_old_law_never_certain",
+              "AustrianLegalLean.BVergG2018.Suitability.mem_minor_answers",
+              "AustrianLegalLean.BVergG2018.Suitability.minor_monotone",
+              "AustrianLegalLean.BVergG2018.Suitability.minor_never_excluded",
+              "AustrianLegalLean.BVergG2018.Suitability.no_access_must_submit",
+              "AustrianLegalLean.BVergG2018.Suitability.no_fixed_amount",
+              "AustrianLegalLean.BVergG2018.Suitability.not_certain_of_mem",
+              "AustrianLegalLean.BVergG2018.Suitability.procuration_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.settled_never_excluded",
+              "AustrianLegalLean.BVergG2018.Suitability.signature_never_cures",
+              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_checked",
+              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique"
+            ],
+            "caseIds": [
+              "E-P-Aufsichtsrat",
+              "E-P-Aufsichtsrat-tätig",
+              "E-P-Geschäftsführung",
+              "E-P-Prokura",
+              "E-P-Prokura-nur",
+              "E-P-Prokura-tätig",
+              "E-P-Vollmacht",
+              "E-P-ausgeschieden"
+            ]
+          }
+        },
+        {
+          "id": "bvergg2018.78.4.refrain",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der öffentliche Auftraggeber hat von einem Ausschluss gemäß Abs. 1 Z 6 Abstand zu nehmen, wenn",
+          "status": "modeled",
+          "premises": [
+            "Die bis 28.2.2026 geltende Fassung lautet an dieser Stelle gleich."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "suitability"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Suitability.above_any_limit_minor",
+              "AustrianLegalLean.BVergG2018.Suitability.age_irrelevant_without_limit",
+              "AustrianLegalLean.BVergG2018.Suitability.all_demands_met",
+              "AustrianLegalLean.BVergG2018.Suitability.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Suitability.assess_sound",
+              "AustrianLegalLean.BVergG2018.Suitability.below_limit_not_minor",
+              "AustrianLegalLean.BVergG2018.Suitability.between_demands_open",
+              "AustrianLegalLean.BVergG2018.Suitability.certainly_minor_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.certainly_not_minor_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.exclusion_iff_not_minor",
+              "AustrianLegalLean.BVergG2018.Suitability.expired_never_current",
+              "AustrianLegalLean.BVergG2018.Suitability.expired_never_insured",
+              "AustrianLegalLean.BVergG2018.Suitability.foreign_never_excluded",
+              "AustrianLegalLean.BVergG2018.Suitability.former_never_needed",
+              "AustrianLegalLean.BVergG2018.Suitability.free_database_waives",
+              "AustrianLegalLean.BVergG2018.Suitability.hundred_euro_never_certainly_not_minor",
+              "AustrianLegalLean.BVergG2018.Suitability.insured_within_term",
+              "AustrianLegalLean.BVergG2018.Suitability.late_old_law_never_certain",
+              "AustrianLegalLean.BVergG2018.Suitability.mem_minor_answers",
+              "AustrianLegalLean.BVergG2018.Suitability.minor_monotone",
+              "AustrianLegalLean.BVergG2018.Suitability.minor_never_excluded",
+              "AustrianLegalLean.BVergG2018.Suitability.no_access_must_submit",
+              "AustrianLegalLean.BVergG2018.Suitability.no_fixed_amount",
+              "AustrianLegalLean.BVergG2018.Suitability.not_certain_of_mem",
+              "AustrianLegalLean.BVergG2018.Suitability.procuration_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.settled_never_excluded",
+              "AustrianLegalLean.BVergG2018.Suitability.signature_never_cures",
+              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_checked",
+              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique"
+            ],
+            "caseIds": [
+              "E-G-300",
+              "E-G-800",
+              "E-G-BVwG",
+              "E-G-Monat",
+              "E-G-Rest",
+              "E-G-alt",
+              "E-G-klein",
+              "E-G-zwei",
+              "E-R-Cent",
+              "E-R-Raten",
+              "E-R-fremd",
+              "E-R-hoch",
+              "E-R-klein",
+              "E-R-null"
+            ]
+          }
+        },
+        {
+          "id": "bvergg2018.78.4.z1.settled",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": "1",
+          "excerpt": "er festgestellt hat, dass der Unternehmer seinen Verpflichtungen zur Entrichtung der Sozialversicherungsbeiträge oder der Steuern und Abgaben dadurch nachgekommen ist, dass er die Zahlung vorgenommen oder eine verbindliche Vereinbarung im Hinblick auf die Entrichtung",
+          "status": "modeled",
+          "premises": [
+            "Die bis 28.2.2026 geltende Fassung lautet an dieser Stelle gleich."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "suitability"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Suitability.above_any_limit_minor",
+              "AustrianLegalLean.BVergG2018.Suitability.age_irrelevant_without_limit",
+              "AustrianLegalLean.BVergG2018.Suitability.all_demands_met",
+              "AustrianLegalLean.BVergG2018.Suitability.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Suitability.assess_sound",
+              "AustrianLegalLean.BVergG2018.Suitability.below_limit_not_minor",
+              "AustrianLegalLean.BVergG2018.Suitability.between_demands_open",
+              "AustrianLegalLean.BVergG2018.Suitability.certainly_minor_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.certainly_not_minor_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.exclusion_iff_not_minor",
+              "AustrianLegalLean.BVergG2018.Suitability.expired_never_current",
+              "AustrianLegalLean.BVergG2018.Suitability.expired_never_insured",
+              "AustrianLegalLean.BVergG2018.Suitability.foreign_never_excluded",
+              "AustrianLegalLean.BVergG2018.Suitability.former_never_needed",
+              "AustrianLegalLean.BVergG2018.Suitability.free_database_waives",
+              "AustrianLegalLean.BVergG2018.Suitability.hundred_euro_never_certainly_not_minor",
+              "AustrianLegalLean.BVergG2018.Suitability.insured_within_term",
+              "AustrianLegalLean.BVergG2018.Suitability.late_old_law_never_certain",
+              "AustrianLegalLean.BVergG2018.Suitability.mem_minor_answers",
+              "AustrianLegalLean.BVergG2018.Suitability.minor_monotone",
+              "AustrianLegalLean.BVergG2018.Suitability.minor_never_excluded",
+              "AustrianLegalLean.BVergG2018.Suitability.no_access_must_submit",
+              "AustrianLegalLean.BVergG2018.Suitability.no_fixed_amount",
+              "AustrianLegalLean.BVergG2018.Suitability.not_certain_of_mem",
+              "AustrianLegalLean.BVergG2018.Suitability.procuration_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.settled_never_excluded",
+              "AustrianLegalLean.BVergG2018.Suitability.signature_never_cures",
+              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_checked",
+              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique"
+            ],
+            "caseIds": [
+              "E-R-Cent",
+              "E-R-Raten",
+              "E-R-fremd",
+              "E-R-hoch",
+              "E-R-klein",
+              "E-R-null"
+            ]
+          }
+        },
+        {
+          "id": "bvergg2018.78.4.z2.minor",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": "2",
+          "excerpt": "nur ein geringfügiger Rückstand hinsichtlich der Sozialversicherungsbeiträge oder der Steuern und Abgaben besteht",
+          "status": "modeled",
+          "premises": [
+            "Das Gesetz nennt keinen Betrag; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander (Review-Bogen L25 und L30).",
+            "Die bis 28.2.2026 geltende Fassung lautet an dieser Stelle gleich."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "suitability"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Suitability.above_any_limit_minor",
+              "AustrianLegalLean.BVergG2018.Suitability.age_irrelevant_without_limit",
+              "AustrianLegalLean.BVergG2018.Suitability.all_demands_met",
+              "AustrianLegalLean.BVergG2018.Suitability.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Suitability.assess_sound",
+              "AustrianLegalLean.BVergG2018.Suitability.below_limit_not_minor",
+              "AustrianLegalLean.BVergG2018.Suitability.between_demands_open",
+              "AustrianLegalLean.BVergG2018.Suitability.certainly_minor_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.certainly_not_minor_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.exclusion_iff_not_minor",
+              "AustrianLegalLean.BVergG2018.Suitability.expired_never_current",
+              "AustrianLegalLean.BVergG2018.Suitability.expired_never_insured",
+              "AustrianLegalLean.BVergG2018.Suitability.foreign_never_excluded",
+              "AustrianLegalLean.BVergG2018.Suitability.former_never_needed",
+              "AustrianLegalLean.BVergG2018.Suitability.free_database_waives",
+              "AustrianLegalLean.BVergG2018.Suitability.hundred_euro_never_certainly_not_minor",
+              "AustrianLegalLean.BVergG2018.Suitability.insured_within_term",
+              "AustrianLegalLean.BVergG2018.Suitability.late_old_law_never_certain",
+              "AustrianLegalLean.BVergG2018.Suitability.mem_minor_answers",
+              "AustrianLegalLean.BVergG2018.Suitability.minor_monotone",
+              "AustrianLegalLean.BVergG2018.Suitability.minor_never_excluded",
+              "AustrianLegalLean.BVergG2018.Suitability.no_access_must_submit",
+              "AustrianLegalLean.BVergG2018.Suitability.no_fixed_amount",
+              "AustrianLegalLean.BVergG2018.Suitability.not_certain_of_mem",
+              "AustrianLegalLean.BVergG2018.Suitability.procuration_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.settled_never_excluded",
+              "AustrianLegalLean.BVergG2018.Suitability.signature_never_cures",
+              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_checked",
+              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique"
+            ],
+            "caseIds": [
+              "E-G-300",
+              "E-G-800",
+              "E-G-BVwG",
+              "E-G-Monat",
+              "E-G-Rest",
+              "E-G-alt",
+              "E-G-klein",
+              "E-G-zwei",
+              "E-R-Cent",
+              "E-R-Raten",
+              "E-R-fremd",
+              "E-R-hoch",
+              "E-R-klein",
+              "E-R-null"
+            ]
+          }
+        },
+        {
+          "id": "bvergg2018.78.4.z3.disproportionate",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": "3",
+          "excerpt": "der Ausschluss aus anderen Gründen offensichtlich unverhältnismäßig wäre",
+          "status": "modeled",
+          "premises": [
+            "Die bis 28.2.2026 geltende Fassung lautet an dieser Stelle gleich."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "suitability"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Suitability.above_any_limit_minor",
+              "AustrianLegalLean.BVergG2018.Suitability.age_irrelevant_without_limit",
+              "AustrianLegalLean.BVergG2018.Suitability.all_demands_met",
+              "AustrianLegalLean.BVergG2018.Suitability.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Suitability.assess_sound",
+              "AustrianLegalLean.BVergG2018.Suitability.below_limit_not_minor",
+              "AustrianLegalLean.BVergG2018.Suitability.between_demands_open",
+              "AustrianLegalLean.BVergG2018.Suitability.certainly_minor_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.certainly_not_minor_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.exclusion_iff_not_minor",
+              "AustrianLegalLean.BVergG2018.Suitability.expired_never_current",
+              "AustrianLegalLean.BVergG2018.Suitability.expired_never_insured",
+              "AustrianLegalLean.BVergG2018.Suitability.foreign_never_excluded",
+              "AustrianLegalLean.BVergG2018.Suitability.former_never_needed",
+              "AustrianLegalLean.BVergG2018.Suitability.free_database_waives",
+              "AustrianLegalLean.BVergG2018.Suitability.hundred_euro_never_certainly_not_minor",
+              "AustrianLegalLean.BVergG2018.Suitability.insured_within_term",
+              "AustrianLegalLean.BVergG2018.Suitability.late_old_law_never_certain",
+              "AustrianLegalLean.BVergG2018.Suitability.mem_minor_answers",
+              "AustrianLegalLean.BVergG2018.Suitability.minor_monotone",
+              "AustrianLegalLean.BVergG2018.Suitability.minor_never_excluded",
+              "AustrianLegalLean.BVergG2018.Suitability.no_access_must_submit",
+              "AustrianLegalLean.BVergG2018.Suitability.no_fixed_amount",
+              "AustrianLegalLean.BVergG2018.Suitability.not_certain_of_mem",
+              "AustrianLegalLean.BVergG2018.Suitability.procuration_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.settled_never_excluded",
+              "AustrianLegalLean.BVergG2018.Suitability.signature_never_cures",
+              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_checked",
+              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique"
+            ],
+            "caseIds": [
+              "E-R-Cent",
+              "E-R-Raten",
+              "E-R-fremd",
+              "E-R-hoch",
+              "E-R-klein",
+              "E-R-null"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "ris-brkons-bvergg2018-20261210",
+      "paragraph": "87",
+      "documentId": "NOR40206788",
+      "fileSha256": "7772f2ec8be4f557297cdf6439bc0747b400bc2785ea8ac9d4015e35f1065014",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.87.1.quality",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so hat er auf Qualitätssicherungssysteme Bezug zu nehmen, die den einschlägigen europäischen Normen genügen und von akkreditierten Stellen zertifiziert sind",
+          "status": "modeled",
+          "premises": [
+            "Das Gesetz nennt kein Höchstalter der Bescheinigung (Review-Bogen L28)."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "suitability"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Suitability.above_any_limit_minor",
+              "AustrianLegalLean.BVergG2018.Suitability.age_irrelevant_without_limit",
+              "AustrianLegalLean.BVergG2018.Suitability.all_demands_met",
+              "AustrianLegalLean.BVergG2018.Suitability.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Suitability.assess_sound",
+              "AustrianLegalLean.BVergG2018.Suitability.below_limit_not_minor",
+              "AustrianLegalLean.BVergG2018.Suitability.between_demands_open",
+              "AustrianLegalLean.BVergG2018.Suitability.certainly_minor_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.certainly_not_minor_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.exclusion_iff_not_minor",
+              "AustrianLegalLean.BVergG2018.Suitability.expired_never_current",
+              "AustrianLegalLean.BVergG2018.Suitability.expired_never_insured",
+              "AustrianLegalLean.BVergG2018.Suitability.foreign_never_excluded",
+              "AustrianLegalLean.BVergG2018.Suitability.former_never_needed",
+              "AustrianLegalLean.BVergG2018.Suitability.free_database_waives",
+              "AustrianLegalLean.BVergG2018.Suitability.hundred_euro_never_certainly_not_minor",
+              "AustrianLegalLean.BVergG2018.Suitability.insured_within_term",
+              "AustrianLegalLean.BVergG2018.Suitability.late_old_law_never_certain",
+              "AustrianLegalLean.BVergG2018.Suitability.mem_minor_answers",
+              "AustrianLegalLean.BVergG2018.Suitability.minor_monotone",
+              "AustrianLegalLean.BVergG2018.Suitability.minor_never_excluded",
+              "AustrianLegalLean.BVergG2018.Suitability.no_access_must_submit",
+              "AustrianLegalLean.BVergG2018.Suitability.no_fixed_amount",
+              "AustrianLegalLean.BVergG2018.Suitability.not_certain_of_mem",
+              "AustrianLegalLean.BVergG2018.Suitability.procuration_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.settled_never_excluded",
+              "AustrianLegalLean.BVergG2018.Suitability.signature_never_cures",
+              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_checked",
+              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique"
+            ],
+            "caseIds": [
+              "E-Z-Zertifikat",
+              "E-Z-Zertifikat-abgelaufen",
+              "E-Z-Zertifikat-letzter"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "ris-brkons-bvergg2018-20261210",
+      "paragraph": "109",
+      "documentId": "NOR40206810",
+      "fileSha256": "4d3d804892b4b755d847f8830984adaa4dcc0c5861f9a71483ba4ab3d63efb6b",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.109.1.certificates",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die Vorlage eines Testberichtes einer Konformitätsbewertungsstelle oder einer von dieser ausgegebenen Zertifizierung als Nachweis für die Übereinstimmung mit den technischen Spezifikationen",
+          "status": "modeled",
+          "premises": [
+            "Das Gesetz nennt kein Höchstalter; für Datenblätter wenden wir die Stelle entsprechend an (Review-Bogen L28)."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "suitability"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Suitability.above_any_limit_minor",
+              "AustrianLegalLean.BVergG2018.Suitability.age_irrelevant_without_limit",
+              "AustrianLegalLean.BVergG2018.Suitability.all_demands_met",
+              "AustrianLegalLean.BVergG2018.Suitability.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Suitability.assess_sound",
+              "AustrianLegalLean.BVergG2018.Suitability.below_limit_not_minor",
+              "AustrianLegalLean.BVergG2018.Suitability.between_demands_open",
+              "AustrianLegalLean.BVergG2018.Suitability.certainly_minor_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.certainly_not_minor_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.exclusion_iff_not_minor",
+              "AustrianLegalLean.BVergG2018.Suitability.expired_never_current",
+              "AustrianLegalLean.BVergG2018.Suitability.expired_never_insured",
+              "AustrianLegalLean.BVergG2018.Suitability.foreign_never_excluded",
+              "AustrianLegalLean.BVergG2018.Suitability.former_never_needed",
+              "AustrianLegalLean.BVergG2018.Suitability.free_database_waives",
+              "AustrianLegalLean.BVergG2018.Suitability.hundred_euro_never_certainly_not_minor",
+              "AustrianLegalLean.BVergG2018.Suitability.insured_within_term",
+              "AustrianLegalLean.BVergG2018.Suitability.late_old_law_never_certain",
+              "AustrianLegalLean.BVergG2018.Suitability.mem_minor_answers",
+              "AustrianLegalLean.BVergG2018.Suitability.minor_monotone",
+              "AustrianLegalLean.BVergG2018.Suitability.minor_never_excluded",
+              "AustrianLegalLean.BVergG2018.Suitability.no_access_must_submit",
+              "AustrianLegalLean.BVergG2018.Suitability.no_fixed_amount",
+              "AustrianLegalLean.BVergG2018.Suitability.not_certain_of_mem",
+              "AustrianLegalLean.BVergG2018.Suitability.procuration_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.settled_never_excluded",
+              "AustrianLegalLean.BVergG2018.Suitability.signature_never_cures",
+              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_checked",
+              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique"
+            ],
+            "caseIds": [
+              "E-Z-Datenblatt",
+              "E-Z-Datenblatt-Klausel",
+              "E-Z-Datenblatt-Modell"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "ris-brkons-bvergg2018-20261210",
       "paragraph": "46",
       "documentId": "NOR40276048",
       "fileSha256": "4508bd1072bc062cfeb6e01743041c70f2037545d4fad68b5ea9202882c4fb7d",
@@ -5851,18 +6333,26 @@
               "suitability"
             ],
             "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Suitability.above_any_limit_minor",
               "AustrianLegalLean.BVergG2018.Suitability.age_irrelevant_without_limit",
               "AustrianLegalLean.BVergG2018.Suitability.all_demands_met",
               "AustrianLegalLean.BVergG2018.Suitability.assess_open_witness",
               "AustrianLegalLean.BVergG2018.Suitability.assess_sound",
+              "AustrianLegalLean.BVergG2018.Suitability.below_limit_not_minor",
               "AustrianLegalLean.BVergG2018.Suitability.between_demands_open",
+              "AustrianLegalLean.BVergG2018.Suitability.certainly_minor_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.certainly_not_minor_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.exclusion_iff_not_minor",
               "AustrianLegalLean.BVergG2018.Suitability.expired_never_current",
               "AustrianLegalLean.BVergG2018.Suitability.expired_never_insured",
               "AustrianLegalLean.BVergG2018.Suitability.foreign_never_excluded",
               "AustrianLegalLean.BVergG2018.Suitability.former_never_needed",
               "AustrianLegalLean.BVergG2018.Suitability.free_database_waives",
+              "AustrianLegalLean.BVergG2018.Suitability.hundred_euro_never_certainly_not_minor",
               "AustrianLegalLean.BVergG2018.Suitability.insured_within_term",
               "AustrianLegalLean.BVergG2018.Suitability.late_old_law_never_certain",
+              "AustrianLegalLean.BVergG2018.Suitability.mem_minor_answers",
+              "AustrianLegalLean.BVergG2018.Suitability.minor_monotone",
               "AustrianLegalLean.BVergG2018.Suitability.minor_never_excluded",
               "AustrianLegalLean.BVergG2018.Suitability.no_access_must_submit",
               "AustrianLegalLean.BVergG2018.Suitability.no_fixed_amount",
@@ -5896,18 +6386,26 @@
               "suitability"
             ],
             "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Suitability.above_any_limit_minor",
               "AustrianLegalLean.BVergG2018.Suitability.age_irrelevant_without_limit",
               "AustrianLegalLean.BVergG2018.Suitability.all_demands_met",
               "AustrianLegalLean.BVergG2018.Suitability.assess_open_witness",
               "AustrianLegalLean.BVergG2018.Suitability.assess_sound",
+              "AustrianLegalLean.BVergG2018.Suitability.below_limit_not_minor",
               "AustrianLegalLean.BVergG2018.Suitability.between_demands_open",
+              "AustrianLegalLean.BVergG2018.Suitability.certainly_minor_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.certainly_not_minor_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.exclusion_iff_not_minor",
               "AustrianLegalLean.BVergG2018.Suitability.expired_never_current",
               "AustrianLegalLean.BVergG2018.Suitability.expired_never_insured",
               "AustrianLegalLean.BVergG2018.Suitability.foreign_never_excluded",
               "AustrianLegalLean.BVergG2018.Suitability.former_never_needed",
               "AustrianLegalLean.BVergG2018.Suitability.free_database_waives",
+              "AustrianLegalLean.BVergG2018.Suitability.hundred_euro_never_certainly_not_minor",
               "AustrianLegalLean.BVergG2018.Suitability.insured_within_term",
               "AustrianLegalLean.BVergG2018.Suitability.late_old_law_never_certain",
+              "AustrianLegalLean.BVergG2018.Suitability.mem_minor_answers",
+              "AustrianLegalLean.BVergG2018.Suitability.minor_monotone",
               "AustrianLegalLean.BVergG2018.Suitability.minor_never_excluded",
               "AustrianLegalLean.BVergG2018.Suitability.no_access_must_submit",
               "AustrianLegalLean.BVergG2018.Suitability.no_fixed_amount",
@@ -6368,408 +6866,6 @@
               "N-VS-alt",
               "N-VS-frisch",
               "N-VS-offen"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "sourceId": "ris-brkons-bvergg2018-20261210",
-      "paragraph": "78",
-      "documentId": "NOR40276063",
-      "fileSha256": "abd5873ebc0af8f7a9803704344ec8913c233dfce1daa0603cec482f156a6126",
-      "role": "mvp",
-      "statements": [
-        {
-          "id": "bvergg2018.78.1.z6.arrears",
-          "absatz": "1",
-          "satz": 1,
-          "nummer": "6",
-          "excerpt": "der Unternehmer seine Verpflichtungen zur Entrichtung der Sozialversicherungsbeiträge oder der Steuern und Abgaben in Österreich oder nach den Vorschriften des Landes, in dem er seinen Sitz hat, nicht erfüllt hat",
-          "status": "modeled",
-          "premises": [
-            "Ob der Rückstand festgestellt oder nachgewiesen ist (lit. a und b), ist eine Fallfeststellung.",
-            "Die bis 28.2.2026 geltende Fassung lautet an dieser Stelle gleich."
-          ],
-          "formalizationLinks": {
-            "leanRules": [
-              "suitability"
-            ],
-            "leanTheorems": [
-              "AustrianLegalLean.BVergG2018.Suitability.age_irrelevant_without_limit",
-              "AustrianLegalLean.BVergG2018.Suitability.all_demands_met",
-              "AustrianLegalLean.BVergG2018.Suitability.assess_open_witness",
-              "AustrianLegalLean.BVergG2018.Suitability.assess_sound",
-              "AustrianLegalLean.BVergG2018.Suitability.between_demands_open",
-              "AustrianLegalLean.BVergG2018.Suitability.expired_never_current",
-              "AustrianLegalLean.BVergG2018.Suitability.expired_never_insured",
-              "AustrianLegalLean.BVergG2018.Suitability.foreign_never_excluded",
-              "AustrianLegalLean.BVergG2018.Suitability.former_never_needed",
-              "AustrianLegalLean.BVergG2018.Suitability.free_database_waives",
-              "AustrianLegalLean.BVergG2018.Suitability.insured_within_term",
-              "AustrianLegalLean.BVergG2018.Suitability.late_old_law_never_certain",
-              "AustrianLegalLean.BVergG2018.Suitability.minor_never_excluded",
-              "AustrianLegalLean.BVergG2018.Suitability.no_access_must_submit",
-              "AustrianLegalLean.BVergG2018.Suitability.no_fixed_amount",
-              "AustrianLegalLean.BVergG2018.Suitability.not_certain_of_mem",
-              "AustrianLegalLean.BVergG2018.Suitability.procuration_iff",
-              "AustrianLegalLean.BVergG2018.Suitability.settled_never_excluded",
-              "AustrianLegalLean.BVergG2018.Suitability.signature_never_cures",
-              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_checked",
-              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique"
-            ],
-            "caseIds": [
-              "E-R-Cent",
-              "E-R-Raten",
-              "E-R-fremd",
-              "E-R-hoch",
-              "E-R-klein",
-              "E-R-null"
-            ]
-          }
-        },
-        {
-          "id": "bvergg2018.78.2.z1.persons",
-          "absatz": "2",
-          "satz": 1,
-          "nummer": "1",
-          "excerpt": "die Voraussetzung des Abs. 1 Z 1 in Bezug auf eine Person erfüllt ist, die Mitglied im Verwaltungs-, Leitungs- oder Aufsichtsorgan des Unternehmers ist oder die darin Vertretungs-, Entscheidungs- oder Kontrollbefugnisse hat",
-          "status": "modeled",
-          "premises": [
-            "Prokuristen haben Vertretungsbefugnis; bei anderen Vollmachten sind zwei Lesarten codiert (Review-Bogen L24).",
-            "Die bis 28.2.2026 geltende Fassung lautet an dieser Stelle gleich."
-          ],
-          "formalizationLinks": {
-            "leanRules": [
-              "suitability"
-            ],
-            "leanTheorems": [
-              "AustrianLegalLean.BVergG2018.Suitability.age_irrelevant_without_limit",
-              "AustrianLegalLean.BVergG2018.Suitability.all_demands_met",
-              "AustrianLegalLean.BVergG2018.Suitability.assess_open_witness",
-              "AustrianLegalLean.BVergG2018.Suitability.assess_sound",
-              "AustrianLegalLean.BVergG2018.Suitability.between_demands_open",
-              "AustrianLegalLean.BVergG2018.Suitability.expired_never_current",
-              "AustrianLegalLean.BVergG2018.Suitability.expired_never_insured",
-              "AustrianLegalLean.BVergG2018.Suitability.foreign_never_excluded",
-              "AustrianLegalLean.BVergG2018.Suitability.former_never_needed",
-              "AustrianLegalLean.BVergG2018.Suitability.free_database_waives",
-              "AustrianLegalLean.BVergG2018.Suitability.insured_within_term",
-              "AustrianLegalLean.BVergG2018.Suitability.late_old_law_never_certain",
-              "AustrianLegalLean.BVergG2018.Suitability.minor_never_excluded",
-              "AustrianLegalLean.BVergG2018.Suitability.no_access_must_submit",
-              "AustrianLegalLean.BVergG2018.Suitability.no_fixed_amount",
-              "AustrianLegalLean.BVergG2018.Suitability.not_certain_of_mem",
-              "AustrianLegalLean.BVergG2018.Suitability.procuration_iff",
-              "AustrianLegalLean.BVergG2018.Suitability.settled_never_excluded",
-              "AustrianLegalLean.BVergG2018.Suitability.signature_never_cures",
-              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_checked",
-              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique"
-            ],
-            "caseIds": [
-              "E-P-Aufsichtsrat",
-              "E-P-Aufsichtsrat-tätig",
-              "E-P-Geschäftsführung",
-              "E-P-Prokura",
-              "E-P-Prokura-nur",
-              "E-P-Prokura-tätig",
-              "E-P-Vollmacht",
-              "E-P-ausgeschieden"
-            ]
-          }
-        },
-        {
-          "id": "bvergg2018.78.4.refrain",
-          "absatz": "4",
-          "satz": 1,
-          "nummer": null,
-          "excerpt": "Der öffentliche Auftraggeber hat von einem Ausschluss gemäß Abs. 1 Z 6 Abstand zu nehmen, wenn",
-          "status": "modeled",
-          "premises": [
-            "Die bis 28.2.2026 geltende Fassung lautet an dieser Stelle gleich."
-          ],
-          "formalizationLinks": {
-            "leanRules": [
-              "suitability"
-            ],
-            "leanTheorems": [
-              "AustrianLegalLean.BVergG2018.Suitability.age_irrelevant_without_limit",
-              "AustrianLegalLean.BVergG2018.Suitability.all_demands_met",
-              "AustrianLegalLean.BVergG2018.Suitability.assess_open_witness",
-              "AustrianLegalLean.BVergG2018.Suitability.assess_sound",
-              "AustrianLegalLean.BVergG2018.Suitability.between_demands_open",
-              "AustrianLegalLean.BVergG2018.Suitability.expired_never_current",
-              "AustrianLegalLean.BVergG2018.Suitability.expired_never_insured",
-              "AustrianLegalLean.BVergG2018.Suitability.foreign_never_excluded",
-              "AustrianLegalLean.BVergG2018.Suitability.former_never_needed",
-              "AustrianLegalLean.BVergG2018.Suitability.free_database_waives",
-              "AustrianLegalLean.BVergG2018.Suitability.insured_within_term",
-              "AustrianLegalLean.BVergG2018.Suitability.late_old_law_never_certain",
-              "AustrianLegalLean.BVergG2018.Suitability.minor_never_excluded",
-              "AustrianLegalLean.BVergG2018.Suitability.no_access_must_submit",
-              "AustrianLegalLean.BVergG2018.Suitability.no_fixed_amount",
-              "AustrianLegalLean.BVergG2018.Suitability.not_certain_of_mem",
-              "AustrianLegalLean.BVergG2018.Suitability.procuration_iff",
-              "AustrianLegalLean.BVergG2018.Suitability.settled_never_excluded",
-              "AustrianLegalLean.BVergG2018.Suitability.signature_never_cures",
-              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_checked",
-              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique"
-            ],
-            "caseIds": [
-              "E-R-Cent",
-              "E-R-Raten",
-              "E-R-fremd",
-              "E-R-hoch",
-              "E-R-klein",
-              "E-R-null"
-            ]
-          }
-        },
-        {
-          "id": "bvergg2018.78.4.z1.settled",
-          "absatz": "4",
-          "satz": 1,
-          "nummer": "1",
-          "excerpt": "er festgestellt hat, dass der Unternehmer seinen Verpflichtungen zur Entrichtung der Sozialversicherungsbeiträge oder der Steuern und Abgaben dadurch nachgekommen ist, dass er die Zahlung vorgenommen oder eine verbindliche Vereinbarung im Hinblick auf die Entrichtung",
-          "status": "modeled",
-          "premises": [
-            "Die bis 28.2.2026 geltende Fassung lautet an dieser Stelle gleich."
-          ],
-          "formalizationLinks": {
-            "leanRules": [
-              "suitability"
-            ],
-            "leanTheorems": [
-              "AustrianLegalLean.BVergG2018.Suitability.age_irrelevant_without_limit",
-              "AustrianLegalLean.BVergG2018.Suitability.all_demands_met",
-              "AustrianLegalLean.BVergG2018.Suitability.assess_open_witness",
-              "AustrianLegalLean.BVergG2018.Suitability.assess_sound",
-              "AustrianLegalLean.BVergG2018.Suitability.between_demands_open",
-              "AustrianLegalLean.BVergG2018.Suitability.expired_never_current",
-              "AustrianLegalLean.BVergG2018.Suitability.expired_never_insured",
-              "AustrianLegalLean.BVergG2018.Suitability.foreign_never_excluded",
-              "AustrianLegalLean.BVergG2018.Suitability.former_never_needed",
-              "AustrianLegalLean.BVergG2018.Suitability.free_database_waives",
-              "AustrianLegalLean.BVergG2018.Suitability.insured_within_term",
-              "AustrianLegalLean.BVergG2018.Suitability.late_old_law_never_certain",
-              "AustrianLegalLean.BVergG2018.Suitability.minor_never_excluded",
-              "AustrianLegalLean.BVergG2018.Suitability.no_access_must_submit",
-              "AustrianLegalLean.BVergG2018.Suitability.no_fixed_amount",
-              "AustrianLegalLean.BVergG2018.Suitability.not_certain_of_mem",
-              "AustrianLegalLean.BVergG2018.Suitability.procuration_iff",
-              "AustrianLegalLean.BVergG2018.Suitability.settled_never_excluded",
-              "AustrianLegalLean.BVergG2018.Suitability.signature_never_cures",
-              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_checked",
-              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique"
-            ],
-            "caseIds": [
-              "E-R-Cent",
-              "E-R-Raten",
-              "E-R-fremd",
-              "E-R-hoch",
-              "E-R-klein",
-              "E-R-null"
-            ]
-          }
-        },
-        {
-          "id": "bvergg2018.78.4.z2.minor",
-          "absatz": "4",
-          "satz": 1,
-          "nummer": "2",
-          "excerpt": "nur ein geringfügiger Rückstand hinsichtlich der Sozialversicherungsbeiträge oder der Steuern und Abgaben besteht",
-          "status": "modeled",
-          "premises": [
-            "Das Gesetz nennt keinen Betrag; ob ein Rückstand geringfügig ist, ist eine Fallfeststellung (Review-Bogen L25).",
-            "Die bis 28.2.2026 geltende Fassung lautet an dieser Stelle gleich."
-          ],
-          "formalizationLinks": {
-            "leanRules": [
-              "suitability"
-            ],
-            "leanTheorems": [
-              "AustrianLegalLean.BVergG2018.Suitability.age_irrelevant_without_limit",
-              "AustrianLegalLean.BVergG2018.Suitability.all_demands_met",
-              "AustrianLegalLean.BVergG2018.Suitability.assess_open_witness",
-              "AustrianLegalLean.BVergG2018.Suitability.assess_sound",
-              "AustrianLegalLean.BVergG2018.Suitability.between_demands_open",
-              "AustrianLegalLean.BVergG2018.Suitability.expired_never_current",
-              "AustrianLegalLean.BVergG2018.Suitability.expired_never_insured",
-              "AustrianLegalLean.BVergG2018.Suitability.foreign_never_excluded",
-              "AustrianLegalLean.BVergG2018.Suitability.former_never_needed",
-              "AustrianLegalLean.BVergG2018.Suitability.free_database_waives",
-              "AustrianLegalLean.BVergG2018.Suitability.insured_within_term",
-              "AustrianLegalLean.BVergG2018.Suitability.late_old_law_never_certain",
-              "AustrianLegalLean.BVergG2018.Suitability.minor_never_excluded",
-              "AustrianLegalLean.BVergG2018.Suitability.no_access_must_submit",
-              "AustrianLegalLean.BVergG2018.Suitability.no_fixed_amount",
-              "AustrianLegalLean.BVergG2018.Suitability.not_certain_of_mem",
-              "AustrianLegalLean.BVergG2018.Suitability.procuration_iff",
-              "AustrianLegalLean.BVergG2018.Suitability.settled_never_excluded",
-              "AustrianLegalLean.BVergG2018.Suitability.signature_never_cures",
-              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_checked",
-              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique"
-            ],
-            "caseIds": [
-              "E-R-Cent",
-              "E-R-Raten",
-              "E-R-fremd",
-              "E-R-hoch",
-              "E-R-klein",
-              "E-R-null"
-            ]
-          }
-        },
-        {
-          "id": "bvergg2018.78.4.z3.disproportionate",
-          "absatz": "4",
-          "satz": 1,
-          "nummer": "3",
-          "excerpt": "der Ausschluss aus anderen Gründen offensichtlich unverhältnismäßig wäre",
-          "status": "modeled",
-          "premises": [
-            "Die bis 28.2.2026 geltende Fassung lautet an dieser Stelle gleich."
-          ],
-          "formalizationLinks": {
-            "leanRules": [
-              "suitability"
-            ],
-            "leanTheorems": [
-              "AustrianLegalLean.BVergG2018.Suitability.age_irrelevant_without_limit",
-              "AustrianLegalLean.BVergG2018.Suitability.all_demands_met",
-              "AustrianLegalLean.BVergG2018.Suitability.assess_open_witness",
-              "AustrianLegalLean.BVergG2018.Suitability.assess_sound",
-              "AustrianLegalLean.BVergG2018.Suitability.between_demands_open",
-              "AustrianLegalLean.BVergG2018.Suitability.expired_never_current",
-              "AustrianLegalLean.BVergG2018.Suitability.expired_never_insured",
-              "AustrianLegalLean.BVergG2018.Suitability.foreign_never_excluded",
-              "AustrianLegalLean.BVergG2018.Suitability.former_never_needed",
-              "AustrianLegalLean.BVergG2018.Suitability.free_database_waives",
-              "AustrianLegalLean.BVergG2018.Suitability.insured_within_term",
-              "AustrianLegalLean.BVergG2018.Suitability.late_old_law_never_certain",
-              "AustrianLegalLean.BVergG2018.Suitability.minor_never_excluded",
-              "AustrianLegalLean.BVergG2018.Suitability.no_access_must_submit",
-              "AustrianLegalLean.BVergG2018.Suitability.no_fixed_amount",
-              "AustrianLegalLean.BVergG2018.Suitability.not_certain_of_mem",
-              "AustrianLegalLean.BVergG2018.Suitability.procuration_iff",
-              "AustrianLegalLean.BVergG2018.Suitability.settled_never_excluded",
-              "AustrianLegalLean.BVergG2018.Suitability.signature_never_cures",
-              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_checked",
-              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique"
-            ],
-            "caseIds": [
-              "E-R-Cent",
-              "E-R-Raten",
-              "E-R-fremd",
-              "E-R-hoch",
-              "E-R-klein",
-              "E-R-null"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "sourceId": "ris-brkons-bvergg2018-20261210",
-      "paragraph": "87",
-      "documentId": "NOR40206788",
-      "fileSha256": "7772f2ec8be4f557297cdf6439bc0747b400bc2785ea8ac9d4015e35f1065014",
-      "role": "mvp",
-      "statements": [
-        {
-          "id": "bvergg2018.87.1.quality",
-          "absatz": "1",
-          "satz": 1,
-          "nummer": null,
-          "excerpt": "so hat er auf Qualitätssicherungssysteme Bezug zu nehmen, die den einschlägigen europäischen Normen genügen und von akkreditierten Stellen zertifiziert sind",
-          "status": "modeled",
-          "premises": [
-            "Das Gesetz nennt kein Höchstalter der Bescheinigung (Review-Bogen L28)."
-          ],
-          "formalizationLinks": {
-            "leanRules": [
-              "suitability"
-            ],
-            "leanTheorems": [
-              "AustrianLegalLean.BVergG2018.Suitability.age_irrelevant_without_limit",
-              "AustrianLegalLean.BVergG2018.Suitability.all_demands_met",
-              "AustrianLegalLean.BVergG2018.Suitability.assess_open_witness",
-              "AustrianLegalLean.BVergG2018.Suitability.assess_sound",
-              "AustrianLegalLean.BVergG2018.Suitability.between_demands_open",
-              "AustrianLegalLean.BVergG2018.Suitability.expired_never_current",
-              "AustrianLegalLean.BVergG2018.Suitability.expired_never_insured",
-              "AustrianLegalLean.BVergG2018.Suitability.foreign_never_excluded",
-              "AustrianLegalLean.BVergG2018.Suitability.former_never_needed",
-              "AustrianLegalLean.BVergG2018.Suitability.free_database_waives",
-              "AustrianLegalLean.BVergG2018.Suitability.insured_within_term",
-              "AustrianLegalLean.BVergG2018.Suitability.late_old_law_never_certain",
-              "AustrianLegalLean.BVergG2018.Suitability.minor_never_excluded",
-              "AustrianLegalLean.BVergG2018.Suitability.no_access_must_submit",
-              "AustrianLegalLean.BVergG2018.Suitability.no_fixed_amount",
-              "AustrianLegalLean.BVergG2018.Suitability.not_certain_of_mem",
-              "AustrianLegalLean.BVergG2018.Suitability.procuration_iff",
-              "AustrianLegalLean.BVergG2018.Suitability.settled_never_excluded",
-              "AustrianLegalLean.BVergG2018.Suitability.signature_never_cures",
-              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_checked",
-              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique"
-            ],
-            "caseIds": [
-              "E-Z-Zertifikat",
-              "E-Z-Zertifikat-abgelaufen",
-              "E-Z-Zertifikat-letzter"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "sourceId": "ris-brkons-bvergg2018-20261210",
-      "paragraph": "109",
-      "documentId": "NOR40206810",
-      "fileSha256": "4d3d804892b4b755d847f8830984adaa4dcc0c5861f9a71483ba4ab3d63efb6b",
-      "role": "mvp",
-      "statements": [
-        {
-          "id": "bvergg2018.109.1.certificates",
-          "absatz": "1",
-          "satz": 1,
-          "nummer": null,
-          "excerpt": "die Vorlage eines Testberichtes einer Konformitätsbewertungsstelle oder einer von dieser ausgegebenen Zertifizierung als Nachweis für die Übereinstimmung mit den technischen Spezifikationen",
-          "status": "modeled",
-          "premises": [
-            "Das Gesetz nennt kein Höchstalter; für Datenblätter wenden wir die Stelle entsprechend an (Review-Bogen L28)."
-          ],
-          "formalizationLinks": {
-            "leanRules": [
-              "suitability"
-            ],
-            "leanTheorems": [
-              "AustrianLegalLean.BVergG2018.Suitability.age_irrelevant_without_limit",
-              "AustrianLegalLean.BVergG2018.Suitability.all_demands_met",
-              "AustrianLegalLean.BVergG2018.Suitability.assess_open_witness",
-              "AustrianLegalLean.BVergG2018.Suitability.assess_sound",
-              "AustrianLegalLean.BVergG2018.Suitability.between_demands_open",
-              "AustrianLegalLean.BVergG2018.Suitability.expired_never_current",
-              "AustrianLegalLean.BVergG2018.Suitability.expired_never_insured",
-              "AustrianLegalLean.BVergG2018.Suitability.foreign_never_excluded",
-              "AustrianLegalLean.BVergG2018.Suitability.former_never_needed",
-              "AustrianLegalLean.BVergG2018.Suitability.free_database_waives",
-              "AustrianLegalLean.BVergG2018.Suitability.insured_within_term",
-              "AustrianLegalLean.BVergG2018.Suitability.late_old_law_never_certain",
-              "AustrianLegalLean.BVergG2018.Suitability.minor_never_excluded",
-              "AustrianLegalLean.BVergG2018.Suitability.no_access_must_submit",
-              "AustrianLegalLean.BVergG2018.Suitability.no_fixed_amount",
-              "AustrianLegalLean.BVergG2018.Suitability.not_certain_of_mem",
-              "AustrianLegalLean.BVergG2018.Suitability.procuration_iff",
-              "AustrianLegalLean.BVergG2018.Suitability.settled_never_excluded",
-              "AustrianLegalLean.BVergG2018.Suitability.signature_never_cures",
-              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_checked",
-              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique"
-            ],
-            "caseIds": [
-              "E-Z-Datenblatt",
-              "E-Z-Datenblatt-Klausel",
-              "E-Z-Datenblatt-Modell"
             ]
           }
         }

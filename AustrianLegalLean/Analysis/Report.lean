@@ -408,6 +408,14 @@ def rules : List Rule :=
         "AustrianLegalLean.BVergG2018.Suitability.settled_never_excluded",
         "AustrianLegalLean.BVergG2018.Suitability.minor_never_excluded",
         "AustrianLegalLean.BVergG2018.Suitability.foreign_never_excluded",
+        "AustrianLegalLean.BVergG2018.Suitability.minor_monotone",
+        "AustrianLegalLean.BVergG2018.Suitability.exclusion_iff_not_minor",
+        "AustrianLegalLean.BVergG2018.Suitability.mem_minor_answers",
+        "AustrianLegalLean.BVergG2018.Suitability.certainly_minor_iff",
+        "AustrianLegalLean.BVergG2018.Suitability.certainly_not_minor_iff",
+        "AustrianLegalLean.BVergG2018.Suitability.above_any_limit_minor",
+        "AustrianLegalLean.BVergG2018.Suitability.below_limit_not_minor",
+        "AustrianLegalLean.BVergG2018.Suitability.hundred_euro_never_certainly_not_minor",
         "AustrianLegalLean.BVergG2018.Suitability.free_database_waives",
         "AustrianLegalLean.BVergG2018.Suitability.no_access_must_submit",
         "AustrianLegalLean.BVergG2018.Suitability.expired_never_current",
@@ -1162,6 +1170,7 @@ def questionLabel : Suitability.Question → String × String × String × Strin
   | .evidence .. => ("evidence", "Ist der Nachweis nach seinem Datum verwendbar?", "verwendbar", "nicht verwendbar")
   | .person .. => ("person", "Ist ein Strafregisterauszug nötig?", "nötig", "nicht nötig")
   | .arrears .. => ("arrears", "Ist wegen des Rückstands auszuschließen?", "auszuschließen", "kein Ausschluss")
+  | .minor .. => ("minor", "Ist der Rückstand geringfügig?", "geringfügig", "nicht geringfügig")
   | .minimum .. => ("minimum", "Ist die Mindestsumme erreicht?", "erreicht", "nicht erreicht")
   | .database .. => ("database", "Muss der Bieter den Nachweis selbst vorlegen?", "vorzulegen", "nicht vorzulegen")
   | .product _ => ("product", "Ist das Datenblatt oder Zertifikat aktuell?", "aktuell", "nicht aktuell")
@@ -1175,6 +1184,7 @@ def questionFacts : Suitability.Question → String
       ("cents", num cents), ("own", str (tagEvidence own)), ("established", str (tagEvidence established)),
       ("settled", str (tagEvidence settled)), ("minor", str (tagEvidence minor)),
       ("disproportionate", str (tagEvidence disproportionate))]
+  | .minor size running => obj [("cents", num size.cents), ("monthlyDueCents", num size.month), ("running", str (tagEvidence running))]
   | .minimum demanded offered => obj [("demanded", arrayOf num demanded), ("offered", num offered)]
   | .database free personal consent => obj [
       ("free", str (tagEvidence free)), ("personal", flag personal), ("consent", str (tagEvidence consent))]
@@ -1185,10 +1195,11 @@ def questionFacts : Suitability.Question → String
   | .insurance start end_ day released => obj [
       ("start", str start.render), ("end", dateJson end_), ("day", str day.render), ("released", str (tagEvidence released))]
 
-def suitabilityScope := "Sieben Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 78, 79, 80, 87 " ++
-  "und 109 BVergG 2018). Ob ein Rückstand geringfügig ist, ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist " ++
+def suitabilityScope := "Acht Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 78, 79, 80, 87 " ++
+  "und 109 BVergG 2018). Für „geringfügig“ nennt das Gesetz keine Grenze; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander. Ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist " ++
   "und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach " ++
-  "§ 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden."
+  "§ 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden, " ++
+  "nur E-G-BVwG hat Zahlen aus einer veröffentlichten Entscheidung."
 
 def suitabilityCaseJson (c : Suitability.SuitabilityCase) : String :=
   let (tag, text, yes, no) := questionLabel c.question
@@ -1224,7 +1235,12 @@ def suitabilityRulesJson : String :=
       [("lateEvidence", "Nachweis nach dem maßgeblichen Tag ausgestellt: Datum oder Inhalt entscheidet", "L19"),
        ("signatureDate", "Ausstellungsdatum oder spätere Signatur zählt", "L23"),
        ("persons", "Reichweite von „Befugnisse“ und „in der Geschäftsführung tätig“", "L24"),
+       ("minor", "Maßstab für „geringfügig“ und Bedeutung des Zeitraums", "L30"),
        ("minimum", "Widersprüchliche Mindestsummen in der Ausschreibung", "L26")]),
+    ("minorArrears", arrayOf (fun (id, text, source) => obj [("id", str id), ("minorIf", str text), ("source", str source), ("binding", flag false)])
+      [("european", "höchstens 100 Euro oder höchstens 5 % des im Monat Geschuldeten", "EuGH 10.7.2014, C-358/12"),
+       ("socialInsurance", "höchstens 10 % des im Monat Geschuldeten", "§ 67b Abs. 1 ASVG"),
+       ("decided", "unter 9,1 % des im Jahr Geschuldeten", "LVwG Niederösterreich 25.7.2020, LVwG-VG-6/001-2020")]),
     ("cases", arrayOf suitabilityCaseJson Suitability.suitabilityCases)]
 
 def demoJson : String :=

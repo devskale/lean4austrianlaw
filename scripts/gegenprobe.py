@@ -18,6 +18,7 @@ import itertools
 import json
 import re
 import sys
+from fractions import Fraction
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -291,6 +292,13 @@ def expect_suitability(statutory, case):
         results = {facts["cents"] > 0 and own and proven and not (paid or minor or unfair)
                    for own, proven, paid, minor, unfair in itertools.product(
                        *map(options, ("own", "established", "settled", "minor", "disproportionate")))}
+    elif kind == "minor":
+        # Anteile als Brüche; ein Jahr sind zwölf Monate.
+        owed, month = facts["cents"], facts["monthlyDueCents"]
+        small = {owed <= 100_00 or owed <= Fraction(5, 100) * month, owed <= Fraction(10, 100) * month,
+                 owed < Fraction(91, 1000) * 12 * month}
+        results = {fits and (recent or not strict)
+                   for fits, recent, strict in itertools.product(small, options("running"), (True, False))}
     elif kind == "minimum":
         results = {facts["offered"] >= least for least in (min(facts["demanded"]), max(facts["demanded"]))}
     elif kind == "database":
