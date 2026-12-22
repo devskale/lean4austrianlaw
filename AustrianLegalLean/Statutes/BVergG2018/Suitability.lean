@@ -1,4 +1,5 @@
 import AustrianLegalLean.Statutes.BVergG2018.Capacity
+import AustrianLegalLean.Statutes.BVergG2018.MunicipalTax
 
 /-!
 §§ 2, 20, 78, 80, 85, 86, 87, 109 und 141 sowie Anhänge X und XI BVergG 2018 – strittige Punkte der
@@ -7,7 +8,7 @@ Eignungsprüfung. Angemessenheit und Leistungsfähigkeit stehen in `Capacity.lea
 Quelle: RIS, Bundesrecht konsolidiert, Fassung vom 10.12.2026. Die herangezogenen Stellen der
 §§ 78 und 80 lauteten bis 28.2.2026 gleich; die §§ 87 und 109 gelten seit 21.8.2018 unverändert.
 
-Fünfzehn Fragen, die bei der Prüfung von Angeboten strittig sind, jede mit Ja oder Nein zu
+Sechzehn Fragen, die bei der Prüfung von Angeboten strittig sind, jede mit Ja oder Nein zu
 beantworten. Zu jeder werden alle Antworten gesammelt, die nach Beleglage und Lesart möglich
 sind. Stimmen sie überein, ist das Ergebnis sicher, sonst offen.
 -/
@@ -566,6 +567,8 @@ inductive Question where
   | capacity (c : CapacityProof)
   /-- Genügen die vorgelegten Referenzen? -/
   | references (p : ReferenceProof)
+  /-- Braucht es für diese Gemeinde eine Bestätigung über die Kommunalsteuer? -/
+  | municipal (demand : TaxDemand) (site : TaxSite)
   deriving DecidableEq, Repr
 
 private def both : List Bool := [false, true]
@@ -591,6 +594,7 @@ def answers : Question → List Bool
   | .turnover t => turnoverAnswers t
   | .capacity c => capacityAnswers c
   | .references p => referenceAnswers p
+  | .municipal demand site => municipalAnswers demand site
 
 private def doubt (e : Evidence) (text : String) : List String := if e.settled then [] else [text]
 
@@ -642,6 +646,12 @@ def openPoints : Question → List String
   | .references p =>
     (if referenceTotal p false false != referenceTotal p false true then ["ob alle Referenzen mit der Leistung vergleichbar sind"] else []) ++
     (if referenceTotal p false true != referenceTotal p true true then ["wie der Zeitraum am Monatsende zu rechnen ist"] else [])
+  | .municipal demand site =>
+    (if (demand.covers site.presence).eraseDups.length != 1 then ["ob die Ausschreibung auch andere Gemeinden als die des Sitzes meint"] else []) ++
+    (match site.presence with
+      | .homeOffice right => doubt right "ob der Arbeitgeber ein Nutzungsrecht an den Räumen hat"
+      | _ => []) ++
+    doubt site.taxed "ob in der Gemeinde Kommunalsteuer anfällt"
 
 def assess (q : Question) : Finding Bool :=
   if (answers q).isEmpty then .open (String.intercalate "; " (openPoints q))
@@ -1039,7 +1049,39 @@ def suitabilityCases : List SuitabilityCase :=
     { id := "E-F-vergleichbar", description := "Ob die zweite Referenz mit der ausgeschriebenen Leistung vergleichbar ist, ist strittig.",
       question := .references { type := .services, day := ⟨2026, 10, 15⟩, required := 2, references := [{ completed := ⟨2024, 5, 31⟩ }, { completed := ⟨2025, 3, 31⟩, comparable := .disputed }] } },
     { id := "E-F-Angaben-fehlen", description := "Bei einer Referenz fehlen Auskunftsperson und Wert der Leistung.",
-      question := .references { type := .services, day := ⟨2026, 10, 15⟩, required := 2, references := [{ completed := ⟨2024, 5, 31⟩ }, { completed := ⟨2025, 3, 31⟩, complete := false }] } } ]
+      question := .references { type := .services, day := ⟨2026, 10, 15⟩, required := 2, references := [{ completed := ⟨2024, 5, 31⟩ }, { completed := ⟨2025, 3, 31⟩, complete := false }] } },
+    { id := "E-K-ohne-Forderung", description := "Die Ausschreibung verlangt nichts zur Kommunalsteuer.",
+      question := .municipal .nothing { presence := .seat } },
+    { id := "E-K-Sitz", description := "Verlangt ist die Bestätigung der Sitzgemeinde; es geht um den Sitz.",
+      question := .municipal .seatOnly { presence := .seat } },
+    { id := "E-K-Sitz-Filiale", description := "Verlangt ist die Bestätigung der Sitzgemeinde; es geht um eine Filiale in einer anderen Gemeinde.",
+      question := .municipal .seatOnly { presence := .branch } },
+    { id := "E-K-alle-Filiale", description := "Verlangt sind Bestätigungen für alle Betriebsstätten; es geht um eine Filiale mit Beschäftigten.",
+      question := .municipal .allSites { presence := .branch } },
+    { id := "E-K-ungenau-Sitz", description := "Verlangt ist „eine Kommunalsteuerbestätigung“ ohne nähere Angabe; es geht um den Sitz.",
+      question := .municipal .unspecified { presence := .seat } },
+    { id := "E-K-ungenau-Filiale", description := "Dieselbe ungenaue Forderung; es geht um eine Filiale mit Beschäftigten.",
+      question := .municipal .unspecified { presence := .branch } },
+    { id := "E-K-Baustelle-kurz", description := "Alle Betriebsstätten verlangt; Baustelle in einer anderen Gemeinde für vier Monate.",
+      question := .municipal .allSites { presence := .construction 4 } },
+    { id := "E-K-Baustelle-sechs", description := "Dieselbe Baustelle dauert genau sechs Monate.",
+      question := .municipal .allSites { presence := .construction 6 } },
+    { id := "E-K-Baustelle-lang", description := "Dieselbe Baustelle dauert neun Monate.",
+      question := .municipal .allSites { presence := .construction 9 } },
+    { id := "E-K-überlassen-kurz", description := "Alle Betriebsstätten verlangt; eigene Leute sind seit fünf Monaten einem Betrieb in einer anderen Gemeinde überlassen.",
+      question := .municipal .allSites { presence := .leasedStaff 5 } },
+    { id := "E-K-überlassen-lang", description := "Dieselben Leute sind seit acht Monaten dort.",
+      question := .municipal .allSites { presence := .leasedStaff 8 } },
+    { id := "E-K-Homeoffice", description := "Alle Betriebsstätten verlangt; eine Beschäftigte arbeitet zu Hause, der Arbeitgeber hat kein Recht an den Räumen.",
+      question := .municipal .allSites { presence := (.homeOffice .no) } },
+    { id := "E-K-Homeoffice-Recht", description := "Wie zuvor, ein Nutzungsrecht des Arbeitgebers ist unklar.",
+      question := .municipal .allSites { presence := (.homeOffice .unknown) } },
+    { id := "E-K-Ausland", description := "Alle Betriebsstätten verlangt; es geht um ein Werk im Ausland.",
+      question := .municipal .allSites { presence := .abroad } },
+    { id := "E-K-ohne-Beschäftigte", description := "Alle Betriebsstätten verlangt; der Bieter hat keine Beschäftigten.",
+      question := .municipal .allSites { presence := .seat, taxed := .no } },
+    { id := "E-K-Löhne-unklar", description := "Filiale in einer anderen Gemeinde; ob dort jemand beschäftigt ist, ist unklar.",
+      question := .municipal .allSites { presence := .branch, taxed := .unknown } } ]
 
 namespace Statement
   def equalTreatment := "bvergg2018.20.1.equal-treatment"
@@ -1055,6 +1097,7 @@ namespace Statement
   def consent := "bvergg2018.80.5.consent"
   def quality := "bvergg2018.87.1.quality"
   def certificates := "bvergg2018.109.1.certificates"
+  def taxCertificate := "bvergg2018.82.2.z4.latest-tax-arrears"
   def criteria := "bvergg2018.2.z22.c.criteria"
   def insuranceProof := "bvergg2018.anl10.1.z2.insurance"
   def turnoverCap := "bvergg2018.anl10.2.cap"
@@ -1073,7 +1116,7 @@ end Statement
 
 def allStatements : List String :=
   [Statement.equalTreatment, Statement.reasons, Statement.persons, Statement.arrears, Statement.refrain, Statement.settled, Statement.minor,
-   Statement.disproportionate, Statement.justified, Statement.database, Statement.consent, Statement.quality, Statement.certificates,
+   Statement.disproportionate, Statement.justified, Statement.database, Statement.consent, Statement.quality, Statement.certificates, Statement.taxCertificate,
    Statement.criteria, Statement.insuranceProof, Statement.turnoverCap, Statement.turnoverReasons, Statement.frameworkBasis, Statement.frameworkUnknown, Statement.othersCapacity,
    Statement.othersAvailable, Statement.othersExperience, Statement.ownShare, Statement.referenceDetails, Statement.suppliesYears, Statement.worksYears, Statement.servicesYears]
 
@@ -1092,6 +1135,7 @@ def Question.sources : Question → List String
       (match t.basis with
         | .contract _ => []
         | .framework .. => [Statement.frameworkBasis, Statement.frameworkUnknown])
+  | .municipal .. => [Statement.taxCertificate, Statement.arrears, Statement.justified]
   | .capacity _ => [Statement.othersCapacity, Statement.othersAvailable]
   | .references p => [Statement.referenceDetails, Statement.ownShare, Statement.othersExperience,
       match p.type with
@@ -1118,7 +1162,9 @@ def suitabilityExpected : List (Finding Bool) :=
    .certain false, .certain true, .open "", .certain true, .certain false, .certain true, .certain false, .open "",
    .open "", .certain false, .certain true, .certain true, .certain false, .certain true, .open "", .certain false,
    .certain false, .certain true, .certain false, .certain true, .certain true, .certain false, .certain true, .certain false,
-   .open "", .certain false]
+   .open "", .certain false,
+   .certain false, .certain true, .certain false, .certain true, .certain true, .open "", .certain false, .certain false,
+   .certain true, .certain false, .certain true, .certain false, .open "", .certain false, .certain false, .open ""]
 
 theorem suitability_cases_checked :
     (suitabilityCases.map fun c => (assess c.question).replaceOpen) = suitabilityExpected := by

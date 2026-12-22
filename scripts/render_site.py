@@ -510,7 +510,7 @@ def render(demo, manifest, inventories, axioms, as_of):
     suitability_open = sum(case["finding"]["status"] == "open" for case in suitability)
     # Ein Ja ist je nach Frage günstig (erreicht) oder ungünstig (auszuschließen).
     favourable = {"evidence": True, "minor": True, "review": False, "minimum": True, "product": True, "insurance": True, "liability": True, "demandedSum": True, "sumBinding": True,
-                  "turnover": True, "capacity": True, "references": True,
+                  "turnover": True, "capacity": True, "references": True, "municipal": False,
                   "arrears": False, "database": False, "person": False}
     suitability_groups = {}
     for case in suitability:
@@ -704,11 +704,12 @@ mehr als etwa ein voller Monatsbeitrag ist es nicht, sofern er über 100 Euro li
 <li>Wie hoch die Versicherungssumme sein darf, richtet sich nach dem denkbaren Schaden, nicht nach dem Auftragswert. Eine überzogene Summe gilt trotzdem, wenn niemand die Ausschreibung rechtzeitig anficht.</li>
 <li>Ein verlangter Mindestumsatz darf höchstens das Zweifache des Auftragswerts betragen, außer bei begründeten besonderen Risiken.</li>
 <li>Referenzen zählen bei Bauaufträgen fünf Jahre, sonst drei. Fremde Referenzen zählen nur, wenn das andere Unternehmen die Leistung auch ausführt.</li>
+<li>Eine Bestätigung über die Kommunalsteuer verlangt das Gesetz nicht. Verlangt sie die Ausschreibung für alle Standorte, braucht es eine je Gemeinde, in der Kommunalsteuer anfällt; Baustellen zählen erst ab mehr als sechs Monaten.</li>
 <li>Einen Auszug aus der Insolvenzdatei muss eine Gesellschaft nicht vorlegen; der Auftraggeber sieht selbst nach.</li>
 <li>Datenblätter und Zertifikate haben im Vergaberecht kein Höchstalter. Sie müssen zutreffen und gültig sein.</li>
 </ul>
 {suitability_tables}
-<p class="reason">{e(demo["suitabilityScope"])} Keine Rechtsberatung. Die Lesarten stehen im <a href="review-bogen.html">Review-Bogen</a> (L19, L23 bis L34); Regeln und Fälle maschinenlesbar in {link("reports/eignungsregeln.json")}.</p>
+<p class="reason">{e(demo["suitabilityScope"])} Keine Rechtsberatung. Die Lesarten stehen im <a href="review-bogen.html">Review-Bogen</a> (L19, L23 bis L35); Regeln und Fälle maschinenlesbar in {link("reports/eignungsregeln.json")}.</p>
 
 <h2 id="befristung">Mietrecht: Mindestbefristung</h2>
 <p>Endet ein befristeter Mietvertrag mit Ablauf der Zeit, oder gilt er als unbefristet? Bei Wohnungen verlangt § 29 MRG Schriftform und mindestens drei Jahre.

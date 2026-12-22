@@ -335,6 +335,11 @@ open AustrianLegalLean AustrianLegalLean.BVergG2018
 #print axioms AustrianLegalLean.BVergG2018.Suitability.works_longer
 #print axioms AustrianLegalLean.BVergG2018.Suitability.borrowed_paper_never_counts
 #print axioms AustrianLegalLean.BVergG2018.Suitability.more_references_never_hurt
+#print axioms AustrianLegalLean.BVergG2018.Suitability.undemanded_never_needed
+#print axioms AustrianLegalLean.BVergG2018.Suitability.untaxed_never_needed
+#print axioms AustrianLegalLean.BVergG2018.Suitability.construction_needed_iff
+#print axioms AustrianLegalLean.BVergG2018.Suitability.seat_always_covered
+#print axioms AustrianLegalLean.BVergG2018.Suitability.vague_demand_ambiguous
 #print axioms AustrianLegalLean.BVergG2018.Suitability.assess_sound
 #print axioms AustrianLegalLean.BVergG2018.Suitability.assess_open_witness
 #print axioms AustrianLegalLean.BVergG2018.Suitability.not_certain_of_mem

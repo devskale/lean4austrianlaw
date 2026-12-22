@@ -11,9 +11,9 @@ Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach §§ 12 bis 1
 - 17 Mietfälle zur Mindestbefristung nach § 29 MRG, davon 5 offen. Geprüft wird, ob eine Befristung nach § 29 Abs. 1 Z 3 MRG durchsetzbar ist (Schriftform, Mindestdauer bei Wohnungen, Übergangsrecht des § 49k Abs. 4). Dass § 29 MRG gilt (§ 1 MRG), die Schriftform, die Eigenschaft als Wohnung und die Unternehmereigenschaft des Vermieters sind Fallfeststellungen. Nicht modelliert sind Vereinbarungen vor dem 1.4.2009, das Kündigungsrecht des Mieters, Mietzins und Wertsicherung.
 - 20 Fälle zum Datum von Eignungsnachweisen, davon 8 offen. Geprüft wird nur, ob ein Eignungsnachweis nach seinem Datum verwendbar ist (§§ 46, 47, 79, 81, 82 BVergG 2018, für öffentliche Auftraggeber nach dem 2. Teil). Das Gesetz nennt ein Höchstalter nur für Auskünfte, die der Auftraggeber selbst einholt; für Nachweise der Bieter kommt es aus der Ausschreibung und ist Angabe des Falls. Verfahrensart, Tage und Inhalt des Nachweises sind Fallfeststellungen. Nicht modelliert sind Rahmenvereinbarungen und dynamische Beschaffungssysteme, der spätere Verlust der Eignung, die Nachforderung fehlender Nachweise, Form und Unterschrift, Verfahren vor 2020.
 - 20 Fälle zu Signatur und Unterschrift, davon 7 offen. Geprüft wird, ob eine Unterlage die Signatur oder Unterschrift trägt, die das BVergG 2018 oder die Ausschreibung verlangt (§§ 48, 80, 126, 127, 141, 165, für öffentliche Auftraggeber nach dem 2. Teil). Ob eine Signatur technisch gültig ist, wer unterschrieben hat und ob er das Unternehmen zivilrechtlich binden kann, sind Fallfeststellungen. Nicht modelliert sind die Prüfung von Zertifikaten, Vertretungsregeln im Einzelnen, Bietergemeinschaften, Subunternehmer, Vorgaben der Ausschreibung zur Form der Vollmacht, Papierangebote im Oberschwellenbereich und Sektorenauftraggeber.
-- 101 Fälle zu strittigen Punkten der Eignungsprüfung, davon 25 offen. Fünfzehn Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 2, 20, 78, 79, 80, 85, 86, 87, 109 und 141 sowie Anhänge X und XI BVergG 2018). Für „geringfügig“ nennt das Gesetz keine Grenze; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander. Wie hoch ein denkbarer Schaden ist, ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden, nur E-G-BVwG hat Zahlen aus einer veröffentlichten Entscheidung.
+- 117 Fälle zu strittigen Punkten der Eignungsprüfung, davon 28 offen. Sechzehn Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 2, 20, 78, 79, 80, 82, 85, 86, 87, 109 und 141 sowie Anhänge X und XI BVergG 2018). Für „geringfügig“ nennt das Gesetz keine Grenze; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander. Wie hoch ein denkbarer Schaden ist, ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden, nur E-G-BVwG hat Zahlen aus einer veröffentlichten Entscheidung.
 - 16 Einträge der Schwellenwert-Tabelle, jeder gestützt auf Fußnote, Betrag und Anwendungstag der Kundmachung.
-- 13 Regeln mit 310 geprüften Nachweisen.
+- 13 Regeln mit 315 geprüften Nachweisen.
 
 ## Offene Ergebnisse
 
@@ -67,6 +67,9 @@ Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach §§ 12 bis 1
 - **E-T-Rahmen**: ob der größte Einzelauftrag oder die gleichzeitig ausgeführten Aufträge die Grundlage sind.
 - **E-L-Zusage-fehlt**: ob die Mittel der anderen Unternehmen tatsächlich zur Verfügung stehen.
 - **E-F-vergleichbar**: ob alle Referenzen mit der Leistung vergleichbar sind.
+- **E-K-ungenau-Filiale**: ob die Ausschreibung auch andere Gemeinden als die des Sitzes meint.
+- **E-K-Homeoffice-Recht**: ob der Arbeitgeber ein Nutzungsrecht an den Räumen hat.
+- **E-K-Löhne-unklar**: ob in der Gemeinde Kommunalsteuer anfällt.
 
 ## Schwellenwerte nach Stichtag
 
@@ -998,6 +1001,70 @@ E-F-vergleichbar · Genügen die vorgelegten Referenzen?
 E-F-Angaben-fehlen · Genügen die vorgelegten Referenzen?
   Bei einer Referenz fehlen Auskunftsperson und Wert der Leistung.
   → genügen nicht
+
+E-K-ohne-Forderung · Braucht es für diese Gemeinde eine Kommunalsteuerbestätigung?
+  Die Ausschreibung verlangt nichts zur Kommunalsteuer.
+  → nicht nötig
+
+E-K-Sitz · Braucht es für diese Gemeinde eine Kommunalsteuerbestätigung?
+  Verlangt ist die Bestätigung der Sitzgemeinde; es geht um den Sitz.
+  → nötig
+
+E-K-Sitz-Filiale · Braucht es für diese Gemeinde eine Kommunalsteuerbestätigung?
+  Verlangt ist die Bestätigung der Sitzgemeinde; es geht um eine Filiale in einer anderen Gemeinde.
+  → nicht nötig
+
+E-K-alle-Filiale · Braucht es für diese Gemeinde eine Kommunalsteuerbestätigung?
+  Verlangt sind Bestätigungen für alle Betriebsstätten; es geht um eine Filiale mit Beschäftigten.
+  → nötig
+
+E-K-ungenau-Sitz · Braucht es für diese Gemeinde eine Kommunalsteuerbestätigung?
+  Verlangt ist „eine Kommunalsteuerbestätigung“ ohne nähere Angabe; es geht um den Sitz.
+  → nötig
+
+E-K-ungenau-Filiale · Braucht es für diese Gemeinde eine Kommunalsteuerbestätigung?
+  Dieselbe ungenaue Forderung; es geht um eine Filiale mit Beschäftigten.
+  → offen · ob die Ausschreibung auch andere Gemeinden als die des Sitzes meint
+
+E-K-Baustelle-kurz · Braucht es für diese Gemeinde eine Kommunalsteuerbestätigung?
+  Alle Betriebsstätten verlangt; Baustelle in einer anderen Gemeinde für vier Monate.
+  → nicht nötig
+
+E-K-Baustelle-sechs · Braucht es für diese Gemeinde eine Kommunalsteuerbestätigung?
+  Dieselbe Baustelle dauert genau sechs Monate.
+  → nicht nötig
+
+E-K-Baustelle-lang · Braucht es für diese Gemeinde eine Kommunalsteuerbestätigung?
+  Dieselbe Baustelle dauert neun Monate.
+  → nötig
+
+E-K-überlassen-kurz · Braucht es für diese Gemeinde eine Kommunalsteuerbestätigung?
+  Alle Betriebsstätten verlangt; eigene Leute sind seit fünf Monaten einem Betrieb in einer anderen Gemeinde überlassen.
+  → nicht nötig
+
+E-K-überlassen-lang · Braucht es für diese Gemeinde eine Kommunalsteuerbestätigung?
+  Dieselben Leute sind seit acht Monaten dort.
+  → nötig
+
+E-K-Homeoffice · Braucht es für diese Gemeinde eine Kommunalsteuerbestätigung?
+  Alle Betriebsstätten verlangt; eine Beschäftigte arbeitet zu Hause, der Arbeitgeber hat kein Recht an den Räumen.
+  → nicht nötig
+
+E-K-Homeoffice-Recht · Braucht es für diese Gemeinde eine Kommunalsteuerbestätigung?
+  Wie zuvor, ein Nutzungsrecht des Arbeitgebers ist unklar.
+  → offen · ob der Arbeitgeber ein Nutzungsrecht an den Räumen hat
+
+E-K-Ausland · Braucht es für diese Gemeinde eine Kommunalsteuerbestätigung?
+  Alle Betriebsstätten verlangt; es geht um ein Werk im Ausland.
+  → nicht nötig
+
+E-K-ohne-Beschäftigte · Braucht es für diese Gemeinde eine Kommunalsteuerbestätigung?
+  Alle Betriebsstätten verlangt; der Bieter hat keine Beschäftigten.
+  → nicht nötig
+
+E-K-Löhne-unklar · Braucht es für diese Gemeinde eine Kommunalsteuerbestätigung?
+  Filiale in einer anderen Gemeinde; ob dort jemand beschäftigt ist, ist unklar.
+  → offen · ob in der Gemeinde Kommunalsteuer anfällt
 
 Verwendung: lake exe legal-demo [--json | --rechner | --mietrechner | --case FALL-ID [--json] | --los LOSFALL-ID [--json] | --miete MIETFALL-ID [--json] | --nachweis NACHWEISFALL-ID [--json] | --nachweisregeln | --signatur SIGNATURFALL-ID [--json] | --signaturregeln | --eignung EIGNUNGSFALL-ID [--json] | --eignungsregeln | --inventory QUELL-ID DATEI]
 ```

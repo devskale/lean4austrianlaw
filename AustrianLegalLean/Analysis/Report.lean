@@ -448,6 +448,11 @@ def rules : List Rule :=
         "AustrianLegalLean.BVergG2018.Suitability.works_longer",
         "AustrianLegalLean.BVergG2018.Suitability.borrowed_paper_never_counts",
         "AustrianLegalLean.BVergG2018.Suitability.more_references_never_hurt",
+        "AustrianLegalLean.BVergG2018.Suitability.undemanded_never_needed",
+        "AustrianLegalLean.BVergG2018.Suitability.untaxed_never_needed",
+        "AustrianLegalLean.BVergG2018.Suitability.construction_needed_iff",
+        "AustrianLegalLean.BVergG2018.Suitability.seat_always_covered",
+        "AustrianLegalLean.BVergG2018.Suitability.vague_demand_ambiguous",
         "AustrianLegalLean.BVergG2018.Suitability.assess_sound",
         "AustrianLegalLean.BVergG2018.Suitability.assess_open_witness",
         "AustrianLegalLean.BVergG2018.Suitability.not_certain_of_mem",
@@ -1208,6 +1213,7 @@ def questionLabel : Suitability.Question → String × String × String × Strin
   | .turnover _ => ("turnover", "Hält der verlangte Mindestumsatz die gesetzliche Obergrenze ein?", "eingehalten", "überschritten")
   | .capacity _ => ("capacity", "Ist der verlangte Mindestwert erreicht?", "erreicht", "nicht erreicht")
   | .references _ => ("references", "Genügen die vorgelegten Referenzen?", "genügen", "genügen nicht")
+  | .municipal .. => ("municipal", "Braucht es für diese Gemeinde eine Kommunalsteuerbestätigung?", "nötig", "nicht nötig")
 
 def tagDefect : Suitability.ReviewDefect → String
   | .contradictsScales => "contradictsScales"
@@ -1246,6 +1252,20 @@ def basisFacts : Suitability.TurnoverBasis → List (String × String)
   | .contract value => [("contractValue", num value)]
   | .framework largest simultaneous total => [
       ("largestOrder", optional num largest), ("simultaneousOrders", optional num simultaneous), ("frameworkValue", num total)]
+
+def tagTaxDemand : Suitability.TaxDemand → String
+  | .nothing => "nothing"
+  | .seatOnly => "seatOnly"
+  | .allSites => "allSites"
+  | .unspecified => "unspecified"
+
+def presenceFacts : Suitability.Presence → List (String × String)
+  | .seat => [("presence", str "seat")]
+  | .branch => [("presence", str "branch")]
+  | .construction months => [("presence", str "construction"), ("months", num months)]
+  | .leasedStaff months => [("presence", str "leasedStaff"), ("months", num months)]
+  | .homeOffice right => [("presence", str "homeOffice"), ("right", str (tagEvidence right))]
+  | .abroad => [("presence", str "abroad")]
 
 def reviewJson (r : Suitability.Review) : String := obj [
   ("cents", num r.size.cents), ("monthlyDueCents", num r.size.month), ("running", str (tagEvidence r.running)),
@@ -1288,8 +1308,10 @@ def questionFacts : Suitability.Question → String
       ("required", num p.required), ("references", arrayOf (fun r => obj [
         ("completed", str r.completed.render), ("performer", str (tagPerformer r.performer)),
         ("comparable", str (tagEvidence r.comparable)), ("complete", flag r.complete)]) p.references)]
+  | .municipal demand site => obj ([("demand", str (tagTaxDemand demand))] ++ presenceFacts site.presence ++
+      [("taxed", str (tagEvidence site.taxed))])
 
-def suitabilityScope := "Fünfzehn Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 2, 20, 78, 79, 80, 85, 86, 87, " ++
+def suitabilityScope := "Sechzehn Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 2, 20, 78, 79, 80, 82, 85, 86, 87, " ++
   "109 und 141 sowie Anhänge X und XI BVergG 2018). Für „geringfügig“ nennt das Gesetz keine Grenze; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander. Wie hoch ein denkbarer Schaden ist, ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist " ++
   "und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach " ++
   "§ 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden, " ++
@@ -1336,6 +1358,7 @@ def suitabilityRulesJson : String :=
        ("liability", "Ungeklärtes nach Ablauf der Aufklärungsfrist geht zulasten des Bieters", "L32"),
        ("demandedSum", "Angemessen ist die Versicherungssumme bis zum denkbaren Schaden", "L33"),
        ("capacity", "Grundlage der Umsatzgrenze bei Rahmenvereinbarungen, Zeitraum und Herkunft der Referenzen", "L34"),
+       ("municipal", "Für welche Gemeinden eine Bestätigung über die Kommunalsteuer nötig ist", "L35"),
        ("minimum", "Widersprüchliche Mindestsummen in der Ausschreibung", "L26")]),
     ("reviewDefects", arrayOf (fun d => obj [("id", str (tagDefect d)), ("text", str (defectLabel d))])
       [Suitability.ReviewDefect.contradictsScales, .reasonsMissing, .wrongConsequence, .unequalTreatment]),

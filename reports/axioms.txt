@@ -331,6 +331,11 @@
 'AustrianLegalLean.BVergG2018.Suitability.works_longer' does not depend on any axioms
 'AustrianLegalLean.BVergG2018.Suitability.borrowed_paper_never_counts' depends on axioms: [propext]
 'AustrianLegalLean.BVergG2018.Suitability.more_references_never_hurt' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.Suitability.undemanded_never_needed' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.Suitability.untaxed_never_needed' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.Suitability.construction_needed_iff' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.Suitability.seat_always_covered' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.Suitability.vague_demand_ambiguous' does not depend on any axioms
 'AustrianLegalLean.BVergG2018.Suitability.assess_sound' depends on axioms: [propext, Quot.sound]
 'AustrianLegalLean.BVergG2018.Suitability.assess_open_witness' depends on axioms: [propext,
  Classical.choice,

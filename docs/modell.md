@@ -87,7 +87,7 @@ Offen ist, ob eine fehlende Form bei einem bindenden Angebot nachgeholt werden k
 
 ## Strittige Punkte der Eignungsprüfung (§§ 2, 20, 78, 80, 85, 86, 87, 109, 141, Anhänge X und XI BVergG 2018)
 
-Fünfzehn Fragen mit Ja oder Nein (`Question`). Zu jeder sammelt das Modell alle Antworten, die nach Beleglage und Lesart möglich sind (`answers`); sicher ist ein Ergebnis nur, wenn alle übereinstimmen (`assess_sound`).
+Sechzehn Fragen mit Ja oder Nein (`Question`). Zu jeder sammelt das Modell alle Antworten, die nach Beleglage und Lesart möglich sind (`answers`); sicher ist ein Ergebnis nur, wenn alle übereinstimmen (`assess_sound`).
 
 | Frage | Ergebnis |
 |---|---|
@@ -107,8 +107,9 @@ Fünfzehn Fragen mit Ja oder Nein (`Question`). Zu jeder sammelt das Modell alle
 | Verlangter Mindestumsatz | höchstens das Zweifache des Auftragswerts, außer bei besonderen Risiken mit angegebenen Gründen (`cap_without_reasons`) |
 | Verlangter Mindestwert, auch mit Mitteln anderer | erreicht, wenn eigene und nachweislich verfügbare fremde Mittel reichen; ohne Zusage offen, wenn es darauf ankommt (`credited_between`) |
 | Referenzen | vollständig, vergleichbar und in den letzten drei Jahren fertiggestellt, bei Bauaufträgen fünf; fremde nur, wenn das andere Unternehmen die Leistung ausführt (`borrowed_paper_never_counts`) |
+| Bestätigung über die Kommunalsteuer | nur, wenn die Ausschreibung sie verlangt (`undemanded_never_needed`); dann je Gemeinde, in der Kommunalsteuer anfällt, Baustellen erst über sechs Monate (`construction_needed_iff`); bei ungenauer Forderung ist nur der Sitz sicher (`vague_demand_ambiguous`) |
 
-Nicht modelliert: die übrigen Ausschlussgründe, § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer, Produktrecht. Lesarten: Review-Bogen L19 und L23 bis L34.
+Nicht modelliert: die übrigen Ausschlussgründe, § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer, Produktrecht. Lesarten: Review-Bogen L19 und L23 bis L35.
 
 ## Mindestbefristung (§ 29 Abs. 1 Z 3, Abs. 3 und 4, § 49k Abs. 4 MRG)
 

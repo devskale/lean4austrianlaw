@@ -6,7 +6,7 @@ Stand: 22. Dezember 2026. Dieser Bogen listet jede Stelle, an der das Modell den
 
 **Was wir erbitten:** je Punkt ein Ergebnis (zutreffend, anders zu lesen, strittig), möglichst mit Beleg aus Kommentar oder Rechtsprechung. Rückmeldungen nimmt das [Issue-Verzeichnis](https://github.com/devskale/lean4austrianlaw/issues) entgegen.
 
-L1 bis L13 betreffen die Schwellenwerte: L2, L3, L5 und L6 entscheiden Fälle, L9 bis L11 betreffen nur die Beispiele zur Schätzung. L14 bis L16 betreffen die Mindestbefristung im Mietrecht, L17 bis L20 das Datum von Eignungsnachweisen im Vergaberecht, L21 und L22 Signatur und Unterschrift, L23 bis L34 strittige Punkte der Eignungsprüfung.
+L1 bis L13 betreffen die Schwellenwerte: L2, L3, L5 und L6 entscheiden Fälle, L9 bis L11 betreffen nur die Beispiele zur Schätzung. L14 bis L16 betreffen die Mindestbefristung im Mietrecht, L17 bis L20 das Datum von Eignungsnachweisen im Vergaberecht, L21 und L22 Signatur und Unterschrift, L23 bis L35 strittige Punkte der Eignungsprüfung.
 
 ## L1. „mindestens“ und „nicht erreicht“
 
@@ -666,3 +666,29 @@ Wortlaut [bvergg2018.anl11.3.z1.services]: „Referenzen über die wesentlichen,
 - **Auswirkung:** Fälle `E-T-…`, `E-L-…` und `E-F-…`.
 - **In Lean:** `TurnoverDemand`, `turnoverWithinCap`, `cap_without_reasons`, `CapacityProof`, `credited_between`, `unavailable_never_counts`, `ReferenceProof`, `referenceCounts`, `borrowed_paper_never_counts`, `more_references_never_hurt`.
 - **Frage an die Durchsicht:** Darf der Auftraggeber bei einer Rahmenvereinbarung zwischen den beiden Grundlagen wählen? Zählt eine Referenz, die vor dem Zeitraum begonnen und darin abgeschlossen wurde, zur Gänze?
+
+## L35. Bestätigung über die Kommunalsteuer
+
+§ 82 BVergG 2018 Abs. 2 Z 4, RIS-Dokument `NOR40276066`:
+
+Wortlaut [bvergg2018.82.2.z4.latest-tax-arrears]: „die letztgültige Rückstandsbescheinigung gemäß § 229a der Bundesabgabenordnung“
+
+Das Kommunalsteuergesetz 1993 (KommStG) und die Bundesabgabenordnung (BAO) sind im RIS gelesen, aber nicht archiviert.
+
+| Stelle | Was sie sagt |
+|---|---|
+| § 229a BAO | Das Finanzamt bescheinigt den „beim Finanzamt vollstreckbar aushaftenden Rückstand“. |
+| § 11 Abs. 2 KommStG | Die Kommunalsteuer ist bis zum 15. des Folgemonats an die Gemeinde zu entrichten. |
+| § 1, § 7 Abs. 1 KommStG | Steuerpflichtig sind Löhne an Dienstnehmer inländischer Betriebsstätten, in der Gemeinde der Betriebsstätte. |
+| § 4 Abs. 1 KommStG, § 29 Abs. 2 lit. c BAO | Bauausführungen gelten als Betriebsstätte, wenn sie über sechs Monate dauern oder voraussichtlich dauern werden. |
+| § 4 Abs. 3, § 7 Abs. 1 KommStG | Bei Arbeitskräfteüberlassung bleibt sechs Kalendermonate die Gemeinde des Überlassers zuständig, danach die Gemeinde, in der die Unternehmensleitung des inländischen Beschäftigers sitzt. |
+| BMF, KommSt-Info, Begutachtungsentwurf 2022, Rz 42 | Die bloße Vereinbarung von Homeoffice begründet keine Betriebsstätte, außer der Arbeitgeber hat Verfügungs- oder Nutzungsrechte. |
+
+- **Unsere Lesart:** Die Bescheinigung des Finanzamts sagt nichts über die Kommunalsteuer. Eine Bestätigung der Gemeinde ist nur vorzulegen, wenn die Ausschreibung sie verlangt. Verlangt sie alle Betriebsstätten, braucht es eine je Gemeinde, in der Kommunalsteuer anfällt. Mehrere Standorte in derselben Gemeinde brauchen nur eine.
+- **Ungenaue Forderung:** Sagt die Ausschreibung nicht, welche Gemeinden gemeint sind, ist nur der Sitz sicher erfasst; bei weiteren Gemeinden ist das Ergebnis offen.
+- **Ausschluss davon getrennt:** Auch die Kommunalsteuer ist eine Abgabe im Sinn des § 78 Abs. 1 Z 6. Weiß der Auftraggeber von einem Rückstand bei irgendeiner Gemeinde, gilt L30 und L31, auch ohne verlangte Bestätigung.
+- **Annahmen:** Ob ein Auftraggeber eine Bestätigung der Gemeinde überhaupt verlangen darf, ist zweifelhaft: § 82 Abs. 2 zählt sie nicht auf, und nach den Erläuterungen zu § 80 dürfen andere als die genannten Nachweise nicht verlangt werden. Eine nicht angefochtene Festlegung gilt trotzdem (L33). Eine Entscheidung dazu haben wir nicht gefunden.
+- **Nicht modelliert:** Befreiungen nach § 8 KommStG und der Abzug für kleine Lohnsummen nach § 9 sind in der Angabe „Kommunalsteuer fällt an“ enthalten; Wanderunternehmen, Schifffahrt und Betriebsstätten über mehrere Gemeinden fehlen. Das Alter der Bestätigung regelt das Gesetz nicht.
+- **Auswirkung:** Fälle `E-K-…`.
+- **In Lean:** `TaxDemand`, `Presence`, `municipalAnswers`, `undemanded_never_needed`, `untaxed_never_needed`, `construction_needed_iff`, `seat_always_covered`, `vague_demand_ambiguous`.
+- **Frage an die Durchsicht:** Darf ein Auftraggeber eine Bestätigung der Gemeinde verlangen, obwohl § 82 Abs. 2 Z 4 nur das Finanzamt nennt?

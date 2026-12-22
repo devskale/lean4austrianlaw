@@ -3,7 +3,7 @@
  "sourceId": "ris-brkons-bvergg2018-20261210",
  "fassungVom": "2026-12-10",
  "fassungAggregateSha256": "760c6bf9b93559b172119ae06d4596765c8ebd0bf15a7cd05ff61c340fffac29",
- "scope": "Fünfzehn Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 2, 20, 78, 79, 80, 85, 86, 87, 109 und 141 sowie Anhänge X und XI BVergG 2018). Für „geringfügig“ nennt das Gesetz keine Grenze; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander. Wie hoch ein denkbarer Schaden ist, ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden, nur E-G-BVwG hat Zahlen aus einer veröffentlichten Entscheidung.",
+ "scope": "Sechzehn Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 2, 20, 78, 79, 80, 82, 85, 86, 87, 109 und 141 sowie Anhänge X und XI BVergG 2018). Für „geringfügig“ nennt das Gesetz keine Grenze; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander. Wie hoch ein denkbarer Schaden ist, ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden, nur E-G-BVwG hat Zahlen aus einer veröffentlichten Entscheidung.",
  "persons": [
   {
    "demand": "statutory",
@@ -231,6 +231,11 @@
    "id": "capacity",
    "text": "Grundlage der Umsatzgrenze bei Rahmenvereinbarungen, Zeitraum und Herkunft der Referenzen",
    "review": "L34"
+  },
+  {
+   "id": "municipal",
+   "text": "Für welche Gemeinden eine Bestätigung über die Kommunalsteuer nötig ist",
+   "review": "L35"
   },
   {
    "id": "minimum",
@@ -3222,6 +3227,371 @@
     "answer": false,
     "text": "genügen nicht",
     "reasons": []
+   }
+  },
+  {
+   "id": "E-K-ohne-Forderung",
+   "description": "Die Ausschreibung verlangt nichts zur Kommunalsteuer.",
+   "question": "municipal",
+   "questionText": "Braucht es für diese Gemeinde eine Kommunalsteuerbestätigung?",
+   "facts": {
+    "demand": "nothing",
+    "presence": "seat",
+    "taxed": "yes"
+   },
+   "sources": [
+    "bvergg2018.82.2.z4.latest-tax-arrears",
+    "bvergg2018.78.1.z6.arrears",
+    "bvergg2018.80.1.justified"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht nötig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-K-Sitz",
+   "description": "Verlangt ist die Bestätigung der Sitzgemeinde; es geht um den Sitz.",
+   "question": "municipal",
+   "questionText": "Braucht es für diese Gemeinde eine Kommunalsteuerbestätigung?",
+   "facts": {
+    "demand": "seatOnly",
+    "presence": "seat",
+    "taxed": "yes"
+   },
+   "sources": [
+    "bvergg2018.82.2.z4.latest-tax-arrears",
+    "bvergg2018.78.1.z6.arrears",
+    "bvergg2018.80.1.justified"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "nötig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-K-Sitz-Filiale",
+   "description": "Verlangt ist die Bestätigung der Sitzgemeinde; es geht um eine Filiale in einer anderen Gemeinde.",
+   "question": "municipal",
+   "questionText": "Braucht es für diese Gemeinde eine Kommunalsteuerbestätigung?",
+   "facts": {
+    "demand": "seatOnly",
+    "presence": "branch",
+    "taxed": "yes"
+   },
+   "sources": [
+    "bvergg2018.82.2.z4.latest-tax-arrears",
+    "bvergg2018.78.1.z6.arrears",
+    "bvergg2018.80.1.justified"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht nötig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-K-alle-Filiale",
+   "description": "Verlangt sind Bestätigungen für alle Betriebsstätten; es geht um eine Filiale mit Beschäftigten.",
+   "question": "municipal",
+   "questionText": "Braucht es für diese Gemeinde eine Kommunalsteuerbestätigung?",
+   "facts": {
+    "demand": "allSites",
+    "presence": "branch",
+    "taxed": "yes"
+   },
+   "sources": [
+    "bvergg2018.82.2.z4.latest-tax-arrears",
+    "bvergg2018.78.1.z6.arrears",
+    "bvergg2018.80.1.justified"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "nötig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-K-ungenau-Sitz",
+   "description": "Verlangt ist „eine Kommunalsteuerbestätigung“ ohne nähere Angabe; es geht um den Sitz.",
+   "question": "municipal",
+   "questionText": "Braucht es für diese Gemeinde eine Kommunalsteuerbestätigung?",
+   "facts": {
+    "demand": "unspecified",
+    "presence": "seat",
+    "taxed": "yes"
+   },
+   "sources": [
+    "bvergg2018.82.2.z4.latest-tax-arrears",
+    "bvergg2018.78.1.z6.arrears",
+    "bvergg2018.80.1.justified"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "nötig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-K-ungenau-Filiale",
+   "description": "Dieselbe ungenaue Forderung; es geht um eine Filiale mit Beschäftigten.",
+   "question": "municipal",
+   "questionText": "Braucht es für diese Gemeinde eine Kommunalsteuerbestätigung?",
+   "facts": {
+    "demand": "unspecified",
+    "presence": "branch",
+    "taxed": "yes"
+   },
+   "sources": [
+    "bvergg2018.82.2.z4.latest-tax-arrears",
+    "bvergg2018.78.1.z6.arrears",
+    "bvergg2018.80.1.justified"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob die Ausschreibung auch andere Gemeinden als die des Sitzes meint"
+    ]
+   }
+  },
+  {
+   "id": "E-K-Baustelle-kurz",
+   "description": "Alle Betriebsstätten verlangt; Baustelle in einer anderen Gemeinde für vier Monate.",
+   "question": "municipal",
+   "questionText": "Braucht es für diese Gemeinde eine Kommunalsteuerbestätigung?",
+   "facts": {
+    "demand": "allSites",
+    "presence": "construction",
+    "months": 4,
+    "taxed": "yes"
+   },
+   "sources": [
+    "bvergg2018.82.2.z4.latest-tax-arrears",
+    "bvergg2018.78.1.z6.arrears",
+    "bvergg2018.80.1.justified"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht nötig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-K-Baustelle-sechs",
+   "description": "Dieselbe Baustelle dauert genau sechs Monate.",
+   "question": "municipal",
+   "questionText": "Braucht es für diese Gemeinde eine Kommunalsteuerbestätigung?",
+   "facts": {
+    "demand": "allSites",
+    "presence": "construction",
+    "months": 6,
+    "taxed": "yes"
+   },
+   "sources": [
+    "bvergg2018.82.2.z4.latest-tax-arrears",
+    "bvergg2018.78.1.z6.arrears",
+    "bvergg2018.80.1.justified"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht nötig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-K-Baustelle-lang",
+   "description": "Dieselbe Baustelle dauert neun Monate.",
+   "question": "municipal",
+   "questionText": "Braucht es für diese Gemeinde eine Kommunalsteuerbestätigung?",
+   "facts": {
+    "demand": "allSites",
+    "presence": "construction",
+    "months": 9,
+    "taxed": "yes"
+   },
+   "sources": [
+    "bvergg2018.82.2.z4.latest-tax-arrears",
+    "bvergg2018.78.1.z6.arrears",
+    "bvergg2018.80.1.justified"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "nötig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-K-überlassen-kurz",
+   "description": "Alle Betriebsstätten verlangt; eigene Leute sind seit fünf Monaten einem Betrieb in einer anderen Gemeinde überlassen.",
+   "question": "municipal",
+   "questionText": "Braucht es für diese Gemeinde eine Kommunalsteuerbestätigung?",
+   "facts": {
+    "demand": "allSites",
+    "presence": "leasedStaff",
+    "months": 5,
+    "taxed": "yes"
+   },
+   "sources": [
+    "bvergg2018.82.2.z4.latest-tax-arrears",
+    "bvergg2018.78.1.z6.arrears",
+    "bvergg2018.80.1.justified"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht nötig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-K-überlassen-lang",
+   "description": "Dieselben Leute sind seit acht Monaten dort.",
+   "question": "municipal",
+   "questionText": "Braucht es für diese Gemeinde eine Kommunalsteuerbestätigung?",
+   "facts": {
+    "demand": "allSites",
+    "presence": "leasedStaff",
+    "months": 8,
+    "taxed": "yes"
+   },
+   "sources": [
+    "bvergg2018.82.2.z4.latest-tax-arrears",
+    "bvergg2018.78.1.z6.arrears",
+    "bvergg2018.80.1.justified"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "nötig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-K-Homeoffice",
+   "description": "Alle Betriebsstätten verlangt; eine Beschäftigte arbeitet zu Hause, der Arbeitgeber hat kein Recht an den Räumen.",
+   "question": "municipal",
+   "questionText": "Braucht es für diese Gemeinde eine Kommunalsteuerbestätigung?",
+   "facts": {
+    "demand": "allSites",
+    "presence": "homeOffice",
+    "right": "no",
+    "taxed": "yes"
+   },
+   "sources": [
+    "bvergg2018.82.2.z4.latest-tax-arrears",
+    "bvergg2018.78.1.z6.arrears",
+    "bvergg2018.80.1.justified"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht nötig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-K-Homeoffice-Recht",
+   "description": "Wie zuvor, ein Nutzungsrecht des Arbeitgebers ist unklar.",
+   "question": "municipal",
+   "questionText": "Braucht es für diese Gemeinde eine Kommunalsteuerbestätigung?",
+   "facts": {
+    "demand": "allSites",
+    "presence": "homeOffice",
+    "right": "unknown",
+    "taxed": "yes"
+   },
+   "sources": [
+    "bvergg2018.82.2.z4.latest-tax-arrears",
+    "bvergg2018.78.1.z6.arrears",
+    "bvergg2018.80.1.justified"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob der Arbeitgeber ein Nutzungsrecht an den Räumen hat"
+    ]
+   }
+  },
+  {
+   "id": "E-K-Ausland",
+   "description": "Alle Betriebsstätten verlangt; es geht um ein Werk im Ausland.",
+   "question": "municipal",
+   "questionText": "Braucht es für diese Gemeinde eine Kommunalsteuerbestätigung?",
+   "facts": {
+    "demand": "allSites",
+    "presence": "abroad",
+    "taxed": "yes"
+   },
+   "sources": [
+    "bvergg2018.82.2.z4.latest-tax-arrears",
+    "bvergg2018.78.1.z6.arrears",
+    "bvergg2018.80.1.justified"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht nötig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-K-ohne-Beschäftigte",
+   "description": "Alle Betriebsstätten verlangt; der Bieter hat keine Beschäftigten.",
+   "question": "municipal",
+   "questionText": "Braucht es für diese Gemeinde eine Kommunalsteuerbestätigung?",
+   "facts": {
+    "demand": "allSites",
+    "presence": "seat",
+    "taxed": "no"
+   },
+   "sources": [
+    "bvergg2018.82.2.z4.latest-tax-arrears",
+    "bvergg2018.78.1.z6.arrears",
+    "bvergg2018.80.1.justified"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht nötig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-K-Löhne-unklar",
+   "description": "Filiale in einer anderen Gemeinde; ob dort jemand beschäftigt ist, ist unklar.",
+   "question": "municipal",
+   "questionText": "Braucht es für diese Gemeinde eine Kommunalsteuerbestätigung?",
+   "facts": {
+    "demand": "allSites",
+    "presence": "branch",
+    "taxed": "unknown"
+   },
+   "sources": [
+    "bvergg2018.82.2.z4.latest-tax-arrears",
+    "bvergg2018.78.1.z6.arrears",
+    "bvergg2018.80.1.justified"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob in der Gemeinde Kommunalsteuer anfällt"
+    ]
    }
   }
  ]

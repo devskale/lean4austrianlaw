@@ -386,6 +386,13 @@ def expect_suitability(statutory, case):
                                             else shift(decisive, -12 * years) <= day(r["completed"]))]
             for chosen in itertools.product(*[span.get(r["comparable"], (True, False)) for r in recent]):
                 results.add(sum(chosen) >= facts["required"])
+    elif kind == "municipal":
+        where = facts["presence"]
+        asked = {"nothing": (), "seatOnly": ({"seat"},), "allSites": (None,), "unspecified": ({"seat"}, None)}[facts["demand"]]
+        liable = {"seat": (True,), "branch": (True,), "abroad": (False,)}.get(where) or (
+            options("right") if where == "homeOffice" else (facts["months"] > 6,))
+        results = {(places is None or where in places) and there and due
+                   for places, there, due in itertools.product(asked, liable, options("taxed"))} or {False}
     else:
         raise SystemExit(f"Unbekannte Eignungsfrage {kind}")
     return results.pop() if len(results) == 1 else None
