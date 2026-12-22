@@ -2,7 +2,7 @@
 
 ## Herkunft
 
-Alle Normtexte stammen aus dem **Rechtsinformationssystem des Bundes (RIS)**, abgerufen über die **OGD-RIS API v2.6**, Applikationen `BrKons` (Bundesrecht konsolidiert) und `LrKons` (Landesrecht konsolidiert). Grundlage ist das [OGD-RIS API Handbuch V2_6](sources/originals/ogd-ris-api-handbuch-v2_6/dokumentation_ogd-ris_api.pdf), archiviert unter der Kennung `ogd-ris-api-handbuch-v2_6`.
+Alle Normtexte stammen aus dem **Rechtsinformationssystem des Bundes (RIS)**, abgerufen über die **OGD-RIS API v2.6**, Applikationen `BrKons` (Bundesrecht konsolidiert) und `LrKons` (Landesrecht konsolidiert). Grundlage ist das [OGD-RIS API Handbuch V2_6](../sources/originals/ogd-ris-api-handbuch-v2_6/dokumentation_ogd-ris_api.pdf), archiviert unter der Kennung `ogd-ris-api-handbuch-v2_6`.
 
 Die konsolidierte Fassung dient laut RIS der Information und ist rechtlich nicht verbindlich. Verbindlich sind die kundgemachten Fassungen im Bundesgesetzblatt; sie sind für die hier modellierten Aussagen nicht gesondert archiviert.
 
@@ -87,7 +87,7 @@ Am 10.12.2026 wurde der Abgleich für BVergGKonz 2018 ausgeführt: 134 Dokumente
 
 `scripts/ris_xml.py` liest ein RIS-Dokument: nur Elemente mit `ct="text"` sind Normtext; Kopfdaten, Schlagworte und redaktionelle Anmerkungen sind getrennt. Aufzählungen tragen ihre Ebene im Attribut `ebene`, Fußnoten stehen als Erläuterungstexte nach den Absätzen. Die unterstützte Auszeichnung ist abschließend aufgezählt; eine unbekannte Form führt zu einem Fehler. Alle 6.722 archivierten Dokumente werden gelesen.
 
-Eine Aussage im Manifest ([sources/sections/](sources/sections/)) nennt Absatz, Satz, Ziffer und Buchstabe sowie den Quellausschnitt. `scripts/statements.py` prüft, dass der Ausschnitt an dieser Stelle steht. Fußnoten werden mit `"absatz": "fn"` bezeichnet.
+Eine Aussage im Manifest ([sources/sections/](../sources/sections/)) nennt Absatz, Satz, Ziffer und Buchstabe sowie den Quellausschnitt. `scripts/statements.py` prüft, dass der Ausschnitt an dieser Stelle steht. Fußnoten werden mit `"absatz": "fn"` bezeichnet.
 
 ## Zeitliche Anwendbarkeit
 
