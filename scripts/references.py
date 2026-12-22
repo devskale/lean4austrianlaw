@@ -9,7 +9,6 @@ Vorschrift nennen. Die nicht geprüften Verweise werden mit ihrer Art gezählt.
 """
 
 import argparse
-import hashlib
 import json
 import re
 import sys

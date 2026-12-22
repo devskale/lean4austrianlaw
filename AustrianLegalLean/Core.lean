@@ -10,8 +10,6 @@ Tag, an dem eine Vorschrift gilt (einschließlich der Grenztage).
 
 namespace AustrianLegalLean
 
-abbrev Tick := Nat
-
 /-- Beleglage einer Fallfeststellung. -/
 inductive Evidence where
   | yes | no | unknown | disputed
@@ -31,8 +29,6 @@ def ordinal (a : Date) : Nat := (a.year * 12 + (a.month - 1)) * 31 + a.day
 
 /-- `a` liegt vor oder an `b`. -/
 def le (a b : Date) : Bool := a.ordinal ≤ b.ordinal
-
-def lt (a b : Date) : Bool := a.le b && a != b
 
 /-- Ein gültiges Kalenderdatum. -/
 def valid (a : Date) : Bool :=
@@ -97,8 +93,6 @@ structure Interval where
   deriving BEq, DecidableEq, Repr
 
 def Interval.valid (i : Interval) : Bool := i.low ≤ i.high
-
-def Interval.member (i : Interval) (value : Nat) : Bool := i.low ≤ value && value ≤ i.high
 
 /-- Für jeden Wert des Intervalls ggf. dieselbe Rechtsfolge. -/
 inductive Finding (α : Type) where

@@ -71,8 +71,6 @@ def strings := arrayOf str
 def obj (fields : List (String × String)) : String :=
   "{" ++ String.intercalate "," (fields.map fun (name, value) => str name ++ ":" ++ value) ++ "}"
 
-def optional (encode : α → String) (value : Option α) : String := value.elim "null" encode
-
 end Json
 
 open Json
@@ -117,14 +115,6 @@ def footnoteSource (column : Nat) (year : Nat) : String :=
   | 2, 2020 => Statement.anm3_2020 | 2, 2022 => Statement.anm3_2022 | 2, 2024 => Statement.anm3_2024
   | 2, 2026 => Statement.anm3_2026
   | _, _ => ""
-
-/-- Fußnote, auf der der Schwellenwert einer Auftragsart am Stichtag beruht
-    (Spalte 0: Anm. 1, 1: Anm. 2, 2: Anm. 3). Vor der ersten Kundmachung gilt
-    der Gesetzestext ohne Fußnote. -/
-def footnoteFor (column : Nat) (on : Date) : List String :=
-  match (kundmachungen.filter fun row => row.validFrom.le on).getLast? with
-  | some row => [footnoteSource column row.validFrom.year]
-  | none => []
 
 /-- Kennungen der Aussagen der Schwellenwert-Kundmachungen: der Betrag in der
     Tabelle (Abs. 1) und der Tag der Anwendung (Abs. 2). Das Jahr der Kundmachung
