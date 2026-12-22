@@ -5,7 +5,7 @@ Quelle: `ris-brkons-bvergg2018-20261210`, 400 Dokumente der Fassung, Fassungsver
 | Datensatzart | Einträge | mit Text | ohne Text | aufgehoben | frühere Fassung | höchste Stammnummer | Quelle | MVP | Abhängigkeit | Schnittstelle | Struktur |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | document | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
-| paragraph | 380 | 380 | 0 | 0 | 0 | 382 | 354 | 26 | 0 | 0 | 0 |
+| paragraph | 380 | 380 | 0 | 0 | 0 | 382 | 351 | 29 | 0 | 0 | 0 |
 | annex | 19 | 18 | 1 | 0 | 0 | 0 | 17 | 2 | 0 | 0 | 0 |
 | provision | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | lapsed | 2 | 0 | 0 | 2 | 0 | 182 | 0 | 0 | 0 | 0 | 2 |
@@ -17,6 +17,9 @@ Gebundene Paragraphen mit Quellausschnitten im Manifest:
 - § 14 (`NOR40206715`, mvp, 6 Aussagen)
 - § 15 (`NOR40276039`, mvp, 9 Aussagen)
 - § 16 (`NOR40276040`, mvp, 7 Aussagen)
+- § 106 (`NOR40206807`, mvp, 2 Aussagen)
+- § 125 (`NOR40206826`, mvp, 4 Aussagen)
+- § 135 (`NOR40206836`, mvp, 1 Aussagen)
 - § 20 (`NOR40276042`, mvp, 1 Aussagen)
 - § 78 (`NOR40276063`, mvp, 6 Aussagen)
 - § 87 (`NOR40206788`, mvp, 1 Aussagen)

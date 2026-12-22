@@ -3,7 +3,7 @@
  "sourceId": "ris-brkons-bvergg2018-20261210",
  "fassungVom": "2026-12-10",
  "fassungAggregateSha256": "760c6bf9b93559b172119ae06d4596765c8ebd0bf15a7cd05ff61c340fffac29",
- "scope": "Sechzehn Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 2, 20, 78, 79, 80, 82, 85, 86, 87, 109 und 141 sowie Anhänge X und XI BVergG 2018). Für „geringfügig“ nennt das Gesetz keine Grenze; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander. Wie hoch ein denkbarer Schaden ist, ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden, nur E-G-BVwG hat Zahlen aus einer veröffentlichten Entscheidung.",
+ "scope": "Zweiundzwanzig Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 2, 20, 78, 79, 80, 82, 85, 86, 87, 106, 109, 125, 135 und 141 sowie Anhänge X und XI BVergG 2018). Für „geringfügig“ nennt das Gesetz keine Grenze; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander. Wie hoch ein denkbarer Schaden ist, ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden, nur E-G-BVwG hat Zahlen aus einer veröffentlichten Entscheidung.",
  "persons": [
   {
    "demand": "statutory",
@@ -236,6 +236,16 @@
    "id": "municipal",
    "text": "Für welche Gemeinden eine Bestätigung über die Kommunalsteuer nötig ist",
    "review": "L35"
+  },
+  {
+   "id": "offered",
+   "text": "Produktangabe in der Bieterlücke, Gleichwertigkeit und gesonderte Erklärung",
+   "review": "L36"
+  },
+  {
+   "id": "sheet",
+   "text": "Werte, Sprache, Fassung und Nachreichung von Datenblättern",
+   "review": "L37"
   },
   {
    "id": "minimum",
@@ -3591,6 +3601,852 @@
     "text": "offen",
     "reasons": [
      "ob in der Gemeinde Kommunalsteuer anfällt"
+    ]
+   }
+  },
+  {
+   "id": "E-B-leer-Beispiel",
+   "description": "Die Ausschreibung nennt ein Beispielprodukt „oder gleichwertig“; der Bieter lässt das Feld leer.",
+   "question": "offered",
+   "questionText": "Ist ein bestimmtes Produkt angeboten?",
+   "facts": {
+    "exampleNamed": true,
+    "entry": "blank",
+    "fallback": false
+   },
+   "sources": [
+    "bvergg2018.125.7.example",
+    "bvergg2018.125.7.fallback",
+    "bvergg2018.106.6.details",
+    "bvergg2018.141.1.z7.defects"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "bestimmt",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-B-leer",
+   "description": "Die Ausschreibung nennt kein Produkt; der Bieter lässt das Feld leer.",
+   "question": "offered",
+   "questionText": "Ist ein bestimmtes Produkt angeboten?",
+   "facts": {
+    "exampleNamed": false,
+    "entry": "blank",
+    "fallback": false
+   },
+   "sources": [
+    "bvergg2018.125.7.example",
+    "bvergg2018.125.7.fallback",
+    "bvergg2018.106.6.details",
+    "bvergg2018.141.1.z7.defects"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "kein bestimmtes Produkt",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-B-Type",
+   "description": "Der Bieter nennt Hersteller und Type; das Produkt ist eindeutig.",
+   "question": "offered",
+   "questionText": "Ist ein bestimmtes Produkt angeboten?",
+   "facts": {
+    "exampleNamed": false,
+    "entry": "named",
+    "clear": "yes",
+    "fallback": false
+   },
+   "sources": [
+    "bvergg2018.125.7.example",
+    "bvergg2018.125.7.fallback",
+    "bvergg2018.106.6.details",
+    "bvergg2018.141.1.z7.defects"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "bestimmt",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-B-Type-unklar",
+   "description": "Unter der angegebenen Type gibt es mehrere Ausführungen; ob sich die angebotene feststellen lässt, ist unklar.",
+   "question": "offered",
+   "questionText": "Ist ein bestimmtes Produkt angeboten?",
+   "facts": {
+    "exampleNamed": true,
+    "entry": "named",
+    "clear": "unknown",
+    "fallback": false
+   },
+   "sources": [
+    "bvergg2018.125.7.example",
+    "bvergg2018.125.7.fallback",
+    "bvergg2018.106.6.details",
+    "bvergg2018.141.1.z7.defects"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob die Angabe das Produkt eindeutig bezeichnet"
+    ]
+   }
+  },
+  {
+   "id": "E-B-Hersteller",
+   "description": "Der Bieter nennt nur den Hersteller.",
+   "question": "offered",
+   "questionText": "Ist ein bestimmtes Produkt angeboten?",
+   "facts": {
+    "exampleNamed": true,
+    "entry": "makerOnly",
+    "fallback": false
+   },
+   "sources": [
+    "bvergg2018.125.7.example",
+    "bvergg2018.125.7.fallback",
+    "bvergg2018.106.6.details",
+    "bvergg2018.141.1.z7.defects"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "kein bestimmtes Produkt",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-B-Hersteller-Erklärung",
+   "description": "Der Bieter nennt nur den Hersteller, erklärt aber gesondert, im Zweifel das Beispielprodukt anzubieten.",
+   "question": "offered",
+   "questionText": "Ist ein bestimmtes Produkt angeboten?",
+   "facts": {
+    "exampleNamed": true,
+    "entry": "makerOnly",
+    "fallback": true
+   },
+   "sources": [
+    "bvergg2018.125.7.example",
+    "bvergg2018.125.7.fallback",
+    "bvergg2018.106.6.details",
+    "bvergg2018.141.1.z7.defects"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob die gesonderte Erklärung auch bei unklarer Produktangabe gilt"
+    ]
+   }
+  },
+  {
+   "id": "E-B-gleichwertig",
+   "description": "Der Bieter trägt ein Produkt mit dem Zusatz „oder gleichwertig“ ein.",
+   "question": "offered",
+   "questionText": "Ist ein bestimmtes Produkt angeboten?",
+   "facts": {
+    "exampleNamed": true,
+    "entry": "openChoice",
+    "fallback": false
+   },
+   "sources": [
+    "bvergg2018.125.7.example",
+    "bvergg2018.125.7.fallback",
+    "bvergg2018.106.6.details",
+    "bvergg2018.141.1.z7.defects"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "kein bestimmtes Produkt",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-W-erfüllt",
+   "description": "Das Datenblatt der angebotenen Type zeigt alle verlangten Werte, alle sind eingehalten.",
+   "question": "sheet",
+   "questionText": "Belegt das Datenblatt alle Muss-Anforderungen?",
+   "facts": {
+    "matching": "yes",
+    "assured": true,
+    "values": [
+     {
+      "met": "yes",
+      "standardShown": true
+     },
+     {
+      "met": "yes",
+      "standardShown": true
+     }
+    ]
+   },
+   "sources": [
+    "bvergg2018.135.1.criteria",
+    "bvergg2018.141.1.z7.defects"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "belegt",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-W-verfehlt",
+   "description": "Der Bieter sichert die Höchstbreite zu, das Datenblatt zeigt eine größere Breite.",
+   "question": "sheet",
+   "questionText": "Belegt das Datenblatt alle Muss-Anforderungen?",
+   "facts": {
+    "matching": "yes",
+    "assured": true,
+    "values": [
+     {
+      "met": "yes",
+      "standardShown": true
+     },
+     {
+      "met": "no",
+      "standardShown": true
+     }
+    ]
+   },
+   "sources": [
+    "bvergg2018.135.1.criteria",
+    "bvergg2018.141.1.z7.defects"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht erfüllt",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-W-fehlt",
+   "description": "Ein verlangter Wert steht nicht im Datenblatt.",
+   "question": "sheet",
+   "questionText": "Belegt das Datenblatt alle Muss-Anforderungen?",
+   "facts": {
+    "matching": "yes",
+    "assured": true,
+    "values": [
+     {
+      "met": "yes",
+      "standardShown": true
+     },
+     {
+      "met": "unknown",
+      "standardShown": true
+     }
+    ]
+   },
+   "sources": [
+    "bvergg2018.135.1.criteria",
+    "bvergg2018.141.1.z7.defects"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob das Produkt den Wert erreicht, der im Datenblatt fehlt"
+    ]
+   }
+  },
+  {
+   "id": "E-W-Norm",
+   "description": "Der Wert passt, die verlangte Prüfnorm ist im Datenblatt nicht erkennbar.",
+   "question": "sheet",
+   "questionText": "Belegt das Datenblatt alle Muss-Anforderungen?",
+   "facts": {
+    "matching": "yes",
+    "assured": true,
+    "values": [
+     {
+      "met": "yes",
+      "standardShown": false
+     }
+    ]
+   },
+   "sources": [
+    "bvergg2018.135.1.criteria",
+    "bvergg2018.141.1.z7.defects"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob der Wert nach der verlangten Norm gemessen ist"
+    ]
+   }
+  },
+  {
+   "id": "E-W-andere-Type",
+   "description": "Die Werte passen, das Datenblatt gehört aber zu einer anderen Type.",
+   "question": "sheet",
+   "questionText": "Belegt das Datenblatt alle Muss-Anforderungen?",
+   "facts": {
+    "matching": "no",
+    "assured": true,
+    "values": [
+     {
+      "met": "yes",
+      "standardShown": true
+     }
+    ]
+   },
+   "sources": [
+    "bvergg2018.135.1.criteria",
+    "bvergg2018.141.1.z7.defects"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht erfüllt",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-W-Type-unklar",
+   "description": "Die Werte passen; ob das Datenblatt die angebotene Ausführung zeigt, ist unklar.",
+   "question": "sheet",
+   "questionText": "Belegt das Datenblatt alle Muss-Anforderungen?",
+   "facts": {
+    "matching": "unknown",
+    "assured": true,
+    "values": [
+     {
+      "met": "yes",
+      "standardShown": true
+     }
+    ]
+   },
+   "sources": [
+    "bvergg2018.135.1.criteria",
+    "bvergg2018.141.1.z7.defects"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob das Datenblatt die angebotene Ausführung zeigt"
+    ]
+   }
+  },
+  {
+   "id": "E-Q-erfüllt",
+   "description": "Das angebotene Produkt erfüllt nachweislich alle genannten Kriterien der Gleichwertigkeit.",
+   "question": "equivalence",
+   "questionText": "Ist ein gleichwertiges oder das ausgeschriebene Produkt angeboten?",
+   "facts": {
+    "fallback": false,
+    "criteria": [
+     {
+      "stated": true,
+      "met": "yes"
+     },
+     {
+      "stated": true,
+      "met": "yes"
+     }
+    ]
+   },
+   "sources": [
+    "bvergg2018.106.6.criteria",
+    "bvergg2018.125.7.proof",
+    "bvergg2018.125.7.fallback"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "ausschreibungsgemäß",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-Q-verfehlt",
+   "description": "Ein genanntes Kriterium ist nicht erfüllt, eine gesonderte Erklärung fehlt.",
+   "question": "equivalence",
+   "questionText": "Ist ein gleichwertiges oder das ausgeschriebene Produkt angeboten?",
+   "facts": {
+    "fallback": false,
+    "criteria": [
+     {
+      "stated": true,
+      "met": "yes"
+     },
+     {
+      "stated": true,
+      "met": "no"
+     }
+    ]
+   },
+   "sources": [
+    "bvergg2018.106.6.criteria",
+    "bvergg2018.125.7.proof",
+    "bvergg2018.125.7.fallback"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht gleichwertig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-Q-verfehlt-Erklärung",
+   "description": "Ein Kriterium ist nicht erfüllt; der Bieter hat für diesen Fall gesondert das ausgeschriebene Produkt angeboten.",
+   "question": "equivalence",
+   "questionText": "Ist ein gleichwertiges oder das ausgeschriebene Produkt angeboten?",
+   "facts": {
+    "fallback": true,
+    "criteria": [
+     {
+      "stated": true,
+      "met": "yes"
+     },
+     {
+      "stated": true,
+      "met": "no"
+     }
+    ]
+   },
+   "sources": [
+    "bvergg2018.106.6.criteria",
+    "bvergg2018.125.7.proof",
+    "bvergg2018.125.7.fallback"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "ausschreibungsgemäß",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-Q-nicht-genannt",
+   "description": "Alle genannten Kriterien sind erfüllt; das Produkt weicht in einem Punkt ab, den die Ausschreibung nicht nennt.",
+   "question": "equivalence",
+   "questionText": "Ist ein gleichwertiges oder das ausgeschriebene Produkt angeboten?",
+   "facts": {
+    "fallback": false,
+    "criteria": [
+     {
+      "stated": true,
+      "met": "yes"
+     },
+     {
+      "stated": false,
+      "met": "no"
+     }
+    ]
+   },
+   "sources": [
+    "bvergg2018.106.6.criteria",
+    "bvergg2018.125.7.proof",
+    "bvergg2018.125.7.fallback"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "ausschreibungsgemäß",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-Q-ohne-Kriterien",
+   "description": "Die Ausschreibung nennt keine Kriterien für die Gleichwertigkeit.",
+   "question": "equivalence",
+   "questionText": "Ist ein gleichwertiges oder das ausgeschriebene Produkt angeboten?",
+   "facts": {
+    "fallback": false,
+    "criteria": []
+   },
+   "sources": [
+    "bvergg2018.106.6.criteria",
+    "bvergg2018.125.7.proof",
+    "bvergg2018.125.7.fallback"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "woran die Gleichwertigkeit zu messen ist, weil die Ausschreibung keine Kriterien nennt"
+    ]
+   }
+  },
+  {
+   "id": "E-Q-Nachweis-fehlt",
+   "description": "Zu einem genannten Kriterium fehlt der Nachweis.",
+   "question": "equivalence",
+   "questionText": "Ist ein gleichwertiges oder das ausgeschriebene Produkt angeboten?",
+   "facts": {
+    "fallback": false,
+    "criteria": [
+     {
+      "stated": true,
+      "met": "yes"
+     },
+     {
+      "stated": true,
+      "met": "unknown"
+     }
+    ]
+   },
+   "sources": [
+    "bvergg2018.106.6.criteria",
+    "bvergg2018.125.7.proof",
+    "bvergg2018.125.7.fallback"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob der Bieter jedes genannte Kriterium nachweist"
+    ]
+   }
+  },
+  {
+   "id": "E-O-Blatt",
+   "description": "Das Datenblatt fehlt, das Produkt ist im Angebot eindeutig bezeichnet; der Bieter reicht das Blatt nach.",
+   "question": "late",
+   "questionText": "Darf die Unterlage nach der Angebotsöffnung nachgereicht werden?",
+   "facts": {
+    "document": "missingSheet",
+    "productClear": "yes",
+    "exclusionThreatened": false,
+    "negotiating": false
+   },
+   "sources": [
+    "bvergg2018.141.1.z7.defects",
+    "bvergg2018.20.1.equal-treatment"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "zulässig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-O-Blatt-Produkt-unklar",
+   "description": "Das Datenblatt fehlt, und erst das nachgereichte Blatt legt das Produkt fest.",
+   "question": "late",
+   "questionText": "Darf die Unterlage nach der Angebotsöffnung nachgereicht werden?",
+   "facts": {
+    "document": "missingSheet",
+    "productClear": "no",
+    "exclusionThreatened": false,
+    "negotiating": false
+   },
+   "sources": [
+    "bvergg2018.141.1.z7.defects",
+    "bvergg2018.20.1.equal-treatment"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht zulässig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-O-Blatt-Ausscheiden",
+   "description": "Das Datenblatt fehlt; die Ausschreibung droht dafür das Ausscheiden an.",
+   "question": "late",
+   "questionText": "Darf die Unterlage nach der Angebotsöffnung nachgereicht werden?",
+   "facts": {
+    "document": "missingSheet",
+    "productClear": "yes",
+    "exclusionThreatened": true,
+    "negotiating": false
+   },
+   "sources": [
+    "bvergg2018.141.1.z7.defects",
+    "bvergg2018.20.1.equal-treatment"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht zulässig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-O-Übersetzung",
+   "description": "Der Bieter reicht die Übersetzung eines rechtzeitig vorgelegten Datenblatts nach.",
+   "question": "late",
+   "questionText": "Darf die Unterlage nach der Angebotsöffnung nachgereicht werden?",
+   "facts": {
+    "document": "translation",
+    "productClear": "yes",
+    "exclusionThreatened": false,
+    "negotiating": false
+   },
+   "sources": [
+    "bvergg2018.141.1.z7.defects",
+    "bvergg2018.20.1.equal-treatment"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "zulässig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-O-Werte",
+   "description": "Der Bieter reicht ein Datenblatt mit besseren Werten nach.",
+   "question": "late",
+   "questionText": "Darf die Unterlage nach der Angebotsöffnung nachgereicht werden?",
+   "facts": {
+    "document": "changedValues",
+    "productClear": "yes",
+    "exclusionThreatened": false,
+    "negotiating": false
+   },
+   "sources": [
+    "bvergg2018.141.1.z7.defects",
+    "bvergg2018.20.1.equal-treatment"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht zulässig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-O-Produkt",
+   "description": "Der Bieter nennt nach der Angebotsöffnung ein anderes Produkt.",
+   "question": "late",
+   "questionText": "Darf die Unterlage nach der Angebotsöffnung nachgereicht werden?",
+   "facts": {
+    "document": "otherProduct",
+    "productClear": "yes",
+    "exclusionThreatened": false,
+    "negotiating": false
+   },
+   "sources": [
+    "bvergg2018.141.1.z7.defects",
+    "bvergg2018.20.1.equal-treatment"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht zulässig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-O-Verhandlung",
+   "description": "Verhandlungsverfahren, vor dem letzten Angebot: Der Bieter ändert die Werte.",
+   "question": "late",
+   "questionText": "Darf die Unterlage nach der Angebotsöffnung nachgereicht werden?",
+   "facts": {
+    "document": "changedValues",
+    "productClear": "yes",
+    "exclusionThreatened": false,
+    "negotiating": true
+   },
+   "sources": [
+    "bvergg2018.141.1.z7.defects",
+    "bvergg2018.20.1.equal-treatment"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob die Änderung im Verhandlungsverfahren zulässig ist"
+    ]
+   }
+  },
+  {
+   "id": "E-S-deutsch",
+   "description": "Das Datenblatt ist auf Deutsch.",
+   "question": "language",
+   "questionText": "Ist die Unterlage in einer zulässigen Sprache?",
+   "facts": {
+    "german": true,
+    "permitted": "no"
+   },
+   "sources": [
+    "bvergg2018.125.2.language"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "zulässig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-S-englisch",
+   "description": "Das Datenblatt ist auf Englisch; die Ausschreibung sagt nichts zur Sprache.",
+   "question": "language",
+   "questionText": "Ist die Unterlage in einer zulässigen Sprache?",
+   "facts": {
+    "german": false,
+    "permitted": "no"
+   },
+   "sources": [
+    "bvergg2018.125.2.language"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "Übersetzung nötig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-S-englisch-erlaubt",
+   "description": "Das Datenblatt ist auf Englisch; die Ausschreibung lässt das ausdrücklich zu.",
+   "question": "language",
+   "questionText": "Ist die Unterlage in einer zulässigen Sprache?",
+   "facts": {
+    "german": false,
+    "permitted": "yes"
+   },
+   "sources": [
+    "bvergg2018.125.2.language"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "zulässig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-S-englisch-unklar",
+   "description": "Das Datenblatt ist auf Englisch; die Ausschreibung ist zur Sprache widersprüchlich.",
+   "question": "language",
+   "questionText": "Ist die Unterlage in einer zulässigen Sprache?",
+   "facts": {
+    "german": false,
+    "permitted": "unknown"
+   },
+   "sources": [
+    "bvergg2018.125.2.language"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob die Ausschreibung die andere Sprache zulässt"
+    ]
+   }
+  },
+  {
+   "id": "E-Z-Fassung-gleich",
+   "description": "Es gibt eine neuere Fassung des Datenblatts mit denselben verlangten Werten.",
+   "question": "revision",
+   "questionText": "Beschreibt das Datenblatt das angebotene Modell in der geltenden Fassung?",
+   "facts": {
+    "revision": "newerSame"
+   },
+   "sources": [
+    "bvergg2018.135.1.criteria"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "aktuell",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-Z-Fassung-anders",
+   "description": "Es gibt eine neuere Fassung des Datenblatts mit anderen verlangten Werten.",
+   "question": "revision",
+   "questionText": "Beschreibt das Datenblatt das angebotene Modell in der geltenden Fassung?",
+   "facts": {
+    "revision": "newerChanged"
+   },
+   "sources": [
+    "bvergg2018.135.1.criteria"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "welche Fassung die angebotene Ausführung beschreibt"
+    ]
+   }
+  },
+  {
+   "id": "E-Z-Vorgänger",
+   "description": "Das Datenblatt beschreibt das Vorgängermodell, angeboten ist das neue.",
+   "question": "revision",
+   "questionText": "Beschreibt das Datenblatt das angebotene Modell in der geltenden Fassung?",
+   "facts": {
+    "revision": "predecessorSheet"
+   },
+   "sources": [
+    "bvergg2018.135.1.criteria"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht aktuell",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-Z-Altmodell",
+   "description": "Angeboten ist das ältere, noch lieferbare Modell mit seinem Datenblatt.",
+   "question": "revision",
+   "questionText": "Beschreibt das Datenblatt das angebotene Modell in der geltenden Fassung?",
+   "facts": {
+    "revision": "olderModelOffered",
+    "deliverable": "yes"
+   },
+   "sources": [
+    "bvergg2018.135.1.criteria"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "aktuell",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-Z-ausgelaufen",
+   "description": "Das angebotene Modell wird nicht mehr hergestellt; ob es noch lieferbar ist, ist unklar.",
+   "question": "revision",
+   "questionText": "Beschreibt das Datenblatt das angebotene Modell in der geltenden Fassung?",
+   "facts": {
+    "revision": "olderModelOffered",
+    "deliverable": "unknown"
+   },
+   "sources": [
+    "bvergg2018.135.1.criteria"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob das angebotene Modell noch lieferbar ist"
     ]
    }
   }

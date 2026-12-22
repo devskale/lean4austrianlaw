@@ -1,14 +1,16 @@
 import AustrianLegalLean.Statutes.BVergG2018.Capacity
 import AustrianLegalLean.Statutes.BVergG2018.MunicipalTax
+import AustrianLegalLean.Statutes.BVergG2018.Products
 
 /-!
-§§ 2, 20, 78, 80, 85, 86, 87, 109 und 141 sowie Anhänge X und XI BVergG 2018 – strittige Punkte der
-Eignungsprüfung. Angemessenheit und Leistungsfähigkeit stehen in `Capacity.lean`.
+§§ 2, 20, 78, 80, 85, 86, 87, 106, 109, 125, 135 und 141 sowie Anhänge X und XI BVergG 2018 – strittige Punkte der
+Eignungs- und Produktprüfung. Angemessenheit und Leistungsfähigkeit stehen in `Capacity.lean`,
+angebotene Produkte in `Products.lean`.
 
 Quelle: RIS, Bundesrecht konsolidiert, Fassung vom 10.12.2026. Die herangezogenen Stellen der
 §§ 78 und 80 lauteten bis 28.2.2026 gleich; die §§ 87 und 109 gelten seit 21.8.2018 unverändert.
 
-Sechzehn Fragen, die bei der Prüfung von Angeboten strittig sind, jede mit Ja oder Nein zu
+Zweiundzwanzig Fragen, die bei der Prüfung von Angeboten strittig sind, jede mit Ja oder Nein zu
 beantworten. Zu jeder werden alle Antworten gesammelt, die nach Beleglage und Lesart möglich
 sind. Stimmen sie überein, ist das Ergebnis sicher, sonst offen.
 -/
@@ -569,6 +571,18 @@ inductive Question where
   | references (p : ReferenceProof)
   /-- Braucht es für diese Gemeinde eine Bestätigung über die Kommunalsteuer? -/
   | municipal (demand : TaxDemand) (site : TaxSite)
+  /-- Ist ein bestimmtes Produkt angeboten? -/
+  | offered (g : GapEntry)
+  /-- Belegt das Datenblatt alle Muss-Anforderungen? -/
+  | sheet (s : SheetCheck)
+  /-- Ist die Position mit einem gleichwertigen oder dem ausgeschriebenen Produkt angeboten? -/
+  | equivalence (e : EquivalenceCheck)
+  /-- Darf die Unterlage nach der Angebotsöffnung noch nachgereicht werden? -/
+  | late (l : LateDocument)
+  /-- Ist die Unterlage in einer zulässigen Sprache? -/
+  | language (german : Bool) (permitted : Evidence)
+  /-- Beschreibt das Datenblatt das angebotene Modell in der geltenden Fassung? -/
+  | revision (r : Revision)
   deriving DecidableEq, Repr
 
 private def both : List Bool := [false, true]
@@ -595,6 +609,12 @@ def answers : Question → List Bool
   | .capacity c => capacityAnswers c
   | .references p => referenceAnswers p
   | .municipal demand site => municipalAnswers demand site
+  | .offered g => offeredAnswers g
+  | .sheet s => sheetAnswers s
+  | .equivalence e => equivalenceAnswers e
+  | .late l => lateAnswers l
+  | .language german permitted => languageAnswers german permitted
+  | .revision r => currentAnswers r
 
 private def doubt (e : Evidence) (text : String) : List String := if e.settled then [] else [text]
 
@@ -652,6 +672,25 @@ def openPoints : Question → List String
       | .homeOffice right => doubt right "ob der Arbeitgeber ein Nutzungsrecht an den Räumen hat"
       | _ => []) ++
     doubt site.taxed "ob in der Gemeinde Kommunalsteuer anfällt"
+  | .offered g =>
+    (match g.entry with
+      | .named clear => doubt clear "ob die Angabe das Produkt eindeutig bezeichnet"
+      | _ => ["ob die gesonderte Erklärung auch bei unklarer Produktangabe gilt"])
+  | .sheet s =>
+    doubt s.matching "ob das Datenblatt die angebotene Ausführung zeigt" ++
+    (if s.values.any fun v => !v.met.settled then ["ob das Produkt den Wert erreicht, der im Datenblatt fehlt"] else []) ++
+    (if s.values.any fun v => decide (v.met = .yes) && !v.standardShown then ["ob der Wert nach der verlangten Norm gemessen ist"] else [])
+  | .equivalence e =>
+    if e.relevant.isEmpty then ["woran die Gleichwertigkeit zu messen ist, weil die Ausschreibung keine Kriterien nennt"]
+    else ["ob der Bieter jedes genannte Kriterium nachweist"]
+  | .late l =>
+    if l.negotiating then ["ob die Änderung im Verhandlungsverfahren zulässig ist"]
+    else doubt l.productClear "ob das Produkt schon im Angebot eindeutig war"
+  | .language _ permitted => doubt permitted "ob die Ausschreibung die andere Sprache zulässt"
+  | .revision r =>
+    (match r with
+      | .olderModelOffered deliverable => doubt deliverable "ob das angebotene Modell noch lieferbar ist"
+      | _ => ["welche Fassung die angebotene Ausführung beschreibt"])
 
 def assess (q : Question) : Finding Bool :=
   if (answers q).isEmpty then .open (String.intercalate "; " (openPoints q))
@@ -1081,7 +1120,77 @@ def suitabilityCases : List SuitabilityCase :=
     { id := "E-K-ohne-Beschäftigte", description := "Alle Betriebsstätten verlangt; der Bieter hat keine Beschäftigten.",
       question := .municipal .allSites { presence := .seat, taxed := .no } },
     { id := "E-K-Löhne-unklar", description := "Filiale in einer anderen Gemeinde; ob dort jemand beschäftigt ist, ist unklar.",
-      question := .municipal .allSites { presence := .branch, taxed := .unknown } } ]
+      question := .municipal .allSites { presence := .branch, taxed := .unknown } },
+    { id := "E-B-leer-Beispiel", description := "Die Ausschreibung nennt ein Beispielprodukt „oder gleichwertig“; der Bieter lässt das Feld leer.",
+      question := .offered { exampleNamed := true, entry := .blank } },
+    { id := "E-B-leer", description := "Die Ausschreibung nennt kein Produkt; der Bieter lässt das Feld leer.",
+      question := .offered { exampleNamed := false, entry := .blank } },
+    { id := "E-B-Type", description := "Der Bieter nennt Hersteller und Type; das Produkt ist eindeutig.",
+      question := .offered { exampleNamed := false, entry := .named .yes } },
+    { id := "E-B-Type-unklar", description := "Unter der angegebenen Type gibt es mehrere Ausführungen; ob sich die angebotene feststellen lässt, ist unklar.",
+      question := .offered { exampleNamed := true, entry := .named .unknown } },
+    { id := "E-B-Hersteller", description := "Der Bieter nennt nur den Hersteller.",
+      question := .offered { exampleNamed := true, entry := .makerOnly } },
+    { id := "E-B-Hersteller-Erklärung", description := "Der Bieter nennt nur den Hersteller, erklärt aber gesondert, im Zweifel das Beispielprodukt anzubieten.",
+      question := .offered { exampleNamed := true, entry := .makerOnly, fallback := true } },
+    { id := "E-B-gleichwertig", description := "Der Bieter trägt ein Produkt mit dem Zusatz „oder gleichwertig“ ein.",
+      question := .offered { exampleNamed := true, entry := .openChoice } },
+    { id := "E-W-erfüllt", description := "Das Datenblatt der angebotenen Type zeigt alle verlangten Werte, alle sind eingehalten.",
+      question := .sheet { values := [{ met := .yes }, { met := .yes }] } },
+    { id := "E-W-verfehlt", description := "Der Bieter sichert die Höchstbreite zu, das Datenblatt zeigt eine größere Breite.",
+      question := .sheet { values := [{ met := .yes }, { met := .no }] } },
+    { id := "E-W-fehlt", description := "Ein verlangter Wert steht nicht im Datenblatt.",
+      question := .sheet { values := [{ met := .yes }, { met := .unknown }] } },
+    { id := "E-W-Norm", description := "Der Wert passt, die verlangte Prüfnorm ist im Datenblatt nicht erkennbar.",
+      question := .sheet { values := [{ met := .yes, standardShown := false }] } },
+    { id := "E-W-andere-Type", description := "Die Werte passen, das Datenblatt gehört aber zu einer anderen Type.",
+      question := .sheet { values := [{ met := .yes }], matching := .no } },
+    { id := "E-W-Type-unklar", description := "Die Werte passen; ob das Datenblatt die angebotene Ausführung zeigt, ist unklar.",
+      question := .sheet { values := [{ met := .yes }], matching := .unknown } },
+    { id := "E-Q-erfüllt", description := "Das angebotene Produkt erfüllt nachweislich alle genannten Kriterien der Gleichwertigkeit.",
+      question := .equivalence { criteria := [{ met := .yes }, { met := .yes }] } },
+    { id := "E-Q-verfehlt", description := "Ein genanntes Kriterium ist nicht erfüllt, eine gesonderte Erklärung fehlt.",
+      question := .equivalence { criteria := [{ met := .yes }, { met := .no }] } },
+    { id := "E-Q-verfehlt-Erklärung", description := "Ein Kriterium ist nicht erfüllt; der Bieter hat für diesen Fall gesondert das ausgeschriebene Produkt angeboten.",
+      question := .equivalence { criteria := [{ met := .yes }, { met := .no }], fallback := true } },
+    { id := "E-Q-nicht-genannt", description := "Alle genannten Kriterien sind erfüllt; das Produkt weicht in einem Punkt ab, den die Ausschreibung nicht nennt.",
+      question := .equivalence { criteria := [{ met := .yes }, { stated := false, met := .no }] } },
+    { id := "E-Q-ohne-Kriterien", description := "Die Ausschreibung nennt keine Kriterien für die Gleichwertigkeit.",
+      question := .equivalence { criteria := [] } },
+    { id := "E-Q-Nachweis-fehlt", description := "Zu einem genannten Kriterium fehlt der Nachweis.",
+      question := .equivalence { criteria := [{ met := .yes }, { met := .unknown }] } },
+    { id := "E-O-Blatt", description := "Das Datenblatt fehlt, das Produkt ist im Angebot eindeutig bezeichnet; der Bieter reicht das Blatt nach.",
+      question := .late { kind := .missingSheet } },
+    { id := "E-O-Blatt-Produkt-unklar", description := "Das Datenblatt fehlt, und erst das nachgereichte Blatt legt das Produkt fest.",
+      question := .late { kind := .missingSheet, productClear := .no } },
+    { id := "E-O-Blatt-Ausscheiden", description := "Das Datenblatt fehlt; die Ausschreibung droht dafür das Ausscheiden an.",
+      question := .late { kind := .missingSheet, exclusionThreatened := true } },
+    { id := "E-O-Übersetzung", description := "Der Bieter reicht die Übersetzung eines rechtzeitig vorgelegten Datenblatts nach.",
+      question := .late { kind := .translation } },
+    { id := "E-O-Werte", description := "Der Bieter reicht ein Datenblatt mit besseren Werten nach.",
+      question := .late { kind := .changedValues } },
+    { id := "E-O-Produkt", description := "Der Bieter nennt nach der Angebotsöffnung ein anderes Produkt.",
+      question := .late { kind := .otherProduct } },
+    { id := "E-O-Verhandlung", description := "Verhandlungsverfahren, vor dem letzten Angebot: Der Bieter ändert die Werte.",
+      question := .late { kind := .changedValues, negotiating := true } },
+    { id := "E-S-deutsch", description := "Das Datenblatt ist auf Deutsch.",
+      question := .language true .no },
+    { id := "E-S-englisch", description := "Das Datenblatt ist auf Englisch; die Ausschreibung sagt nichts zur Sprache.",
+      question := .language false .no },
+    { id := "E-S-englisch-erlaubt", description := "Das Datenblatt ist auf Englisch; die Ausschreibung lässt das ausdrücklich zu.",
+      question := .language false .yes },
+    { id := "E-S-englisch-unklar", description := "Das Datenblatt ist auf Englisch; die Ausschreibung ist zur Sprache widersprüchlich.",
+      question := .language false .unknown },
+    { id := "E-Z-Fassung-gleich", description := "Es gibt eine neuere Fassung des Datenblatts mit denselben verlangten Werten.",
+      question := .revision .newerSame },
+    { id := "E-Z-Fassung-anders", description := "Es gibt eine neuere Fassung des Datenblatts mit anderen verlangten Werten.",
+      question := .revision .newerChanged },
+    { id := "E-Z-Vorgänger", description := "Das Datenblatt beschreibt das Vorgängermodell, angeboten ist das neue.",
+      question := .revision .predecessorSheet },
+    { id := "E-Z-Altmodell", description := "Angeboten ist das ältere, noch lieferbare Modell mit seinem Datenblatt.",
+      question := .revision (.olderModelOffered .yes) },
+    { id := "E-Z-ausgelaufen", description := "Das angebotene Modell wird nicht mehr hergestellt; ob es noch lieferbar ist, ist unklar.",
+      question := .revision (.olderModelOffered .unknown) } ]
 
 namespace Statement
   def equalTreatment := "bvergg2018.20.1.equal-treatment"
@@ -1098,6 +1207,14 @@ namespace Statement
   def quality := "bvergg2018.87.1.quality"
   def certificates := "bvergg2018.109.1.certificates"
   def taxCertificate := "bvergg2018.82.2.z4.latest-tax-arrears"
+  def language := "bvergg2018.125.2.language"
+  def exampleOffered := "bvergg2018.125.7.example"
+  def equivalenceProof := "bvergg2018.125.7.proof"
+  def equivalenceFallback := "bvergg2018.125.7.fallback"
+  def productDetails := "bvergg2018.106.6.details"
+  def equivalenceCriteria := "bvergg2018.106.6.criteria"
+  def examination := "bvergg2018.135.1.criteria"
+  def defects := "bvergg2018.141.1.z7.defects"
   def criteria := "bvergg2018.2.z22.c.criteria"
   def insuranceProof := "bvergg2018.anl10.1.z2.insurance"
   def turnoverCap := "bvergg2018.anl10.2.cap"
@@ -1115,7 +1232,9 @@ namespace Statement
 end Statement
 
 def allStatements : List String :=
-  [Statement.equalTreatment, Statement.reasons, Statement.persons, Statement.arrears, Statement.refrain, Statement.settled, Statement.minor,
+  [Statement.language, Statement.exampleOffered, Statement.equivalenceProof, Statement.equivalenceFallback, Statement.productDetails,
+   Statement.equivalenceCriteria, Statement.examination, Statement.defects,
+   Statement.equalTreatment, Statement.reasons, Statement.persons, Statement.arrears, Statement.refrain, Statement.settled, Statement.minor,
    Statement.disproportionate, Statement.justified, Statement.database, Statement.consent, Statement.quality, Statement.certificates, Statement.taxCertificate,
    Statement.criteria, Statement.insuranceProof, Statement.turnoverCap, Statement.turnoverReasons, Statement.frameworkBasis, Statement.frameworkUnknown, Statement.othersCapacity,
    Statement.othersAvailable, Statement.othersExperience, Statement.ownShare, Statement.referenceDetails, Statement.suppliesYears, Statement.worksYears, Statement.servicesYears]
@@ -1135,6 +1254,12 @@ def Question.sources : Question → List String
       (match t.basis with
         | .contract _ => []
         | .framework .. => [Statement.frameworkBasis, Statement.frameworkUnknown])
+  | .offered _ => [Statement.exampleOffered, Statement.equivalenceFallback, Statement.productDetails, Statement.defects]
+  | .sheet _ => [Statement.examination, Statement.defects]
+  | .equivalence _ => [Statement.equivalenceCriteria, Statement.equivalenceProof, Statement.equivalenceFallback]
+  | .late _ => [Statement.defects, Statement.equalTreatment]
+  | .language .. => [Statement.language]
+  | .revision _ => [Statement.examination]
   | .municipal .. => [Statement.taxCertificate, Statement.arrears, Statement.justified]
   | .capacity _ => [Statement.othersCapacity, Statement.othersAvailable]
   | .references p => [Statement.referenceDetails, Statement.ownShare, Statement.othersExperience,
@@ -1164,7 +1289,12 @@ def suitabilityExpected : List (Finding Bool) :=
    .certain false, .certain true, .certain false, .certain true, .certain true, .certain false, .certain true, .certain false,
    .open "", .certain false,
    .certain false, .certain true, .certain false, .certain true, .certain true, .open "", .certain false, .certain false,
-   .certain true, .certain false, .certain true, .certain false, .open "", .certain false, .certain false, .open ""]
+   .certain true, .certain false, .certain true, .certain false, .open "", .certain false, .certain false, .open "",
+   .certain true, .certain false, .certain true, .open "", .certain false, .open "", .certain false, .certain true,
+   .certain false, .open "", .open "", .certain false, .open "", .certain true, .certain false, .certain true,
+   .certain true, .open "", .open "", .certain true, .certain false, .certain false, .certain true, .certain false,
+   .certain false, .open "", .certain true, .certain false, .certain true, .open "", .certain true, .open "",
+   .certain false, .certain true, .open ""]
 
 theorem suitability_cases_checked :
     (suitabilityCases.map fun c => (assess c.question).replaceOpen) = suitabilityExpected := by

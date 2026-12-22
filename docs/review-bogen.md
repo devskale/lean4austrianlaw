@@ -6,7 +6,7 @@ Stand: 22. Dezember 2026. Dieser Bogen listet jede Stelle, an der das Modell den
 
 **Was wir erbitten:** je Punkt ein Ergebnis (zutreffend, anders zu lesen, strittig), möglichst mit Beleg aus Kommentar oder Rechtsprechung. Rückmeldungen nimmt das [Issue-Verzeichnis](https://github.com/devskale/lean4austrianlaw/issues) entgegen.
 
-L1 bis L13 betreffen die Schwellenwerte: L2, L3, L5 und L6 entscheiden Fälle, L9 bis L11 betreffen nur die Beispiele zur Schätzung. L14 bis L16 betreffen die Mindestbefristung im Mietrecht, L17 bis L20 das Datum von Eignungsnachweisen im Vergaberecht, L21 und L22 Signatur und Unterschrift, L23 bis L35 strittige Punkte der Eignungsprüfung.
+L1 bis L13 betreffen die Schwellenwerte: L2, L3, L5 und L6 entscheiden Fälle, L9 bis L11 betreffen nur die Beispiele zur Schätzung. L14 bis L16 betreffen die Mindestbefristung im Mietrecht, L17 bis L20 das Datum von Eignungsnachweisen im Vergaberecht, L21 und L22 Signatur und Unterschrift, L23 bis L35 strittige Punkte der Eignungsprüfung, L36 und L37 angebotene Produkte und Datenblätter.
 
 ## L1. „mindestens“ und „nicht erreicht“
 
@@ -692,3 +692,62 @@ Das Kommunalsteuergesetz 1993 (KommStG) und die Bundesabgabenordnung (BAO) sind 
 - **Auswirkung:** Fälle `E-K-…`.
 - **In Lean:** `TaxDemand`, `Presence`, `municipalAnswers`, `undemanded_never_needed`, `untaxed_never_needed`, `construction_needed_iff`, `seat_always_covered`, `vague_demand_ambiguous`.
 - **Frage an die Durchsicht:** Darf ein Auftraggeber eine Bestätigung der Gemeinde verlangen, obwohl § 82 Abs. 2 Z 4 nur das Finanzamt nennt?
+
+Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
+
+## L36. Produktangabe und Gleichwertigkeit
+
+§ 106 BVergG 2018 Abs. 6, RIS-Dokument `NOR40206807`:
+
+Wortlaut [bvergg2018.106.6.criteria]: „Die maßgeblichen Kriterien für die Beurteilung der Gleichwertigkeit sind in der Leistungsbeschreibung anzugeben.“
+
+Wortlaut [bvergg2018.106.6.details]: „Angaben über Fabrikat und Type der von ihm gewählten gleichwertigen Produkte“
+
+§ 125 BVergG 2018 Abs. 7, RIS-Dokument `NOR40206826`:
+
+Wortlaut [bvergg2018.125.7.example]: „Die in der Ausschreibung als Beispiele genannten Erzeugnisse gelten als angeboten, wenn vom Bieter keine anderen Erzeugnisse in die frei befüllbaren Felder des Leistungsverzeichnisses eingesetzt wurden.“
+
+Wortlaut [bvergg2018.125.7.proof]: „Die Gleichwertigkeit ist vom Bieter nachzuweisen.“
+
+Wortlaut [bvergg2018.125.7.fallback]: „Wenn die vom Bieter genannten Erzeugnisse nach sachverständiger Prüfung den in der Ausschreibung angeführten Kriterien der Gleichwertigkeit nicht entsprechen, gilt das ausgeschriebene Erzeugnis nur dann als angeboten, wenn der Bieter dies in einer zu seinem Angebot gesonderten Erklärung erklärt hat.“
+
+| Entscheidung | Was sie sagt |
+|---|---|
+| BVwG 28.8.2026, W187 2347808-2 | Nur Hersteller oder Produktreihe: Das Produkt ist nicht eindeutig bezeichnet, eine Prüfung ist nicht möglich. Kriterien der Gleichwertigkeit sind Mindestanforderungen; volle Übereinstimmung mit dem Beispiel ist nicht verlangt. |
+| BVwG 10.12.2021, W139 2246070-1 | Der Zusatz „oder gleichwertig“ beim angebotenen Produkt lässt die Wahl offen; der Mangel ist unbehebbar. |
+| BVwG 3.4.2025, W187 2308098-2 | Nennt die Ausschreibung ein Beispiel und bleibt das Feld leer, gilt das Beispiel als angeboten. |
+
+- **Unsere Lesart:** Ohne Beispiel und ohne Angabe ist kein Produkt angeboten. Gemessen wird nur an den genannten Kriterien.
+- **Offen:** ob die gesonderte Erklärung auch bei unklarer Produktangabe hilft. Der Wortlaut regelt nur das nicht gleichwertige Produkt; die Entscheidung vom 28.8.2026 erwähnt nur, dass eine solche Erklärung fehlte. Nennt die Ausschreibung keine Kriterien, fehlt der Maßstab.
+- **Nicht modelliert:** ob die Ausschreibung ein Produkt überhaupt nennen durfte (§ 106 Abs. 5), Alternativ- und Abänderungsangebote (§ 125 Abs. 4 und 5), Gütezeichen (§ 108).
+- **Auswirkung:** Fälle `E-B-…` und `E-Q-…`.
+- **In Lean:** `offeredAnswers`, `equivalenceAnswers`, `blank_offers_example`, `vague_entry_never_certain`, `unstated_criterion_ignored`, `fallback_saves_position`.
+- **Frage an die Durchsicht:** Gilt das ausgeschriebene Produkt aufgrund der Erklärung auch dann als angeboten, wenn der Bieter nur einen Hersteller nennt?
+
+Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
+
+## L37. Datenblatt: Werte, Sprache, Fassung, Nachreichung
+
+§ 125 BVergG 2018 Abs. 2, RIS-Dokument `NOR40206826`:
+
+Wortlaut [bvergg2018.125.2.language]: „Sofern in den Ausschreibungsunterlagen nicht ausdrücklich anderes festgelegt wird, ist das Angebot mit sämtlichen dazugehörenden Unterlagen (zB Prüfzertifikate) in deutscher Sprache und in Euro zu erstellen.“
+
+§ 135 BVergG 2018 Abs. 1, RIS-Dokument `NOR40206836`:
+
+Wortlaut [bvergg2018.135.1.criteria]: „Die Prüfung der Angebote erfolgt in technischer und wirtschaftlicher Hinsicht nach den in der Ausschreibung festgelegten Kriterien.“
+
+| Entscheidung | Was sie sagt |
+|---|---|
+| BVwG 23.1.2025, W139 2302754-5 | Verlangt die Ausschreibung den Nachweis durch Datenblatt, muss jeder Wert der Anforderung und ihrer Norm zuordenbar sein. Der Prüfer darf ihn nicht aus einem anderen Ergebnis ableiten. |
+| BVwG 16.12.2020, W187 2236898-2 | Zusage im Formular, aber das beigelegte Datenblatt zeigt einen anderen Wert: Es gilt das Datenblatt, der Mangel ist unbehebbar. |
+| BVwG 23.7.2021, W139 2240743-1 | Ein nachträglich angepasstes Datenblatt ändert das Angebot und ist unzulässig. |
+| BVwG 19.2.2020, W187 2227326-2 | Die Übersetzung eines rechtzeitigen Nachweises darf später kommen, weil sie den Inhalt nicht ändert (zu einem Eignungsnachweis). |
+
+- **Unsere Lesart:** Ein eindeutig verfehlter Wert entscheidet. Ein fehlender Wert oder eine nicht erkennbare Norm bleibt offen und ist aufzuklären. „Aktuell“ ist ein Datenblatt, das das angebotene, lieferbare Modell beschreibt; das Datum entscheidet nicht (siehe L28).
+- **Annahmen:** Die Entscheidung zur Übersetzung übertragen wir von Eignungsnachweisen auf Datenblätter. Ein fehlendes Datenblatt darf nachkommen, wenn das Produkt im Angebot eindeutig ist und die Ausschreibung nicht das Ausscheiden androht; eine Entscheidung genau dazu haben wir nicht gefunden. „Nicht zulässige Sprache“ heißt Übersetzung nötig, nicht Ausscheiden.
+- **Nicht modelliert:** Änderungen im Verhandlungsverfahren; sie bleiben offen.
+- **Auswirkung:** Fälle `E-W-…`, `E-S-…`, `E-O-…` und die `E-Z-…` zu Fassung und Modell.
+- **In Lean:** `sheetAnswers`, `lateAnswers`, `languageAnswers`, `currentAnswers`, `one_failure_fails`, `missing_value_never_certain`, `assurance_irrelevant`, `changed_offer_never_accepted`, `threatened_sheet_never_accepted`, `german_always_allowed`, `changed_revision_open`, `predecessor_sheet_only_for_predecessor`.
+- **Frage an die Durchsicht:** Darf ein fehlendes Datenblatt nachgereicht werden, wenn erst das Blatt zeigt, ob das eindeutig bezeichnete Produkt die Anforderungen erfüllt?
+
+Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______

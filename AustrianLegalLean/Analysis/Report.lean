@@ -43,8 +43,8 @@ def documents : List (String × String) :=
   [("2", "NOR40276078"), ("12", "NOR40206713"), ("13", "NOR40206714"), ("14", "NOR40206715"), ("15", "NOR40276039"),
     ("16", "NOR40276040"), ("46", "NOR40276048"), ("47", "NOR40276049"), ("48", "NOR40276050"),
     ("78", "NOR40276063"), ("79", "NOR40276064"), ("80", "NOR40276065"), ("81", "NOR40215340"), ("82", "NOR40276066"),
-    ("85", "NOR40206786"), ("86", "NOR40206787"), ("87", "NOR40206788"), ("109", "NOR40206810"), ("126", "NOR40207190"),
-    ("127", "NOR40206828"), ("141", "NOR40206842"), ("165", "NOR40206866"), ("376", "NOR40276156"),
+    ("85", "NOR40206786"), ("86", "NOR40206787"), ("87", "NOR40206788"), ("106", "NOR40206807"), ("109", "NOR40206810"), ("125", "NOR40206826"), ("126", "NOR40207190"),
+    ("127", "NOR40206828"), ("135", "NOR40206836"), ("141", "NOR40206842"), ("165", "NOR40206866"), ("376", "NOR40276156"),
     ("Anl. 10", "NOR40276165"), ("Anl. 11", "NOR40207094")]
 
 namespace Json
@@ -453,6 +453,18 @@ def rules : List Rule :=
         "AustrianLegalLean.BVergG2018.Suitability.construction_needed_iff",
         "AustrianLegalLean.BVergG2018.Suitability.seat_always_covered",
         "AustrianLegalLean.BVergG2018.Suitability.vague_demand_ambiguous",
+        "AustrianLegalLean.BVergG2018.Suitability.blank_offers_example",
+        "AustrianLegalLean.BVergG2018.Suitability.vague_entry_never_certain",
+        "AustrianLegalLean.BVergG2018.Suitability.assurance_irrelevant",
+        "AustrianLegalLean.BVergG2018.Suitability.one_failure_fails",
+        "AustrianLegalLean.BVergG2018.Suitability.missing_value_never_certain",
+        "AustrianLegalLean.BVergG2018.Suitability.unstated_criterion_ignored",
+        "AustrianLegalLean.BVergG2018.Suitability.fallback_saves_position",
+        "AustrianLegalLean.BVergG2018.Suitability.changed_offer_never_accepted",
+        "AustrianLegalLean.BVergG2018.Suitability.threatened_sheet_never_accepted",
+        "AustrianLegalLean.BVergG2018.Suitability.german_always_allowed",
+        "AustrianLegalLean.BVergG2018.Suitability.changed_revision_open",
+        "AustrianLegalLean.BVergG2018.Suitability.predecessor_sheet_only_for_predecessor",
         "AustrianLegalLean.BVergG2018.Suitability.assess_sound",
         "AustrianLegalLean.BVergG2018.Suitability.assess_open_witness",
         "AustrianLegalLean.BVergG2018.Suitability.not_certain_of_mem",
@@ -1214,6 +1226,12 @@ def questionLabel : Suitability.Question → String × String × String × Strin
   | .capacity _ => ("capacity", "Ist der verlangte Mindestwert erreicht?", "erreicht", "nicht erreicht")
   | .references _ => ("references", "Genügen die vorgelegten Referenzen?", "genügen", "genügen nicht")
   | .municipal .. => ("municipal", "Braucht es für diese Gemeinde eine Kommunalsteuerbestätigung?", "nötig", "nicht nötig")
+  | .offered _ => ("offered", "Ist ein bestimmtes Produkt angeboten?", "bestimmt", "kein bestimmtes Produkt")
+  | .sheet _ => ("sheet", "Belegt das Datenblatt alle Muss-Anforderungen?", "belegt", "nicht erfüllt")
+  | .equivalence _ => ("equivalence", "Ist ein gleichwertiges oder das ausgeschriebene Produkt angeboten?", "ausschreibungsgemäß", "nicht gleichwertig")
+  | .late _ => ("late", "Darf die Unterlage nach der Angebotsöffnung nachgereicht werden?", "zulässig", "nicht zulässig")
+  | .language .. => ("language", "Ist die Unterlage in einer zulässigen Sprache?", "zulässig", "Übersetzung nötig")
+  | .revision _ => ("revision", "Beschreibt das Datenblatt das angebotene Modell in der geltenden Fassung?", "aktuell", "nicht aktuell")
 
 def tagDefect : Suitability.ReviewDefect → String
   | .contradictsScales => "contradictsScales"
@@ -1252,6 +1270,25 @@ def basisFacts : Suitability.TurnoverBasis → List (String × String)
   | .contract value => [("contractValue", num value)]
   | .framework largest simultaneous total => [
       ("largestOrder", optional num largest), ("simultaneousOrders", optional num simultaneous), ("frameworkValue", num total)]
+
+def entryFacts : Suitability.Entry → List (String × String)
+  | .blank => [("entry", str "blank")]
+  | .named clear => [("entry", str "named"), ("clear", str (tagEvidence clear))]
+  | .makerOnly => [("entry", str "makerOnly")]
+  | .openChoice => [("entry", str "openChoice")]
+
+def tagLateKind : Suitability.LateKind → String
+  | .missingSheet => "missingSheet"
+  | .translation => "translation"
+  | .changedValues => "changedValues"
+  | .otherProduct => "otherProduct"
+
+def revisionFacts : Suitability.Revision → List (String × String)
+  | .only => [("revision", str "only")]
+  | .newerSame => [("revision", str "newerSame")]
+  | .newerChanged => [("revision", str "newerChanged")]
+  | .predecessorSheet => [("revision", str "predecessorSheet")]
+  | .olderModelOffered deliverable => [("revision", str "olderModelOffered"), ("deliverable", str (tagEvidence deliverable))]
 
 def tagTaxDemand : Suitability.TaxDemand → String
   | .nothing => "nothing"
@@ -1310,9 +1347,18 @@ def questionFacts : Suitability.Question → String
         ("comparable", str (tagEvidence r.comparable)), ("complete", flag r.complete)]) p.references)]
   | .municipal demand site => obj ([("demand", str (tagTaxDemand demand))] ++ presenceFacts site.presence ++
       [("taxed", str (tagEvidence site.taxed))])
+  | .offered g => obj ([("exampleNamed", flag g.exampleNamed)] ++ entryFacts g.entry ++ [("fallback", flag g.fallback)])
+  | .sheet s => obj [("matching", str (tagEvidence s.matching)), ("assured", flag s.assured),
+      ("values", arrayOf (fun v => obj [("met", str (tagEvidence v.met)), ("standardShown", flag v.standardShown)]) s.values)]
+  | .equivalence e => obj [("fallback", flag e.fallback),
+      ("criteria", arrayOf (fun c => obj [("stated", flag c.stated), ("met", str (tagEvidence c.met))]) e.criteria)]
+  | .late l => obj [("document", str (tagLateKind l.kind)), ("productClear", str (tagEvidence l.productClear)),
+      ("exclusionThreatened", flag l.exclusionThreatened), ("negotiating", flag l.negotiating)]
+  | .language german permitted => obj [("german", flag german), ("permitted", str (tagEvidence permitted))]
+  | .revision r => obj (revisionFacts r)
 
-def suitabilityScope := "Sechzehn Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 2, 20, 78, 79, 80, 82, 85, 86, 87, " ++
-  "109 und 141 sowie Anhänge X und XI BVergG 2018). Für „geringfügig“ nennt das Gesetz keine Grenze; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander. Wie hoch ein denkbarer Schaden ist, ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist " ++
+def suitabilityScope := "Zweiundzwanzig Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 2, 20, 78, 79, 80, 82, 85, 86, 87, " ++
+  "106, 109, 125, 135 und 141 sowie Anhänge X und XI BVergG 2018). Für „geringfügig“ nennt das Gesetz keine Grenze; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander. Wie hoch ein denkbarer Schaden ist, ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist " ++
   "und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach " ++
   "§ 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden, " ++
   "nur E-G-BVwG hat Zahlen aus einer veröffentlichten Entscheidung."
@@ -1359,6 +1405,8 @@ def suitabilityRulesJson : String :=
        ("demandedSum", "Angemessen ist die Versicherungssumme bis zum denkbaren Schaden", "L33"),
        ("capacity", "Grundlage der Umsatzgrenze bei Rahmenvereinbarungen, Zeitraum und Herkunft der Referenzen", "L34"),
        ("municipal", "Für welche Gemeinden eine Bestätigung über die Kommunalsteuer nötig ist", "L35"),
+       ("offered", "Produktangabe in der Bieterlücke, Gleichwertigkeit und gesonderte Erklärung", "L36"),
+       ("sheet", "Werte, Sprache, Fassung und Nachreichung von Datenblättern", "L37"),
        ("minimum", "Widersprüchliche Mindestsummen in der Ausschreibung", "L26")]),
     ("reviewDefects", arrayOf (fun d => obj [("id", str (tagDefect d)), ("text", str (defectLabel d))])
       [Suitability.ReviewDefect.contradictsScales, .reasonsMissing, .wrongConsequence, .unequalTreatment]),

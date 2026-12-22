@@ -393,6 +393,29 @@ def expect_suitability(statutory, case):
             options("right") if where == "homeOffice" else (facts["months"] > 6,))
         results = {(places is None or where in places) and there and due
                    for places, there, due in itertools.product(asked, liable, options("taxed"))} or {False}
+    elif kind == "offered":
+        backed = facts["exampleNamed"] and facts["fallback"]
+        results = {"blank": {facts["exampleNamed"]}, "named": set(options("clear")) if "clear" in facts else None,
+                   "makerOnly": {False, backed}, "openChoice": {False, backed}}[facts["entry"]]
+    elif kind == "sheet":
+        # Jede Unklarheit wird unabhängig in beide Richtungen aufgelöst.
+        cells = [span.get(v["met"], (True, False)) if v["standardShown"] or v["met"] != "yes" else (True, False)
+                 for v in facts["values"]]
+        results = {fits and all(chosen) for fits in options("matching") for chosen in itertools.product(*cells)}
+    elif kind == "equivalence":
+        cells = [span.get(c["met"], (True, False)) for c in facts["criteria"] if c["stated"]] or [(True, False)]
+        results = {facts["fallback"] or all(chosen) for chosen in itertools.product(*cells)}
+    elif kind == "late":
+        if facts["document"] in ("changedValues", "otherProduct"):
+            results = {False, facts["negotiating"]}
+        else:
+            clear = options("productClear") if facts["document"] == "missingSheet" else (True,)
+            results = {known and not facts["exclusionThreatened"] for known in clear}
+    elif kind == "language":
+        results = {facts["german"] or allowed for allowed in options("permitted")}
+    elif kind == "revision":
+        results = set(options("deliverable")) if "deliverable" in facts else {
+            "only": {True}, "newerSame": {True}, "newerChanged": {True, False}, "predecessorSheet": {False}}[facts["revision"]]
     else:
         raise SystemExit(f"Unbekannte Eignungsfrage {kind}")
     return results.pop() if len(results) == 1 else None

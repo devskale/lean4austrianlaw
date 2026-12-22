@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "sourceId": "ris-brkons-bvergg2018-20261210",
+  "sections": [
+    {
+      "paragraph": "106",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.106.6.criteria",
+          "absatz": "6",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "Die maßgeblichen Kriterien für die Beurteilung der Gleichwertigkeit sind in der Leistungsbeschreibung anzugeben.",
+          "status": "modeled",
+          "premises": [
+            "Ob die Angabe das Produkt eindeutig bezeichnet und ein Kriterium erfüllt ist, sind Fallfeststellungen (Review-Bogen L36)."
+          ]
+        },
+        {
+          "id": "bvergg2018.106.6.details",
+          "absatz": "6",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "Angaben über Fabrikat und Type der von ihm gewählten gleichwertigen Produkte",
+          "status": "modeled",
+          "premises": [
+            "Ob die Angabe das Produkt eindeutig bezeichnet und ein Kriterium erfüllt ist, sind Fallfeststellungen (Review-Bogen L36)."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "125",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.125.2.language",
+          "absatz": "2",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "Sofern in den Ausschreibungsunterlagen nicht ausdrücklich anderes festgelegt wird, ist das Angebot mit sämtlichen dazugehörenden Unterlagen (zB Prüfzertifikate) in deutscher Sprache und in Euro zu erstellen.",
+          "status": "modeled",
+          "premises": [
+            "Welche Werte verlangt sind, ergibt sich aus der Ausschreibung (Review-Bogen L37)."
+          ]
+        },
+        {
+          "id": "bvergg2018.125.7.example",
+          "absatz": "7",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "Die in der Ausschreibung als Beispiele genannten Erzeugnisse gelten als angeboten, wenn vom Bieter keine anderen Erzeugnisse in die frei befüllbaren Felder des Leistungsverzeichnisses eingesetzt wurden.",
+          "status": "modeled",
+          "premises": [
+            "Ob die Angabe das Produkt eindeutig bezeichnet und ein Kriterium erfüllt ist, sind Fallfeststellungen (Review-Bogen L36)."
+          ]
+        },
+        {
+          "id": "bvergg2018.125.7.proof",
+          "absatz": "7",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "Die Gleichwertigkeit ist vom Bieter nachzuweisen.",
+          "status": "modeled",
+          "premises": [
+            "Ob die Angabe das Produkt eindeutig bezeichnet und ein Kriterium erfüllt ist, sind Fallfeststellungen (Review-Bogen L36)."
+          ]
+        },
+        {
+          "id": "bvergg2018.125.7.fallback",
+          "absatz": "7",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "Wenn die vom Bieter genannten Erzeugnisse nach sachverständiger Prüfung den in der Ausschreibung angeführten Kriterien der Gleichwertigkeit nicht entsprechen, gilt das ausgeschriebene Erzeugnis nur dann als angeboten, wenn der Bieter dies in einer zu seinem Angebot gesonderten Erklärung erklärt hat.",
+          "status": "modeled",
+          "premises": [
+            "Ob die Angabe das Produkt eindeutig bezeichnet und ein Kriterium erfüllt ist, sind Fallfeststellungen (Review-Bogen L36)."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "135",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.135.1.criteria",
+          "absatz": "1",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "Die Prüfung der Angebote erfolgt in technischer und wirtschaftlicher Hinsicht nach den in der Ausschreibung festgelegten Kriterien.",
+          "status": "modeled",
+          "premises": [
+            "Welche Werte verlangt sind, ergibt sich aus der Ausschreibung (Review-Bogen L37)."
+          ]
+        }
+      ]
+    }
+  ]
+}

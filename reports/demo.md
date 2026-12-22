@@ -11,9 +11,9 @@ Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach §§ 12 bis 1
 - 17 Mietfälle zur Mindestbefristung nach § 29 MRG, davon 5 offen. Geprüft wird, ob eine Befristung nach § 29 Abs. 1 Z 3 MRG durchsetzbar ist (Schriftform, Mindestdauer bei Wohnungen, Übergangsrecht des § 49k Abs. 4). Dass § 29 MRG gilt (§ 1 MRG), die Schriftform, die Eigenschaft als Wohnung und die Unternehmereigenschaft des Vermieters sind Fallfeststellungen. Nicht modelliert sind Vereinbarungen vor dem 1.4.2009, das Kündigungsrecht des Mieters, Mietzins und Wertsicherung.
 - 20 Fälle zum Datum von Eignungsnachweisen, davon 8 offen. Geprüft wird nur, ob ein Eignungsnachweis nach seinem Datum verwendbar ist (§§ 46, 47, 79, 81, 82 BVergG 2018, für öffentliche Auftraggeber nach dem 2. Teil). Das Gesetz nennt ein Höchstalter nur für Auskünfte, die der Auftraggeber selbst einholt; für Nachweise der Bieter kommt es aus der Ausschreibung und ist Angabe des Falls. Verfahrensart, Tage und Inhalt des Nachweises sind Fallfeststellungen. Nicht modelliert sind Rahmenvereinbarungen und dynamische Beschaffungssysteme, der spätere Verlust der Eignung, die Nachforderung fehlender Nachweise, Form und Unterschrift, Verfahren vor 2020.
 - 20 Fälle zu Signatur und Unterschrift, davon 7 offen. Geprüft wird, ob eine Unterlage die Signatur oder Unterschrift trägt, die das BVergG 2018 oder die Ausschreibung verlangt (§§ 48, 80, 126, 127, 141, 165, für öffentliche Auftraggeber nach dem 2. Teil). Ob eine Signatur technisch gültig ist, wer unterschrieben hat und ob er das Unternehmen zivilrechtlich binden kann, sind Fallfeststellungen. Nicht modelliert sind die Prüfung von Zertifikaten, Vertretungsregeln im Einzelnen, Bietergemeinschaften, Subunternehmer, Vorgaben der Ausschreibung zur Form der Vollmacht, Papierangebote im Oberschwellenbereich und Sektorenauftraggeber.
-- 117 Fälle zu strittigen Punkten der Eignungsprüfung, davon 28 offen. Sechzehn Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 2, 20, 78, 79, 80, 82, 85, 86, 87, 109 und 141 sowie Anhänge X und XI BVergG 2018). Für „geringfügig“ nennt das Gesetz keine Grenze; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander. Wie hoch ein denkbarer Schaden ist, ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden, nur E-G-BVwG hat Zahlen aus einer veröffentlichten Entscheidung.
+- 152 Fälle zu strittigen Punkten der Eignungsprüfung, davon 39 offen. Zweiundzwanzig Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 2, 20, 78, 79, 80, 82, 85, 86, 87, 106, 109, 125, 135 und 141 sowie Anhänge X und XI BVergG 2018). Für „geringfügig“ nennt das Gesetz keine Grenze; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander. Wie hoch ein denkbarer Schaden ist, ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden, nur E-G-BVwG hat Zahlen aus einer veröffentlichten Entscheidung.
 - 16 Einträge der Schwellenwert-Tabelle, jeder gestützt auf Fußnote, Betrag und Anwendungstag der Kundmachung.
-- 13 Regeln mit 315 geprüften Nachweisen.
+- 13 Regeln mit 327 geprüften Nachweisen.
 
 ## Offene Ergebnisse
 
@@ -70,6 +70,17 @@ Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach §§ 12 bis 1
 - **E-K-ungenau-Filiale**: ob die Ausschreibung auch andere Gemeinden als die des Sitzes meint.
 - **E-K-Homeoffice-Recht**: ob der Arbeitgeber ein Nutzungsrecht an den Räumen hat.
 - **E-K-Löhne-unklar**: ob in der Gemeinde Kommunalsteuer anfällt.
+- **E-B-Type-unklar**: ob die Angabe das Produkt eindeutig bezeichnet.
+- **E-B-Hersteller-Erklärung**: ob die gesonderte Erklärung auch bei unklarer Produktangabe gilt.
+- **E-W-fehlt**: ob das Produkt den Wert erreicht, der im Datenblatt fehlt.
+- **E-W-Norm**: ob der Wert nach der verlangten Norm gemessen ist.
+- **E-W-Type-unklar**: ob das Datenblatt die angebotene Ausführung zeigt.
+- **E-Q-ohne-Kriterien**: woran die Gleichwertigkeit zu messen ist, weil die Ausschreibung keine Kriterien nennt.
+- **E-Q-Nachweis-fehlt**: ob der Bieter jedes genannte Kriterium nachweist.
+- **E-O-Verhandlung**: ob die Änderung im Verhandlungsverfahren zulässig ist.
+- **E-S-englisch-unklar**: ob die Ausschreibung die andere Sprache zulässt.
+- **E-Z-Fassung-anders**: welche Fassung die angebotene Ausführung beschreibt.
+- **E-Z-ausgelaufen**: ob das angebotene Modell noch lieferbar ist.
 
 ## Schwellenwerte nach Stichtag
 
@@ -1065,6 +1076,146 @@ E-K-ohne-Beschäftigte · Braucht es für diese Gemeinde eine Kommunalsteuerbest
 E-K-Löhne-unklar · Braucht es für diese Gemeinde eine Kommunalsteuerbestätigung?
   Filiale in einer anderen Gemeinde; ob dort jemand beschäftigt ist, ist unklar.
   → offen · ob in der Gemeinde Kommunalsteuer anfällt
+
+E-B-leer-Beispiel · Ist ein bestimmtes Produkt angeboten?
+  Die Ausschreibung nennt ein Beispielprodukt „oder gleichwertig“; der Bieter lässt das Feld leer.
+  → bestimmt
+
+E-B-leer · Ist ein bestimmtes Produkt angeboten?
+  Die Ausschreibung nennt kein Produkt; der Bieter lässt das Feld leer.
+  → kein bestimmtes Produkt
+
+E-B-Type · Ist ein bestimmtes Produkt angeboten?
+  Der Bieter nennt Hersteller und Type; das Produkt ist eindeutig.
+  → bestimmt
+
+E-B-Type-unklar · Ist ein bestimmtes Produkt angeboten?
+  Unter der angegebenen Type gibt es mehrere Ausführungen; ob sich die angebotene feststellen lässt, ist unklar.
+  → offen · ob die Angabe das Produkt eindeutig bezeichnet
+
+E-B-Hersteller · Ist ein bestimmtes Produkt angeboten?
+  Der Bieter nennt nur den Hersteller.
+  → kein bestimmtes Produkt
+
+E-B-Hersteller-Erklärung · Ist ein bestimmtes Produkt angeboten?
+  Der Bieter nennt nur den Hersteller, erklärt aber gesondert, im Zweifel das Beispielprodukt anzubieten.
+  → offen · ob die gesonderte Erklärung auch bei unklarer Produktangabe gilt
+
+E-B-gleichwertig · Ist ein bestimmtes Produkt angeboten?
+  Der Bieter trägt ein Produkt mit dem Zusatz „oder gleichwertig“ ein.
+  → kein bestimmtes Produkt
+
+E-W-erfüllt · Belegt das Datenblatt alle Muss-Anforderungen?
+  Das Datenblatt der angebotenen Type zeigt alle verlangten Werte, alle sind eingehalten.
+  → belegt
+
+E-W-verfehlt · Belegt das Datenblatt alle Muss-Anforderungen?
+  Der Bieter sichert die Höchstbreite zu, das Datenblatt zeigt eine größere Breite.
+  → nicht erfüllt
+
+E-W-fehlt · Belegt das Datenblatt alle Muss-Anforderungen?
+  Ein verlangter Wert steht nicht im Datenblatt.
+  → offen · ob das Produkt den Wert erreicht, der im Datenblatt fehlt
+
+E-W-Norm · Belegt das Datenblatt alle Muss-Anforderungen?
+  Der Wert passt, die verlangte Prüfnorm ist im Datenblatt nicht erkennbar.
+  → offen · ob der Wert nach der verlangten Norm gemessen ist
+
+E-W-andere-Type · Belegt das Datenblatt alle Muss-Anforderungen?
+  Die Werte passen, das Datenblatt gehört aber zu einer anderen Type.
+  → nicht erfüllt
+
+E-W-Type-unklar · Belegt das Datenblatt alle Muss-Anforderungen?
+  Die Werte passen; ob das Datenblatt die angebotene Ausführung zeigt, ist unklar.
+  → offen · ob das Datenblatt die angebotene Ausführung zeigt
+
+E-Q-erfüllt · Ist ein gleichwertiges oder das ausgeschriebene Produkt angeboten?
+  Das angebotene Produkt erfüllt nachweislich alle genannten Kriterien der Gleichwertigkeit.
+  → ausschreibungsgemäß
+
+E-Q-verfehlt · Ist ein gleichwertiges oder das ausgeschriebene Produkt angeboten?
+  Ein genanntes Kriterium ist nicht erfüllt, eine gesonderte Erklärung fehlt.
+  → nicht gleichwertig
+
+E-Q-verfehlt-Erklärung · Ist ein gleichwertiges oder das ausgeschriebene Produkt angeboten?
+  Ein Kriterium ist nicht erfüllt; der Bieter hat für diesen Fall gesondert das ausgeschriebene Produkt angeboten.
+  → ausschreibungsgemäß
+
+E-Q-nicht-genannt · Ist ein gleichwertiges oder das ausgeschriebene Produkt angeboten?
+  Alle genannten Kriterien sind erfüllt; das Produkt weicht in einem Punkt ab, den die Ausschreibung nicht nennt.
+  → ausschreibungsgemäß
+
+E-Q-ohne-Kriterien · Ist ein gleichwertiges oder das ausgeschriebene Produkt angeboten?
+  Die Ausschreibung nennt keine Kriterien für die Gleichwertigkeit.
+  → offen · woran die Gleichwertigkeit zu messen ist, weil die Ausschreibung keine Kriterien nennt
+
+E-Q-Nachweis-fehlt · Ist ein gleichwertiges oder das ausgeschriebene Produkt angeboten?
+  Zu einem genannten Kriterium fehlt der Nachweis.
+  → offen · ob der Bieter jedes genannte Kriterium nachweist
+
+E-O-Blatt · Darf die Unterlage nach der Angebotsöffnung nachgereicht werden?
+  Das Datenblatt fehlt, das Produkt ist im Angebot eindeutig bezeichnet; der Bieter reicht das Blatt nach.
+  → zulässig
+
+E-O-Blatt-Produkt-unklar · Darf die Unterlage nach der Angebotsöffnung nachgereicht werden?
+  Das Datenblatt fehlt, und erst das nachgereichte Blatt legt das Produkt fest.
+  → nicht zulässig
+
+E-O-Blatt-Ausscheiden · Darf die Unterlage nach der Angebotsöffnung nachgereicht werden?
+  Das Datenblatt fehlt; die Ausschreibung droht dafür das Ausscheiden an.
+  → nicht zulässig
+
+E-O-Übersetzung · Darf die Unterlage nach der Angebotsöffnung nachgereicht werden?
+  Der Bieter reicht die Übersetzung eines rechtzeitig vorgelegten Datenblatts nach.
+  → zulässig
+
+E-O-Werte · Darf die Unterlage nach der Angebotsöffnung nachgereicht werden?
+  Der Bieter reicht ein Datenblatt mit besseren Werten nach.
+  → nicht zulässig
+
+E-O-Produkt · Darf die Unterlage nach der Angebotsöffnung nachgereicht werden?
+  Der Bieter nennt nach der Angebotsöffnung ein anderes Produkt.
+  → nicht zulässig
+
+E-O-Verhandlung · Darf die Unterlage nach der Angebotsöffnung nachgereicht werden?
+  Verhandlungsverfahren, vor dem letzten Angebot: Der Bieter ändert die Werte.
+  → offen · ob die Änderung im Verhandlungsverfahren zulässig ist
+
+E-S-deutsch · Ist die Unterlage in einer zulässigen Sprache?
+  Das Datenblatt ist auf Deutsch.
+  → zulässig
+
+E-S-englisch · Ist die Unterlage in einer zulässigen Sprache?
+  Das Datenblatt ist auf Englisch; die Ausschreibung sagt nichts zur Sprache.
+  → Übersetzung nötig
+
+E-S-englisch-erlaubt · Ist die Unterlage in einer zulässigen Sprache?
+  Das Datenblatt ist auf Englisch; die Ausschreibung lässt das ausdrücklich zu.
+  → zulässig
+
+E-S-englisch-unklar · Ist die Unterlage in einer zulässigen Sprache?
+  Das Datenblatt ist auf Englisch; die Ausschreibung ist zur Sprache widersprüchlich.
+  → offen · ob die Ausschreibung die andere Sprache zulässt
+
+E-Z-Fassung-gleich · Beschreibt das Datenblatt das angebotene Modell in der geltenden Fassung?
+  Es gibt eine neuere Fassung des Datenblatts mit denselben verlangten Werten.
+  → aktuell
+
+E-Z-Fassung-anders · Beschreibt das Datenblatt das angebotene Modell in der geltenden Fassung?
+  Es gibt eine neuere Fassung des Datenblatts mit anderen verlangten Werten.
+  → offen · welche Fassung die angebotene Ausführung beschreibt
+
+E-Z-Vorgänger · Beschreibt das Datenblatt das angebotene Modell in der geltenden Fassung?
+  Das Datenblatt beschreibt das Vorgängermodell, angeboten ist das neue.
+  → nicht aktuell
+
+E-Z-Altmodell · Beschreibt das Datenblatt das angebotene Modell in der geltenden Fassung?
+  Angeboten ist das ältere, noch lieferbare Modell mit seinem Datenblatt.
+  → aktuell
+
+E-Z-ausgelaufen · Beschreibt das Datenblatt das angebotene Modell in der geltenden Fassung?
+  Das angebotene Modell wird nicht mehr hergestellt; ob es noch lieferbar ist, ist unklar.
+  → offen · ob das angebotene Modell noch lieferbar ist
 
 Verwendung: lake exe legal-demo [--json | --rechner | --mietrechner | --case FALL-ID [--json] | --los LOSFALL-ID [--json] | --miete MIETFALL-ID [--json] | --nachweis NACHWEISFALL-ID [--json] | --nachweisregeln | --signatur SIGNATURFALL-ID [--json] | --signaturregeln | --eignung EIGNUNGSFALL-ID [--json] | --eignungsregeln | --inventory QUELL-ID DATEI]
 ```

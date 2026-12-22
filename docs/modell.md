@@ -85,9 +85,9 @@ Das Ergebnis lautet „kein Mangel“, „behebbarer Mangel“ oder „nicht beh
 
 Offen ist, ob eine fehlende Form bei einem bindenden Angebot nachgeholt werden kann (Review-Bogen L21). Ob jemand das Unternehmen binden kann und ob eine Signatur technisch gültig ist, sind Angaben des Falls.
 
-## Strittige Punkte der Eignungsprüfung (§§ 2, 20, 78, 80, 85, 86, 87, 109, 141, Anhänge X und XI BVergG 2018)
+## Strittige Punkte der Eignungsprüfung (§§ 2, 20, 78, 80, 85, 86, 87, 106, 109, 125, 135, 141, Anhänge X und XI BVergG 2018)
 
-Sechzehn Fragen mit Ja oder Nein (`Question`). Zu jeder sammelt das Modell alle Antworten, die nach Beleglage und Lesart möglich sind (`answers`); sicher ist ein Ergebnis nur, wenn alle übereinstimmen (`assess_sound`).
+Zweiundzwanzig Fragen mit Ja oder Nein (`Question`). Zu jeder sammelt das Modell alle Antworten, die nach Beleglage und Lesart möglich sind (`answers`); sicher ist ein Ergebnis nur, wenn alle übereinstimmen (`assess_sound`).
 
 | Frage | Ergebnis |
 |---|---|
@@ -108,8 +108,14 @@ Sechzehn Fragen mit Ja oder Nein (`Question`). Zu jeder sammelt das Modell alle 
 | Verlangter Mindestwert, auch mit Mitteln anderer | erreicht, wenn eigene und nachweislich verfügbare fremde Mittel reichen; ohne Zusage offen, wenn es darauf ankommt (`credited_between`) |
 | Referenzen | vollständig, vergleichbar und in den letzten drei Jahren fertiggestellt, bei Bauaufträgen fünf; fremde nur, wenn das andere Unternehmen die Leistung ausführt (`borrowed_paper_never_counts`) |
 | Bestätigung über die Kommunalsteuer | nur, wenn die Ausschreibung sie verlangt (`undemanded_never_needed`); dann je Gemeinde, in der Kommunalsteuer anfällt, Baustellen erst über sechs Monate (`construction_needed_iff`); bei ungenauer Forderung ist nur der Sitz sicher (`vague_demand_ambiguous`) |
+| Angebotenes Produkt | ein leeres Feld bedeutet das Beispiel der Ausschreibung (`blank_offers_example`); nur Hersteller oder „oder gleichwertig“ ergibt nie sicher ein Produkt (`vague_entry_never_certain`) |
+| Werte im Datenblatt | ein verfehlter Wert entscheidet (`one_failure_fails`), ein fehlender lässt kein sicheres Ja zu (`missing_value_never_certain`), eine Zusage ändert nichts (`assurance_irrelevant`) |
+| Gleichwertigkeit | nur genannte Kriterien zählen (`unstated_criterion_ignored`); die gesonderte Erklärung rettet die Position (`fallback_saves_position`) |
+| Nachreichung zum Produkt | andere Werte oder ein anderes Produkt nie, außer im Verhandlungsverfahren (`changed_offer_never_accepted`) |
+| Sprache | Deutsch, außer die Ausschreibung lässt anderes zu (`german_always_allowed`) |
+| Fassung und Modell | andere Werte in neuerer Fassung: offen (`changed_revision_open`); das Blatt des Vorgängers belegt nur den Vorgänger (`predecessor_sheet_only_for_predecessor`) |
 
-Nicht modelliert: die übrigen Ausschlussgründe, § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer, Produktrecht. Lesarten: Review-Bogen L19 und L23 bis L35.
+Nicht modelliert: die übrigen Ausschlussgründe, § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer, Produktrecht. Lesarten: Review-Bogen L19 und L23 bis L37.
 
 ## Mindestbefristung (§ 29 Abs. 1 Z 3, Abs. 3 und 4, § 49k Abs. 4 MRG)
 
