@@ -85,7 +85,7 @@ Am 10.12.2026 wurde der Abgleich für BVergGKonz 2018 ausgeführt: 134 Dokumente
 
 ## Vom XML zum Quellausschnitt
 
-`scripts/ris_xml.py` liest ein RIS-Dokument: nur Elemente mit `ct="text"` sind Normtext; Kopfdaten, Schlagworte und redaktionelle Anmerkungen sind getrennt. Aufzählungen tragen ihre Ebene im Attribut `ebene`, Fußnoten stehen als Erläuterungstexte nach den Absätzen. Die unterstützte Auszeichnung ist abschließend aufgezählt; eine unbekannte Form führt zu einem Fehler. Alle 3.623 archivierten Dokumente werden gelesen.
+`scripts/ris_xml.py` liest ein RIS-Dokument: nur Elemente mit `ct="text"` sind Normtext; Kopfdaten, Schlagworte und redaktionelle Anmerkungen sind getrennt. Aufzählungen tragen ihre Ebene im Attribut `ebene`, Fußnoten stehen als Erläuterungstexte nach den Absätzen. Die unterstützte Auszeichnung ist abschließend aufgezählt; eine unbekannte Form führt zu einem Fehler. Alle 6.722 archivierten Dokumente werden gelesen.
 
 Eine Aussage im Manifest ([sources/sections/](sources/sections/)) nennt Absatz, Satz, Ziffer und Buchstabe sowie den Quellausschnitt. `scripts/statements.py` prüft, dass der Ausschnitt an dieser Stelle steht. Fußnoten werden mit `"absatz": "fn"` bezeichnet.
 

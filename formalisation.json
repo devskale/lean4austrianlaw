@@ -133,7 +133,7 @@
   "references",
   "rules"
  ],
- "levels_note": "structure and references: BVergG 2018, BVergGKonz 2018, BVergGVS 2012, ABGB, MRG, BO für Wien, NÖ BO 2014, Oö. BauO 1994, Stmk. BauG, TBO 2022, K-BO 1996, Sbg. BauPolG, Sbg. BauTG 2015, Vbg. BauG, Bgld. BauG; rules: BVergG 2018 §§ 12-16 only",
+ "levels_note": "structure and references: BVergG 2018, BVergGKonz 2018, BVergGVS 2012, ABGB, MRG, BO für Wien, NÖ BO 2014, Oö. BauO 1994, Stmk. BauG, TBO 2022, K-BO 1996, Sbg. BauPolG, Sbg. BauTG 2015, Vbg. BauG, Bgld. BauG; rules: BVergG 2018 §§ 12-16, MRG §§ 29 and 49k",
  "prover": "lean 4.19.0",
  "results": "results/",
  "licence": {

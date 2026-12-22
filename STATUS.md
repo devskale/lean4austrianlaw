@@ -14,7 +14,7 @@ Seit 21.12.2026 dazu das MRG (94) und sechs Bauordnungen aus dem Landesrecht: Wi
 
 ## Aussagen und Regelbindung
 
-77 Aussagen sind im Manifest verzeichnet, jede mit Dokument, Dateiprüfsumme, Fundstelle und Quellausschnitt: 55 zu §§ 12–16 BVergG 2018 (39 an Regeln gebunden) und 22 zu den vier Schwellenwert-Kundmachungen für § 12 (16 an Regeln gebunden). Jeder Eintrag der Schwellenwert-Tabelle nennt drei Quellen: Fußnote, Betrag und Anwendungstag der Kundmachung. Regel-, Theorem- und Fallbezug stammen aus dem JSON-Bericht der Auswertung. Gegenproben: Ein geänderter Betrag im Bericht, ein geänderter Quellausschnitt und eine ausgetragene Regelbindung werden abgelehnt.
+88 Aussagen sind im Manifest verzeichnet, jede mit Dokument, Dateiprüfsumme, Fundstelle und Quellausschnitt: 55 zu §§ 12–16 BVergG 2018 (39 an Regeln gebunden), 22 zu den Schwellenwert-Kundmachungen für § 12 (16 an Regeln gebunden) und 11 zu §§ 29 und 49k MRG (10 an Regeln gebunden). Jeder Eintrag der Schwellenwert-Tabelle nennt drei Quellen: Fußnote, Betrag und Anwendungstag der Kundmachung. Regel-, Theorem- und Fallbezug stammen aus dem JSON-Bericht der Auswertung. Gegenproben: Ein geänderter Betrag im Bericht, ein geänderter Quellausschnitt und eine ausgetragene Regelbindung werden abgelehnt.
 
 ## Nachweise
 
@@ -26,7 +26,7 @@ Seit 21.12.2026 dazu das MRG (94) und sechs Bauordnungen aus dem Landesrecht: Wi
 
 - Die Kundmachung BGBl. II Nr. 215/2026 führt im RIS nur § 3. Die Inventarprüfung lehnt sie erwartungsgemäß ab (Bericht `reports/inventar-kschw2026b.md`).
 - Im ABGB verweisen § 870 auf den 1938 aufgehobenen § 55, § 904 auf den aufgehobenen § 704 und § 953 auf den aufgehobenen § 952. Das ist bewiesen: Von 502 inneren Verweisen des ABGB lösen sich alle auf bis auf diese drei; im BVergG 2018 (729), im BVergGKonz 2018 (206) und im BVergGVS 2012 (315) löst sich jeder auf. Das Skript sammelt und ordnet die Verweise (1.752 innerliche, dazu 635 äußere, 58 zeitlich bestimmte und 504 in Änderungsanweisungen, gelesen); Lean prüft an einem Suchbaum über die Schlüsselzahlen, dass er sortiert ist, genau die geltenden Stellen trägt und jeder innere Verweis sein Ziel findet oder in der bewiesenen Liste ohne Ziel steht.
-- Auf Absatz- und Ziffernebene haben 17 von 2.445 inneren Verweisen kein geltendes Ziel; sieben Befunde daraus sind als mutmaßliche Fehler geführt, einer als Beobachtung.
+- Auf Absatz- und Ziffernebene haben 17 von 2.839 inneren Verweisen kein geltendes Ziel (im MRG keiner von 394); sieben Befunde daraus sind als mutmaßliche Fehler geführt, einer als Beobachtung.
   - Durch die Novelle BGBl. I Nr. 8/2026 ins Leere gefallen: BVergG 2018 §§ 64 Abs. 4, 131 Abs. 3 und 143 Abs. 2 Z 2 (→ § 44 Abs. 2 Z 2), § 151 Abs. 8 (→ § 64 Abs. 6), § 312 Abs. 8 (→ § 234 Abs. 6), § 380 Abs. 1 Z 7 (→ § 340 Abs. 1 Z 2); BVergGVS 2012 § 30 Abs. 2 (→ Abs. 9).
   - Ziel gab es nie: BVergGVS 2012 § 112 Abs. 4 (→ § 30 Abs. 4 Z 1, vermutlich § 130 gemeint; Absatz 2026 angefügt) und § 95 Abs. 3 (→ § 31 Abs. 1 Z 3 und 4, § 25 Abs. 1).
   - Nur der Absatz falsch bezeichnet: BVergGVS 2012 § 3 Z 45, § 25 Z 6, § 57 Abs. 2.

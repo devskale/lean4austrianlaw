@@ -190,7 +190,7 @@ Was dafür noch fehlt: ein Gerüstwerkzeug, das zu einem Paragraphen die Absätz
 
 lean4germanlaw, Lexifinas `lean-us-law` und offenesrecht.at halten dieselbe Grundregel ein: nur Lean-Kern, keine eigenen Axiome, kleine Kerne mit Sätzen, Fälle per Kernel, Trennung von Bewiesenem und Gelesenem. Unterschiede und übernehmbare Ideen stehen in [Lean-Nachweise im Vergleich](lean-nachweise.md), die beobachteten Quellen in [NOTES.md](../NOTES.md).
 
-Kurz gefasst: Bei Ehrlichkeit und Nachvollziehbarkeit sind wir gleichauf oder besser, bei Umfang und Werkzeugen klar dahinter. Die anderen decken ganze Gesetzbücher oder Rechtsordnungen ab und bieten Suche, API oder Datenformate; wir bearbeiten fünf Paragraphen inhaltlich, führen dafür aber jeden Fall bis zur Fundstelle. Eine Gegenprüfung durch eine zweite Stelle haben alle drei; wir haben seit 11.12.2026 eine zweite Umsetzung, aber von derselben Hand. Die Tabelle dazu steht in [Lean-Nachweise, Darstellung und Zugang](lean-nachweise.md), die Folgerungen im [Arbeitsausblick](../STATUS.md).
+Kurz gefasst: Bei Ehrlichkeit und Nachvollziehbarkeit sind wir gleichauf oder besser, bei Umfang und Werkzeugen klar dahinter. Die anderen decken ganze Gesetzbücher oder Rechtsordnungen ab und bieten Suche, API oder Datenformate; wir bearbeiten sieben Paragraphen inhaltlich (§§ 12 bis 16 BVergG 2018, §§ 29 und 49k MRG), führen dafür aber jeden Fall bis zur Fundstelle. Eine Gegenprüfung durch eine zweite Stelle haben alle drei; wir haben seit 11.12.2026 eine zweite Umsetzung, aber von derselben Hand. Die Tabelle dazu steht in [Lean-Nachweise, Darstellung und Zugang](lean-nachweise.md), die Folgerungen im [Arbeitsausblick](../STATUS.md).
 
 ## 9a. Abgleich mit etablierter Praxis
 

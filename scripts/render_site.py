@@ -10,7 +10,6 @@ import html
 import json
 import re
 import sys
-from datetime import date
 from pathlib import Path
 
 from fetch_sources import slug as file_slug
@@ -704,7 +703,7 @@ def history_table(records, paragraph, fassung_vom):
             if in_force else ('<span class="badge open">künftig</span>' if record["inKraftVon"] > fassung_vom
                               else "frühere Fassung") + note,
             change or "Stammfassung",
-            f'<a href="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/{e(record["id"])}/{e(record["id"])}.html">'
+            f'<a href="{e(record["dokumentUrl"])}">'
             f'<code>{e(record["id"])}</code></a>',
         ))
     return table(["Inkrafttreten", "Außerkrafttreten", "Stellung", "Änderung", "RIS-Dokument"], rows,
@@ -757,6 +756,7 @@ def calculator_sources(manifest, wanted):
     found = {}
     for section in manifest["sections"]:
         law = laws[section["sourceId"]]
+        urls = {record["id"]: record["dokumentUrl"] for record in capture_records(law)}
         for item in section["statements"]:
             if item["id"] not in wanted:
                 continue
@@ -769,7 +769,7 @@ def calculator_sources(manifest, wanted):
                 detail += " (Fassung bis 31.12.2025)" if item["id"].startswith("mrg2009.") else ""
             found[item["id"]] = {
                 "zitat": item["excerpt"], "stelle": f"{place} § {section['paragraph']}{detail}",
-                "url": f"https://www.ris.bka.gv.at/Dokumente/Bundesnormen/{section['documentId']}/{section['documentId']}.html"}
+                "url": urls[section["documentId"]]}
     if wanted - set(found):
         raise ValueError(f"Rechner: Quellen fehlen im Manifest: {sorted(wanted - set(found))}")
     return found
@@ -821,7 +821,7 @@ Die Fristen kommen aus dem Lean-Modell; den Vergleich im Browser gleichen wir be
 </div>"""
 
 
-def render(demo, manifest, inventories, axioms, generated):
+def render(demo, manifest, inventories, axioms, as_of):
     cases = demo["cases"]
     lot_cases = demo["lotCases"]
     lots = [lot for case in lot_cases for lot in case["lots"]]
@@ -918,7 +918,7 @@ def render(demo, manifest, inventories, axioms, generated):
         ("Website für Laien", "ja, mit Intro und Diagrammen", "nur README und Berichte", "README und Fehler-Explorer", "Web-App"),
         ("Grenzen ausdrücklich genannt", "ja", "ja", "ja", "im Leitfaden für Bots"),
         ("Weg vom Ergebnis zur Quelle", "je Fall und je Aussage", "Quellenakte je Paragraph", "wörtliches Zitat je Befund", "Schlüssel je Stelle"),
-        ("Umfang", f"6 Paragraphen inhaltlich, {len(audits)} Gesetze strukturell", "BGB §§ 1–2385 inventarisiert, 631 Normpakete", "3 235 128 Vorschriften", "114 geprüfte Paragraphen"),
+        ("Umfang", f"7 Paragraphen inhaltlich, {len(audits)} Gesetze strukturell", "BGB §§ 1–2385 inventarisiert, 631 Normpakete", "3 235 128 Vorschriften", "114 geprüfte Paragraphen"),
         ("Befundverzeichnis", f"{len(demo.get('findings', []))} Einträge mit Grundlage", "eigene Berichte", "65 233 Befunde in fünf Familien", "Befundarten mit Schweregrad"),
         ("Suche, API, Datenformate", "nein; JSON-Bericht", "JSON-Berichte", "CSV, JSON, SQLite, MCP", "API und MCP"),
         ("Unabhängige Gegenprüfung", "zweite Umsetzung, dieselbe Hand", "dokumentiert", "zweites Lesen", "Prüf-Bot"),
@@ -949,7 +949,7 @@ def render(demo, manifest, inventories, axioms, generated):
         facts_line = (f"Gesamt {euro(case['lots'][0]['total'])} Euro · ausgewählt und unter der Losgrenze "
                       f"{euro(case['lots'][0]['selectedTotal'])} Euro · Losgrenze {euro(case['lots'][0]['limit'])} Euro · "
                       f"Auswahl zulässig: {'ja' if case['lots'][0]['selectionAdmissible'] else 'nein'} · "
-                      f"Schwellenwert {' / '.join(candidate['text'] for candidate in case['candidates'])} Euro")
+                      f"Schwellenwert {' / '.join(candidate['text'] for candidate in case['candidates'])}")
         rows = [(euro(lot["value"]) + " Euro", "ja" if lot["selected"] else "nein",
                  badge(lot["finding"]) + reasons(lot["finding"])) for lot in case["lots"]]
         lot_sections.append(
@@ -1125,7 +1125,7 @@ Die fachjuristische Prüfung bleibt eigene Aufgabe; alle Lesarten stehen dafür 
 <p class="lede-text">Drei Projekte arbeiten mit denselben Grundregeln: nur Lean-Kern, keine eigenen Axiome, Bewiesenes und Gelesenes getrennt.
 Bei Ehrlichkeit und Nachvollziehbarkeit sind wir gleichauf oder besser, bei Umfang und Werkzeugen klar dahinter.</p>
 {table(["", "Dieses Projekt", "lean4germanlaw", "Lexifina lean-us-law", "offenesrecht.at"], [(e(a), e(b), e(c), e(d), e(f)) for a, b, c, d, f in comparison_rows])}
-<p class="reason">Stand 11.12.2026. Den Fehler-Explorer von Lexifina und große Teile der Startseite von offenesrecht.at konnten wir nicht abrufen; die Angaben dazu stammen aus README und API-Beschreibung.
+<p class="reason">Stand 11.12.2026, Angaben zu diesem Projekt laufend. Den Fehler-Explorer von Lexifina und große Teile der Startseite von offenesrecht.at konnten wir nicht abrufen; die Angaben dazu stammen aus README und API-Beschreibung.
 Übernommen haben wir Abdeckung mit Nenner und Befunde mit Grundlage. Mehr in {link("docs/lean-nachweise.md")} und {link("NOTES.md")}.</p>
 
 <h2 id="ausblick">Ausblick</h2>
@@ -1235,7 +1235,7 @@ Die Tabellen zeigen die gebundenen Paragraphen, die durch die Novelle BGBl. I Nr
 
 """
     footer = f"""<footer><div class="wrap">
-Erzeugt am {e(generated)} durch <code>scripts/render_site.py</code> aus den Berichten im Repository. Keine Rechtsberatung, keine amtliche Auskunft.
+Rechtsstand {e(day(as_of))}. Erzeugt durch <code>scripts/render_site.py</code> aus den Berichten im Repository. Keine Rechtsberatung, keine amtliche Auskunft.
 Ohne Fremdressourcen; Eingaben in den Rechnern bleiben im Browser. Fehler melden: <a href="https://github.com/devskale/lean4austrianlaw/issues">Issues</a>. Quellcode: <a href="https://github.com/devskale/lean4austrianlaw">github.com/devskale/lean4austrianlaw</a>, Apache-2.0 mit Ausnahmen laut <a href="https://github.com/devskale/lean4austrianlaw/blob/main/NOTICE">NOTICE</a>; Rechtstexte aus dem RIS (CC BY 4.0).
 </div></footer>"""
     index_hero = f"""<header class="hero">
@@ -1261,7 +1261,7 @@ Ohne Fremdressourcen; Eingaben in den Rechnern bleiben im Browser. Fehler melden
 </div>
 </header>"""
     evidence_nav = """<a href="index.html">Startseite</a>
-<span class="group">Ergebnisse</span><a href="#stand">Stand</a><a href="#schwellenwerte">Schwellenwerte</a><a href="#faelle">Fälle</a><a href="#lose">Lose</a>
+<span class="group">Ergebnisse</span><a href="#stand">Stand</a><a href="#schwellenwerte">Schwellenwerte</a><a href="#faelle">Fälle</a><a href="#lose">Lose</a><a href="#befristung">Mietrecht</a>
 <a href="#fremde-befunde">Fremde Befunde</a><a href="#grenzen">Grenzen</a><a href="#vergleich">Vergleich</a><a href="#ausblick">Ausblick</a>
 <span class="break"></span>
 <span class="group">Belege</span><a href="#pruefung">Was geprüft ist</a><a href="#schaetzung">Schätzung</a><a href="#quellen">Quellen</a>
@@ -1335,12 +1335,12 @@ def main():
             inventories[item["id"]] = load(name, {})
     axioms = (ROOT / "reports/axioms.txt").read_text(encoding="utf-8") if (ROOT / "reports/axioms.txt").exists() else ""
     TARGET.parent.mkdir(parents=True, exist_ok=True)
-    main_pages = render(demo, manifest, inventories, axioms, date.today().isoformat())
+    main_pages = render(demo, manifest, inventories, axioms, demo["source"]["fassungVom"])
     for name, text in main_pages.items():
         (TARGET.parent / name).write_text(text, encoding="utf-8")
     pages = doc_pages(CSS)
     total = sum((TARGET.parent / page).stat().st_size for page in [*pages, *main_pages])
-    print(f"Startseite, Belege und {len(pages)} Dokumentationsseiten: {total:,} Bytes".replace(",", "\u00a0"))
+    print(f"Startseite, Belege und {len(pages)} Dokumentationsseiten: {euro(total)} Bytes")
     return 0
 
 

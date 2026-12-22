@@ -17,7 +17,7 @@ function kalendertag(text) {
 /** Ergebnis: "ober", "unter", "open" oder "invalid", dazu die in Betracht kommenden Schwellenwerte. */
 function bewerte(daten, fall) {
   const zeitraum = daten.periods.filter((p) => p.from <= fall.on).pop();
-  if (!kalendertag(fall.on) || !zeitraum || !(fall.low <= fall.high)) return { status: "invalid", candidates: [] };
+  if (!kalendertag(fall.on) || !zeitraum || !(fall.low >= 0 && fall.low <= fall.high)) return { status: "invalid", candidates: [] };
   const lage = zeitraum.situations.find(
     (s) => s.kind === fall.kind && s.annexXVI === fall.annexXVI && s.annexIII === fall.annexIII);
   if (!lage) return { status: "invalid", candidates: [] };
@@ -27,13 +27,23 @@ function bewerte(daten, fall) {
   return { status: gleich("ober") ? "ober" : gleich("unter") ? "unter" : "open", candidates, from: zeitraum.from };
 }
 
-/** Eurobetrag lesen: "150 000", "150.000", "150.000,50". Cent fallen weg; das ändert keinen Vergleich mit
-    ganzen Eurobeträgen. Andere Schreibweisen ergeben null. */
-function betrag(text) {
+/** Eurobetrag lesen: "150 000", "150.000", "150.000,50". Ergebnis in Cent; andere Schreibweisen ergeben null. */
+function cent(text) {
   const rein = text.trim().replace(/\s*(€|Euro|EUR)$/i, "");
   if (!/^(\d{1,3}([ .  ]\d{3})+|\d+)(,\d{1,2}|,[-–])?$/.test(rein)) return null;
-  const zahl = Number(rein.split(",")[0].replace(/\D/g, ""));
+  const [ganze, bruch = ""] = rein.split(",");
+  const zahl = Number(ganze.replace(/\D/g, "") + bruch.replace(/\D/g, "").padEnd(2, "0"));
   return Number.isSafeInteger(zahl) ? zahl : null;
+}
+
+/** Wertspanne aus zwei Eingaben; ohne Obergrenze gilt die Untergrenze. Die Grenzen werden in Cent verglichen.
+    Danach fallen die Cent weg; das ändert keinen Vergleich mit ganzen Eurobeträgen. */
+function spanne(von, bis) {
+  const low = cent(von);
+  const high = bis.trim() === "" ? low : cent(bis);
+  if (low === null || high === null) return { fehler: "Bitte den Wert als Eurobetrag angeben, zum Beispiel 150 000 oder 150.000,50." };
+  if (low > high) return { fehler: "Die Obergrenze liegt unter der Untergrenze." };
+  return { low: Math.floor(low / 100), high: Math.floor(high / 100) };
 }
 
 /** Datum JJJJ-MM-TT als T.M.JJJJ. */
@@ -63,7 +73,7 @@ function quelle(q) {
   return punkt;
 }
 
-if (typeof module !== "undefined") module.exports = { bewerte, betrag, kalendertag };
+if (typeof module !== "undefined") module.exports = { bewerte, spanne, kalendertag };
 
 if (typeof document !== "undefined") (function () {
   const daten = JSON.parse(document.getElementById("rechner-daten").textContent);
@@ -78,7 +88,7 @@ if (typeof document !== "undefined") (function () {
     if (ziffer === 2) return "wenn die Dienstleistung unter Anhang XVI fällt";
     const teile = [];
     if (fall.kind === "services" && fall.annexXVI !== "no") teile.push("die Dienstleistung nicht unter Anhang XVI fällt");
-    if (fall.annexIII === "unknown") teile.push("der Auftraggeber " + (ziffer === 1 ? "" : "nicht ") + "in Anhang III genannt ist");
+    if (fall.annexIII !== "yes" && fall.annexIII !== "no") teile.push("der Auftraggeber " + (ziffer === 1 ? "" : "nicht ") + "in Anhang III genannt ist");
     return "wenn " + teile.join(" und ");
   }
 
@@ -95,11 +105,9 @@ if (typeof document !== "undefined") (function () {
     const xvi = kind === "services" ? feld("annexXVI").value : "no";
     const ohneIII = kind === "works" || (kind === "services" && xvi === "yes");
     document.getElementById("feld-iii").hidden = ohneIII;
-    const low = betrag(feld("low").value);
-    const high = feld("high").value.trim() === "" ? low : betrag(feld("high").value);
+    const { low, high, fehler: wertfehler } = spanne(feld("low").value, feld("high").value);
     ausgabe.replaceChildren();
-    const fehler = low === null || high === null ? "Bitte den Wert als Eurobetrag angeben, zum Beispiel 150 000 oder 150.000,50."
-      : low > high ? "Die Obergrenze liegt unter der Untergrenze."
+    const fehler = wertfehler ? wertfehler
       : !kalendertag(feld("on").value) ? "Bitte einen Stichtag angeben."
       : feld("on").value < daten.periods[0].from ? "Das BVergG 2018 gilt erst ab " + tag(daten.periods[0].from) + "." : null;
     if (fehler) {
