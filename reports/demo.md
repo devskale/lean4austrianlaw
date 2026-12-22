@@ -283,14 +283,14 @@ L-B-2026-below · Bauauftrag · Stichtag 10.12.2026 · Gesamt 5 300 000 Euro, au
   Los 1 000 000 Euro, ausgewählt → Unterschwellenbereich
   Los 300 000 Euro, ausgewählt → Unterschwellenbereich
 
-L-L-2026 · Liefer- oder Dienstleistungsauftrag · übriger Auftraggeber · Stichtag 10.12.2026 · Gesamt 300 000 Euro, ausgewählt 60 000 Euro, Losgrenze 80 000 Euro
+L-L-2026 · Lieferauftrag · übriger Auftraggeber · Stichtag 10.12.2026 · Gesamt 300 000 Euro, ausgewählt 60 000 Euro, Losgrenze 80 000 Euro
   Lieferauftrag eines übrigen Auftraggebers in drei Losen: 150 000, 90 000 und 60 000 Euro.
       Das ausgewählte Los erreicht genau 20 % von 300 000 Euro.
   Los 150 000 Euro → Oberschwellenbereich
   Los 90 000 Euro → Oberschwellenbereich
   Los 60 000 Euro, ausgewählt → Unterschwellenbereich
 
-L-L-2026-toomuch · Liefer- oder Dienstleistungsauftrag · übriger Auftraggeber · Stichtag 10.12.2026 · Gesamt 280 000 Euro, ausgewählt 130 000 Euro, Losgrenze 80 000 Euro
+L-L-2026-toomuch · Lieferauftrag · übriger Auftraggeber · Stichtag 10.12.2026 · Gesamt 280 000 Euro, ausgewählt 130 000 Euro, Losgrenze 80 000 Euro
   Lieferauftrag eines übrigen Auftraggebers: 150 000, 50 000, 50 000 und 30 000 Euro.
       Die drei ausgewählten Lose erreichen 130 000 Euro und übersteigen 20 % von 280 000 Euro.
   Los 150 000 Euro → Oberschwellenbereich
@@ -298,20 +298,20 @@ L-L-2026-toomuch · Liefer- oder Dienstleistungsauftrag · übriger Auftraggeber
   Los 50 000 Euro, ausgewählt → Oberschwellenbereich
   Los 30 000 Euro, ausgewählt → Oberschwellenbereich
 
-L-L-2026-below · Liefer- oder Dienstleistungsauftrag · übriger Auftraggeber · Stichtag 10.12.2026 · Gesamt 180 000 Euro, ausgewählt 60 000 Euro, Losgrenze 80 000 Euro
+L-L-2026-below · Lieferauftrag · übriger Auftraggeber · Stichtag 10.12.2026 · Gesamt 180 000 Euro, ausgewählt 60 000 Euro, Losgrenze 80 000 Euro
   Lieferauftrag eines übrigen Auftraggebers: 120 000 und 60 000 Euro, Gesamt 180 000 Euro.
       Der kumulierte Wert erreicht 216 000 Euro nicht.
   Los 120 000 Euro → Unterschwellenbereich
   Los 60 000 Euro, ausgewählt → Unterschwellenbereich
 
-L-L?-2026 · Liefer- oder Dienstleistungsauftrag · ungeklärt · Stichtag 10.12.2026 · Gesamt 300 000 Euro, ausgewählt 60 000 Euro, Losgrenze 80 000 Euro
+L-L?-2026 · Lieferauftrag · ungeklärt · Stichtag 10.12.2026 · Gesamt 300 000 Euro, ausgewählt 60 000 Euro, Losgrenze 80 000 Euro
   Lieferauftrag mit ungeklärter Auftraggeberkategorie: 150 000, 90 000 und 60 000 Euro.
       Beide Schwellenwerte (140 000 und 216 000 Euro) sind vom Gesamtwert 300 000 Euro erreicht.
   Los 150 000 Euro → Oberschwellenbereich
   Los 90 000 Euro → Oberschwellenbereich
   Los 60 000 Euro, ausgewählt → Unterschwellenbereich
 
-L-L?-2026-mid · Liefer- oder Dienstleistungsauftrag · ungeklärt · Stichtag 10.12.2026 · Gesamt 180 000 Euro, ausgewählt 60 000 Euro, Losgrenze 80 000 Euro
+L-L?-2026-mid · Lieferauftrag · ungeklärt · Stichtag 10.12.2026 · Gesamt 180 000 Euro, ausgewählt 60 000 Euro, Losgrenze 80 000 Euro
   Lieferauftrag mit ungeklärter Auftraggeberkategorie: 120 000 und 60 000 Euro, Gesamt 180 000 Euro.
       Der Gesamtwert erreicht 140 000 Euro, aber nicht 216 000 Euro.
   Los 120 000 Euro → offen · Schwellenwert hängt von der ungeklärten oder strittigen Auftraggeberkategorie oder Einstufung gemäß Anhang XVI ab
@@ -392,5 +392,5 @@ M-U-2008-36 · 1.5.2008 · 36 Monate
   Befristung aus 2008: Diese Fassung ist nicht codiert.
   → offen · Vereinbarungen vor dem 1.4.2009 sind nicht codiert
 
-Verwendung: lake exe legal-demo [--json | --rechner | --mietrechner | --case FALL-ID [--json] | --los LOSFALL-ID | --inventory QUELL-ID DATEI]
+Verwendung: lake exe legal-demo [--json | --rechner | --mietrechner | --case FALL-ID [--json] | --los LOSFALL-ID [--json] | --miete MIETFALL-ID [--json] | --inventory QUELL-ID DATEI]
 ```

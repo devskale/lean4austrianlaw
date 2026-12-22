@@ -14,7 +14,7 @@ namespace AustrianLegalLean.BVergG2018
 structure LotCase where
   id : String
   description : String
-  works : Bool
+  kind : ContractKind
   /-- Dienstleistungsauftrag gemäß Anhang XVI (§ 16 Abs. 5 verweist auf § 12 Abs. 1 Z 1 bis 3). -/
   socialServices : Evidence := .no
   listedInAnnexIII : Evidence
@@ -22,21 +22,26 @@ structure LotCase where
   lots : List Lot
   deriving BEq, DecidableEq, Repr
 
+/-- Losgrenze und Ausnahme unterscheiden nur Bauaufträge von den übrigen (§ 14 Abs. 3; § 15 Abs. 4, § 16 Abs. 5). -/
+def LotCase.works (c : LotCase) : Bool := c.kind == .works
+
 /-- Bei Bauaufträgen gilt § 12 Abs. 1 Z 4, bei Dienstleistungen gemäß Anhang XVI
     Z 2 (§ 16 Abs. 5 und 6: "Z 1 bis 3"), sonst die Schwellenwerte der Liefer- und
     Dienstleistungsaufträge nach der Beleglage zur Auftraggeberkategorie. -/
 def lotCandidates (c : LotCase) : List Nat :=
-  if c.works then [worksThreshold c.on]
-  else serviceCandidates c.socialServices c.listedInAnnexIII c.on
+  match c.kind with
+  | .works => [worksThreshold c.on]
+  | .services => serviceCandidates c.socialServices c.listedInAnnexIII c.on
+  | .supplies => supplyCandidates c.listedInAnnexIII c.on
 
 /-- Auswertbar ist ein Losfall mit einem Kalendertag ab dem Inkrafttreten des Gesetzes. -/
 def LotCase.wellFormed (c : LotCase) : Bool := dateUsable c.on
 
 /-- Für Lose einer Dienstleistung gemäß Anhang XVI kommt nur der Schwellenwert
     der Z 2 in Betracht, unabhängig von der Auftraggeberkategorie. -/
-theorem lotCandidates_social (c : LotCase) (notWorks : c.works = false)
+theorem lotCandidates_social (c : LotCase) (service : c.kind = .services)
     (social : c.socialServices = .yes) : lotCandidates c = [socialServicesThreshold] := by
-  simp [lotCandidates, serviceCandidates, notWorks, social]
+  simp [lotCandidates, serviceCandidates, service, social]
 
 /-- Auswertung eines Loses: sicher, wenn jeder in Betracht kommende
     Schwellenwert denselben Bereich ergibt, sonst offen. -/
@@ -87,9 +92,9 @@ def lotThird : Lot := { value := 300000, selected := true }
 
 def lotCases : List LotCase :=
   let worksCase id description lots : LotCase :=
-    { id, description, works := true, listedInAnnexIII := .yes, on := today, lots }
+    { id, description, kind := .works, listedInAnnexIII := .yes, on := today, lots }
   let supplyCase id annexIII description lots : LotCase :=
-    { id, description, works := false, listedInAnnexIII := annexIII, on := today, lots }
+    { id, description, kind := .supplies, listedInAnnexIII := annexIII, on := today, lots }
   [
     worksCase "L-B-2026" "Bauauftrag in vier Losen: 3 000 000, 2 500 000, 900 000 und 400 000 Euro.
       Die beiden kleinen Lose sind ausgewählt; ihr Wert bleibt unter 20 % von 6 800 000 Euro."
@@ -128,7 +133,7 @@ def lotCases : List LotCase :=
       "Lieferauftrag mit ungeklärter Auftraggeberkategorie: 120 000 und 60 000 Euro, Gesamt 180 000 Euro.
       Der Gesamtwert erreicht 140 000 Euro, aber nicht 216 000 Euro."
       [{ value := 120000, selected := false }, { value := 60000, selected := true }],
-    { id := "L-S-2026", works := false, socialServices := .yes, listedInAnnexIII := .unknown, on := today,
+    { id := "L-S-2026", kind := .services, socialServices := .yes, listedInAnnexIII := .unknown, on := today,
       description := "Dienstleistungsauftrag gemäß Anhang XVI in drei Losen: 150 000, 90 000 und 60 000 Euro.
       Der Gesamtwert 300 000 Euro erreicht 750 000 Euro nicht; die Auftraggeberkategorie ist ohne Belang.",
       lots := [{ value := 150000, selected := false }, { value := 90000, selected := false },

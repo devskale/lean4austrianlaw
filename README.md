@@ -53,6 +53,7 @@ lake build
 lake exe legal-demo                       # alle Fälle als Text
 lake exe legal-demo --case Z?-2026-150k   # ein Fall
 lake exe legal-demo --los L-L?-2026-mid   # ein Losfall
+lake exe legal-demo --miete M-U?-2026-48  # ein Mietfall
 lake exe legal-demo --json                # Bericht als JSON
 bash scripts/verify.sh                    # Gesamtlauf: Build, verbotene Konstrukte, Axiome, Quellen, Inventare, Berichte, Website
 bash scripts/check_normsets.sh            # nur Inventare

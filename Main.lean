@@ -6,7 +6,7 @@ import AustrianLegalLean.Statutes.Inventory
 open AustrianLegalLean AustrianLegalLean.Inventory
 
 private def usage : String :=
-  "Verwendung: lake exe legal-demo [--json | --rechner | --mietrechner | --case FALL-ID [--json] | --los LOSFALL-ID | --inventory QUELL-ID DATEI]"
+  "Verwendung: lake exe legal-demo [--json | --rechner | --mietrechner | --case FALL-ID [--json] | --los LOSFALL-ID [--json] | --miete MIETFALL-ID [--json] | --inventory QUELL-ID DATEI]"
 
 private def checkInventory (sourceId path : String) : IO UInt32 := do
   let data ← IO.FS.readFile path
@@ -51,6 +51,17 @@ def main (args : List String) : IO UInt32 := do
       return 0
     | none =>
       IO.eprintln ("Unbekannte Losfall-ID: " ++ id)
+      return 2
+  | ["--miete", id] | ["--miete", id, "--json"] =>
+    match MRG.leaseCases.find? (·.id == id) with
+    | some c =>
+      if args.contains "--json" then
+        IO.println (Report.leaseCaseJson c)
+      else
+        IO.println (Report.leaseCaseText c)
+      return 0
+    | none =>
+      IO.eprintln ("Unbekannte Mietfall-ID: " ++ id)
       return 2
   | [] =>
     IO.println Report.summary

@@ -191,16 +191,14 @@ def candidateSources (c : Case) : List String :=
     | .supplies => annexSources c.on c.listedInAnnexIII) ++
   [Statement.above, Statement.below]
 
+/-- Quellen eines Losfalls: die Schwellenwerte und die Losregel der eigenen Auftragsart. -/
 def lotCandidateSources (c : LotCase) : List String :=
-  if c.works then
-    [Statement.z4Works] ++ thresholdSources 2 c.on ++
+  match c.kind with
+  | .works => [Statement.z4Works] ++ thresholdSources 2 c.on ++
     [Statement.worksLotsAbove, Statement.worksLotException, Statement.worksSmallUnter, Statement.worksLotsBelow]
-  else
-    serviceSources c.on c.socialServices c.listedInAnnexIII ++
-    (if c.socialServices == .no then
-      [Statement.supplyLotsAbove, Statement.supplyLotException, Statement.supplySmallUnter,
-        Statement.supplyLotsBelow]
-    else []) ++
+  | .supplies => annexSources c.on c.listedInAnnexIII ++
+    [Statement.supplyLotsAbove, Statement.supplyLotException, Statement.supplySmallUnter, Statement.supplyLotsBelow]
+  | .services => serviceSources c.on c.socialServices c.listedInAnnexIII ++
     [Statement.serviceLotsAbove, Statement.serviceLotException, Statement.serviceLotsBelow]
 
 def caseJson (c : Case) : String :=
@@ -230,13 +228,14 @@ def lotJson (c : LotCase) (lot : Lot) : String :=
 
 def lotCaseJson (c : LotCase) : String :=
   obj [
-    ("id", str c.id), ("description", str c.description), ("works", flag c.works),
+    ("id", str c.id), ("description", str c.description), ("kind", str (tagKind c.kind)),
+    ("kindText", str (kindText c.kind)), ("works", flag c.works),
     ("socialServices", flag (c.socialServices == .yes)),
     ("annexXVI", str (tagEvidence c.socialServices)),
     ("annexIII", str (tagEvidence c.listedInAnnexIII)), ("on", str c.on.render),
     ("candidates", arrayOf (fun t => obj [("amount", num t), ("text", str (euro t ++ " Euro"))])
       (lotCandidates c)),
-    ("sources", strings (lotCandidateSources c)), ("lots", arrayOf (lotJson c) c.lots)]
+    ("sources", strings ((lotCandidateSources c).eraseDups)), ("lots", arrayOf (lotJson c) c.lots)]
 
 /-- Ein Schwellenwert mit Stichtag und Quellen: Fußnote in § 12, Betrag und
     Anwendungstag der Kundmachung; beim Gesetzestext die Stelle selbst. -/
@@ -837,9 +836,11 @@ def caseText (c : Case) : String :=
 
 def lotCaseText (c : LotCase) : String :=
   String.intercalate "\n" ([
-    s!"{c.id} · " ++ (if c.works then "Bauauftrag"
-      else if c.socialServices == .yes then "Dienstleistungsauftrag gemäß Anhang XVI"
-      else "Liefer- oder Dienstleistungsauftrag · " ++ evidenceText c.listedInAnnexIII) ++
+    s!"{c.id} · " ++ kindText c.kind ++
+      (match c.kind, c.socialServices with
+        | .works, _ => ""
+        | .services, .yes => " gemäß Anhang XVI"
+        | _, _ => " · " ++ evidenceText c.listedInAnnexIII) ++
       s!" · Stichtag {c.on.short} · " ++
       s!"Gesamt {euro (total c.lots)} Euro, ausgewählt {euro (selectedTotal c.works c.lots)} Euro, " ++
       s!"Losgrenze {euro (lotLimit c.works)} Euro",

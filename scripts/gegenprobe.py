@@ -164,7 +164,7 @@ def main():
     lots_checked = 0
     for case in demo["lotCases"]:
         on = usable_date(case["on"])
-        kind = "works" if case["works"] else "services"
+        kind = case["kind"]
         amounts = candidates(table, social, kind, case["annexXVI"], case["annexIII"], on) if on else None
         if amounts is not None and amounts != {c["amount"] for c in case["candidates"]}:
             errors.append(f"Losfall {case['id']}: Schwellenwerte {sorted(amounts)} erwartet")
