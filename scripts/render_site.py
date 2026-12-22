@@ -508,7 +508,7 @@ def render(demo, manifest, inventories, axioms, as_of):
     suitability = demo["suitabilityCases"]
     suitability_open = sum(case["finding"]["status"] == "open" for case in suitability)
     # Ein Ja ist je nach Frage günstig (erreicht) oder ungünstig (auszuschließen).
-    favourable = {"evidence": True, "minor": True, "review": False, "minimum": True, "product": True, "insurance": True,
+    favourable = {"evidence": True, "minor": True, "review": False, "minimum": True, "product": True, "insurance": True, "liability": True,
                   "arrears": False, "database": False, "person": False}
     suitability_groups = {}
     for case in suitability:
@@ -698,11 +698,12 @@ Offen ist, ob eine fehlende Signatur nachgeholt werden kann, wenn das Angebot de
 <li>Für „geringfügig“ gibt es keine feste Grenze in Euro. Nach allen drei Maßstäben, die wir gefunden haben, ist ein neuer Rückstand bis 5 % eines Monatsbeitrags geringfügig;
 mehr als etwa ein voller Monatsbeitrag ist es nicht, sofern er über 100 Euro liegt. Dazwischen entscheidet der Einzelfall.</li>
 <li>Der Prüfer entscheidet darüber nicht frei: Er muss sein Urteil begründen, die gesetzliche Folge ziehen und gleiche Fälle gleich behandeln.</li>
+<li>Eine Haftpflichtversicherung muss am maßgeblichen Tag bestehen, die Tätigkeit decken und die verlangte Summe erreichen. Am sichersten ist eine Bestätigung des Versicherers mit genau diesen Angaben.</li>
 <li>Einen Auszug aus der Insolvenzdatei muss eine Gesellschaft nicht vorlegen; der Auftraggeber sieht selbst nach.</li>
 <li>Datenblätter und Zertifikate haben im Vergaberecht kein Höchstalter. Sie müssen zutreffen und gültig sein.</li>
 </ul>
 {suitability_tables}
-<p class="reason">{e(demo["suitabilityScope"])} Keine Rechtsberatung. Die Lesarten stehen im <a href="review-bogen.html">Review-Bogen</a> (L19, L23 bis L31); Regeln und Fälle maschinenlesbar in {link("reports/eignungsregeln.json")}.</p>
+<p class="reason">{e(demo["suitabilityScope"])} Keine Rechtsberatung. Die Lesarten stehen im <a href="review-bogen.html">Review-Bogen</a> (L19, L23 bis L32); Regeln und Fälle maschinenlesbar in {link("reports/eignungsregeln.json")}.</p>
 
 <h2 id="befristung">Mietrecht: Mindestbefristung</h2>
 <p>Endet ein befristeter Mietvertrag mit Ablauf der Zeit, oder gilt er als unbefristet? Bei Wohnungen verlangt § 29 MRG Schriftform und mindestens drei Jahre.

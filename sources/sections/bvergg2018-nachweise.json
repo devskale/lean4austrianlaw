@@ -384,6 +384,18 @@
           ]
         },
         {
+          "id": "bvergg2018.80.1.justified",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Nachweise dürfen nur so weit festgelegt werden, wie es durch den Gegenstand des Auftrages sachlich gerechtfertigt ist.",
+          "status": "modeled",
+          "premises": [
+            "Ob die verlangte Versicherungssumme angemessen ist, ist nicht modelliert; das Modell nimmt sie als gegeben (Review-Bogen L32).",
+            "Die bis 28.2.2026 geltende Fassung lautet an dieser Stelle gleich."
+          ]
+        },
+        {
           "id": "bvergg2018.80.3.evidence-before-award",
           "absatz": "3",
           "satz": 2,

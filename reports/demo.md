@@ -11,9 +11,9 @@ Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach §§ 12 bis 1
 - 17 Mietfälle zur Mindestbefristung nach § 29 MRG, davon 5 offen. Geprüft wird, ob eine Befristung nach § 29 Abs. 1 Z 3 MRG durchsetzbar ist (Schriftform, Mindestdauer bei Wohnungen, Übergangsrecht des § 49k Abs. 4). Dass § 29 MRG gilt (§ 1 MRG), die Schriftform, die Eigenschaft als Wohnung und die Unternehmereigenschaft des Vermieters sind Fallfeststellungen. Nicht modelliert sind Vereinbarungen vor dem 1.4.2009, das Kündigungsrecht des Mieters, Mietzins und Wertsicherung.
 - 20 Fälle zum Datum von Eignungsnachweisen, davon 8 offen. Geprüft wird nur, ob ein Eignungsnachweis nach seinem Datum verwendbar ist (§§ 46, 47, 79, 81, 82 BVergG 2018, für öffentliche Auftraggeber nach dem 2. Teil). Das Gesetz nennt ein Höchstalter nur für Auskünfte, die der Auftraggeber selbst einholt; für Nachweise der Bieter kommt es aus der Ausschreibung und ist Angabe des Falls. Verfahrensart, Tage und Inhalt des Nachweises sind Fallfeststellungen. Nicht modelliert sind Rahmenvereinbarungen und dynamische Beschaffungssysteme, der spätere Verlust der Eignung, die Nachforderung fehlender Nachweise, Form und Unterschrift, Verfahren vor 2020.
 - 20 Fälle zu Signatur und Unterschrift, davon 7 offen. Geprüft wird, ob eine Unterlage die Signatur oder Unterschrift trägt, die das BVergG 2018 oder die Ausschreibung verlangt (§§ 48, 80, 126, 127, 141, 165, für öffentliche Auftraggeber nach dem 2. Teil). Ob eine Signatur technisch gültig ist, wer unterschrieben hat und ob er das Unternehmen zivilrechtlich binden kann, sind Fallfeststellungen. Nicht modelliert sind die Prüfung von Zertifikaten, Vertretungsregeln im Einzelnen, Bietergemeinschaften, Subunternehmer, Vorgaben der Ausschreibung zur Form der Vollmacht, Papierangebote im Oberschwellenbereich und Sektorenauftraggeber.
-- 56 Fälle zu strittigen Punkten der Eignungsprüfung, davon 16 offen. Neun Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 20, 78, 79, 80, 87, 109 und 141 BVergG 2018). Für „geringfügig“ nennt das Gesetz keine Grenze; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander. Ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden, nur E-G-BVwG hat Zahlen aus einer veröffentlichten Entscheidung.
+- 67 Fälle zu strittigen Punkten der Eignungsprüfung, davon 18 offen. Zehn Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 20, 78, 79, 80, 87, 109 und 141 BVergG 2018). Für „geringfügig“ nennt das Gesetz keine Grenze; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander. Ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden, nur E-G-BVwG hat Zahlen aus einer veröffentlichten Entscheidung.
 - 16 Einträge der Schwellenwert-Tabelle, jeder gestützt auf Fußnote, Betrag und Anwendungstag der Kundmachung.
-- 13 Regeln mit 292 geprüften Nachweisen.
+- 13 Regeln mit 298 geprüften Nachweisen.
 
 ## Offene Ergebnisse
 
@@ -58,6 +58,8 @@ Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach §§ 12 bis 1
 - **E-D-Firmenbuch**: ob der Auftraggeber die Datenbank direkt und kostenlos abfragen kann.
 - **E-Z-Datenblatt-Klausel**: ob das Höchstalter der Ausschreibung auch für diese Unterlage gilt.
 - **E-V-Polizze**: ob der Versicherer wegen offener Prämien leistungsfrei ist.
+- **E-H-Polizze**: ob der Versicherer wegen offener Prämien leistungsfrei ist.
+- **E-H-Konzern**: ob die Summe dem Bieter ungeteilt zusteht.
 
 ## Schwellenwerte nach Stichtag
 
@@ -809,6 +811,50 @@ E-V-gemahnt · Ist die Versicherung am maßgeblichen Tag aufrecht?
 E-V-abgelaufen · Ist die Versicherung am maßgeblichen Tag aufrecht?
   Bezahlte Polizze, deren Laufzeit einen Tag vor der Angebotsöffnung geendet hat.
   → nicht aufrecht
+
+E-H-aufrecht · Ist die verlangte Haftpflichtversicherung nachgewiesen?
+  Verlangt ist 1 Million Euro. Der Versicherer bestätigt aufrechten Schutz in dieser Höhe am Tag der Angebotsöffnung.
+  → nachgewiesen
+
+E-H-Polizze · Ist die verlangte Haftpflichtversicherung nachgewiesen?
+  Wie zuvor, vorgelegt ist nur die Polizze; ob die Prämien bezahlt sind, ist unbekannt.
+  → offen · ob der Versicherer wegen offener Prämien leistungsfrei ist
+
+E-H-Polizze-Frist · Ist die verlangte Haftpflichtversicherung nachgewiesen?
+  Wie zuvor; auf die Aufforderung zur Aufklärung kommt nichts Brauchbares.
+  → nicht nachgewiesen
+
+E-H-alt · Ist die verlangte Haftpflichtversicherung nachgewiesen?
+  Vorgelegt sind eine Polizze, deren Laufzeit vor Jahren geendet hat, und ein Kontoauszug über eine Prämie.
+  → nicht nachgewiesen
+
+E-H-Summe · Ist die verlangte Haftpflichtversicherung nachgewiesen?
+  Die Versicherung ist aufrecht, deckt aber nur 750.000 Euro.
+  → nicht nachgewiesen
+
+E-H-Zusage · Ist die verlangte Haftpflichtversicherung nachgewiesen?
+  Noch keine Versicherung. Eine verbindliche Zusage über 1 Million Euro für den Auftragsfall liegt dem Angebot bei; die Ausschreibung lässt das genügen.
+  → nachgewiesen
+
+E-H-Zusage-nein · Ist die verlangte Haftpflichtversicherung nachgewiesen?
+  Wie zuvor, die Ausschreibung verlangt aber eine bestehende Versicherung.
+  → nicht nachgewiesen
+
+E-H-Zusage-spät · Ist die verlangte Haftpflichtversicherung nachgewiesen?
+  Die Ausschreibung lässt eine Zusage genügen; sie wird erst nach der Angebotsöffnung ausgestellt.
+  → nicht nachgewiesen
+
+E-H-Konzern · Ist die verlangte Haftpflichtversicherung nachgewiesen?
+  Konzernpolizze mit mehreren mitversicherten Unternehmen; ob dem Bieter die ganze Summe zusteht, ist nicht erkennbar.
+  → offen · ob die Summe dem Bieter ungeteilt zusteht
+
+E-H-Konzern-Frist · Ist die verlangte Haftpflichtversicherung nachgewiesen?
+  Wie zuvor; auf Nachfrage legt der Bieter dieselbe Bestätigung noch einmal vor.
+  → nicht nachgewiesen
+
+E-H-Tätigkeit · Ist die verlangte Haftpflichtversicherung nachgewiesen?
+  Die Versicherung ist aufrecht und hoch genug, die ausgeschriebene Tätigkeit ist aber vom Schutz ausgenommen.
+  → nicht nachgewiesen
 
 Verwendung: lake exe legal-demo [--json | --rechner | --mietrechner | --case FALL-ID [--json] | --los LOSFALL-ID [--json] | --miete MIETFALL-ID [--json] | --nachweis NACHWEISFALL-ID [--json] | --nachweisregeln | --signatur SIGNATURFALL-ID [--json] | --signaturregeln | --eignung EIGNUNGSFALL-ID [--json] | --eignungsregeln | --inventory QUELL-ID DATEI]
 ```

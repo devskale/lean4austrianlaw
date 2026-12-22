@@ -317,6 +317,12 @@ open AustrianLegalLean AustrianLegalLean.BVergG2018
 #print axioms AustrianLegalLean.BVergG2018.Suitability.age_irrelevant_without_limit
 #print axioms AustrianLegalLean.BVergG2018.Suitability.expired_never_insured
 #print axioms AustrianLegalLean.BVergG2018.Suitability.insured_within_term
+#print axioms AustrianLegalLean.BVergG2018.Suitability.lapsed_policy_never_proves
+#print axioms AustrianLegalLean.BVergG2018.Suitability.low_sum_never_proves
+#print axioms AustrianLegalLean.BVergG2018.Suitability.late_commitment_never_helps
+#print axioms AustrianLegalLean.BVergG2018.Suitability.commitment_suffices
+#print axioms AustrianLegalLean.BVergG2018.Suitability.higher_sum_never_hurts
+#print axioms AustrianLegalLean.BVergG2018.Suitability.unclear_after_clarification_fails
 #print axioms AustrianLegalLean.BVergG2018.Suitability.assess_sound
 #print axioms AustrianLegalLean.BVergG2018.Suitability.assess_open_witness
 #print axioms AustrianLegalLean.BVergG2018.Suitability.not_certain_of_mem

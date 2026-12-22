@@ -349,6 +349,15 @@ def expect_suitability(statutory, case):
     elif kind == "insurance":
         term = day(facts["start"]) <= day(facts["day"]) and (facts["end"] is None or day(facts["day"]) <= day(facts["end"]))
         results = {term and not released for released in options("released")}
+    elif kind == "liability":
+        when, enough = day(facts["day"]), lambda amount: amount is not None and amount >= facts["demanded"]
+        term = day(facts["start"]) <= when and (facts["end"] is None or when <= day(facts["end"]))
+        # Nach erfolgloser Aufklärung zählt Ungeklärtes gegen den Bieter.
+        known = lambda key, adverse: (adverse,) if facts["clarified"] and facts[key] not in span else options(key)
+        promised = facts["commitmentOn"] is not None and day(facts["commitmentOn"]) <= when and enough(facts["commitmentSum"])
+        results = {(allowed and promised) or (term and not free and covered and whole and enough(facts["sum"]))
+                   for free, covered, whole, allowed in itertools.product(
+                       known("released", True), known("covers", False), known("undivided", False), options("commitmentAllowed"))}
     else:
         raise SystemExit(f"Unbekannte Eignungsfrage {kind}")
     return results.pop() if len(results) == 1 else None

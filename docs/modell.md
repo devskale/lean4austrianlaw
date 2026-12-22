@@ -87,7 +87,7 @@ Offen ist, ob eine fehlende Form bei einem bindenden Angebot nachgeholt werden k
 
 ## Strittige Punkte der Eignungsprüfung (§§ 20, 78, 80, 87, 109, 141 BVergG 2018)
 
-Neun Fragen mit Ja oder Nein (`Question`). Zu jeder sammelt das Modell alle Antworten, die nach Beleglage und Lesart möglich sind (`answers`); sicher ist ein Ergebnis nur, wenn alle übereinstimmen (`assess_sound`).
+Zehn Fragen mit Ja oder Nein (`Question`). Zu jeder sammelt das Modell alle Antworten, die nach Beleglage und Lesart möglich sind (`answers`); sicher ist ein Ergebnis nur, wenn alle übereinstimmen (`assess_sound`).
 
 | Frage | Ergebnis |
 |---|---|
@@ -101,8 +101,9 @@ Neun Fragen mit Ja oder Nein (`Question`). Zu jeder sammelt das Modell alle Antw
 | Fehlender Nachweis, den der Auftraggeber kostenlos abrufen kann | nicht vorzulegen, bei personenbezogenen Daten nur mit Zustimmung (`mustSubmit`) |
 | Datenblatt oder Zertifikat | muss zutreffen und gültig sein; das Alter zählt nur, wenn die Ausschreibung eines festlegt (`age_irrelevant_without_limit`) |
 | Versicherung | aufrecht innerhalb der Laufzeit, solange der Versicherer nicht wegen Zahlungsverzugs leistungsfrei ist (`insured_within_term`) |
+| Verlangte Haftpflichtversicherung | nachgewiesen, wenn sie am maßgeblichen Tag besteht, die Tätigkeit deckt und die verlangte Summe dem Bieter ungeteilt zusteht, oder durch eine zugelassene, rechtzeitige Zusage (`commitment_suffices`); Ungeklärtes ist zuerst aufzuklären und geht danach zulasten des Bieters (`unclear_after_clarification_fails`) |
 
-Nicht modelliert: die übrigen Ausschlussgründe, § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer, Produktrecht. Lesarten: Review-Bogen L19 und L23 bis L31.
+Nicht modelliert: die übrigen Ausschlussgründe, § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer, Produktrecht. Lesarten: Review-Bogen L19 und L23 bis L32.
 
 ## Mindestbefristung (§ 29 Abs. 1 Z 3, Abs. 3 und 4, § 49k Abs. 4 MRG)
 

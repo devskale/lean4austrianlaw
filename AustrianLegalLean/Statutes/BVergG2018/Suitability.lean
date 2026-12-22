@@ -6,7 +6,7 @@ import AustrianLegalLean.Statutes.BVergG2018.Certificates
 Quelle: RIS, Bundesrecht konsolidiert, Fassung vom 10.12.2026. Die herangezogenen Stellen der
 §§ 78 und 80 lauteten bis 28.2.2026 gleich; die §§ 87 und 109 gelten seit 21.8.2018 unverändert.
 
-Neun Fragen, die bei der Prüfung von Angeboten strittig sind, jede mit Ja oder Nein zu
+Zehn Fragen, die bei der Prüfung von Angeboten strittig sind, jede mit Ja oder Nein zu
 beantworten. Zu jeder werden alle Antworten gesammelt, die nach Beleglage und Lesart möglich
 sind. Stimmen sie überein, ist das Ergebnis sicher, sonst offen.
 -/
@@ -440,6 +440,97 @@ theorem insured_within_term (start end_ day : Date) (h1 : start.le day = true) (
     (released : Bool) : insured start (some end_) day released = !released := by
   simp [insured, h1, h2]
 
+/-! ### Nachweis der verlangten Haftpflichtversicherung -/
+
+/-- Beträge in Euro. -/
+structure LiabilityProof where
+  start : Date
+  /-- Letzter Tag der Laufzeit; `none`, wenn unbefristet. -/
+  end_ : Option Date
+  /-- Tag, an dem die Eignung vorliegen muss, etwa die Angebotsöffnung. -/
+  day : Date
+  /-- Versicherungssumme der vorgelegten Versicherung; 0, wenn keine besteht. -/
+  sum : Nat
+  /-- Von der Ausschreibung verlangte Summe. -/
+  demanded : Nat
+  /-- Der Versicherer ist wegen Zahlungsverzugs leistungsfrei. -/
+  released : Evidence := .no
+  /-- Die ausgeschriebene Tätigkeit ist versichert. -/
+  covers : Evidence := .yes
+  /-- Die Summe steht dem Bieter allein zu, nicht einer Gruppe mitversicherter Unternehmen. -/
+  undivided : Evidence := .yes
+  /-- Verbindliche Zusage, im Auftragsfall eine Versicherung abzuschließen: Tag und Summe. -/
+  commitment : Option (Date × Nat) := none
+  /-- Die Ausschreibung lässt eine solche Zusage genügen. -/
+  commitmentAllowed : Evidence := .no
+  /-- Der Bieter ist zur Aufklärung aufgefordert worden, und die Frist ist abgelaufen. -/
+  clarified : Bool := false
+  deriving DecidableEq, Repr
+
+/-- Nachgewiesen ist die Versicherung, wenn sie am maßgeblichen Tag besteht, die Tätigkeit
+    deckt und die verlangte Summe dem Bieter ungeteilt zusteht; oder durch eine rechtzeitige
+    Zusage in dieser Höhe, wenn die Ausschreibung das zulässt (BVwG 26.5.2014, W123 2007137-1). Ob
+    die verlangte Summe sachlich gerechtfertigt ist, prüft das Modell nicht.
+
+    Wortlaut [bvergg2018.80.1.justified]: „Nachweise dürfen nur so weit festgelegt werden, wie es
+      durch den Gegenstand des Auftrages sachlich gerechtfertigt ist.“ -/
+def liabilityProven (p : LiabilityProof) (released covers undivided allowed : Bool) : Bool :=
+  (insured p.start p.end_ p.day released && covers && undivided && decide (p.demanded ≤ p.sum)) ||
+    (allowed && p.commitment.any fun c => c.1.le p.day && decide (p.demanded ≤ c.2))
+
+/-- Was nach Ablauf der Aufklärungsfrist ungeklärt ist, geht zulasten des Bieters (BVwG 26.5.2014,
+    W123 2007137-1, und 23.2.2018, W138 2182130-2; Review-Bogen L32). -/
+def burden (clarified : Bool) (e : Evidence) (adverse : Bool) : List Bool :=
+  if clarified && !e.settled then [adverse] else e.options
+
+def liabilityAnswers (p : LiabilityProof) : List Bool :=
+  (burden p.clarified p.released true).flatMap fun r => (burden p.clarified p.covers false).flatMap fun c =>
+    (burden p.clarified p.undivided false).flatMap fun u => p.commitmentAllowed.options.map (liabilityProven p r c u)
+
+/-- Eine abgelaufene Polizze beweist nichts, gleich was sonst vorgelegt wird, außer einer Zusage. -/
+theorem lapsed_policy_never_proves (p : LiabilityProof) (until_ : Date) (h : p.end_ = some until_)
+    (lapsed : p.day.le until_ = false) (none : p.commitment = none) (r c u a : Bool) :
+    liabilityProven p r c u a = false := by
+  simp [liabilityProven, insured, h, lapsed, none]
+
+/-- Eine zu niedrige Summe genügt nie, wenn keine Zusage vorliegt. -/
+theorem low_sum_never_proves (p : LiabilityProof) (h : p.sum < p.demanded) (none : p.commitment = none)
+    (r c u a : Bool) : liabilityProven p r c u a = false := by
+  have : ¬ p.demanded ≤ p.sum := by omega
+  simp [liabilityProven, none, this]
+
+/-- Eine Zusage erst nach dem maßgeblichen Tag hilft nicht. -/
+theorem late_commitment_never_helps (p : LiabilityProof) (on : Date) (amount : Nat)
+    (h : p.commitment = some (on, amount)) (late : on.le p.day = false) (r c u a : Bool) :
+    liabilityProven p r c u a = liabilityProven { p with commitment := none } r c u a := by
+  simp [liabilityProven, h, late]
+
+/-- Lässt die Ausschreibung eine Zusage zu und liegt sie rechtzeitig in voller Höhe vor, braucht
+    es noch keine Versicherung. -/
+theorem commitment_suffices (p : LiabilityProof) (on : Date) (amount : Nat) (h : p.commitment = some (on, amount))
+    (inTime : on.le p.day = true) (enough : p.demanded ≤ amount) (r c u : Bool) :
+    liabilityProven p r c u true = true := by
+  simp [liabilityProven, h, inTime, enough]
+
+/-- Eine höhere Summe schadet nie. -/
+theorem higher_sum_never_hurts (p : LiabilityProof) (more : Nat) (h : p.sum ≤ more) (r c u a : Bool)
+    (proven : liabilityProven p r c u a = true) : liabilityProven { p with sum := more } r c u a = true := by
+  simp only [liabilityProven, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq] at proven ⊢
+  rcases proven with ⟨left, sum⟩ | right
+  · exact .inl ⟨left, Nat.le_trans sum h⟩
+  · exact .inr right
+
+/-- Bleibt nach der Aufklärung offen, ob die Prämien bezahlt sind, ist die Versicherung nicht
+    nachgewiesen. -/
+theorem unclear_after_clarification_fails (p : LiabilityProof) (h : p.clarified = true)
+    (unclear : p.released.settled = false) (none : p.commitment = none) :
+    ∀ x ∈ liabilityAnswers p, x = false := by
+  intro x hx
+  simp only [liabilityAnswers, List.mem_flatMap, List.mem_map] at hx
+  obtain ⟨r, hr, c, -, u, -, a, -, rfl⟩ := hx
+  have : r = true := by simpa [burden, h, unclear] using hr
+  simp [liabilityProven, insured, none, this]
+
 /-! ### Fragen und Auswertung -/
 
 inductive Question where
@@ -462,6 +553,8 @@ inductive Question where
   | product (d : ProductDocument)
   /-- Ist nachgewiesen, dass die Versicherung am maßgeblichen Tag aufrecht ist? -/
   | insurance (start : Date) (end_ : Option Date) (day : Date) (released : Evidence)
+  /-- Ist die verlangte Haftpflichtversicherung nachgewiesen? -/
+  | liability (p : LiabilityProof)
   deriving DecidableEq, Repr
 
 private def both : List Bool := [false, true]
@@ -481,6 +574,7 @@ def answers : Question → List Bool
   | .product d =>
     d.matching.options.flatMap fun m => d.limitApplies.options.flatMap fun l => both.map fun f => documentCurrent d m l f
   | .insurance start end_ day released => released.options.map fun x => insured start end_ day x
+  | .liability p => liabilityAnswers p
 
 private def doubt (e : Evidence) (text : String) : List String := if e.settled then [] else [text]
 
@@ -514,6 +608,11 @@ def openPoints : Question → List String
     doubt d.matching "ob die Unterlage die angebotene Ausführung beschreibt" ++
     doubt d.limitApplies "ob das Höchstalter der Ausschreibung auch für diese Unterlage gilt"
   | .insurance _ _ _ released => doubt released "ob der Versicherer wegen offener Prämien leistungsfrei ist"
+  | .liability p =>
+    (if p.clarified then [] else doubt p.released "ob der Versicherer wegen offener Prämien leistungsfrei ist" ++
+      doubt p.covers "ob die ausgeschriebene Tätigkeit versichert ist" ++
+      doubt p.undivided "ob die Summe dem Bieter ungeteilt zusteht") ++
+    doubt p.commitmentAllowed "ob die Ausschreibung eine Zusage für den Auftragsfall genügen lässt"
 
 def assess (q : Question) : Finding Bool :=
   if (answers q).isEmpty then .open (String.intercalate "; " (openPoints q))
@@ -821,7 +920,29 @@ def suitabilityCases : List SuitabilityCase :=
     { id := "E-V-gemahnt", description := "Wie zuvor, wirksam gemahnt; die Frist ist vor der Angebotsöffnung ohne Zahlung abgelaufen.",
       question := .insurance ⟨2026, 1, 1⟩ (some ⟨2026, 12, 31⟩) ⟨2026, 10, 15⟩ .yes },
     { id := "E-V-abgelaufen", description := "Bezahlte Polizze, deren Laufzeit einen Tag vor der Angebotsöffnung geendet hat.",
-      question := .insurance ⟨2025, 10, 15⟩ (some ⟨2026, 10, 14⟩) ⟨2026, 10, 15⟩ .no } ]
+      question := .insurance ⟨2025, 10, 15⟩ (some ⟨2026, 10, 14⟩) ⟨2026, 10, 15⟩ .no },
+    { id := "E-H-aufrecht", description := "Verlangt ist 1 Million Euro. Der Versicherer bestätigt aufrechten Schutz in dieser Höhe am Tag der Angebotsöffnung.",
+      question := .liability { start := ⟨2026, 1, 1⟩, end_ := some ⟨2026, 12, 31⟩, day := ⟨2026, 10, 15⟩, sum := 1000000, demanded := 1000000 } },
+    { id := "E-H-Polizze", description := "Wie zuvor, vorgelegt ist nur die Polizze; ob die Prämien bezahlt sind, ist unbekannt.",
+      question := .liability { start := ⟨2026, 1, 1⟩, end_ := some ⟨2026, 12, 31⟩, day := ⟨2026, 10, 15⟩, sum := 1000000, demanded := 1000000, released := .unknown } },
+    { id := "E-H-Polizze-Frist", description := "Wie zuvor; auf die Aufforderung zur Aufklärung kommt nichts Brauchbares.",
+      question := .liability { start := ⟨2026, 1, 1⟩, end_ := some ⟨2026, 12, 31⟩, day := ⟨2026, 10, 15⟩, sum := 1000000, demanded := 1000000, released := .unknown, clarified := true } },
+    { id := "E-H-alt", description := "Vorgelegt sind eine Polizze, deren Laufzeit vor Jahren geendet hat, und ein Kontoauszug über eine Prämie.",
+      question := .liability { start := ⟨2022, 1, 1⟩, end_ := some ⟨2024, 1, 1⟩, day := ⟨2026, 10, 15⟩, sum := 1000000, demanded := 1000000, clarified := true } },
+    { id := "E-H-Summe", description := "Die Versicherung ist aufrecht, deckt aber nur 750.000 Euro.",
+      question := .liability { start := ⟨2026, 1, 1⟩, end_ := some ⟨2026, 12, 31⟩, day := ⟨2026, 10, 15⟩, sum := 750000, demanded := 1000000 } },
+    { id := "E-H-Zusage", description := "Noch keine Versicherung. Eine verbindliche Zusage über 1 Million Euro für den Auftragsfall liegt dem Angebot bei; die Ausschreibung lässt das genügen.",
+      question := .liability { start := ⟨2026, 1, 1⟩, end_ := some ⟨2026, 12, 31⟩, day := ⟨2026, 10, 15⟩, sum := 0, demanded := 1000000, commitment := some (⟨2026, 10, 1⟩, 1000000), commitmentAllowed := .yes } },
+    { id := "E-H-Zusage-nein", description := "Wie zuvor, die Ausschreibung verlangt aber eine bestehende Versicherung.",
+      question := .liability { start := ⟨2026, 1, 1⟩, end_ := some ⟨2026, 12, 31⟩, day := ⟨2026, 10, 15⟩, sum := 0, demanded := 1000000, commitment := some (⟨2026, 10, 1⟩, 1000000) } },
+    { id := "E-H-Zusage-spät", description := "Die Ausschreibung lässt eine Zusage genügen; sie wird erst nach der Angebotsöffnung ausgestellt.",
+      question := .liability { start := ⟨2026, 1, 1⟩, end_ := some ⟨2026, 12, 31⟩, day := ⟨2026, 10, 15⟩, sum := 0, demanded := 1000000, commitment := some (⟨2026, 10, 20⟩, 1000000), commitmentAllowed := .yes } },
+    { id := "E-H-Konzern", description := "Konzernpolizze mit mehreren mitversicherten Unternehmen; ob dem Bieter die ganze Summe zusteht, ist nicht erkennbar.",
+      question := .liability { start := ⟨2026, 1, 1⟩, end_ := some ⟨2026, 12, 31⟩, day := ⟨2026, 10, 15⟩, sum := 1000000, demanded := 1000000, undivided := .unknown } },
+    { id := "E-H-Konzern-Frist", description := "Wie zuvor; auf Nachfrage legt der Bieter dieselbe Bestätigung noch einmal vor.",
+      question := .liability { start := ⟨2026, 1, 1⟩, end_ := some ⟨2026, 12, 31⟩, day := ⟨2026, 10, 15⟩, sum := 1000000, demanded := 1000000, undivided := .unknown, clarified := true } },
+    { id := "E-H-Tätigkeit", description := "Die Versicherung ist aufrecht und hoch genug, die ausgeschriebene Tätigkeit ist aber vom Schutz ausgenommen.",
+      question := .liability { start := ⟨2026, 1, 1⟩, end_ := some ⟨2026, 12, 31⟩, day := ⟨2026, 10, 15⟩, sum := 1000000, demanded := 1000000, covers := .no } } ]
 
 namespace Statement
   def equalTreatment := "bvergg2018.20.1.equal-treatment"
@@ -832,6 +953,7 @@ namespace Statement
   def settled := "bvergg2018.78.4.z1.settled"
   def minor := "bvergg2018.78.4.z2.minor"
   def disproportionate := "bvergg2018.78.4.z3.disproportionate"
+  def justified := "bvergg2018.80.1.justified"
   def database := "bvergg2018.80.5.database"
   def consent := "bvergg2018.80.5.consent"
   def quality := "bvergg2018.87.1.quality"
@@ -840,7 +962,7 @@ end Statement
 
 def allStatements : List String :=
   [Statement.equalTreatment, Statement.reasons, Statement.persons, Statement.arrears, Statement.refrain, Statement.settled, Statement.minor,
-   Statement.disproportionate, Statement.database, Statement.consent, Statement.quality, Statement.certificates]
+   Statement.disproportionate, Statement.justified, Statement.database, Statement.consent, Statement.quality, Statement.certificates]
 
 /-- Quellen einer Frage; für widersprüchliche Mindestsummen und die
     aufrechte Versicherung ist keine Stelle archiviert. -/
@@ -851,6 +973,7 @@ def Question.sources : Question → List String
   | .minor .. => [Statement.refrain, Statement.minor]
   | .review .. => [Statement.refrain, Statement.settled, Statement.minor, Statement.disproportionate, Statement.equalTreatment, Statement.reasons]
   | .minimum _ _ | .insurance .. => []
+  | .liability _ => [Statement.justified]
   | .database _ personal _ => Statement.database :: (if personal then [Statement.consent] else [])
   | .product d => [if d.validUntil.isSome then Statement.quality else Statement.certificates]
 
@@ -864,7 +987,9 @@ def suitabilityExpected : List (Finding Bool) :=
    .certain false, .open "", .certain true,
    .certain false, .open "", .open "", .certain true,
    .certain true, .open "", .certain false, .certain true, .certain true, .certain false,
-   .certain true, .open "", .certain true, .certain false, .certain false]
+   .certain true, .open "", .certain true, .certain false, .certain false,
+   .certain true, .open "", .certain false, .certain false, .certain false, .certain true, .certain false, .certain false,
+   .open "", .certain false, .certain false]
 
 theorem suitability_cases_checked :
     (suitabilityCases.map fun c => (assess c.question).replaceOpen) = suitabilityExpected := by

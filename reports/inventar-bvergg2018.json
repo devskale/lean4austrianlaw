@@ -87,7 +87,7 @@
    }
   }
  },
- "statementCount": 120,
+ "statementCount": 121,
  "boundSections": [
   {
    "paragraph": "12",
@@ -118,42 +118,6 @@
    "documentId": "NOR40276040",
    "role": "mvp",
    "statements": 7
-  },
-  {
-   "paragraph": "48",
-   "documentId": "NOR40276050",
-   "role": "mvp",
-   "statements": 4
-  },
-  {
-   "paragraph": "126",
-   "documentId": "NOR40207190",
-   "role": "mvp",
-   "statements": 2
-  },
-  {
-   "paragraph": "127",
-   "documentId": "NOR40206828",
-   "role": "mvp",
-   "statements": 1
-  },
-  {
-   "paragraph": "138",
-   "documentId": "NOR40276075",
-   "role": "mvp",
-   "statements": 1
-  },
-  {
-   "paragraph": "141",
-   "documentId": "NOR40206842",
-   "role": "mvp",
-   "statements": 2
-  },
-  {
-   "paragraph": "165",
-   "documentId": "NOR40206866",
-   "role": "mvp",
-   "statements": 2
   },
   {
    "paragraph": "20",
@@ -213,7 +177,7 @@
    "paragraph": "80",
    "documentId": "NOR40276065",
    "role": "mvp",
-   "statements": 5
+   "statements": 6
   },
   {
    "paragraph": "81",
@@ -238,6 +202,42 @@
    "documentId": "NOR40276156",
    "role": "mvp",
    "statements": 1
+  },
+  {
+   "paragraph": "48",
+   "documentId": "NOR40276050",
+   "role": "mvp",
+   "statements": 4
+  },
+  {
+   "paragraph": "126",
+   "documentId": "NOR40207190",
+   "role": "mvp",
+   "statements": 2
+  },
+  {
+   "paragraph": "127",
+   "documentId": "NOR40206828",
+   "role": "mvp",
+   "statements": 1
+  },
+  {
+   "paragraph": "138",
+   "documentId": "NOR40276075",
+   "role": "mvp",
+   "statements": 1
+  },
+  {
+   "paragraph": "141",
+   "documentId": "NOR40206842",
+   "role": "mvp",
+   "statements": 2
+  },
+  {
+   "paragraph": "165",
+   "documentId": "NOR40206866",
+   "role": "mvp",
+   "statements": 2
   }
  ],
  "verlauf": {

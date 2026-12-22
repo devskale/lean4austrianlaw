@@ -429,6 +429,12 @@ def rules : List Rule :=
         "AustrianLegalLean.BVergG2018.Suitability.age_irrelevant_without_limit",
         "AustrianLegalLean.BVergG2018.Suitability.expired_never_insured",
         "AustrianLegalLean.BVergG2018.Suitability.insured_within_term",
+        "AustrianLegalLean.BVergG2018.Suitability.lapsed_policy_never_proves",
+        "AustrianLegalLean.BVergG2018.Suitability.low_sum_never_proves",
+        "AustrianLegalLean.BVergG2018.Suitability.late_commitment_never_helps",
+        "AustrianLegalLean.BVergG2018.Suitability.commitment_suffices",
+        "AustrianLegalLean.BVergG2018.Suitability.higher_sum_never_hurts",
+        "AustrianLegalLean.BVergG2018.Suitability.unclear_after_clarification_fails",
         "AustrianLegalLean.BVergG2018.Suitability.assess_sound",
         "AustrianLegalLean.BVergG2018.Suitability.assess_open_witness",
         "AustrianLegalLean.BVergG2018.Suitability.not_certain_of_mem",
@@ -1183,6 +1189,7 @@ def questionLabel : Suitability.Question → String × String × String × Strin
   | .database .. => ("database", "Muss der Bieter den Nachweis selbst vorlegen?", "vorzulegen", "nicht vorzulegen")
   | .product _ => ("product", "Ist das Datenblatt oder Zertifikat aktuell?", "aktuell", "nicht aktuell")
   | .insurance .. => ("insurance", "Ist die Versicherung am maßgeblichen Tag aufrecht?", "aufrecht", "nicht aufrecht")
+  | .liability _ => ("liability", "Ist die verlangte Haftpflichtversicherung nachgewiesen?", "nachgewiesen", "nicht nachgewiesen")
 
 def tagDefect : Suitability.ReviewDefect → String
   | .contradictsScales => "contradictsScales"
@@ -1226,8 +1233,13 @@ def questionFacts : Suitability.Question → String
       ("limitApplies", str (tagEvidence d.limitApplies))]
   | .insurance start end_ day released => obj [
       ("start", str start.render), ("end", dateJson end_), ("day", str day.render), ("released", str (tagEvidence released))]
+  | .liability p => obj [
+      ("start", str p.start.render), ("end", dateJson p.end_), ("day", str p.day.render), ("sum", num p.sum), ("demanded", num p.demanded),
+      ("released", str (tagEvidence p.released)), ("covers", str (tagEvidence p.covers)), ("undivided", str (tagEvidence p.undivided)),
+      ("commitmentOn", dateJson (p.commitment.map (·.1))), ("commitmentSum", optional num (p.commitment.map (·.2))),
+      ("commitmentAllowed", str (tagEvidence p.commitmentAllowed)), ("clarified", flag p.clarified)]
 
-def suitabilityScope := "Neun Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 20, 78, 79, 80, 87, " ++
+def suitabilityScope := "Zehn Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 20, 78, 79, 80, 87, " ++
   "109 und 141 BVergG 2018). Für „geringfügig“ nennt das Gesetz keine Grenze; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander. Ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist " ++
   "und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach " ++
   "§ 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden, " ++
@@ -1270,6 +1282,8 @@ def suitabilityRulesJson : String :=
        ("persons", "Reichweite von „Befugnisse“ und „in der Geschäftsführung tätig“", "L24"),
        ("minor", "Maßstab für „geringfügig“ und Bedeutung des Zeitraums", "L30"),
        ("review", "Reichweite der Prüfung einer Prüferentscheidung", "L31"),
+       ("insurance", "Aufrechte Versicherung und ihr Nachweis", "L29"),
+       ("liability", "Ungeklärtes nach Ablauf der Aufklärungsfrist geht zulasten des Bieters", "L32"),
        ("minimum", "Widersprüchliche Mindestsummen in der Ausschreibung", "L26")]),
     ("reviewDefects", arrayOf (fun d => obj [("id", str (tagDefect d)), ("text", str (defectLabel d))])
       [Suitability.ReviewDefect.contradictsScales, .reasonsMissing, .wrongConsequence, .unequalTreatment]),

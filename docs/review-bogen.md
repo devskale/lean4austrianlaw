@@ -6,7 +6,7 @@ Stand: 22. Dezember 2026. Dieser Bogen listet jede Stelle, an der das Modell den
 
 **Was wir erbitten:** je Punkt ein Ergebnis (zutreffend, anders zu lesen, strittig), möglichst mit Beleg aus Kommentar oder Rechtsprechung. Rückmeldungen nimmt das [Issue-Verzeichnis](https://github.com/devskale/lean4austrianlaw/issues) entgegen.
 
-L1 bis L13 betreffen die Schwellenwerte: L2, L3, L5 und L6 entscheiden Fälle, L9 bis L11 betreffen nur die Beispiele zur Schätzung. L14 bis L16 betreffen die Mindestbefristung im Mietrecht, L17 bis L20 das Datum von Eignungsnachweisen im Vergaberecht, L21 und L22 Signatur und Unterschrift, L23 bis L31 strittige Punkte der Eignungsprüfung.
+L1 bis L13 betreffen die Schwellenwerte: L2, L3, L5 und L6 entscheiden Fälle, L9 bis L11 betreffen nur die Beispiele zur Schätzung. L14 bis L16 betreffen die Mindestbefristung im Mietrecht, L17 bis L20 das Datum von Eignungsnachweisen im Vergaberecht, L21 und L22 Signatur und Unterschrift, L23 bis L32 strittige Punkte der Eignungsprüfung.
 
 ## L1. „mindestens“ und „nicht erreicht“
 
@@ -573,3 +573,25 @@ Wortlaut [bvergg2018.141.3.reasons]: „Der öffentliche Auftraggeber hat den Bi
 - **Auswirkung:** Fälle `E-U-…`. Bei 800 Euro Rückstand und 10.000 Euro Monatsbeitrag sind mit Begründung beide Urteile möglich, ohne Begründung keines.
 - **In Lean:** `Review`, `reviewDefects`, `consequence_bound`, `minor_bars_exclusion`, `reasons_required`, `both_judgements_possible`, `equal_treatment`, `noWorse_within`.
 - **Frage an die Durchsicht:** Reicht für eine strengere Beurteilung, dass der Bieter schon früher im Rückstand war?
+
+## L32. Verlangte Haftpflichtversicherung
+
+§ 80 BVergG 2018 Abs. 1 Satz 2, RIS-Dokument `NOR40276065`:
+
+Wortlaut [bvergg2018.80.1.justified]: „Nachweise dürfen nur so weit festgelegt werden, wie es durch den Gegenstand des Auftrages sachlich gerechtfertigt ist.“
+
+Ob überhaupt eine Haftpflichtversicherung nachzuweisen ist und in welcher Höhe, legt der Auftraggeber fest; Anhang X Abs. 1 Z 2 sagt nur „in geeigneter Höhe“. Die Entscheidungen sind im RIS gelesen, aber nicht archiviert.
+
+| Entscheidung | Was sie sagt |
+|---|---|
+| BVwG 26.5.2014, W123 2007137-1 | Verlangt ist eine zur Angebotsöffnung bestehende Versicherung. Eine abgelaufene Polizze mit einem Kontoauszug über eine Prämie genügt nicht: Umfang und Summe sind daraus nicht erkennbar. Auch die in der Ausschreibung zugelassene Erklärung, im Auftragsfall abzuschließen, muss spätestens zur Angebotsöffnung vorliegen. |
+| BVwG 23.2.2018, W138 2182130-2 | Bei mitversicherten Unternehmen muss erkennbar sein, dass die verlangte Summe dem Bieter unbeschränkt zur Verfügung steht. Dieselbe Bestätigung noch einmal vorzulegen, klärt nichts auf. |
+| VKS Wien 14.1.2010, VKS-8022/09 | 750.000 Euro sind bei Einzelaufträgen bis 100.000 Euro und Gerüstarbeiten nicht unsachlich. |
+
+- **Unsere Lesart:** Nachgewiesen ist die Versicherung, wenn sie am maßgeblichen Tag besteht, die ausgeschriebene Tätigkeit deckt und die verlangte Summe dem Bieter ungeteilt zusteht. Eine Zusage für den Auftragsfall genügt nur, wenn die Ausschreibung sie zulässt, und nur in voller Höhe und rechtzeitig.
+- **Ungeklärtes:** Zuerst ist aufzuklären, das Ergebnis bleibt offen. Bringt der Bieter trotz Aufforderung nichts Klares, gilt der Nachweis als nicht erbracht.
+- **Annahmen:** Die beiden Entscheidungen betreffen das BVergG 2006. In Verfahren, die ab 1.3.2026 eingeleitet wurden, kann der maßgebliche Tag später liegen als die Angebotsöffnung (§ 79 Abs. 2, siehe L19). Welcher Tag gilt, ist Angabe des Falls.
+- **Nicht modelliert:** ob die verlangte Summe angemessen ist, die Unterscheidung zwischen Summe je Schadensfall und je Jahr, Selbstbehalt, Bietergemeinschaften und Subunternehmer. Gesetzliche Pflichtversicherungen gelten daneben, etwa § 99 Abs. 7 GewO 1994 für Baumeister.
+- **Auswirkung:** Fälle `E-H-…`.
+- **In Lean:** `LiabilityProof`, `liabilityProven`, `burden`, `lapsed_policy_never_proves`, `low_sum_never_proves`, `late_commitment_never_helps`, `commitment_suffices`, `unclear_after_clarification_fails`.
+- **Frage an die Durchsicht:** Genügt eine Polizze mit laufender Vertragsdauer ohne Zahlungsnachweis, wenn die Ausschreibung nur die „Vorlage der Polizze“ verlangt?

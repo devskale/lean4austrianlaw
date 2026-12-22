@@ -3,7 +3,7 @@
  "sourceId": "ris-brkons-bvergg2018-20261210",
  "fassungVom": "2026-12-10",
  "fassungAggregateSha256": "760c6bf9b93559b172119ae06d4596765c8ebd0bf15a7cd05ff61c340fffac29",
- "scope": "Neun Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 20, 78, 79, 80, 87, 109 und 141 BVergG 2018). Für „geringfügig“ nennt das Gesetz keine Grenze; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander. Ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden, nur E-G-BVwG hat Zahlen aus einer veröffentlichten Entscheidung.",
+ "scope": "Zehn Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 20, 78, 79, 80, 87, 109 und 141 BVergG 2018). Für „geringfügig“ nennt das Gesetz keine Grenze; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander. Ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden, nur E-G-BVwG hat Zahlen aus einer veröffentlichten Entscheidung.",
  "persons": [
   {
    "demand": "statutory",
@@ -211,6 +211,16 @@
    "id": "review",
    "text": "Reichweite der Prüfung einer Prüferentscheidung",
    "review": "L31"
+  },
+  {
+   "id": "insurance",
+   "text": "Aufrechte Versicherung und ihr Nachweis",
+   "review": "L29"
+  },
+  {
+   "id": "liability",
+   "text": "Ungeklärtes nach Ablauf der Aufklärungsfrist geht zulasten des Bieters",
+   "review": "L32"
   },
   {
    "id": "minimum",
@@ -1905,6 +1915,329 @@
     "status": "certain",
     "answer": false,
     "text": "nicht aufrecht",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-H-aufrecht",
+   "description": "Verlangt ist 1 Million Euro. Der Versicherer bestätigt aufrechten Schutz in dieser Höhe am Tag der Angebotsöffnung.",
+   "question": "liability",
+   "questionText": "Ist die verlangte Haftpflichtversicherung nachgewiesen?",
+   "facts": {
+    "start": "2026-01-01",
+    "end": "2026-12-31",
+    "day": "2026-10-15",
+    "sum": 1000000,
+    "demanded": 1000000,
+    "released": "no",
+    "covers": "yes",
+    "undivided": "yes",
+    "commitmentOn": null,
+    "commitmentSum": null,
+    "commitmentAllowed": "no",
+    "clarified": false
+   },
+   "sources": [
+    "bvergg2018.80.1.justified"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "nachgewiesen",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-H-Polizze",
+   "description": "Wie zuvor, vorgelegt ist nur die Polizze; ob die Prämien bezahlt sind, ist unbekannt.",
+   "question": "liability",
+   "questionText": "Ist die verlangte Haftpflichtversicherung nachgewiesen?",
+   "facts": {
+    "start": "2026-01-01",
+    "end": "2026-12-31",
+    "day": "2026-10-15",
+    "sum": 1000000,
+    "demanded": 1000000,
+    "released": "unknown",
+    "covers": "yes",
+    "undivided": "yes",
+    "commitmentOn": null,
+    "commitmentSum": null,
+    "commitmentAllowed": "no",
+    "clarified": false
+   },
+   "sources": [
+    "bvergg2018.80.1.justified"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob der Versicherer wegen offener Prämien leistungsfrei ist"
+    ]
+   }
+  },
+  {
+   "id": "E-H-Polizze-Frist",
+   "description": "Wie zuvor; auf die Aufforderung zur Aufklärung kommt nichts Brauchbares.",
+   "question": "liability",
+   "questionText": "Ist die verlangte Haftpflichtversicherung nachgewiesen?",
+   "facts": {
+    "start": "2026-01-01",
+    "end": "2026-12-31",
+    "day": "2026-10-15",
+    "sum": 1000000,
+    "demanded": 1000000,
+    "released": "unknown",
+    "covers": "yes",
+    "undivided": "yes",
+    "commitmentOn": null,
+    "commitmentSum": null,
+    "commitmentAllowed": "no",
+    "clarified": true
+   },
+   "sources": [
+    "bvergg2018.80.1.justified"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht nachgewiesen",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-H-alt",
+   "description": "Vorgelegt sind eine Polizze, deren Laufzeit vor Jahren geendet hat, und ein Kontoauszug über eine Prämie.",
+   "question": "liability",
+   "questionText": "Ist die verlangte Haftpflichtversicherung nachgewiesen?",
+   "facts": {
+    "start": "2022-01-01",
+    "end": "2024-01-01",
+    "day": "2026-10-15",
+    "sum": 1000000,
+    "demanded": 1000000,
+    "released": "no",
+    "covers": "yes",
+    "undivided": "yes",
+    "commitmentOn": null,
+    "commitmentSum": null,
+    "commitmentAllowed": "no",
+    "clarified": true
+   },
+   "sources": [
+    "bvergg2018.80.1.justified"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht nachgewiesen",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-H-Summe",
+   "description": "Die Versicherung ist aufrecht, deckt aber nur 750.000 Euro.",
+   "question": "liability",
+   "questionText": "Ist die verlangte Haftpflichtversicherung nachgewiesen?",
+   "facts": {
+    "start": "2026-01-01",
+    "end": "2026-12-31",
+    "day": "2026-10-15",
+    "sum": 750000,
+    "demanded": 1000000,
+    "released": "no",
+    "covers": "yes",
+    "undivided": "yes",
+    "commitmentOn": null,
+    "commitmentSum": null,
+    "commitmentAllowed": "no",
+    "clarified": false
+   },
+   "sources": [
+    "bvergg2018.80.1.justified"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht nachgewiesen",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-H-Zusage",
+   "description": "Noch keine Versicherung. Eine verbindliche Zusage über 1 Million Euro für den Auftragsfall liegt dem Angebot bei; die Ausschreibung lässt das genügen.",
+   "question": "liability",
+   "questionText": "Ist die verlangte Haftpflichtversicherung nachgewiesen?",
+   "facts": {
+    "start": "2026-01-01",
+    "end": "2026-12-31",
+    "day": "2026-10-15",
+    "sum": 0,
+    "demanded": 1000000,
+    "released": "no",
+    "covers": "yes",
+    "undivided": "yes",
+    "commitmentOn": "2026-10-01",
+    "commitmentSum": 1000000,
+    "commitmentAllowed": "yes",
+    "clarified": false
+   },
+   "sources": [
+    "bvergg2018.80.1.justified"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "nachgewiesen",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-H-Zusage-nein",
+   "description": "Wie zuvor, die Ausschreibung verlangt aber eine bestehende Versicherung.",
+   "question": "liability",
+   "questionText": "Ist die verlangte Haftpflichtversicherung nachgewiesen?",
+   "facts": {
+    "start": "2026-01-01",
+    "end": "2026-12-31",
+    "day": "2026-10-15",
+    "sum": 0,
+    "demanded": 1000000,
+    "released": "no",
+    "covers": "yes",
+    "undivided": "yes",
+    "commitmentOn": "2026-10-01",
+    "commitmentSum": 1000000,
+    "commitmentAllowed": "no",
+    "clarified": false
+   },
+   "sources": [
+    "bvergg2018.80.1.justified"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht nachgewiesen",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-H-Zusage-spät",
+   "description": "Die Ausschreibung lässt eine Zusage genügen; sie wird erst nach der Angebotsöffnung ausgestellt.",
+   "question": "liability",
+   "questionText": "Ist die verlangte Haftpflichtversicherung nachgewiesen?",
+   "facts": {
+    "start": "2026-01-01",
+    "end": "2026-12-31",
+    "day": "2026-10-15",
+    "sum": 0,
+    "demanded": 1000000,
+    "released": "no",
+    "covers": "yes",
+    "undivided": "yes",
+    "commitmentOn": "2026-10-20",
+    "commitmentSum": 1000000,
+    "commitmentAllowed": "yes",
+    "clarified": false
+   },
+   "sources": [
+    "bvergg2018.80.1.justified"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht nachgewiesen",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-H-Konzern",
+   "description": "Konzernpolizze mit mehreren mitversicherten Unternehmen; ob dem Bieter die ganze Summe zusteht, ist nicht erkennbar.",
+   "question": "liability",
+   "questionText": "Ist die verlangte Haftpflichtversicherung nachgewiesen?",
+   "facts": {
+    "start": "2026-01-01",
+    "end": "2026-12-31",
+    "day": "2026-10-15",
+    "sum": 1000000,
+    "demanded": 1000000,
+    "released": "no",
+    "covers": "yes",
+    "undivided": "unknown",
+    "commitmentOn": null,
+    "commitmentSum": null,
+    "commitmentAllowed": "no",
+    "clarified": false
+   },
+   "sources": [
+    "bvergg2018.80.1.justified"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob die Summe dem Bieter ungeteilt zusteht"
+    ]
+   }
+  },
+  {
+   "id": "E-H-Konzern-Frist",
+   "description": "Wie zuvor; auf Nachfrage legt der Bieter dieselbe Bestätigung noch einmal vor.",
+   "question": "liability",
+   "questionText": "Ist die verlangte Haftpflichtversicherung nachgewiesen?",
+   "facts": {
+    "start": "2026-01-01",
+    "end": "2026-12-31",
+    "day": "2026-10-15",
+    "sum": 1000000,
+    "demanded": 1000000,
+    "released": "no",
+    "covers": "yes",
+    "undivided": "unknown",
+    "commitmentOn": null,
+    "commitmentSum": null,
+    "commitmentAllowed": "no",
+    "clarified": true
+   },
+   "sources": [
+    "bvergg2018.80.1.justified"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht nachgewiesen",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-H-Tätigkeit",
+   "description": "Die Versicherung ist aufrecht und hoch genug, die ausgeschriebene Tätigkeit ist aber vom Schutz ausgenommen.",
+   "question": "liability",
+   "questionText": "Ist die verlangte Haftpflichtversicherung nachgewiesen?",
+   "facts": {
+    "start": "2026-01-01",
+    "end": "2026-12-31",
+    "day": "2026-10-15",
+    "sum": 1000000,
+    "demanded": 1000000,
+    "released": "no",
+    "covers": "no",
+    "undivided": "yes",
+    "commitmentOn": null,
+    "commitmentSum": null,
+    "commitmentAllowed": "no",
+    "clarified": false
+   },
+   "sources": [
+    "bvergg2018.80.1.justified"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht nachgewiesen",
     "reasons": []
    }
   }

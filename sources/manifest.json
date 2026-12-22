@@ -4063,540 +4063,6 @@
     },
     {
       "sourceId": "ris-brkons-bvergg2018-20261210",
-      "paragraph": "48",
-      "documentId": "NOR40276050",
-      "fileSha256": "252b99a46618c22bb3755e35addc89f708aa45497be7c8c52f21f45b0bf07117",
-      "role": "mvp",
-      "statements": [
-        {
-          "id": "bvergg2018.48.2.electronic",
-          "absatz": "2",
-          "satz": 2,
-          "nummer": null,
-          "excerpt": "Soweit die Kommunikation zwischen öffentlichem Auftraggeber und Unternehmer in einem Vergabeverfahren elektronisch erfolgt oder zu erfolgen hat, gelten die folgenden Absätze.",
-          "status": "modeled",
-          "premises": [
-            "Ob elektronisch übermittelt wurde, ist eine Fallfeststellung."
-          ],
-          "formalizationLinks": {
-            "leanRules": [
-              "signatureForm"
-            ],
-            "leanTheorems": [
-              "AustrianLegalLean.BVergG2018.Signatures.assess_open_witness",
-              "AustrianLegalLean.BVergG2018.Signatures.assess_sound",
-              "AustrianLegalLean.BVergG2018.Signatures.assess_usable",
-              "AustrianLegalLean.BVergG2018.Signatures.direct_award_no_statutory_form",
-              "AustrianLegalLean.BVergG2018.Signatures.electronic_offer_qualified",
-              "AustrianLegalLean.BVergG2018.Signatures.evidence_never_excluded",
-              "AustrianLegalLean.BVergG2018.Signatures.evidence_no_statutory_form",
-              "AustrianLegalLean.BVergG2018.Signatures.mem_situations",
-              "AustrianLegalLean.BVergG2018.Signatures.not_binding_excluded",
-              "AustrianLegalLean.BVergG2018.Signatures.outcome_beq",
-              "AustrianLegalLean.BVergG2018.Signatures.qualified_offer_satisfied",
-              "AustrianLegalLean.BVergG2018.Signatures.reading_irrelevant_if_form_met",
-              "AustrianLegalLean.BVergG2018.Signatures.readings_complete",
-              "AustrianLegalLean.BVergG2018.Signatures.register_irrelevant",
-              "AustrianLegalLean.BVergG2018.Signatures.signature_cases_checked",
-              "AustrianLegalLean.BVergG2018.Signatures.signature_cases_ids_unique"
-            ],
-            "caseIds": [
-              "S-A-Plattform",
-              "S-A-Plattform?",
-              "S-A-Prokura",
-              "S-A-Prokura-Ausscheiden",
-              "S-A-Prokura-Nachweis",
-              "S-A-Prokura?",
-              "S-A-QES",
-              "S-A-Scan",
-              "S-A-Scan-unbefugt",
-              "S-A-Siegel",
-              "S-A-ungeprüft",
-              "S-T-ohne"
-            ]
-          }
-        },
-        {
-          "id": "bvergg2018.48.12.documents",
-          "absatz": "12",
-          "satz": 1,
-          "nummer": null,
-          "excerpt": "Bei Übermittlung von Ausschreibungs- und Wettbewerbsunterlagen, Teilnahmeanträgen, Angeboten, Wettbewerbsarbeiten sowie Auftragsbestätigungen",
-          "status": "modeled",
-          "premises": [
-            "Dass Eignungsnachweise fehlen, ergibt sich aus der Aufzählung.",
-            "Die bis 28.2.2026 geltende Fassung lautet in diesem Absatz gleich."
-          ],
-          "formalizationLinks": {
-            "leanRules": [
-              "signatureForm"
-            ],
-            "leanTheorems": [
-              "AustrianLegalLean.BVergG2018.Signatures.assess_open_witness",
-              "AustrianLegalLean.BVergG2018.Signatures.assess_sound",
-              "AustrianLegalLean.BVergG2018.Signatures.assess_usable",
-              "AustrianLegalLean.BVergG2018.Signatures.direct_award_no_statutory_form",
-              "AustrianLegalLean.BVergG2018.Signatures.electronic_offer_qualified",
-              "AustrianLegalLean.BVergG2018.Signatures.evidence_never_excluded",
-              "AustrianLegalLean.BVergG2018.Signatures.evidence_no_statutory_form",
-              "AustrianLegalLean.BVergG2018.Signatures.mem_situations",
-              "AustrianLegalLean.BVergG2018.Signatures.not_binding_excluded",
-              "AustrianLegalLean.BVergG2018.Signatures.outcome_beq",
-              "AustrianLegalLean.BVergG2018.Signatures.qualified_offer_satisfied",
-              "AustrianLegalLean.BVergG2018.Signatures.reading_irrelevant_if_form_met",
-              "AustrianLegalLean.BVergG2018.Signatures.readings_complete",
-              "AustrianLegalLean.BVergG2018.Signatures.register_irrelevant",
-              "AustrianLegalLean.BVergG2018.Signatures.signature_cases_checked",
-              "AustrianLegalLean.BVergG2018.Signatures.signature_cases_ids_unique"
-            ],
-            "caseIds": [
-              "S-A-Plattform",
-              "S-A-Plattform?",
-              "S-A-Prokura",
-              "S-A-Prokura-Ausscheiden",
-              "S-A-Prokura-Nachweis",
-              "S-A-Prokura?",
-              "S-A-QES",
-              "S-A-Scan",
-              "S-A-Scan-unbefugt",
-              "S-A-Siegel",
-              "S-A-ungeprüft",
-              "S-T-ohne"
-            ]
-          }
-        },
-        {
-          "id": "bvergg2018.48.12.qualified",
-          "absatz": "12",
-          "satz": 1,
-          "nummer": null,
-          "excerpt": "sind diese mit einer qualifizierten elektronischen Signatur, einem qualifizierten elektronischen Siegel oder einer Amtssignatur gemäß § 19 Abs. 1",
-          "status": "modeled",
-          "premises": [
-            "Ob eine Signatur technisch gültig ist, ist eine Fallfeststellung.",
-            "Die bis 28.2.2026 geltende Fassung lautet in diesem Absatz gleich."
-          ],
-          "formalizationLinks": {
-            "leanRules": [
-              "signatureForm"
-            ],
-            "leanTheorems": [
-              "AustrianLegalLean.BVergG2018.Signatures.assess_open_witness",
-              "AustrianLegalLean.BVergG2018.Signatures.assess_sound",
-              "AustrianLegalLean.BVergG2018.Signatures.assess_usable",
-              "AustrianLegalLean.BVergG2018.Signatures.direct_award_no_statutory_form",
-              "AustrianLegalLean.BVergG2018.Signatures.electronic_offer_qualified",
-              "AustrianLegalLean.BVergG2018.Signatures.evidence_never_excluded",
-              "AustrianLegalLean.BVergG2018.Signatures.evidence_no_statutory_form",
-              "AustrianLegalLean.BVergG2018.Signatures.mem_situations",
-              "AustrianLegalLean.BVergG2018.Signatures.not_binding_excluded",
-              "AustrianLegalLean.BVergG2018.Signatures.outcome_beq",
-              "AustrianLegalLean.BVergG2018.Signatures.qualified_offer_satisfied",
-              "AustrianLegalLean.BVergG2018.Signatures.reading_irrelevant_if_form_met",
-              "AustrianLegalLean.BVergG2018.Signatures.readings_complete",
-              "AustrianLegalLean.BVergG2018.Signatures.register_irrelevant",
-              "AustrianLegalLean.BVergG2018.Signatures.signature_cases_checked",
-              "AustrianLegalLean.BVergG2018.Signatures.signature_cases_ids_unique"
-            ],
-            "caseIds": [
-              "S-A-Plattform",
-              "S-A-Plattform?",
-              "S-A-Prokura",
-              "S-A-Prokura-Ausscheiden",
-              "S-A-Prokura-Nachweis",
-              "S-A-Prokura?",
-              "S-A-QES",
-              "S-A-Scan",
-              "S-A-Scan-unbefugt",
-              "S-A-Siegel",
-              "S-A-ungeprüft",
-              "S-T-ohne"
-            ]
-          }
-        },
-        {
-          "id": "bvergg2018.48.12.comparable",
-          "absatz": "12",
-          "satz": 1,
-          "nummer": null,
-          "excerpt": "hat die Übermittlung so zu erfolgen, dass die Vollständigkeit, Echtheit und Unverfälschtheit der Datensätze mit einer Qualität gewährleistet ist, die mit der Qualität einer qualifizierten elektronischen Signatur bzw. eines qualifizierten elektronischen Siegels vergleichbar ist",
-          "status": "modeled",
-          "premises": [
-            "Ob eine Plattform das leistet, ist eine Fallfeststellung.",
-            "Die bis 28.2.2026 geltende Fassung lautet in diesem Absatz gleich."
-          ],
-          "formalizationLinks": {
-            "leanRules": [
-              "signatureForm"
-            ],
-            "leanTheorems": [
-              "AustrianLegalLean.BVergG2018.Signatures.assess_open_witness",
-              "AustrianLegalLean.BVergG2018.Signatures.assess_sound",
-              "AustrianLegalLean.BVergG2018.Signatures.assess_usable",
-              "AustrianLegalLean.BVergG2018.Signatures.direct_award_no_statutory_form",
-              "AustrianLegalLean.BVergG2018.Signatures.electronic_offer_qualified",
-              "AustrianLegalLean.BVergG2018.Signatures.evidence_never_excluded",
-              "AustrianLegalLean.BVergG2018.Signatures.evidence_no_statutory_form",
-              "AustrianLegalLean.BVergG2018.Signatures.mem_situations",
-              "AustrianLegalLean.BVergG2018.Signatures.not_binding_excluded",
-              "AustrianLegalLean.BVergG2018.Signatures.outcome_beq",
-              "AustrianLegalLean.BVergG2018.Signatures.qualified_offer_satisfied",
-              "AustrianLegalLean.BVergG2018.Signatures.reading_irrelevant_if_form_met",
-              "AustrianLegalLean.BVergG2018.Signatures.readings_complete",
-              "AustrianLegalLean.BVergG2018.Signatures.register_irrelevant",
-              "AustrianLegalLean.BVergG2018.Signatures.signature_cases_checked",
-              "AustrianLegalLean.BVergG2018.Signatures.signature_cases_ids_unique"
-            ],
-            "caseIds": [
-              "S-A-Plattform",
-              "S-A-Plattform?",
-              "S-A-Prokura",
-              "S-A-Prokura-Ausscheiden",
-              "S-A-Prokura-Nachweis",
-              "S-A-Prokura?",
-              "S-A-QES",
-              "S-A-Scan",
-              "S-A-Scan-unbefugt",
-              "S-A-Siegel",
-              "S-A-ungeprüft",
-              "S-T-ohne"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "sourceId": "ris-brkons-bvergg2018-20261210",
-      "paragraph": "126",
-      "documentId": "NOR40207190",
-      "fileSha256": "40921ffc904008a1c00039288adb831054a64b034c700c67ef368e7ba86c4b11",
-      "role": "mvp",
-      "statements": [
-        {
-          "id": "bvergg2018.126.2.z1.electronic-offers",
-          "absatz": "2",
-          "satz": 1,
-          "nummer": "1",
-          "excerpt": "ein Vergabeverfahren im Oberschwellenbereich durchgeführt wird",
-          "status": "documented",
-          "premises": [
-            "Nicht modelliert: Ausnahmen nach § 48 Abs. 6; Papierangebote im Oberschwellenbereich bleiben im Modell offen."
-          ],
-          "formalizationLinks": {
-            "leanRules": [],
-            "leanTheorems": [],
-            "caseIds": []
-          }
-        },
-        {
-          "id": "bvergg2018.126.6.correction",
-          "absatz": "6",
-          "satz": 3,
-          "nummer": null,
-          "excerpt": "Sie müssen unter Angabe des Datums durch rechtsgültige Unterschrift bestätigt werden.",
-          "status": "modeled",
-          "premises": [
-            "Gemeint sind Korrekturen und Ergänzungen in Angeboten in Papierform (Satz 1 und 2)."
-          ],
-          "formalizationLinks": {
-            "leanRules": [
-              "signatureForm"
-            ],
-            "leanTheorems": [
-              "AustrianLegalLean.BVergG2018.Signatures.assess_open_witness",
-              "AustrianLegalLean.BVergG2018.Signatures.assess_sound",
-              "AustrianLegalLean.BVergG2018.Signatures.assess_usable",
-              "AustrianLegalLean.BVergG2018.Signatures.direct_award_no_statutory_form",
-              "AustrianLegalLean.BVergG2018.Signatures.electronic_offer_qualified",
-              "AustrianLegalLean.BVergG2018.Signatures.evidence_never_excluded",
-              "AustrianLegalLean.BVergG2018.Signatures.evidence_no_statutory_form",
-              "AustrianLegalLean.BVergG2018.Signatures.mem_situations",
-              "AustrianLegalLean.BVergG2018.Signatures.not_binding_excluded",
-              "AustrianLegalLean.BVergG2018.Signatures.outcome_beq",
-              "AustrianLegalLean.BVergG2018.Signatures.qualified_offer_satisfied",
-              "AustrianLegalLean.BVergG2018.Signatures.reading_irrelevant_if_form_met",
-              "AustrianLegalLean.BVergG2018.Signatures.readings_complete",
-              "AustrianLegalLean.BVergG2018.Signatures.register_irrelevant",
-              "AustrianLegalLean.BVergG2018.Signatures.signature_cases_checked",
-              "AustrianLegalLean.BVergG2018.Signatures.signature_cases_ids_unique"
-            ],
-            "caseIds": []
-          }
-        }
-      ]
-    },
-    {
-      "sourceId": "ris-brkons-bvergg2018-20261210",
-      "paragraph": "127",
-      "documentId": "NOR40206828",
-      "fileSha256": "3af9d29f48b8a0cb703f9201dd9410a595dc2617e8bc8108a2e1ef3454854935",
-      "role": "mvp",
-      "statements": [
-        {
-          "id": "bvergg2018.127.1.z9.paper-offer",
-          "absatz": "1",
-          "satz": 1,
-          "nummer": "9",
-          "excerpt": "bei Angeboten in Papierform Datum und rechtsgültige Unterfertigung des Bieters",
-          "status": "modeled",
-          "premises": [
-            "Ob die Unterfertigung rechtsgültig ist, richtet sich nach Zivilrecht und ist eine Fallfeststellung (Review-Bogen L22)."
-          ],
-          "formalizationLinks": {
-            "leanRules": [
-              "signatureForm"
-            ],
-            "leanTheorems": [
-              "AustrianLegalLean.BVergG2018.Signatures.assess_open_witness",
-              "AustrianLegalLean.BVergG2018.Signatures.assess_sound",
-              "AustrianLegalLean.BVergG2018.Signatures.assess_usable",
-              "AustrianLegalLean.BVergG2018.Signatures.direct_award_no_statutory_form",
-              "AustrianLegalLean.BVergG2018.Signatures.electronic_offer_qualified",
-              "AustrianLegalLean.BVergG2018.Signatures.evidence_never_excluded",
-              "AustrianLegalLean.BVergG2018.Signatures.evidence_no_statutory_form",
-              "AustrianLegalLean.BVergG2018.Signatures.mem_situations",
-              "AustrianLegalLean.BVergG2018.Signatures.not_binding_excluded",
-              "AustrianLegalLean.BVergG2018.Signatures.outcome_beq",
-              "AustrianLegalLean.BVergG2018.Signatures.qualified_offer_satisfied",
-              "AustrianLegalLean.BVergG2018.Signatures.reading_irrelevant_if_form_met",
-              "AustrianLegalLean.BVergG2018.Signatures.readings_complete",
-              "AustrianLegalLean.BVergG2018.Signatures.register_irrelevant",
-              "AustrianLegalLean.BVergG2018.Signatures.signature_cases_checked",
-              "AustrianLegalLean.BVergG2018.Signatures.signature_cases_ids_unique"
-            ],
-            "caseIds": [
-              "S-A-Papier",
-              "S-A-Papier-Datum",
-              "S-A-Papier-oben",
-              "S-A-Papier-ohne"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "sourceId": "ris-brkons-bvergg2018-20261210",
-      "paragraph": "138",
-      "documentId": "NOR40276075",
-      "fileSha256": "d55205d56f2e51444f6307ddbad2c6cd95550052a32ff19536e9fcd620c37562",
-      "role": "mvp",
-      "statements": [
-        {
-          "id": "bvergg2018.138.1.clarification",
-          "absatz": "1",
-          "satz": 1,
-          "nummer": null,
-          "excerpt": "werden Mängel festgestellt, so ist, sofern die Unklarheiten für die Beurteilung der Angebote von Bedeutung sind, vom Bieter eine verbindliche Aufklärung zu verlangen",
-          "status": "documented",
-          "premises": [
-            "Nicht modelliert: Ablauf der Aufklärung."
-          ],
-          "formalizationLinks": {
-            "leanRules": [],
-            "leanTheorems": [],
-            "caseIds": []
-          }
-        }
-      ]
-    },
-    {
-      "sourceId": "ris-brkons-bvergg2018-20261210",
-      "paragraph": "141",
-      "documentId": "NOR40206842",
-      "fileSha256": "6920a719874bfb5df84a7ac421feaa2996ebc35a9d53ec69bd08931e5752de61",
-      "role": "mvp",
-      "statements": [
-        {
-          "id": "bvergg2018.141.1.z7.defects",
-          "absatz": "1",
-          "satz": 1,
-          "nummer": "7",
-          "excerpt": "fehlerhafte oder unvollständige Angebote, wenn deren Mängel nicht behoben wurden oder nicht behebbar sind",
-          "status": "modeled",
-          "premises": [
-            "Welche Mängel behebbar sind, sagt das Gesetz nicht; für die fehlende Form sind beide Lesarten codiert (Review-Bogen L21)."
-          ],
-          "formalizationLinks": {
-            "leanRules": [
-              "signatureForm"
-            ],
-            "leanTheorems": [
-              "AustrianLegalLean.BVergG2018.Signatures.assess_open_witness",
-              "AustrianLegalLean.BVergG2018.Signatures.assess_sound",
-              "AustrianLegalLean.BVergG2018.Signatures.assess_usable",
-              "AustrianLegalLean.BVergG2018.Signatures.direct_award_no_statutory_form",
-              "AustrianLegalLean.BVergG2018.Signatures.electronic_offer_qualified",
-              "AustrianLegalLean.BVergG2018.Signatures.evidence_never_excluded",
-              "AustrianLegalLean.BVergG2018.Signatures.evidence_no_statutory_form",
-              "AustrianLegalLean.BVergG2018.Signatures.mem_situations",
-              "AustrianLegalLean.BVergG2018.Signatures.not_binding_excluded",
-              "AustrianLegalLean.BVergG2018.Signatures.outcome_beq",
-              "AustrianLegalLean.BVergG2018.Signatures.qualified_offer_satisfied",
-              "AustrianLegalLean.BVergG2018.Signatures.reading_irrelevant_if_form_met",
-              "AustrianLegalLean.BVergG2018.Signatures.readings_complete",
-              "AustrianLegalLean.BVergG2018.Signatures.register_irrelevant",
-              "AustrianLegalLean.BVergG2018.Signatures.signature_cases_checked",
-              "AustrianLegalLean.BVergG2018.Signatures.signature_cases_ids_unique"
-            ],
-            "caseIds": [
-              "S-A-Papier-Datum",
-              "S-A-Papier-ohne",
-              "S-A-Plattform?",
-              "S-A-Prokura-Ausscheiden",
-              "S-A-Prokura-Nachweis",
-              "S-A-Prokura?",
-              "S-A-Scan",
-              "S-A-Scan-unbefugt",
-              "S-T-ohne"
-            ]
-          }
-        },
-        {
-          "id": "bvergg2018.141.3.reasons",
-          "absatz": "3",
-          "satz": 1,
-          "nummer": null,
-          "excerpt": "Der öffentliche Auftraggeber hat den Bieter vom Ausscheiden seines Angebotes unter Angabe des Grundes zu verständigen.",
-          "status": "modeled",
-          "premises": [
-            "Verwendet für die Prüfung einer Prüferentscheidung über Rückstände (Review-Bogen L31)."
-          ],
-          "formalizationLinks": {
-            "leanRules": [
-              "suitability"
-            ],
-            "leanTheorems": [
-              "AustrianLegalLean.BVergG2018.Suitability.above_any_limit_minor",
-              "AustrianLegalLean.BVergG2018.Suitability.age_irrelevant_without_limit",
-              "AustrianLegalLean.BVergG2018.Suitability.all_demands_met",
-              "AustrianLegalLean.BVergG2018.Suitability.assess_open_witness",
-              "AustrianLegalLean.BVergG2018.Suitability.assess_sound",
-              "AustrianLegalLean.BVergG2018.Suitability.below_limit_not_minor",
-              "AustrianLegalLean.BVergG2018.Suitability.between_demands_open",
-              "AustrianLegalLean.BVergG2018.Suitability.both_judgements_possible",
-              "AustrianLegalLean.BVergG2018.Suitability.certainly_minor_iff",
-              "AustrianLegalLean.BVergG2018.Suitability.certainly_not_minor_iff",
-              "AustrianLegalLean.BVergG2018.Suitability.consequence_bound",
-              "AustrianLegalLean.BVergG2018.Suitability.equal_treatment",
-              "AustrianLegalLean.BVergG2018.Suitability.exclusion_iff_not_minor",
-              "AustrianLegalLean.BVergG2018.Suitability.expired_never_current",
-              "AustrianLegalLean.BVergG2018.Suitability.expired_never_insured",
-              "AustrianLegalLean.BVergG2018.Suitability.foreign_never_excluded",
-              "AustrianLegalLean.BVergG2018.Suitability.former_never_needed",
-              "AustrianLegalLean.BVergG2018.Suitability.free_database_waives",
-              "AustrianLegalLean.BVergG2018.Suitability.hundred_euro_never_certainly_not_minor",
-              "AustrianLegalLean.BVergG2018.Suitability.insured_within_term",
-              "AustrianLegalLean.BVergG2018.Suitability.late_old_law_never_certain",
-              "AustrianLegalLean.BVergG2018.Suitability.mem_minor_answers",
-              "AustrianLegalLean.BVergG2018.Suitability.minor_bars_exclusion",
-              "AustrianLegalLean.BVergG2018.Suitability.minor_monotone",
-              "AustrianLegalLean.BVergG2018.Suitability.minor_never_excluded",
-              "AustrianLegalLean.BVergG2018.Suitability.noWorse_within",
-              "AustrianLegalLean.BVergG2018.Suitability.no_access_must_submit",
-              "AustrianLegalLean.BVergG2018.Suitability.no_fixed_amount",
-              "AustrianLegalLean.BVergG2018.Suitability.not_certain_of_mem",
-              "AustrianLegalLean.BVergG2018.Suitability.procuration_iff",
-              "AustrianLegalLean.BVergG2018.Suitability.reasons_required",
-              "AustrianLegalLean.BVergG2018.Suitability.reviewDefects_nil",
-              "AustrianLegalLean.BVergG2018.Suitability.settled_never_excluded",
-              "AustrianLegalLean.BVergG2018.Suitability.signature_never_cures",
-              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_checked",
-              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique"
-            ],
-            "caseIds": [
-              "E-U-Betrag",
-              "E-U-Folge",
-              "E-U-Raten",
-              "E-U-Unterschied",
-              "E-U-begründet",
-              "E-U-begründet-streng",
-              "E-U-ohne",
-              "E-U-ungeklärt",
-              "E-U-ungleich"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "sourceId": "ris-brkons-bvergg2018-20261210",
-      "paragraph": "165",
-      "documentId": "NOR40206866",
-      "fileSha256": "cf94689f264b79eff6299788343324d7de68dfe9f681243b23f81bc1dc5c7967",
-      "role": "mvp",
-      "statements": [
-        {
-          "id": "bvergg2018.165.6.jury",
-          "absatz": "6",
-          "satz": 4,
-          "nummer": null,
-          "excerpt": "Diese Dokumentation ist, falls sie nicht in elektronischer Form erstellt wird, von den Preisrichtern zu unterfertigen.",
-          "status": "modeled",
-          "premises": [],
-          "formalizationLinks": {
-            "leanRules": [
-              "signatureForm"
-            ],
-            "leanTheorems": [
-              "AustrianLegalLean.BVergG2018.Signatures.assess_open_witness",
-              "AustrianLegalLean.BVergG2018.Signatures.assess_sound",
-              "AustrianLegalLean.BVergG2018.Signatures.assess_usable",
-              "AustrianLegalLean.BVergG2018.Signatures.direct_award_no_statutory_form",
-              "AustrianLegalLean.BVergG2018.Signatures.electronic_offer_qualified",
-              "AustrianLegalLean.BVergG2018.Signatures.evidence_never_excluded",
-              "AustrianLegalLean.BVergG2018.Signatures.evidence_no_statutory_form",
-              "AustrianLegalLean.BVergG2018.Signatures.mem_situations",
-              "AustrianLegalLean.BVergG2018.Signatures.not_binding_excluded",
-              "AustrianLegalLean.BVergG2018.Signatures.outcome_beq",
-              "AustrianLegalLean.BVergG2018.Signatures.qualified_offer_satisfied",
-              "AustrianLegalLean.BVergG2018.Signatures.reading_irrelevant_if_form_met",
-              "AustrianLegalLean.BVergG2018.Signatures.readings_complete",
-              "AustrianLegalLean.BVergG2018.Signatures.register_irrelevant",
-              "AustrianLegalLean.BVergG2018.Signatures.signature_cases_checked",
-              "AustrianLegalLean.BVergG2018.Signatures.signature_cases_ids_unique"
-            ],
-            "caseIds": []
-          }
-        },
-        {
-          "id": "bvergg2018.165.8.below-threshold",
-          "absatz": "8",
-          "satz": 1,
-          "nummer": null,
-          "excerpt": "Abweichend zu § 163 gilt § 48 Abs. 11 und 12 nicht im Unterschwellenbereich.",
-          "status": "modeled",
-          "premises": [],
-          "formalizationLinks": {
-            "leanRules": [
-              "signatureForm"
-            ],
-            "leanTheorems": [
-              "AustrianLegalLean.BVergG2018.Signatures.assess_open_witness",
-              "AustrianLegalLean.BVergG2018.Signatures.assess_sound",
-              "AustrianLegalLean.BVergG2018.Signatures.assess_usable",
-              "AustrianLegalLean.BVergG2018.Signatures.direct_award_no_statutory_form",
-              "AustrianLegalLean.BVergG2018.Signatures.electronic_offer_qualified",
-              "AustrianLegalLean.BVergG2018.Signatures.evidence_never_excluded",
-              "AustrianLegalLean.BVergG2018.Signatures.evidence_no_statutory_form",
-              "AustrianLegalLean.BVergG2018.Signatures.mem_situations",
-              "AustrianLegalLean.BVergG2018.Signatures.not_binding_excluded",
-              "AustrianLegalLean.BVergG2018.Signatures.outcome_beq",
-              "AustrianLegalLean.BVergG2018.Signatures.qualified_offer_satisfied",
-              "AustrianLegalLean.BVergG2018.Signatures.reading_irrelevant_if_form_met",
-              "AustrianLegalLean.BVergG2018.Signatures.readings_complete",
-              "AustrianLegalLean.BVergG2018.Signatures.register_irrelevant",
-              "AustrianLegalLean.BVergG2018.Signatures.signature_cases_checked",
-              "AustrianLegalLean.BVergG2018.Signatures.signature_cases_ids_unique"
-            ],
-            "caseIds": [
-              "S-W-unten"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "sourceId": "ris-brkons-bvergg2018-20261210",
       "paragraph": "20",
       "documentId": "NOR40276042",
       "fileSha256": "50a8c7b66fe669ded17c7219b18e0649003b621eb3a224c7469b21dc738c062d",
@@ -4628,6 +4094,7 @@
               "AustrianLegalLean.BVergG2018.Suitability.both_judgements_possible",
               "AustrianLegalLean.BVergG2018.Suitability.certainly_minor_iff",
               "AustrianLegalLean.BVergG2018.Suitability.certainly_not_minor_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.commitment_suffices",
               "AustrianLegalLean.BVergG2018.Suitability.consequence_bound",
               "AustrianLegalLean.BVergG2018.Suitability.equal_treatment",
               "AustrianLegalLean.BVergG2018.Suitability.exclusion_iff_not_minor",
@@ -4636,9 +4103,13 @@
               "AustrianLegalLean.BVergG2018.Suitability.foreign_never_excluded",
               "AustrianLegalLean.BVergG2018.Suitability.former_never_needed",
               "AustrianLegalLean.BVergG2018.Suitability.free_database_waives",
+              "AustrianLegalLean.BVergG2018.Suitability.higher_sum_never_hurts",
               "AustrianLegalLean.BVergG2018.Suitability.hundred_euro_never_certainly_not_minor",
               "AustrianLegalLean.BVergG2018.Suitability.insured_within_term",
+              "AustrianLegalLean.BVergG2018.Suitability.lapsed_policy_never_proves",
+              "AustrianLegalLean.BVergG2018.Suitability.late_commitment_never_helps",
               "AustrianLegalLean.BVergG2018.Suitability.late_old_law_never_certain",
+              "AustrianLegalLean.BVergG2018.Suitability.low_sum_never_proves",
               "AustrianLegalLean.BVergG2018.Suitability.mem_minor_answers",
               "AustrianLegalLean.BVergG2018.Suitability.minor_bars_exclusion",
               "AustrianLegalLean.BVergG2018.Suitability.minor_monotone",
@@ -4653,7 +4124,8 @@
               "AustrianLegalLean.BVergG2018.Suitability.settled_never_excluded",
               "AustrianLegalLean.BVergG2018.Suitability.signature_never_cures",
               "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_checked",
-              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique"
+              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Suitability.unclear_after_clarification_fails"
             ],
             "caseIds": [
               "E-U-Betrag",
@@ -4703,6 +4175,7 @@
               "AustrianLegalLean.BVergG2018.Suitability.both_judgements_possible",
               "AustrianLegalLean.BVergG2018.Suitability.certainly_minor_iff",
               "AustrianLegalLean.BVergG2018.Suitability.certainly_not_minor_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.commitment_suffices",
               "AustrianLegalLean.BVergG2018.Suitability.consequence_bound",
               "AustrianLegalLean.BVergG2018.Suitability.equal_treatment",
               "AustrianLegalLean.BVergG2018.Suitability.exclusion_iff_not_minor",
@@ -4711,9 +4184,13 @@
               "AustrianLegalLean.BVergG2018.Suitability.foreign_never_excluded",
               "AustrianLegalLean.BVergG2018.Suitability.former_never_needed",
               "AustrianLegalLean.BVergG2018.Suitability.free_database_waives",
+              "AustrianLegalLean.BVergG2018.Suitability.higher_sum_never_hurts",
               "AustrianLegalLean.BVergG2018.Suitability.hundred_euro_never_certainly_not_minor",
               "AustrianLegalLean.BVergG2018.Suitability.insured_within_term",
+              "AustrianLegalLean.BVergG2018.Suitability.lapsed_policy_never_proves",
+              "AustrianLegalLean.BVergG2018.Suitability.late_commitment_never_helps",
               "AustrianLegalLean.BVergG2018.Suitability.late_old_law_never_certain",
+              "AustrianLegalLean.BVergG2018.Suitability.low_sum_never_proves",
               "AustrianLegalLean.BVergG2018.Suitability.mem_minor_answers",
               "AustrianLegalLean.BVergG2018.Suitability.minor_bars_exclusion",
               "AustrianLegalLean.BVergG2018.Suitability.minor_monotone",
@@ -4728,7 +4205,8 @@
               "AustrianLegalLean.BVergG2018.Suitability.settled_never_excluded",
               "AustrianLegalLean.BVergG2018.Suitability.signature_never_cures",
               "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_checked",
-              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique"
+              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Suitability.unclear_after_clarification_fails"
             ],
             "caseIds": [
               "E-R-Cent",
@@ -4766,6 +4244,7 @@
               "AustrianLegalLean.BVergG2018.Suitability.both_judgements_possible",
               "AustrianLegalLean.BVergG2018.Suitability.certainly_minor_iff",
               "AustrianLegalLean.BVergG2018.Suitability.certainly_not_minor_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.commitment_suffices",
               "AustrianLegalLean.BVergG2018.Suitability.consequence_bound",
               "AustrianLegalLean.BVergG2018.Suitability.equal_treatment",
               "AustrianLegalLean.BVergG2018.Suitability.exclusion_iff_not_minor",
@@ -4774,9 +4253,13 @@
               "AustrianLegalLean.BVergG2018.Suitability.foreign_never_excluded",
               "AustrianLegalLean.BVergG2018.Suitability.former_never_needed",
               "AustrianLegalLean.BVergG2018.Suitability.free_database_waives",
+              "AustrianLegalLean.BVergG2018.Suitability.higher_sum_never_hurts",
               "AustrianLegalLean.BVergG2018.Suitability.hundred_euro_never_certainly_not_minor",
               "AustrianLegalLean.BVergG2018.Suitability.insured_within_term",
+              "AustrianLegalLean.BVergG2018.Suitability.lapsed_policy_never_proves",
+              "AustrianLegalLean.BVergG2018.Suitability.late_commitment_never_helps",
               "AustrianLegalLean.BVergG2018.Suitability.late_old_law_never_certain",
+              "AustrianLegalLean.BVergG2018.Suitability.low_sum_never_proves",
               "AustrianLegalLean.BVergG2018.Suitability.mem_minor_answers",
               "AustrianLegalLean.BVergG2018.Suitability.minor_bars_exclusion",
               "AustrianLegalLean.BVergG2018.Suitability.minor_monotone",
@@ -4791,7 +4274,8 @@
               "AustrianLegalLean.BVergG2018.Suitability.settled_never_excluded",
               "AustrianLegalLean.BVergG2018.Suitability.signature_never_cures",
               "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_checked",
-              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique"
+              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Suitability.unclear_after_clarification_fails"
             ],
             "caseIds": [
               "E-P-Aufsichtsrat",
@@ -4830,6 +4314,7 @@
               "AustrianLegalLean.BVergG2018.Suitability.both_judgements_possible",
               "AustrianLegalLean.BVergG2018.Suitability.certainly_minor_iff",
               "AustrianLegalLean.BVergG2018.Suitability.certainly_not_minor_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.commitment_suffices",
               "AustrianLegalLean.BVergG2018.Suitability.consequence_bound",
               "AustrianLegalLean.BVergG2018.Suitability.equal_treatment",
               "AustrianLegalLean.BVergG2018.Suitability.exclusion_iff_not_minor",
@@ -4838,9 +4323,13 @@
               "AustrianLegalLean.BVergG2018.Suitability.foreign_never_excluded",
               "AustrianLegalLean.BVergG2018.Suitability.former_never_needed",
               "AustrianLegalLean.BVergG2018.Suitability.free_database_waives",
+              "AustrianLegalLean.BVergG2018.Suitability.higher_sum_never_hurts",
               "AustrianLegalLean.BVergG2018.Suitability.hundred_euro_never_certainly_not_minor",
               "AustrianLegalLean.BVergG2018.Suitability.insured_within_term",
+              "AustrianLegalLean.BVergG2018.Suitability.lapsed_policy_never_proves",
+              "AustrianLegalLean.BVergG2018.Suitability.late_commitment_never_helps",
               "AustrianLegalLean.BVergG2018.Suitability.late_old_law_never_certain",
+              "AustrianLegalLean.BVergG2018.Suitability.low_sum_never_proves",
               "AustrianLegalLean.BVergG2018.Suitability.mem_minor_answers",
               "AustrianLegalLean.BVergG2018.Suitability.minor_bars_exclusion",
               "AustrianLegalLean.BVergG2018.Suitability.minor_monotone",
@@ -4855,7 +4344,8 @@
               "AustrianLegalLean.BVergG2018.Suitability.settled_never_excluded",
               "AustrianLegalLean.BVergG2018.Suitability.signature_never_cures",
               "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_checked",
-              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique"
+              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Suitability.unclear_after_clarification_fails"
             ],
             "caseIds": [
               "E-G-300",
@@ -4909,6 +4399,7 @@
               "AustrianLegalLean.BVergG2018.Suitability.both_judgements_possible",
               "AustrianLegalLean.BVergG2018.Suitability.certainly_minor_iff",
               "AustrianLegalLean.BVergG2018.Suitability.certainly_not_minor_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.commitment_suffices",
               "AustrianLegalLean.BVergG2018.Suitability.consequence_bound",
               "AustrianLegalLean.BVergG2018.Suitability.equal_treatment",
               "AustrianLegalLean.BVergG2018.Suitability.exclusion_iff_not_minor",
@@ -4917,9 +4408,13 @@
               "AustrianLegalLean.BVergG2018.Suitability.foreign_never_excluded",
               "AustrianLegalLean.BVergG2018.Suitability.former_never_needed",
               "AustrianLegalLean.BVergG2018.Suitability.free_database_waives",
+              "AustrianLegalLean.BVergG2018.Suitability.higher_sum_never_hurts",
               "AustrianLegalLean.BVergG2018.Suitability.hundred_euro_never_certainly_not_minor",
               "AustrianLegalLean.BVergG2018.Suitability.insured_within_term",
+              "AustrianLegalLean.BVergG2018.Suitability.lapsed_policy_never_proves",
+              "AustrianLegalLean.BVergG2018.Suitability.late_commitment_never_helps",
               "AustrianLegalLean.BVergG2018.Suitability.late_old_law_never_certain",
+              "AustrianLegalLean.BVergG2018.Suitability.low_sum_never_proves",
               "AustrianLegalLean.BVergG2018.Suitability.mem_minor_answers",
               "AustrianLegalLean.BVergG2018.Suitability.minor_bars_exclusion",
               "AustrianLegalLean.BVergG2018.Suitability.minor_monotone",
@@ -4934,7 +4429,8 @@
               "AustrianLegalLean.BVergG2018.Suitability.settled_never_excluded",
               "AustrianLegalLean.BVergG2018.Suitability.signature_never_cures",
               "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_checked",
-              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique"
+              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Suitability.unclear_after_clarification_fails"
             ],
             "caseIds": [
               "E-R-Cent",
@@ -4981,6 +4477,7 @@
               "AustrianLegalLean.BVergG2018.Suitability.both_judgements_possible",
               "AustrianLegalLean.BVergG2018.Suitability.certainly_minor_iff",
               "AustrianLegalLean.BVergG2018.Suitability.certainly_not_minor_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.commitment_suffices",
               "AustrianLegalLean.BVergG2018.Suitability.consequence_bound",
               "AustrianLegalLean.BVergG2018.Suitability.equal_treatment",
               "AustrianLegalLean.BVergG2018.Suitability.exclusion_iff_not_minor",
@@ -4989,9 +4486,13 @@
               "AustrianLegalLean.BVergG2018.Suitability.foreign_never_excluded",
               "AustrianLegalLean.BVergG2018.Suitability.former_never_needed",
               "AustrianLegalLean.BVergG2018.Suitability.free_database_waives",
+              "AustrianLegalLean.BVergG2018.Suitability.higher_sum_never_hurts",
               "AustrianLegalLean.BVergG2018.Suitability.hundred_euro_never_certainly_not_minor",
               "AustrianLegalLean.BVergG2018.Suitability.insured_within_term",
+              "AustrianLegalLean.BVergG2018.Suitability.lapsed_policy_never_proves",
+              "AustrianLegalLean.BVergG2018.Suitability.late_commitment_never_helps",
               "AustrianLegalLean.BVergG2018.Suitability.late_old_law_never_certain",
+              "AustrianLegalLean.BVergG2018.Suitability.low_sum_never_proves",
               "AustrianLegalLean.BVergG2018.Suitability.mem_minor_answers",
               "AustrianLegalLean.BVergG2018.Suitability.minor_bars_exclusion",
               "AustrianLegalLean.BVergG2018.Suitability.minor_monotone",
@@ -5006,7 +4507,8 @@
               "AustrianLegalLean.BVergG2018.Suitability.settled_never_excluded",
               "AustrianLegalLean.BVergG2018.Suitability.signature_never_cures",
               "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_checked",
-              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique"
+              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Suitability.unclear_after_clarification_fails"
             ],
             "caseIds": [
               "E-G-300",
@@ -5060,6 +4562,7 @@
               "AustrianLegalLean.BVergG2018.Suitability.both_judgements_possible",
               "AustrianLegalLean.BVergG2018.Suitability.certainly_minor_iff",
               "AustrianLegalLean.BVergG2018.Suitability.certainly_not_minor_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.commitment_suffices",
               "AustrianLegalLean.BVergG2018.Suitability.consequence_bound",
               "AustrianLegalLean.BVergG2018.Suitability.equal_treatment",
               "AustrianLegalLean.BVergG2018.Suitability.exclusion_iff_not_minor",
@@ -5068,9 +4571,13 @@
               "AustrianLegalLean.BVergG2018.Suitability.foreign_never_excluded",
               "AustrianLegalLean.BVergG2018.Suitability.former_never_needed",
               "AustrianLegalLean.BVergG2018.Suitability.free_database_waives",
+              "AustrianLegalLean.BVergG2018.Suitability.higher_sum_never_hurts",
               "AustrianLegalLean.BVergG2018.Suitability.hundred_euro_never_certainly_not_minor",
               "AustrianLegalLean.BVergG2018.Suitability.insured_within_term",
+              "AustrianLegalLean.BVergG2018.Suitability.lapsed_policy_never_proves",
+              "AustrianLegalLean.BVergG2018.Suitability.late_commitment_never_helps",
               "AustrianLegalLean.BVergG2018.Suitability.late_old_law_never_certain",
+              "AustrianLegalLean.BVergG2018.Suitability.low_sum_never_proves",
               "AustrianLegalLean.BVergG2018.Suitability.mem_minor_answers",
               "AustrianLegalLean.BVergG2018.Suitability.minor_bars_exclusion",
               "AustrianLegalLean.BVergG2018.Suitability.minor_monotone",
@@ -5085,7 +4592,8 @@
               "AustrianLegalLean.BVergG2018.Suitability.settled_never_excluded",
               "AustrianLegalLean.BVergG2018.Suitability.signature_never_cures",
               "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_checked",
-              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique"
+              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Suitability.unclear_after_clarification_fails"
             ],
             "caseIds": [
               "E-R-Cent",
@@ -5140,6 +4648,7 @@
               "AustrianLegalLean.BVergG2018.Suitability.both_judgements_possible",
               "AustrianLegalLean.BVergG2018.Suitability.certainly_minor_iff",
               "AustrianLegalLean.BVergG2018.Suitability.certainly_not_minor_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.commitment_suffices",
               "AustrianLegalLean.BVergG2018.Suitability.consequence_bound",
               "AustrianLegalLean.BVergG2018.Suitability.equal_treatment",
               "AustrianLegalLean.BVergG2018.Suitability.exclusion_iff_not_minor",
@@ -5148,9 +4657,13 @@
               "AustrianLegalLean.BVergG2018.Suitability.foreign_never_excluded",
               "AustrianLegalLean.BVergG2018.Suitability.former_never_needed",
               "AustrianLegalLean.BVergG2018.Suitability.free_database_waives",
+              "AustrianLegalLean.BVergG2018.Suitability.higher_sum_never_hurts",
               "AustrianLegalLean.BVergG2018.Suitability.hundred_euro_never_certainly_not_minor",
               "AustrianLegalLean.BVergG2018.Suitability.insured_within_term",
+              "AustrianLegalLean.BVergG2018.Suitability.lapsed_policy_never_proves",
+              "AustrianLegalLean.BVergG2018.Suitability.late_commitment_never_helps",
               "AustrianLegalLean.BVergG2018.Suitability.late_old_law_never_certain",
+              "AustrianLegalLean.BVergG2018.Suitability.low_sum_never_proves",
               "AustrianLegalLean.BVergG2018.Suitability.mem_minor_answers",
               "AustrianLegalLean.BVergG2018.Suitability.minor_bars_exclusion",
               "AustrianLegalLean.BVergG2018.Suitability.minor_monotone",
@@ -5165,7 +4678,8 @@
               "AustrianLegalLean.BVergG2018.Suitability.settled_never_excluded",
               "AustrianLegalLean.BVergG2018.Suitability.signature_never_cures",
               "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_checked",
-              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique"
+              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Suitability.unclear_after_clarification_fails"
             ],
             "caseIds": [
               "E-Z-Zertifikat",
@@ -5208,6 +4722,7 @@
               "AustrianLegalLean.BVergG2018.Suitability.both_judgements_possible",
               "AustrianLegalLean.BVergG2018.Suitability.certainly_minor_iff",
               "AustrianLegalLean.BVergG2018.Suitability.certainly_not_minor_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.commitment_suffices",
               "AustrianLegalLean.BVergG2018.Suitability.consequence_bound",
               "AustrianLegalLean.BVergG2018.Suitability.equal_treatment",
               "AustrianLegalLean.BVergG2018.Suitability.exclusion_iff_not_minor",
@@ -5216,9 +4731,13 @@
               "AustrianLegalLean.BVergG2018.Suitability.foreign_never_excluded",
               "AustrianLegalLean.BVergG2018.Suitability.former_never_needed",
               "AustrianLegalLean.BVergG2018.Suitability.free_database_waives",
+              "AustrianLegalLean.BVergG2018.Suitability.higher_sum_never_hurts",
               "AustrianLegalLean.BVergG2018.Suitability.hundred_euro_never_certainly_not_minor",
               "AustrianLegalLean.BVergG2018.Suitability.insured_within_term",
+              "AustrianLegalLean.BVergG2018.Suitability.lapsed_policy_never_proves",
+              "AustrianLegalLean.BVergG2018.Suitability.late_commitment_never_helps",
               "AustrianLegalLean.BVergG2018.Suitability.late_old_law_never_certain",
+              "AustrianLegalLean.BVergG2018.Suitability.low_sum_never_proves",
               "AustrianLegalLean.BVergG2018.Suitability.mem_minor_answers",
               "AustrianLegalLean.BVergG2018.Suitability.minor_bars_exclusion",
               "AustrianLegalLean.BVergG2018.Suitability.minor_monotone",
@@ -5233,7 +4752,8 @@
               "AustrianLegalLean.BVergG2018.Suitability.settled_never_excluded",
               "AustrianLegalLean.BVergG2018.Suitability.signature_never_cures",
               "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_checked",
-              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique"
+              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Suitability.unclear_after_clarification_fails"
             ],
             "caseIds": [
               "E-Z-Datenblatt",
@@ -6497,6 +6017,80 @@
           }
         },
         {
+          "id": "bvergg2018.80.1.justified",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Nachweise dürfen nur so weit festgelegt werden, wie es durch den Gegenstand des Auftrages sachlich gerechtfertigt ist.",
+          "status": "modeled",
+          "premises": [
+            "Ob die verlangte Versicherungssumme angemessen ist, ist nicht modelliert; das Modell nimmt sie als gegeben (Review-Bogen L32).",
+            "Die bis 28.2.2026 geltende Fassung lautet an dieser Stelle gleich."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "suitability"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Suitability.above_any_limit_minor",
+              "AustrianLegalLean.BVergG2018.Suitability.age_irrelevant_without_limit",
+              "AustrianLegalLean.BVergG2018.Suitability.all_demands_met",
+              "AustrianLegalLean.BVergG2018.Suitability.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Suitability.assess_sound",
+              "AustrianLegalLean.BVergG2018.Suitability.below_limit_not_minor",
+              "AustrianLegalLean.BVergG2018.Suitability.between_demands_open",
+              "AustrianLegalLean.BVergG2018.Suitability.both_judgements_possible",
+              "AustrianLegalLean.BVergG2018.Suitability.certainly_minor_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.certainly_not_minor_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.commitment_suffices",
+              "AustrianLegalLean.BVergG2018.Suitability.consequence_bound",
+              "AustrianLegalLean.BVergG2018.Suitability.equal_treatment",
+              "AustrianLegalLean.BVergG2018.Suitability.exclusion_iff_not_minor",
+              "AustrianLegalLean.BVergG2018.Suitability.expired_never_current",
+              "AustrianLegalLean.BVergG2018.Suitability.expired_never_insured",
+              "AustrianLegalLean.BVergG2018.Suitability.foreign_never_excluded",
+              "AustrianLegalLean.BVergG2018.Suitability.former_never_needed",
+              "AustrianLegalLean.BVergG2018.Suitability.free_database_waives",
+              "AustrianLegalLean.BVergG2018.Suitability.higher_sum_never_hurts",
+              "AustrianLegalLean.BVergG2018.Suitability.hundred_euro_never_certainly_not_minor",
+              "AustrianLegalLean.BVergG2018.Suitability.insured_within_term",
+              "AustrianLegalLean.BVergG2018.Suitability.lapsed_policy_never_proves",
+              "AustrianLegalLean.BVergG2018.Suitability.late_commitment_never_helps",
+              "AustrianLegalLean.BVergG2018.Suitability.late_old_law_never_certain",
+              "AustrianLegalLean.BVergG2018.Suitability.low_sum_never_proves",
+              "AustrianLegalLean.BVergG2018.Suitability.mem_minor_answers",
+              "AustrianLegalLean.BVergG2018.Suitability.minor_bars_exclusion",
+              "AustrianLegalLean.BVergG2018.Suitability.minor_monotone",
+              "AustrianLegalLean.BVergG2018.Suitability.minor_never_excluded",
+              "AustrianLegalLean.BVergG2018.Suitability.noWorse_within",
+              "AustrianLegalLean.BVergG2018.Suitability.no_access_must_submit",
+              "AustrianLegalLean.BVergG2018.Suitability.no_fixed_amount",
+              "AustrianLegalLean.BVergG2018.Suitability.not_certain_of_mem",
+              "AustrianLegalLean.BVergG2018.Suitability.procuration_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.reasons_required",
+              "AustrianLegalLean.BVergG2018.Suitability.reviewDefects_nil",
+              "AustrianLegalLean.BVergG2018.Suitability.settled_never_excluded",
+              "AustrianLegalLean.BVergG2018.Suitability.signature_never_cures",
+              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_checked",
+              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Suitability.unclear_after_clarification_fails"
+            ],
+            "caseIds": [
+              "E-H-Konzern",
+              "E-H-Konzern-Frist",
+              "E-H-Polizze",
+              "E-H-Polizze-Frist",
+              "E-H-Summe",
+              "E-H-Tätigkeit",
+              "E-H-Zusage",
+              "E-H-Zusage-nein",
+              "E-H-Zusage-spät",
+              "E-H-alt",
+              "E-H-aufrecht"
+            ]
+          }
+        },
+        {
           "id": "bvergg2018.80.3.evidence-before-award",
           "absatz": "3",
           "satz": 2,
@@ -6575,6 +6169,7 @@
               "AustrianLegalLean.BVergG2018.Suitability.both_judgements_possible",
               "AustrianLegalLean.BVergG2018.Suitability.certainly_minor_iff",
               "AustrianLegalLean.BVergG2018.Suitability.certainly_not_minor_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.commitment_suffices",
               "AustrianLegalLean.BVergG2018.Suitability.consequence_bound",
               "AustrianLegalLean.BVergG2018.Suitability.equal_treatment",
               "AustrianLegalLean.BVergG2018.Suitability.exclusion_iff_not_minor",
@@ -6583,9 +6178,13 @@
               "AustrianLegalLean.BVergG2018.Suitability.foreign_never_excluded",
               "AustrianLegalLean.BVergG2018.Suitability.former_never_needed",
               "AustrianLegalLean.BVergG2018.Suitability.free_database_waives",
+              "AustrianLegalLean.BVergG2018.Suitability.higher_sum_never_hurts",
               "AustrianLegalLean.BVergG2018.Suitability.hundred_euro_never_certainly_not_minor",
               "AustrianLegalLean.BVergG2018.Suitability.insured_within_term",
+              "AustrianLegalLean.BVergG2018.Suitability.lapsed_policy_never_proves",
+              "AustrianLegalLean.BVergG2018.Suitability.late_commitment_never_helps",
               "AustrianLegalLean.BVergG2018.Suitability.late_old_law_never_certain",
+              "AustrianLegalLean.BVergG2018.Suitability.low_sum_never_proves",
               "AustrianLegalLean.BVergG2018.Suitability.mem_minor_answers",
               "AustrianLegalLean.BVergG2018.Suitability.minor_bars_exclusion",
               "AustrianLegalLean.BVergG2018.Suitability.minor_monotone",
@@ -6600,7 +6199,8 @@
               "AustrianLegalLean.BVergG2018.Suitability.settled_never_excluded",
               "AustrianLegalLean.BVergG2018.Suitability.signature_never_cures",
               "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_checked",
-              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique"
+              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Suitability.unclear_after_clarification_fails"
             ],
             "caseIds": [
               "E-D-Firmenbuch",
@@ -6635,6 +6235,7 @@
               "AustrianLegalLean.BVergG2018.Suitability.both_judgements_possible",
               "AustrianLegalLean.BVergG2018.Suitability.certainly_minor_iff",
               "AustrianLegalLean.BVergG2018.Suitability.certainly_not_minor_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.commitment_suffices",
               "AustrianLegalLean.BVergG2018.Suitability.consequence_bound",
               "AustrianLegalLean.BVergG2018.Suitability.equal_treatment",
               "AustrianLegalLean.BVergG2018.Suitability.exclusion_iff_not_minor",
@@ -6643,9 +6244,13 @@
               "AustrianLegalLean.BVergG2018.Suitability.foreign_never_excluded",
               "AustrianLegalLean.BVergG2018.Suitability.former_never_needed",
               "AustrianLegalLean.BVergG2018.Suitability.free_database_waives",
+              "AustrianLegalLean.BVergG2018.Suitability.higher_sum_never_hurts",
               "AustrianLegalLean.BVergG2018.Suitability.hundred_euro_never_certainly_not_minor",
               "AustrianLegalLean.BVergG2018.Suitability.insured_within_term",
+              "AustrianLegalLean.BVergG2018.Suitability.lapsed_policy_never_proves",
+              "AustrianLegalLean.BVergG2018.Suitability.late_commitment_never_helps",
               "AustrianLegalLean.BVergG2018.Suitability.late_old_law_never_certain",
+              "AustrianLegalLean.BVergG2018.Suitability.low_sum_never_proves",
               "AustrianLegalLean.BVergG2018.Suitability.mem_minor_answers",
               "AustrianLegalLean.BVergG2018.Suitability.minor_bars_exclusion",
               "AustrianLegalLean.BVergG2018.Suitability.minor_monotone",
@@ -6660,7 +6265,8 @@
               "AustrianLegalLean.BVergG2018.Suitability.settled_never_excluded",
               "AustrianLegalLean.BVergG2018.Suitability.signature_never_cures",
               "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_checked",
-              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique"
+              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Suitability.unclear_after_clarification_fails"
             ],
             "caseIds": [
               "E-D-Insolvenz-Person",
@@ -7112,6 +6718,546 @@
               "N-VS-alt",
               "N-VS-frisch",
               "N-VS-offen"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "ris-brkons-bvergg2018-20261210",
+      "paragraph": "48",
+      "documentId": "NOR40276050",
+      "fileSha256": "252b99a46618c22bb3755e35addc89f708aa45497be7c8c52f21f45b0bf07117",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.48.2.electronic",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Soweit die Kommunikation zwischen öffentlichem Auftraggeber und Unternehmer in einem Vergabeverfahren elektronisch erfolgt oder zu erfolgen hat, gelten die folgenden Absätze.",
+          "status": "modeled",
+          "premises": [
+            "Ob elektronisch übermittelt wurde, ist eine Fallfeststellung."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "signatureForm"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Signatures.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Signatures.assess_sound",
+              "AustrianLegalLean.BVergG2018.Signatures.assess_usable",
+              "AustrianLegalLean.BVergG2018.Signatures.direct_award_no_statutory_form",
+              "AustrianLegalLean.BVergG2018.Signatures.electronic_offer_qualified",
+              "AustrianLegalLean.BVergG2018.Signatures.evidence_never_excluded",
+              "AustrianLegalLean.BVergG2018.Signatures.evidence_no_statutory_form",
+              "AustrianLegalLean.BVergG2018.Signatures.mem_situations",
+              "AustrianLegalLean.BVergG2018.Signatures.not_binding_excluded",
+              "AustrianLegalLean.BVergG2018.Signatures.outcome_beq",
+              "AustrianLegalLean.BVergG2018.Signatures.qualified_offer_satisfied",
+              "AustrianLegalLean.BVergG2018.Signatures.reading_irrelevant_if_form_met",
+              "AustrianLegalLean.BVergG2018.Signatures.readings_complete",
+              "AustrianLegalLean.BVergG2018.Signatures.register_irrelevant",
+              "AustrianLegalLean.BVergG2018.Signatures.signature_cases_checked",
+              "AustrianLegalLean.BVergG2018.Signatures.signature_cases_ids_unique"
+            ],
+            "caseIds": [
+              "S-A-Plattform",
+              "S-A-Plattform?",
+              "S-A-Prokura",
+              "S-A-Prokura-Ausscheiden",
+              "S-A-Prokura-Nachweis",
+              "S-A-Prokura?",
+              "S-A-QES",
+              "S-A-Scan",
+              "S-A-Scan-unbefugt",
+              "S-A-Siegel",
+              "S-A-ungeprüft",
+              "S-T-ohne"
+            ]
+          }
+        },
+        {
+          "id": "bvergg2018.48.12.documents",
+          "absatz": "12",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei Übermittlung von Ausschreibungs- und Wettbewerbsunterlagen, Teilnahmeanträgen, Angeboten, Wettbewerbsarbeiten sowie Auftragsbestätigungen",
+          "status": "modeled",
+          "premises": [
+            "Dass Eignungsnachweise fehlen, ergibt sich aus der Aufzählung.",
+            "Die bis 28.2.2026 geltende Fassung lautet in diesem Absatz gleich."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "signatureForm"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Signatures.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Signatures.assess_sound",
+              "AustrianLegalLean.BVergG2018.Signatures.assess_usable",
+              "AustrianLegalLean.BVergG2018.Signatures.direct_award_no_statutory_form",
+              "AustrianLegalLean.BVergG2018.Signatures.electronic_offer_qualified",
+              "AustrianLegalLean.BVergG2018.Signatures.evidence_never_excluded",
+              "AustrianLegalLean.BVergG2018.Signatures.evidence_no_statutory_form",
+              "AustrianLegalLean.BVergG2018.Signatures.mem_situations",
+              "AustrianLegalLean.BVergG2018.Signatures.not_binding_excluded",
+              "AustrianLegalLean.BVergG2018.Signatures.outcome_beq",
+              "AustrianLegalLean.BVergG2018.Signatures.qualified_offer_satisfied",
+              "AustrianLegalLean.BVergG2018.Signatures.reading_irrelevant_if_form_met",
+              "AustrianLegalLean.BVergG2018.Signatures.readings_complete",
+              "AustrianLegalLean.BVergG2018.Signatures.register_irrelevant",
+              "AustrianLegalLean.BVergG2018.Signatures.signature_cases_checked",
+              "AustrianLegalLean.BVergG2018.Signatures.signature_cases_ids_unique"
+            ],
+            "caseIds": [
+              "S-A-Plattform",
+              "S-A-Plattform?",
+              "S-A-Prokura",
+              "S-A-Prokura-Ausscheiden",
+              "S-A-Prokura-Nachweis",
+              "S-A-Prokura?",
+              "S-A-QES",
+              "S-A-Scan",
+              "S-A-Scan-unbefugt",
+              "S-A-Siegel",
+              "S-A-ungeprüft",
+              "S-T-ohne"
+            ]
+          }
+        },
+        {
+          "id": "bvergg2018.48.12.qualified",
+          "absatz": "12",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "sind diese mit einer qualifizierten elektronischen Signatur, einem qualifizierten elektronischen Siegel oder einer Amtssignatur gemäß § 19 Abs. 1",
+          "status": "modeled",
+          "premises": [
+            "Ob eine Signatur technisch gültig ist, ist eine Fallfeststellung.",
+            "Die bis 28.2.2026 geltende Fassung lautet in diesem Absatz gleich."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "signatureForm"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Signatures.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Signatures.assess_sound",
+              "AustrianLegalLean.BVergG2018.Signatures.assess_usable",
+              "AustrianLegalLean.BVergG2018.Signatures.direct_award_no_statutory_form",
+              "AustrianLegalLean.BVergG2018.Signatures.electronic_offer_qualified",
+              "AustrianLegalLean.BVergG2018.Signatures.evidence_never_excluded",
+              "AustrianLegalLean.BVergG2018.Signatures.evidence_no_statutory_form",
+              "AustrianLegalLean.BVergG2018.Signatures.mem_situations",
+              "AustrianLegalLean.BVergG2018.Signatures.not_binding_excluded",
+              "AustrianLegalLean.BVergG2018.Signatures.outcome_beq",
+              "AustrianLegalLean.BVergG2018.Signatures.qualified_offer_satisfied",
+              "AustrianLegalLean.BVergG2018.Signatures.reading_irrelevant_if_form_met",
+              "AustrianLegalLean.BVergG2018.Signatures.readings_complete",
+              "AustrianLegalLean.BVergG2018.Signatures.register_irrelevant",
+              "AustrianLegalLean.BVergG2018.Signatures.signature_cases_checked",
+              "AustrianLegalLean.BVergG2018.Signatures.signature_cases_ids_unique"
+            ],
+            "caseIds": [
+              "S-A-Plattform",
+              "S-A-Plattform?",
+              "S-A-Prokura",
+              "S-A-Prokura-Ausscheiden",
+              "S-A-Prokura-Nachweis",
+              "S-A-Prokura?",
+              "S-A-QES",
+              "S-A-Scan",
+              "S-A-Scan-unbefugt",
+              "S-A-Siegel",
+              "S-A-ungeprüft",
+              "S-T-ohne"
+            ]
+          }
+        },
+        {
+          "id": "bvergg2018.48.12.comparable",
+          "absatz": "12",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "hat die Übermittlung so zu erfolgen, dass die Vollständigkeit, Echtheit und Unverfälschtheit der Datensätze mit einer Qualität gewährleistet ist, die mit der Qualität einer qualifizierten elektronischen Signatur bzw. eines qualifizierten elektronischen Siegels vergleichbar ist",
+          "status": "modeled",
+          "premises": [
+            "Ob eine Plattform das leistet, ist eine Fallfeststellung.",
+            "Die bis 28.2.2026 geltende Fassung lautet in diesem Absatz gleich."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "signatureForm"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Signatures.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Signatures.assess_sound",
+              "AustrianLegalLean.BVergG2018.Signatures.assess_usable",
+              "AustrianLegalLean.BVergG2018.Signatures.direct_award_no_statutory_form",
+              "AustrianLegalLean.BVergG2018.Signatures.electronic_offer_qualified",
+              "AustrianLegalLean.BVergG2018.Signatures.evidence_never_excluded",
+              "AustrianLegalLean.BVergG2018.Signatures.evidence_no_statutory_form",
+              "AustrianLegalLean.BVergG2018.Signatures.mem_situations",
+              "AustrianLegalLean.BVergG2018.Signatures.not_binding_excluded",
+              "AustrianLegalLean.BVergG2018.Signatures.outcome_beq",
+              "AustrianLegalLean.BVergG2018.Signatures.qualified_offer_satisfied",
+              "AustrianLegalLean.BVergG2018.Signatures.reading_irrelevant_if_form_met",
+              "AustrianLegalLean.BVergG2018.Signatures.readings_complete",
+              "AustrianLegalLean.BVergG2018.Signatures.register_irrelevant",
+              "AustrianLegalLean.BVergG2018.Signatures.signature_cases_checked",
+              "AustrianLegalLean.BVergG2018.Signatures.signature_cases_ids_unique"
+            ],
+            "caseIds": [
+              "S-A-Plattform",
+              "S-A-Plattform?",
+              "S-A-Prokura",
+              "S-A-Prokura-Ausscheiden",
+              "S-A-Prokura-Nachweis",
+              "S-A-Prokura?",
+              "S-A-QES",
+              "S-A-Scan",
+              "S-A-Scan-unbefugt",
+              "S-A-Siegel",
+              "S-A-ungeprüft",
+              "S-T-ohne"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "ris-brkons-bvergg2018-20261210",
+      "paragraph": "126",
+      "documentId": "NOR40207190",
+      "fileSha256": "40921ffc904008a1c00039288adb831054a64b034c700c67ef368e7ba86c4b11",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.126.2.z1.electronic-offers",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": "1",
+          "excerpt": "ein Vergabeverfahren im Oberschwellenbereich durchgeführt wird",
+          "status": "documented",
+          "premises": [
+            "Nicht modelliert: Ausnahmen nach § 48 Abs. 6; Papierangebote im Oberschwellenbereich bleiben im Modell offen."
+          ],
+          "formalizationLinks": {
+            "leanRules": [],
+            "leanTheorems": [],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.126.6.correction",
+          "absatz": "6",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Sie müssen unter Angabe des Datums durch rechtsgültige Unterschrift bestätigt werden.",
+          "status": "modeled",
+          "premises": [
+            "Gemeint sind Korrekturen und Ergänzungen in Angeboten in Papierform (Satz 1 und 2)."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "signatureForm"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Signatures.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Signatures.assess_sound",
+              "AustrianLegalLean.BVergG2018.Signatures.assess_usable",
+              "AustrianLegalLean.BVergG2018.Signatures.direct_award_no_statutory_form",
+              "AustrianLegalLean.BVergG2018.Signatures.electronic_offer_qualified",
+              "AustrianLegalLean.BVergG2018.Signatures.evidence_never_excluded",
+              "AustrianLegalLean.BVergG2018.Signatures.evidence_no_statutory_form",
+              "AustrianLegalLean.BVergG2018.Signatures.mem_situations",
+              "AustrianLegalLean.BVergG2018.Signatures.not_binding_excluded",
+              "AustrianLegalLean.BVergG2018.Signatures.outcome_beq",
+              "AustrianLegalLean.BVergG2018.Signatures.qualified_offer_satisfied",
+              "AustrianLegalLean.BVergG2018.Signatures.reading_irrelevant_if_form_met",
+              "AustrianLegalLean.BVergG2018.Signatures.readings_complete",
+              "AustrianLegalLean.BVergG2018.Signatures.register_irrelevant",
+              "AustrianLegalLean.BVergG2018.Signatures.signature_cases_checked",
+              "AustrianLegalLean.BVergG2018.Signatures.signature_cases_ids_unique"
+            ],
+            "caseIds": []
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "ris-brkons-bvergg2018-20261210",
+      "paragraph": "127",
+      "documentId": "NOR40206828",
+      "fileSha256": "3af9d29f48b8a0cb703f9201dd9410a595dc2617e8bc8108a2e1ef3454854935",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.127.1.z9.paper-offer",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": "9",
+          "excerpt": "bei Angeboten in Papierform Datum und rechtsgültige Unterfertigung des Bieters",
+          "status": "modeled",
+          "premises": [
+            "Ob die Unterfertigung rechtsgültig ist, richtet sich nach Zivilrecht und ist eine Fallfeststellung (Review-Bogen L22)."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "signatureForm"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Signatures.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Signatures.assess_sound",
+              "AustrianLegalLean.BVergG2018.Signatures.assess_usable",
+              "AustrianLegalLean.BVergG2018.Signatures.direct_award_no_statutory_form",
+              "AustrianLegalLean.BVergG2018.Signatures.electronic_offer_qualified",
+              "AustrianLegalLean.BVergG2018.Signatures.evidence_never_excluded",
+              "AustrianLegalLean.BVergG2018.Signatures.evidence_no_statutory_form",
+              "AustrianLegalLean.BVergG2018.Signatures.mem_situations",
+              "AustrianLegalLean.BVergG2018.Signatures.not_binding_excluded",
+              "AustrianLegalLean.BVergG2018.Signatures.outcome_beq",
+              "AustrianLegalLean.BVergG2018.Signatures.qualified_offer_satisfied",
+              "AustrianLegalLean.BVergG2018.Signatures.reading_irrelevant_if_form_met",
+              "AustrianLegalLean.BVergG2018.Signatures.readings_complete",
+              "AustrianLegalLean.BVergG2018.Signatures.register_irrelevant",
+              "AustrianLegalLean.BVergG2018.Signatures.signature_cases_checked",
+              "AustrianLegalLean.BVergG2018.Signatures.signature_cases_ids_unique"
+            ],
+            "caseIds": [
+              "S-A-Papier",
+              "S-A-Papier-Datum",
+              "S-A-Papier-oben",
+              "S-A-Papier-ohne"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "ris-brkons-bvergg2018-20261210",
+      "paragraph": "138",
+      "documentId": "NOR40276075",
+      "fileSha256": "d55205d56f2e51444f6307ddbad2c6cd95550052a32ff19536e9fcd620c37562",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.138.1.clarification",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "werden Mängel festgestellt, so ist, sofern die Unklarheiten für die Beurteilung der Angebote von Bedeutung sind, vom Bieter eine verbindliche Aufklärung zu verlangen",
+          "status": "documented",
+          "premises": [
+            "Nicht modelliert: Ablauf der Aufklärung."
+          ],
+          "formalizationLinks": {
+            "leanRules": [],
+            "leanTheorems": [],
+            "caseIds": []
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "ris-brkons-bvergg2018-20261210",
+      "paragraph": "141",
+      "documentId": "NOR40206842",
+      "fileSha256": "6920a719874bfb5df84a7ac421feaa2996ebc35a9d53ec69bd08931e5752de61",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.141.1.z7.defects",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": "7",
+          "excerpt": "fehlerhafte oder unvollständige Angebote, wenn deren Mängel nicht behoben wurden oder nicht behebbar sind",
+          "status": "modeled",
+          "premises": [
+            "Welche Mängel behebbar sind, sagt das Gesetz nicht; für die fehlende Form sind beide Lesarten codiert (Review-Bogen L21)."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "signatureForm"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Signatures.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Signatures.assess_sound",
+              "AustrianLegalLean.BVergG2018.Signatures.assess_usable",
+              "AustrianLegalLean.BVergG2018.Signatures.direct_award_no_statutory_form",
+              "AustrianLegalLean.BVergG2018.Signatures.electronic_offer_qualified",
+              "AustrianLegalLean.BVergG2018.Signatures.evidence_never_excluded",
+              "AustrianLegalLean.BVergG2018.Signatures.evidence_no_statutory_form",
+              "AustrianLegalLean.BVergG2018.Signatures.mem_situations",
+              "AustrianLegalLean.BVergG2018.Signatures.not_binding_excluded",
+              "AustrianLegalLean.BVergG2018.Signatures.outcome_beq",
+              "AustrianLegalLean.BVergG2018.Signatures.qualified_offer_satisfied",
+              "AustrianLegalLean.BVergG2018.Signatures.reading_irrelevant_if_form_met",
+              "AustrianLegalLean.BVergG2018.Signatures.readings_complete",
+              "AustrianLegalLean.BVergG2018.Signatures.register_irrelevant",
+              "AustrianLegalLean.BVergG2018.Signatures.signature_cases_checked",
+              "AustrianLegalLean.BVergG2018.Signatures.signature_cases_ids_unique"
+            ],
+            "caseIds": [
+              "S-A-Papier-Datum",
+              "S-A-Papier-ohne",
+              "S-A-Plattform?",
+              "S-A-Prokura-Ausscheiden",
+              "S-A-Prokura-Nachweis",
+              "S-A-Prokura?",
+              "S-A-Scan",
+              "S-A-Scan-unbefugt",
+              "S-T-ohne"
+            ]
+          }
+        },
+        {
+          "id": "bvergg2018.141.3.reasons",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der öffentliche Auftraggeber hat den Bieter vom Ausscheiden seines Angebotes unter Angabe des Grundes zu verständigen.",
+          "status": "modeled",
+          "premises": [
+            "Verwendet für die Prüfung einer Prüferentscheidung über Rückstände (Review-Bogen L31)."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "suitability"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Suitability.above_any_limit_minor",
+              "AustrianLegalLean.BVergG2018.Suitability.age_irrelevant_without_limit",
+              "AustrianLegalLean.BVergG2018.Suitability.all_demands_met",
+              "AustrianLegalLean.BVergG2018.Suitability.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Suitability.assess_sound",
+              "AustrianLegalLean.BVergG2018.Suitability.below_limit_not_minor",
+              "AustrianLegalLean.BVergG2018.Suitability.between_demands_open",
+              "AustrianLegalLean.BVergG2018.Suitability.both_judgements_possible",
+              "AustrianLegalLean.BVergG2018.Suitability.certainly_minor_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.certainly_not_minor_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.commitment_suffices",
+              "AustrianLegalLean.BVergG2018.Suitability.consequence_bound",
+              "AustrianLegalLean.BVergG2018.Suitability.equal_treatment",
+              "AustrianLegalLean.BVergG2018.Suitability.exclusion_iff_not_minor",
+              "AustrianLegalLean.BVergG2018.Suitability.expired_never_current",
+              "AustrianLegalLean.BVergG2018.Suitability.expired_never_insured",
+              "AustrianLegalLean.BVergG2018.Suitability.foreign_never_excluded",
+              "AustrianLegalLean.BVergG2018.Suitability.former_never_needed",
+              "AustrianLegalLean.BVergG2018.Suitability.free_database_waives",
+              "AustrianLegalLean.BVergG2018.Suitability.higher_sum_never_hurts",
+              "AustrianLegalLean.BVergG2018.Suitability.hundred_euro_never_certainly_not_minor",
+              "AustrianLegalLean.BVergG2018.Suitability.insured_within_term",
+              "AustrianLegalLean.BVergG2018.Suitability.lapsed_policy_never_proves",
+              "AustrianLegalLean.BVergG2018.Suitability.late_commitment_never_helps",
+              "AustrianLegalLean.BVergG2018.Suitability.late_old_law_never_certain",
+              "AustrianLegalLean.BVergG2018.Suitability.low_sum_never_proves",
+              "AustrianLegalLean.BVergG2018.Suitability.mem_minor_answers",
+              "AustrianLegalLean.BVergG2018.Suitability.minor_bars_exclusion",
+              "AustrianLegalLean.BVergG2018.Suitability.minor_monotone",
+              "AustrianLegalLean.BVergG2018.Suitability.minor_never_excluded",
+              "AustrianLegalLean.BVergG2018.Suitability.noWorse_within",
+              "AustrianLegalLean.BVergG2018.Suitability.no_access_must_submit",
+              "AustrianLegalLean.BVergG2018.Suitability.no_fixed_amount",
+              "AustrianLegalLean.BVergG2018.Suitability.not_certain_of_mem",
+              "AustrianLegalLean.BVergG2018.Suitability.procuration_iff",
+              "AustrianLegalLean.BVergG2018.Suitability.reasons_required",
+              "AustrianLegalLean.BVergG2018.Suitability.reviewDefects_nil",
+              "AustrianLegalLean.BVergG2018.Suitability.settled_never_excluded",
+              "AustrianLegalLean.BVergG2018.Suitability.signature_never_cures",
+              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_checked",
+              "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Suitability.unclear_after_clarification_fails"
+            ],
+            "caseIds": [
+              "E-U-Betrag",
+              "E-U-Folge",
+              "E-U-Raten",
+              "E-U-Unterschied",
+              "E-U-begründet",
+              "E-U-begründet-streng",
+              "E-U-ohne",
+              "E-U-ungeklärt",
+              "E-U-ungleich"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "ris-brkons-bvergg2018-20261210",
+      "paragraph": "165",
+      "documentId": "NOR40206866",
+      "fileSha256": "cf94689f264b79eff6299788343324d7de68dfe9f681243b23f81bc1dc5c7967",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.165.6.jury",
+          "absatz": "6",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Diese Dokumentation ist, falls sie nicht in elektronischer Form erstellt wird, von den Preisrichtern zu unterfertigen.",
+          "status": "modeled",
+          "premises": [],
+          "formalizationLinks": {
+            "leanRules": [
+              "signatureForm"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Signatures.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Signatures.assess_sound",
+              "AustrianLegalLean.BVergG2018.Signatures.assess_usable",
+              "AustrianLegalLean.BVergG2018.Signatures.direct_award_no_statutory_form",
+              "AustrianLegalLean.BVergG2018.Signatures.electronic_offer_qualified",
+              "AustrianLegalLean.BVergG2018.Signatures.evidence_never_excluded",
+              "AustrianLegalLean.BVergG2018.Signatures.evidence_no_statutory_form",
+              "AustrianLegalLean.BVergG2018.Signatures.mem_situations",
+              "AustrianLegalLean.BVergG2018.Signatures.not_binding_excluded",
+              "AustrianLegalLean.BVergG2018.Signatures.outcome_beq",
+              "AustrianLegalLean.BVergG2018.Signatures.qualified_offer_satisfied",
+              "AustrianLegalLean.BVergG2018.Signatures.reading_irrelevant_if_form_met",
+              "AustrianLegalLean.BVergG2018.Signatures.readings_complete",
+              "AustrianLegalLean.BVergG2018.Signatures.register_irrelevant",
+              "AustrianLegalLean.BVergG2018.Signatures.signature_cases_checked",
+              "AustrianLegalLean.BVergG2018.Signatures.signature_cases_ids_unique"
+            ],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.165.8.below-threshold",
+          "absatz": "8",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Abweichend zu § 163 gilt § 48 Abs. 11 und 12 nicht im Unterschwellenbereich.",
+          "status": "modeled",
+          "premises": [],
+          "formalizationLinks": {
+            "leanRules": [
+              "signatureForm"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Signatures.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Signatures.assess_sound",
+              "AustrianLegalLean.BVergG2018.Signatures.assess_usable",
+              "AustrianLegalLean.BVergG2018.Signatures.direct_award_no_statutory_form",
+              "AustrianLegalLean.BVergG2018.Signatures.electronic_offer_qualified",
+              "AustrianLegalLean.BVergG2018.Signatures.evidence_never_excluded",
+              "AustrianLegalLean.BVergG2018.Signatures.evidence_no_statutory_form",
+              "AustrianLegalLean.BVergG2018.Signatures.mem_situations",
+              "AustrianLegalLean.BVergG2018.Signatures.not_binding_excluded",
+              "AustrianLegalLean.BVergG2018.Signatures.outcome_beq",
+              "AustrianLegalLean.BVergG2018.Signatures.qualified_offer_satisfied",
+              "AustrianLegalLean.BVergG2018.Signatures.reading_irrelevant_if_form_met",
+              "AustrianLegalLean.BVergG2018.Signatures.readings_complete",
+              "AustrianLegalLean.BVergG2018.Signatures.register_irrelevant",
+              "AustrianLegalLean.BVergG2018.Signatures.signature_cases_checked",
+              "AustrianLegalLean.BVergG2018.Signatures.signature_cases_ids_unique"
+            ],
+            "caseIds": [
+              "S-W-unten"
             ]
           }
         }
