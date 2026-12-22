@@ -497,6 +497,14 @@ def render(demo, manifest, inventories, axioms, as_of):
                          + "".join(f'<div class="reason">{e(reason)}</div>' for reason in case["finding"]["reasons"]))
                         for case in certificates]
 
+    signatures = demo["signatureCases"]
+    signature_open = sum(case["finding"]["status"] == "open" for case in signatures)
+    signature_badge = {"satisfied": "unter", "repairable": "open", "excluded": "ober", None: "open"}
+    signature_rows = [(f'<code>{e(case["id"])}</code>', e(case["documentText"]), e(case["description"]),
+                       f'<span class="badge {signature_badge[case["finding"]["outcome"]]}">{e(case["finding"]["text"])}</span>'
+                       + "".join(f'<div class="reason">{e(reason)}</div>' for reason in case["finding"]["reasons"]))
+                      for case in signatures]
+
     source_rows = []
     for item in norm_sets:
         inventory = inventories.get(item["id"], {})
@@ -578,6 +586,7 @@ Wie wir prüfen: <a href="#querverweise">Querverweise</a>.</p>
  ("Schwellenwerte je Zeitraum und Auftragslage", '<a href="../../reports/rechner.json">JSON</a>', "eigene Werkzeuge; jeder Betrag mit Kennung seiner Quelle"),
  ("Mindestbefristung nach § 29 MRG je Zeitraum", '<a href="../../reports/mietrechner.json">JSON</a>', "eigene Werkzeuge; mit Kennung der Quellen"),
  ("Datum von Eignungsnachweisen: Regeln, offene Lesarten, Fälle", '<a href="../../reports/nachweisregeln.json">JSON</a>', "Prüfprogramme für Angebote; jede Regel mit Kennung der Quelle"),
+ ("Signatur und Unterschrift: gesetzliche Form je Unterlage, Fälle", '<a href="../../reports/signaturregeln.json">JSON</a>', "Prüfprogramme für Angebote; jede Regel mit Kennung der Quelle"),
  (f"{len(cases)} Fälle und {len(lots)} Lose mit Ergebnis", '<a href="../../reports/demo.json">JSON</a>', "Vergleich mit eigenen Ergebnissen, auch von KI-Systemen"),
  (f"{len(finding_rows)} Befunde", '<a href="../../results/faults.csv">CSV</a>, <a href="../../results/faults.jsonl">JSONL</a>', "gemeinsames Format von awesome-formal-law"),
  ("Regeln und Beweise", '<a href="https://github.com/devskale/lean4austrianlaw">Lean 4 auf GitHub</a>', "prüfen, übernehmen, erweitern"),
@@ -651,6 +660,19 @@ Maßgeblich ist der Tag, an dem die Eignung vorliegen muss, im offenen Verfahren
 {table(["Fall", "Sachverhalt", "ausgestellt", "maßgeblicher Tag", "Ergebnis"], certificate_rows, numeric=(2, 3))}
 <p class="reason">{e(demo["certificateScope"])} Keine Rechtsberatung. Die Lesarten stehen im <a href="review-bogen.html">Review-Bogen</a> (L17 bis L20); Regeln und Fälle maschinenlesbar in {link("reports/nachweisregeln.json")}.</p>
 
+<h2 id="signatur">Vergaberecht: Was muss signiert sein?</h2>
+{table(["Unterlage", "elektronisch", "auf Papier"], [
+ ("Angebot", "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung (§ 48 Abs. 12)", "Datum und rechtsgültige Unterschrift (§ 127 Abs. 1 Z 9)"),
+ ("Teilnahmeantrag, Wettbewerbsarbeit, Ausschreibungsunterlagen, Auftragsbestätigung", "wie beim Angebot; nicht bei Wettbewerben im Unterschwellenbereich (§ 165 Abs. 8)", "im Gesetz nicht verlangt"),
+ ("Korrektur eines Papierangebots", "–", "Datum und rechtsgültige Unterschrift (§ 126 Abs. 6)"),
+ ("Eignungsnachweise und andere Beilagen", "im Gesetz nicht verlangt, nur wenn die Ausschreibung es vorsieht", "im Gesetz nicht verlangt, nur wenn die Ausschreibung es vorsieht"),
+])}
+<p>Bei Direktvergaben gelten diese Formvorschriften nicht. Unterschreiben muss, wer das Unternehmen zivilrechtlich binden kann; im Firmenbuch eingetragen sein muss die Person dafür nicht.
+Offen ist, ob eine fehlende Signatur nachgeholt werden kann, wenn das Angebot den Bieter ohnehin bindet. Beide Lesarten sind codiert.</p>
+<p>{len(signatures)} Fälle, davon {signature_open} offen.</p>
+{table(["Fall", "Unterlage", "Sachverhalt", "Ergebnis"], signature_rows)}
+<p class="reason">{e(demo["signatureScope"])} Keine Rechtsberatung. Die Lesarten stehen im <a href="review-bogen.html">Review-Bogen</a> (L21, L22); Regeln und Fälle maschinenlesbar in {link("reports/signaturregeln.json")}.</p>
+
 <h2 id="befristung">Mietrecht: Mindestbefristung</h2>
 <p>Endet ein befristeter Mietvertrag mit Ablauf der Zeit, oder gilt er als unbefristet? Bei Wohnungen verlangt § 29 MRG Schriftform und mindestens drei Jahre.
 Für Befristungen, die seit 1.1.2026 vereinbart werden, sind es fünf Jahre, wenn der Vermieter Unternehmer ist. {len(leases)} Fälle, davon {lease_open} offen.</p>
@@ -713,7 +735,7 @@ Bei Ehrlichkeit und Nachvollziehbarkeit sind wir gleichauf oder besser, bei Umfa
  ("Inventare", "Alle Gesetze in Lean geprüft: eindeutige Schlüssel, aufsteigende und lückenlose Paragraphennummern, Status."),
  ("Aussagen", f"{len(statements)} Aussagen in §§ {', '.join(paragraphs[:-1])} und {paragraphs[-1] if len(paragraphs) > 1 else paragraphs[0]} BVergG 2018, in den Schwellenwert-Kundmachungen und in §§ 29 und 49k MRG mit Fundstelle und Quellausschnitt; {len(modeled)} an Regeln gebunden, {len(statements) - len(modeled)} nur dokumentiert."),
  ("Schwellenwerte", f"§ 12 Abs. 1 mit den Fußnoten Anm. 1 bis 3: {checked_facts} Einträge, jeder Betrag im Wortlaut nachgewiesen; Stichtagsabhängigkeit bewiesen. Lean liest Stichtag und Betrag selbst aus dem Wortlaut der Fußnoten und der Kundmachungen; ein Satz zeigt, dass die Tabelle dem Gelesenen gleicht."),
- ("Gegenprobe", f"Zweite Schwellenwert-Funktion in Lean, für jeden gültigen Tag gleich der ersten (bewiesen). Ein Python-Skript liest die Beträge aus dem Quellenmanifest und rechnet {len(demo['thresholds'])} Tabellenzeilen, {len(cases)} Fälle, {len(lots)} Lose, {len(leases)} Mietfälle und {len(certificates)} Nachweisfälle unabhängig von Lean nach; alle Ergebnisse stimmen überein. Beide Fassungen stammen von derselben Hand."),
+ ("Gegenprobe", f"Zweite Schwellenwert-Funktion in Lean, für jeden gültigen Tag gleich der ersten (bewiesen). Ein Python-Skript liest die Beträge aus dem Quellenmanifest und rechnet {len(demo['thresholds'])} Tabellenzeilen, {len(cases)} Fälle, {len(lots)} Lose, {len(leases)} Mietfälle, {len(certificates)} Nachweisfälle und {len(signatures)} Signaturfälle unabhängig von Lean nach; alle Ergebnisse stimmen überein. Beide Fassungen stammen von derselben Hand."),
  ("Bereich", "§ 12 Abs. 1 und 3: Ober- und Unterschwellenbereich, erschöpfend und gegenseitig ausschließend, Grenzfälle „mindestens“ und „nicht erreicht“."),
  ("Schätzung", "§ 13 Abs. 1 und 3, § 15 Abs. 1, § 16 Abs. 2: Wert ohne Umsatzsteuer, Stichtag der Schätzung, 12- und 48-Monats-Grenzen."),
  ("Lose", "§ 14 Abs. 3 und 4, § 15 Abs. 4 und 5, § 16 Abs. 5 und 6: Kumulierung, Losgrenzen, 20-%-Grenze ohne Rundung."),
@@ -798,7 +820,7 @@ Die Tabellen zeigen die gebundenen Paragraphen, die durch die Novelle BGBl. I Nr
         f"<p>{group}</p><ul>" + "".join(f'<li><a href="#{mark}">{e(label)}</a></li>' for mark, label in entries) + "</ul>"
         for group, entries in [
             ("Ergebnisse", [("stand", "Stand"), ("methodik-kurz", "Methodik in Kürze"), ("schwellenwerte", "Schwellenwerte"), ("faelle", "Fälle"),
-                            ("lose", "Lose"), ("nachweisalter", "Alter von Nachweisen"), ("befristung", "Mietrecht"), ("fremde-befunde", "Fremde Befunde"), ("grenzen", "Grenzen"),
+                            ("lose", "Lose"), ("nachweisalter", "Alter von Nachweisen"), ("signatur", "Signatur"), ("befristung", "Mietrecht"), ("fremde-befunde", "Fremde Befunde"), ("grenzen", "Grenzen"),
                             ("vergleich", "Vergleich"), ("ausblick", "Ausblick")]),
             ("Nachweise", [("pruefung", "Was geprüft ist"), ("schaetzung", "Schätzung"), ("quellen", "Quellen"),
                            ("querverweise", "Querverweise"), ("aussagen", "Aussagen"), ("nachweise", "Sätze"),

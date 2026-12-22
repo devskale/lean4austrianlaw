@@ -1,0 +1,4473 @@
+{
+ "schemaVersion": 1,
+ "sourceId": "ris-brkons-bvergg2018-20261210",
+ "fassungVom": "2026-12-10",
+ "fassungAggregateSha256": "760c6bf9b93559b172119ae06d4596765c8ebd0bf15a7cd05ff61c340fffac29",
+ "scope": "Geprüft wird, ob eine Unterlage die Signatur oder Unterschrift trägt, die das BVergG 2018 oder die Ausschreibung verlangt (§§ 48, 80, 126, 127, 141, 165, für öffentliche Auftraggeber nach dem 2. Teil). Ob eine Signatur technisch gültig ist, wer unterschrieben hat und ob er das Unternehmen zivilrechtlich binden kann, sind Fallfeststellungen. Nicht modelliert sind die Prüfung von Zertifikaten, Vertretungsregeln im Einzelnen, Bietergemeinschaften, Subunternehmer, Vorgaben der Ausschreibung zur Form der Vollmacht, Papierangebote im Oberschwellenbereich und Sektorenauftraggeber.",
+ "rules": [
+  {
+   "document": "tenderDocuments",
+   "text": "Ausschreibungs- und Wettbewerbsunterlagen",
+   "channel": "electronic",
+   "procedure": "open",
+   "belowThreshold": false,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "request",
+   "text": "Teilnahmeantrag",
+   "channel": "electronic",
+   "procedure": "open",
+   "belowThreshold": false,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "offer",
+   "text": "Angebot",
+   "channel": "electronic",
+   "procedure": "open",
+   "belowThreshold": false,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "contestEntry",
+   "text": "Wettbewerbsarbeit",
+   "channel": "electronic",
+   "procedure": "open",
+   "belowThreshold": false,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "orderConfirmation",
+   "text": "Auftragsbestätigung",
+   "channel": "electronic",
+   "procedure": "open",
+   "belowThreshold": false,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "correction",
+   "text": "Korrektur oder Ergänzung eines Papierangebots",
+   "channel": "electronic",
+   "procedure": "open",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "juryRecord",
+   "text": "Dokumentation des Preisgerichts",
+   "channel": "electronic",
+   "procedure": "open",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "evidence",
+   "text": "Eignungsnachweis oder andere Beilage",
+   "channel": "electronic",
+   "procedure": "open",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "tenderDocuments",
+   "text": "Ausschreibungs- und Wettbewerbsunterlagen",
+   "channel": "paper",
+   "procedure": "open",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "request",
+   "text": "Teilnahmeantrag",
+   "channel": "paper",
+   "procedure": "open",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "offer",
+   "text": "Angebot",
+   "channel": "paper",
+   "procedure": "open",
+   "belowThreshold": false,
+   "form": "handwrittenDated",
+   "formText": "Datum und rechtsgültige Unterschrift",
+   "sources": [
+    "bvergg2018.127.1.z9.paper-offer"
+   ]
+  },
+  {
+   "document": "contestEntry",
+   "text": "Wettbewerbsarbeit",
+   "channel": "paper",
+   "procedure": "open",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "orderConfirmation",
+   "text": "Auftragsbestätigung",
+   "channel": "paper",
+   "procedure": "open",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "correction",
+   "text": "Korrektur oder Ergänzung eines Papierangebots",
+   "channel": "paper",
+   "procedure": "open",
+   "belowThreshold": false,
+   "form": "handwrittenDated",
+   "formText": "Datum und rechtsgültige Unterschrift",
+   "sources": [
+    "bvergg2018.126.6.correction"
+   ]
+  },
+  {
+   "document": "juryRecord",
+   "text": "Dokumentation des Preisgerichts",
+   "channel": "paper",
+   "procedure": "open",
+   "belowThreshold": false,
+   "form": "handwritten",
+   "formText": "Unterschrift",
+   "sources": [
+    "bvergg2018.165.6.jury"
+   ]
+  },
+  {
+   "document": "evidence",
+   "text": "Eignungsnachweis oder andere Beilage",
+   "channel": "paper",
+   "procedure": "open",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "tenderDocuments",
+   "text": "Ausschreibungs- und Wettbewerbsunterlagen",
+   "channel": "electronic",
+   "procedure": "open",
+   "belowThreshold": true,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "request",
+   "text": "Teilnahmeantrag",
+   "channel": "electronic",
+   "procedure": "open",
+   "belowThreshold": true,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "offer",
+   "text": "Angebot",
+   "channel": "electronic",
+   "procedure": "open",
+   "belowThreshold": true,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "contestEntry",
+   "text": "Wettbewerbsarbeit",
+   "channel": "electronic",
+   "procedure": "open",
+   "belowThreshold": true,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "orderConfirmation",
+   "text": "Auftragsbestätigung",
+   "channel": "electronic",
+   "procedure": "open",
+   "belowThreshold": true,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "correction",
+   "text": "Korrektur oder Ergänzung eines Papierangebots",
+   "channel": "electronic",
+   "procedure": "open",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "juryRecord",
+   "text": "Dokumentation des Preisgerichts",
+   "channel": "electronic",
+   "procedure": "open",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "evidence",
+   "text": "Eignungsnachweis oder andere Beilage",
+   "channel": "electronic",
+   "procedure": "open",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "tenderDocuments",
+   "text": "Ausschreibungs- und Wettbewerbsunterlagen",
+   "channel": "paper",
+   "procedure": "open",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "request",
+   "text": "Teilnahmeantrag",
+   "channel": "paper",
+   "procedure": "open",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "offer",
+   "text": "Angebot",
+   "channel": "paper",
+   "procedure": "open",
+   "belowThreshold": true,
+   "form": "handwrittenDated",
+   "formText": "Datum und rechtsgültige Unterschrift",
+   "sources": [
+    "bvergg2018.127.1.z9.paper-offer"
+   ]
+  },
+  {
+   "document": "contestEntry",
+   "text": "Wettbewerbsarbeit",
+   "channel": "paper",
+   "procedure": "open",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "orderConfirmation",
+   "text": "Auftragsbestätigung",
+   "channel": "paper",
+   "procedure": "open",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "correction",
+   "text": "Korrektur oder Ergänzung eines Papierangebots",
+   "channel": "paper",
+   "procedure": "open",
+   "belowThreshold": true,
+   "form": "handwrittenDated",
+   "formText": "Datum und rechtsgültige Unterschrift",
+   "sources": [
+    "bvergg2018.126.6.correction"
+   ]
+  },
+  {
+   "document": "juryRecord",
+   "text": "Dokumentation des Preisgerichts",
+   "channel": "paper",
+   "procedure": "open",
+   "belowThreshold": true,
+   "form": "handwritten",
+   "formText": "Unterschrift",
+   "sources": [
+    "bvergg2018.165.6.jury"
+   ]
+  },
+  {
+   "document": "evidence",
+   "text": "Eignungsnachweis oder andere Beilage",
+   "channel": "paper",
+   "procedure": "open",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "tenderDocuments",
+   "text": "Ausschreibungs- und Wettbewerbsunterlagen",
+   "channel": "electronic",
+   "procedure": "restrictedWithNotice",
+   "belowThreshold": false,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "request",
+   "text": "Teilnahmeantrag",
+   "channel": "electronic",
+   "procedure": "restrictedWithNotice",
+   "belowThreshold": false,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "offer",
+   "text": "Angebot",
+   "channel": "electronic",
+   "procedure": "restrictedWithNotice",
+   "belowThreshold": false,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "contestEntry",
+   "text": "Wettbewerbsarbeit",
+   "channel": "electronic",
+   "procedure": "restrictedWithNotice",
+   "belowThreshold": false,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "orderConfirmation",
+   "text": "Auftragsbestätigung",
+   "channel": "electronic",
+   "procedure": "restrictedWithNotice",
+   "belowThreshold": false,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "correction",
+   "text": "Korrektur oder Ergänzung eines Papierangebots",
+   "channel": "electronic",
+   "procedure": "restrictedWithNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "juryRecord",
+   "text": "Dokumentation des Preisgerichts",
+   "channel": "electronic",
+   "procedure": "restrictedWithNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "evidence",
+   "text": "Eignungsnachweis oder andere Beilage",
+   "channel": "electronic",
+   "procedure": "restrictedWithNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "tenderDocuments",
+   "text": "Ausschreibungs- und Wettbewerbsunterlagen",
+   "channel": "paper",
+   "procedure": "restrictedWithNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "request",
+   "text": "Teilnahmeantrag",
+   "channel": "paper",
+   "procedure": "restrictedWithNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "offer",
+   "text": "Angebot",
+   "channel": "paper",
+   "procedure": "restrictedWithNotice",
+   "belowThreshold": false,
+   "form": "handwrittenDated",
+   "formText": "Datum und rechtsgültige Unterschrift",
+   "sources": [
+    "bvergg2018.127.1.z9.paper-offer"
+   ]
+  },
+  {
+   "document": "contestEntry",
+   "text": "Wettbewerbsarbeit",
+   "channel": "paper",
+   "procedure": "restrictedWithNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "orderConfirmation",
+   "text": "Auftragsbestätigung",
+   "channel": "paper",
+   "procedure": "restrictedWithNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "correction",
+   "text": "Korrektur oder Ergänzung eines Papierangebots",
+   "channel": "paper",
+   "procedure": "restrictedWithNotice",
+   "belowThreshold": false,
+   "form": "handwrittenDated",
+   "formText": "Datum und rechtsgültige Unterschrift",
+   "sources": [
+    "bvergg2018.126.6.correction"
+   ]
+  },
+  {
+   "document": "juryRecord",
+   "text": "Dokumentation des Preisgerichts",
+   "channel": "paper",
+   "procedure": "restrictedWithNotice",
+   "belowThreshold": false,
+   "form": "handwritten",
+   "formText": "Unterschrift",
+   "sources": [
+    "bvergg2018.165.6.jury"
+   ]
+  },
+  {
+   "document": "evidence",
+   "text": "Eignungsnachweis oder andere Beilage",
+   "channel": "paper",
+   "procedure": "restrictedWithNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "tenderDocuments",
+   "text": "Ausschreibungs- und Wettbewerbsunterlagen",
+   "channel": "electronic",
+   "procedure": "restrictedWithNotice",
+   "belowThreshold": true,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "request",
+   "text": "Teilnahmeantrag",
+   "channel": "electronic",
+   "procedure": "restrictedWithNotice",
+   "belowThreshold": true,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "offer",
+   "text": "Angebot",
+   "channel": "electronic",
+   "procedure": "restrictedWithNotice",
+   "belowThreshold": true,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "contestEntry",
+   "text": "Wettbewerbsarbeit",
+   "channel": "electronic",
+   "procedure": "restrictedWithNotice",
+   "belowThreshold": true,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "orderConfirmation",
+   "text": "Auftragsbestätigung",
+   "channel": "electronic",
+   "procedure": "restrictedWithNotice",
+   "belowThreshold": true,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "correction",
+   "text": "Korrektur oder Ergänzung eines Papierangebots",
+   "channel": "electronic",
+   "procedure": "restrictedWithNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "juryRecord",
+   "text": "Dokumentation des Preisgerichts",
+   "channel": "electronic",
+   "procedure": "restrictedWithNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "evidence",
+   "text": "Eignungsnachweis oder andere Beilage",
+   "channel": "electronic",
+   "procedure": "restrictedWithNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "tenderDocuments",
+   "text": "Ausschreibungs- und Wettbewerbsunterlagen",
+   "channel": "paper",
+   "procedure": "restrictedWithNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "request",
+   "text": "Teilnahmeantrag",
+   "channel": "paper",
+   "procedure": "restrictedWithNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "offer",
+   "text": "Angebot",
+   "channel": "paper",
+   "procedure": "restrictedWithNotice",
+   "belowThreshold": true,
+   "form": "handwrittenDated",
+   "formText": "Datum und rechtsgültige Unterschrift",
+   "sources": [
+    "bvergg2018.127.1.z9.paper-offer"
+   ]
+  },
+  {
+   "document": "contestEntry",
+   "text": "Wettbewerbsarbeit",
+   "channel": "paper",
+   "procedure": "restrictedWithNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "orderConfirmation",
+   "text": "Auftragsbestätigung",
+   "channel": "paper",
+   "procedure": "restrictedWithNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "correction",
+   "text": "Korrektur oder Ergänzung eines Papierangebots",
+   "channel": "paper",
+   "procedure": "restrictedWithNotice",
+   "belowThreshold": true,
+   "form": "handwrittenDated",
+   "formText": "Datum und rechtsgültige Unterschrift",
+   "sources": [
+    "bvergg2018.126.6.correction"
+   ]
+  },
+  {
+   "document": "juryRecord",
+   "text": "Dokumentation des Preisgerichts",
+   "channel": "paper",
+   "procedure": "restrictedWithNotice",
+   "belowThreshold": true,
+   "form": "handwritten",
+   "formText": "Unterschrift",
+   "sources": [
+    "bvergg2018.165.6.jury"
+   ]
+  },
+  {
+   "document": "evidence",
+   "text": "Eignungsnachweis oder andere Beilage",
+   "channel": "paper",
+   "procedure": "restrictedWithNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "tenderDocuments",
+   "text": "Ausschreibungs- und Wettbewerbsunterlagen",
+   "channel": "electronic",
+   "procedure": "restrictedWithoutNotice",
+   "belowThreshold": false,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "request",
+   "text": "Teilnahmeantrag",
+   "channel": "electronic",
+   "procedure": "restrictedWithoutNotice",
+   "belowThreshold": false,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "offer",
+   "text": "Angebot",
+   "channel": "electronic",
+   "procedure": "restrictedWithoutNotice",
+   "belowThreshold": false,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "contestEntry",
+   "text": "Wettbewerbsarbeit",
+   "channel": "electronic",
+   "procedure": "restrictedWithoutNotice",
+   "belowThreshold": false,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "orderConfirmation",
+   "text": "Auftragsbestätigung",
+   "channel": "electronic",
+   "procedure": "restrictedWithoutNotice",
+   "belowThreshold": false,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "correction",
+   "text": "Korrektur oder Ergänzung eines Papierangebots",
+   "channel": "electronic",
+   "procedure": "restrictedWithoutNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "juryRecord",
+   "text": "Dokumentation des Preisgerichts",
+   "channel": "electronic",
+   "procedure": "restrictedWithoutNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "evidence",
+   "text": "Eignungsnachweis oder andere Beilage",
+   "channel": "electronic",
+   "procedure": "restrictedWithoutNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "tenderDocuments",
+   "text": "Ausschreibungs- und Wettbewerbsunterlagen",
+   "channel": "paper",
+   "procedure": "restrictedWithoutNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "request",
+   "text": "Teilnahmeantrag",
+   "channel": "paper",
+   "procedure": "restrictedWithoutNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "offer",
+   "text": "Angebot",
+   "channel": "paper",
+   "procedure": "restrictedWithoutNotice",
+   "belowThreshold": false,
+   "form": "handwrittenDated",
+   "formText": "Datum und rechtsgültige Unterschrift",
+   "sources": [
+    "bvergg2018.127.1.z9.paper-offer"
+   ]
+  },
+  {
+   "document": "contestEntry",
+   "text": "Wettbewerbsarbeit",
+   "channel": "paper",
+   "procedure": "restrictedWithoutNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "orderConfirmation",
+   "text": "Auftragsbestätigung",
+   "channel": "paper",
+   "procedure": "restrictedWithoutNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "correction",
+   "text": "Korrektur oder Ergänzung eines Papierangebots",
+   "channel": "paper",
+   "procedure": "restrictedWithoutNotice",
+   "belowThreshold": false,
+   "form": "handwrittenDated",
+   "formText": "Datum und rechtsgültige Unterschrift",
+   "sources": [
+    "bvergg2018.126.6.correction"
+   ]
+  },
+  {
+   "document": "juryRecord",
+   "text": "Dokumentation des Preisgerichts",
+   "channel": "paper",
+   "procedure": "restrictedWithoutNotice",
+   "belowThreshold": false,
+   "form": "handwritten",
+   "formText": "Unterschrift",
+   "sources": [
+    "bvergg2018.165.6.jury"
+   ]
+  },
+  {
+   "document": "evidence",
+   "text": "Eignungsnachweis oder andere Beilage",
+   "channel": "paper",
+   "procedure": "restrictedWithoutNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "tenderDocuments",
+   "text": "Ausschreibungs- und Wettbewerbsunterlagen",
+   "channel": "electronic",
+   "procedure": "restrictedWithoutNotice",
+   "belowThreshold": true,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "request",
+   "text": "Teilnahmeantrag",
+   "channel": "electronic",
+   "procedure": "restrictedWithoutNotice",
+   "belowThreshold": true,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "offer",
+   "text": "Angebot",
+   "channel": "electronic",
+   "procedure": "restrictedWithoutNotice",
+   "belowThreshold": true,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "contestEntry",
+   "text": "Wettbewerbsarbeit",
+   "channel": "electronic",
+   "procedure": "restrictedWithoutNotice",
+   "belowThreshold": true,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "orderConfirmation",
+   "text": "Auftragsbestätigung",
+   "channel": "electronic",
+   "procedure": "restrictedWithoutNotice",
+   "belowThreshold": true,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "correction",
+   "text": "Korrektur oder Ergänzung eines Papierangebots",
+   "channel": "electronic",
+   "procedure": "restrictedWithoutNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "juryRecord",
+   "text": "Dokumentation des Preisgerichts",
+   "channel": "electronic",
+   "procedure": "restrictedWithoutNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "evidence",
+   "text": "Eignungsnachweis oder andere Beilage",
+   "channel": "electronic",
+   "procedure": "restrictedWithoutNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "tenderDocuments",
+   "text": "Ausschreibungs- und Wettbewerbsunterlagen",
+   "channel": "paper",
+   "procedure": "restrictedWithoutNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "request",
+   "text": "Teilnahmeantrag",
+   "channel": "paper",
+   "procedure": "restrictedWithoutNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "offer",
+   "text": "Angebot",
+   "channel": "paper",
+   "procedure": "restrictedWithoutNotice",
+   "belowThreshold": true,
+   "form": "handwrittenDated",
+   "formText": "Datum und rechtsgültige Unterschrift",
+   "sources": [
+    "bvergg2018.127.1.z9.paper-offer"
+   ]
+  },
+  {
+   "document": "contestEntry",
+   "text": "Wettbewerbsarbeit",
+   "channel": "paper",
+   "procedure": "restrictedWithoutNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "orderConfirmation",
+   "text": "Auftragsbestätigung",
+   "channel": "paper",
+   "procedure": "restrictedWithoutNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "correction",
+   "text": "Korrektur oder Ergänzung eines Papierangebots",
+   "channel": "paper",
+   "procedure": "restrictedWithoutNotice",
+   "belowThreshold": true,
+   "form": "handwrittenDated",
+   "formText": "Datum und rechtsgültige Unterschrift",
+   "sources": [
+    "bvergg2018.126.6.correction"
+   ]
+  },
+  {
+   "document": "juryRecord",
+   "text": "Dokumentation des Preisgerichts",
+   "channel": "paper",
+   "procedure": "restrictedWithoutNotice",
+   "belowThreshold": true,
+   "form": "handwritten",
+   "formText": "Unterschrift",
+   "sources": [
+    "bvergg2018.165.6.jury"
+   ]
+  },
+  {
+   "document": "evidence",
+   "text": "Eignungsnachweis oder andere Beilage",
+   "channel": "paper",
+   "procedure": "restrictedWithoutNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "tenderDocuments",
+   "text": "Ausschreibungs- und Wettbewerbsunterlagen",
+   "channel": "electronic",
+   "procedure": "negotiatedWithNotice",
+   "belowThreshold": false,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "request",
+   "text": "Teilnahmeantrag",
+   "channel": "electronic",
+   "procedure": "negotiatedWithNotice",
+   "belowThreshold": false,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "offer",
+   "text": "Angebot",
+   "channel": "electronic",
+   "procedure": "negotiatedWithNotice",
+   "belowThreshold": false,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "contestEntry",
+   "text": "Wettbewerbsarbeit",
+   "channel": "electronic",
+   "procedure": "negotiatedWithNotice",
+   "belowThreshold": false,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "orderConfirmation",
+   "text": "Auftragsbestätigung",
+   "channel": "electronic",
+   "procedure": "negotiatedWithNotice",
+   "belowThreshold": false,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "correction",
+   "text": "Korrektur oder Ergänzung eines Papierangebots",
+   "channel": "electronic",
+   "procedure": "negotiatedWithNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "juryRecord",
+   "text": "Dokumentation des Preisgerichts",
+   "channel": "electronic",
+   "procedure": "negotiatedWithNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "evidence",
+   "text": "Eignungsnachweis oder andere Beilage",
+   "channel": "electronic",
+   "procedure": "negotiatedWithNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "tenderDocuments",
+   "text": "Ausschreibungs- und Wettbewerbsunterlagen",
+   "channel": "paper",
+   "procedure": "negotiatedWithNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "request",
+   "text": "Teilnahmeantrag",
+   "channel": "paper",
+   "procedure": "negotiatedWithNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "offer",
+   "text": "Angebot",
+   "channel": "paper",
+   "procedure": "negotiatedWithNotice",
+   "belowThreshold": false,
+   "form": "handwrittenDated",
+   "formText": "Datum und rechtsgültige Unterschrift",
+   "sources": [
+    "bvergg2018.127.1.z9.paper-offer"
+   ]
+  },
+  {
+   "document": "contestEntry",
+   "text": "Wettbewerbsarbeit",
+   "channel": "paper",
+   "procedure": "negotiatedWithNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "orderConfirmation",
+   "text": "Auftragsbestätigung",
+   "channel": "paper",
+   "procedure": "negotiatedWithNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "correction",
+   "text": "Korrektur oder Ergänzung eines Papierangebots",
+   "channel": "paper",
+   "procedure": "negotiatedWithNotice",
+   "belowThreshold": false,
+   "form": "handwrittenDated",
+   "formText": "Datum und rechtsgültige Unterschrift",
+   "sources": [
+    "bvergg2018.126.6.correction"
+   ]
+  },
+  {
+   "document": "juryRecord",
+   "text": "Dokumentation des Preisgerichts",
+   "channel": "paper",
+   "procedure": "negotiatedWithNotice",
+   "belowThreshold": false,
+   "form": "handwritten",
+   "formText": "Unterschrift",
+   "sources": [
+    "bvergg2018.165.6.jury"
+   ]
+  },
+  {
+   "document": "evidence",
+   "text": "Eignungsnachweis oder andere Beilage",
+   "channel": "paper",
+   "procedure": "negotiatedWithNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "tenderDocuments",
+   "text": "Ausschreibungs- und Wettbewerbsunterlagen",
+   "channel": "electronic",
+   "procedure": "negotiatedWithNotice",
+   "belowThreshold": true,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "request",
+   "text": "Teilnahmeantrag",
+   "channel": "electronic",
+   "procedure": "negotiatedWithNotice",
+   "belowThreshold": true,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "offer",
+   "text": "Angebot",
+   "channel": "electronic",
+   "procedure": "negotiatedWithNotice",
+   "belowThreshold": true,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "contestEntry",
+   "text": "Wettbewerbsarbeit",
+   "channel": "electronic",
+   "procedure": "negotiatedWithNotice",
+   "belowThreshold": true,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "orderConfirmation",
+   "text": "Auftragsbestätigung",
+   "channel": "electronic",
+   "procedure": "negotiatedWithNotice",
+   "belowThreshold": true,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "correction",
+   "text": "Korrektur oder Ergänzung eines Papierangebots",
+   "channel": "electronic",
+   "procedure": "negotiatedWithNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "juryRecord",
+   "text": "Dokumentation des Preisgerichts",
+   "channel": "electronic",
+   "procedure": "negotiatedWithNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "evidence",
+   "text": "Eignungsnachweis oder andere Beilage",
+   "channel": "electronic",
+   "procedure": "negotiatedWithNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "tenderDocuments",
+   "text": "Ausschreibungs- und Wettbewerbsunterlagen",
+   "channel": "paper",
+   "procedure": "negotiatedWithNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "request",
+   "text": "Teilnahmeantrag",
+   "channel": "paper",
+   "procedure": "negotiatedWithNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "offer",
+   "text": "Angebot",
+   "channel": "paper",
+   "procedure": "negotiatedWithNotice",
+   "belowThreshold": true,
+   "form": "handwrittenDated",
+   "formText": "Datum und rechtsgültige Unterschrift",
+   "sources": [
+    "bvergg2018.127.1.z9.paper-offer"
+   ]
+  },
+  {
+   "document": "contestEntry",
+   "text": "Wettbewerbsarbeit",
+   "channel": "paper",
+   "procedure": "negotiatedWithNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "orderConfirmation",
+   "text": "Auftragsbestätigung",
+   "channel": "paper",
+   "procedure": "negotiatedWithNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "correction",
+   "text": "Korrektur oder Ergänzung eines Papierangebots",
+   "channel": "paper",
+   "procedure": "negotiatedWithNotice",
+   "belowThreshold": true,
+   "form": "handwrittenDated",
+   "formText": "Datum und rechtsgültige Unterschrift",
+   "sources": [
+    "bvergg2018.126.6.correction"
+   ]
+  },
+  {
+   "document": "juryRecord",
+   "text": "Dokumentation des Preisgerichts",
+   "channel": "paper",
+   "procedure": "negotiatedWithNotice",
+   "belowThreshold": true,
+   "form": "handwritten",
+   "formText": "Unterschrift",
+   "sources": [
+    "bvergg2018.165.6.jury"
+   ]
+  },
+  {
+   "document": "evidence",
+   "text": "Eignungsnachweis oder andere Beilage",
+   "channel": "paper",
+   "procedure": "negotiatedWithNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "tenderDocuments",
+   "text": "Ausschreibungs- und Wettbewerbsunterlagen",
+   "channel": "electronic",
+   "procedure": "negotiatedWithoutNotice",
+   "belowThreshold": false,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "request",
+   "text": "Teilnahmeantrag",
+   "channel": "electronic",
+   "procedure": "negotiatedWithoutNotice",
+   "belowThreshold": false,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "offer",
+   "text": "Angebot",
+   "channel": "electronic",
+   "procedure": "negotiatedWithoutNotice",
+   "belowThreshold": false,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "contestEntry",
+   "text": "Wettbewerbsarbeit",
+   "channel": "electronic",
+   "procedure": "negotiatedWithoutNotice",
+   "belowThreshold": false,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "orderConfirmation",
+   "text": "Auftragsbestätigung",
+   "channel": "electronic",
+   "procedure": "negotiatedWithoutNotice",
+   "belowThreshold": false,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "correction",
+   "text": "Korrektur oder Ergänzung eines Papierangebots",
+   "channel": "electronic",
+   "procedure": "negotiatedWithoutNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "juryRecord",
+   "text": "Dokumentation des Preisgerichts",
+   "channel": "electronic",
+   "procedure": "negotiatedWithoutNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "evidence",
+   "text": "Eignungsnachweis oder andere Beilage",
+   "channel": "electronic",
+   "procedure": "negotiatedWithoutNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "tenderDocuments",
+   "text": "Ausschreibungs- und Wettbewerbsunterlagen",
+   "channel": "paper",
+   "procedure": "negotiatedWithoutNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "request",
+   "text": "Teilnahmeantrag",
+   "channel": "paper",
+   "procedure": "negotiatedWithoutNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "offer",
+   "text": "Angebot",
+   "channel": "paper",
+   "procedure": "negotiatedWithoutNotice",
+   "belowThreshold": false,
+   "form": "handwrittenDated",
+   "formText": "Datum und rechtsgültige Unterschrift",
+   "sources": [
+    "bvergg2018.127.1.z9.paper-offer"
+   ]
+  },
+  {
+   "document": "contestEntry",
+   "text": "Wettbewerbsarbeit",
+   "channel": "paper",
+   "procedure": "negotiatedWithoutNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "orderConfirmation",
+   "text": "Auftragsbestätigung",
+   "channel": "paper",
+   "procedure": "negotiatedWithoutNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "correction",
+   "text": "Korrektur oder Ergänzung eines Papierangebots",
+   "channel": "paper",
+   "procedure": "negotiatedWithoutNotice",
+   "belowThreshold": false,
+   "form": "handwrittenDated",
+   "formText": "Datum und rechtsgültige Unterschrift",
+   "sources": [
+    "bvergg2018.126.6.correction"
+   ]
+  },
+  {
+   "document": "juryRecord",
+   "text": "Dokumentation des Preisgerichts",
+   "channel": "paper",
+   "procedure": "negotiatedWithoutNotice",
+   "belowThreshold": false,
+   "form": "handwritten",
+   "formText": "Unterschrift",
+   "sources": [
+    "bvergg2018.165.6.jury"
+   ]
+  },
+  {
+   "document": "evidence",
+   "text": "Eignungsnachweis oder andere Beilage",
+   "channel": "paper",
+   "procedure": "negotiatedWithoutNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "tenderDocuments",
+   "text": "Ausschreibungs- und Wettbewerbsunterlagen",
+   "channel": "electronic",
+   "procedure": "negotiatedWithoutNotice",
+   "belowThreshold": true,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "request",
+   "text": "Teilnahmeantrag",
+   "channel": "electronic",
+   "procedure": "negotiatedWithoutNotice",
+   "belowThreshold": true,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "offer",
+   "text": "Angebot",
+   "channel": "electronic",
+   "procedure": "negotiatedWithoutNotice",
+   "belowThreshold": true,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "contestEntry",
+   "text": "Wettbewerbsarbeit",
+   "channel": "electronic",
+   "procedure": "negotiatedWithoutNotice",
+   "belowThreshold": true,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "orderConfirmation",
+   "text": "Auftragsbestätigung",
+   "channel": "electronic",
+   "procedure": "negotiatedWithoutNotice",
+   "belowThreshold": true,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "correction",
+   "text": "Korrektur oder Ergänzung eines Papierangebots",
+   "channel": "electronic",
+   "procedure": "negotiatedWithoutNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "juryRecord",
+   "text": "Dokumentation des Preisgerichts",
+   "channel": "electronic",
+   "procedure": "negotiatedWithoutNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "evidence",
+   "text": "Eignungsnachweis oder andere Beilage",
+   "channel": "electronic",
+   "procedure": "negotiatedWithoutNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "tenderDocuments",
+   "text": "Ausschreibungs- und Wettbewerbsunterlagen",
+   "channel": "paper",
+   "procedure": "negotiatedWithoutNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "request",
+   "text": "Teilnahmeantrag",
+   "channel": "paper",
+   "procedure": "negotiatedWithoutNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "offer",
+   "text": "Angebot",
+   "channel": "paper",
+   "procedure": "negotiatedWithoutNotice",
+   "belowThreshold": true,
+   "form": "handwrittenDated",
+   "formText": "Datum und rechtsgültige Unterschrift",
+   "sources": [
+    "bvergg2018.127.1.z9.paper-offer"
+   ]
+  },
+  {
+   "document": "contestEntry",
+   "text": "Wettbewerbsarbeit",
+   "channel": "paper",
+   "procedure": "negotiatedWithoutNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "orderConfirmation",
+   "text": "Auftragsbestätigung",
+   "channel": "paper",
+   "procedure": "negotiatedWithoutNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "correction",
+   "text": "Korrektur oder Ergänzung eines Papierangebots",
+   "channel": "paper",
+   "procedure": "negotiatedWithoutNotice",
+   "belowThreshold": true,
+   "form": "handwrittenDated",
+   "formText": "Datum und rechtsgültige Unterschrift",
+   "sources": [
+    "bvergg2018.126.6.correction"
+   ]
+  },
+  {
+   "document": "juryRecord",
+   "text": "Dokumentation des Preisgerichts",
+   "channel": "paper",
+   "procedure": "negotiatedWithoutNotice",
+   "belowThreshold": true,
+   "form": "handwritten",
+   "formText": "Unterschrift",
+   "sources": [
+    "bvergg2018.165.6.jury"
+   ]
+  },
+  {
+   "document": "evidence",
+   "text": "Eignungsnachweis oder andere Beilage",
+   "channel": "paper",
+   "procedure": "negotiatedWithoutNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "tenderDocuments",
+   "text": "Ausschreibungs- und Wettbewerbsunterlagen",
+   "channel": "electronic",
+   "procedure": "openContest",
+   "belowThreshold": false,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "request",
+   "text": "Teilnahmeantrag",
+   "channel": "electronic",
+   "procedure": "openContest",
+   "belowThreshold": false,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "offer",
+   "text": "Angebot",
+   "channel": "electronic",
+   "procedure": "openContest",
+   "belowThreshold": false,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "contestEntry",
+   "text": "Wettbewerbsarbeit",
+   "channel": "electronic",
+   "procedure": "openContest",
+   "belowThreshold": false,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "orderConfirmation",
+   "text": "Auftragsbestätigung",
+   "channel": "electronic",
+   "procedure": "openContest",
+   "belowThreshold": false,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "correction",
+   "text": "Korrektur oder Ergänzung eines Papierangebots",
+   "channel": "electronic",
+   "procedure": "openContest",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.165.8.below-threshold"
+   ]
+  },
+  {
+   "document": "juryRecord",
+   "text": "Dokumentation des Preisgerichts",
+   "channel": "electronic",
+   "procedure": "openContest",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.165.8.below-threshold"
+   ]
+  },
+  {
+   "document": "evidence",
+   "text": "Eignungsnachweis oder andere Beilage",
+   "channel": "electronic",
+   "procedure": "openContest",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "tenderDocuments",
+   "text": "Ausschreibungs- und Wettbewerbsunterlagen",
+   "channel": "paper",
+   "procedure": "openContest",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "request",
+   "text": "Teilnahmeantrag",
+   "channel": "paper",
+   "procedure": "openContest",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "offer",
+   "text": "Angebot",
+   "channel": "paper",
+   "procedure": "openContest",
+   "belowThreshold": false,
+   "form": "handwrittenDated",
+   "formText": "Datum und rechtsgültige Unterschrift",
+   "sources": [
+    "bvergg2018.127.1.z9.paper-offer"
+   ]
+  },
+  {
+   "document": "contestEntry",
+   "text": "Wettbewerbsarbeit",
+   "channel": "paper",
+   "procedure": "openContest",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "orderConfirmation",
+   "text": "Auftragsbestätigung",
+   "channel": "paper",
+   "procedure": "openContest",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "correction",
+   "text": "Korrektur oder Ergänzung eines Papierangebots",
+   "channel": "paper",
+   "procedure": "openContest",
+   "belowThreshold": false,
+   "form": "handwrittenDated",
+   "formText": "Datum und rechtsgültige Unterschrift",
+   "sources": [
+    "bvergg2018.126.6.correction"
+   ]
+  },
+  {
+   "document": "juryRecord",
+   "text": "Dokumentation des Preisgerichts",
+   "channel": "paper",
+   "procedure": "openContest",
+   "belowThreshold": false,
+   "form": "handwritten",
+   "formText": "Unterschrift",
+   "sources": [
+    "bvergg2018.165.6.jury"
+   ]
+  },
+  {
+   "document": "evidence",
+   "text": "Eignungsnachweis oder andere Beilage",
+   "channel": "paper",
+   "procedure": "openContest",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "tenderDocuments",
+   "text": "Ausschreibungs- und Wettbewerbsunterlagen",
+   "channel": "electronic",
+   "procedure": "openContest",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.165.8.below-threshold"
+   ]
+  },
+  {
+   "document": "request",
+   "text": "Teilnahmeantrag",
+   "channel": "electronic",
+   "procedure": "openContest",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.165.8.below-threshold"
+   ]
+  },
+  {
+   "document": "offer",
+   "text": "Angebot",
+   "channel": "electronic",
+   "procedure": "openContest",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.165.8.below-threshold"
+   ]
+  },
+  {
+   "document": "contestEntry",
+   "text": "Wettbewerbsarbeit",
+   "channel": "electronic",
+   "procedure": "openContest",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.165.8.below-threshold"
+   ]
+  },
+  {
+   "document": "orderConfirmation",
+   "text": "Auftragsbestätigung",
+   "channel": "electronic",
+   "procedure": "openContest",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.165.8.below-threshold"
+   ]
+  },
+  {
+   "document": "correction",
+   "text": "Korrektur oder Ergänzung eines Papierangebots",
+   "channel": "electronic",
+   "procedure": "openContest",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.165.8.below-threshold"
+   ]
+  },
+  {
+   "document": "juryRecord",
+   "text": "Dokumentation des Preisgerichts",
+   "channel": "electronic",
+   "procedure": "openContest",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.165.8.below-threshold"
+   ]
+  },
+  {
+   "document": "evidence",
+   "text": "Eignungsnachweis oder andere Beilage",
+   "channel": "electronic",
+   "procedure": "openContest",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "tenderDocuments",
+   "text": "Ausschreibungs- und Wettbewerbsunterlagen",
+   "channel": "paper",
+   "procedure": "openContest",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "request",
+   "text": "Teilnahmeantrag",
+   "channel": "paper",
+   "procedure": "openContest",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "offer",
+   "text": "Angebot",
+   "channel": "paper",
+   "procedure": "openContest",
+   "belowThreshold": true,
+   "form": "handwrittenDated",
+   "formText": "Datum und rechtsgültige Unterschrift",
+   "sources": [
+    "bvergg2018.127.1.z9.paper-offer"
+   ]
+  },
+  {
+   "document": "contestEntry",
+   "text": "Wettbewerbsarbeit",
+   "channel": "paper",
+   "procedure": "openContest",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "orderConfirmation",
+   "text": "Auftragsbestätigung",
+   "channel": "paper",
+   "procedure": "openContest",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "correction",
+   "text": "Korrektur oder Ergänzung eines Papierangebots",
+   "channel": "paper",
+   "procedure": "openContest",
+   "belowThreshold": true,
+   "form": "handwrittenDated",
+   "formText": "Datum und rechtsgültige Unterschrift",
+   "sources": [
+    "bvergg2018.126.6.correction"
+   ]
+  },
+  {
+   "document": "juryRecord",
+   "text": "Dokumentation des Preisgerichts",
+   "channel": "paper",
+   "procedure": "openContest",
+   "belowThreshold": true,
+   "form": "handwritten",
+   "formText": "Unterschrift",
+   "sources": [
+    "bvergg2018.165.6.jury"
+   ]
+  },
+  {
+   "document": "evidence",
+   "text": "Eignungsnachweis oder andere Beilage",
+   "channel": "paper",
+   "procedure": "openContest",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "tenderDocuments",
+   "text": "Ausschreibungs- und Wettbewerbsunterlagen",
+   "channel": "electronic",
+   "procedure": "restrictedContest",
+   "belowThreshold": false,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "request",
+   "text": "Teilnahmeantrag",
+   "channel": "electronic",
+   "procedure": "restrictedContest",
+   "belowThreshold": false,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "offer",
+   "text": "Angebot",
+   "channel": "electronic",
+   "procedure": "restrictedContest",
+   "belowThreshold": false,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "contestEntry",
+   "text": "Wettbewerbsarbeit",
+   "channel": "electronic",
+   "procedure": "restrictedContest",
+   "belowThreshold": false,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "orderConfirmation",
+   "text": "Auftragsbestätigung",
+   "channel": "electronic",
+   "procedure": "restrictedContest",
+   "belowThreshold": false,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "correction",
+   "text": "Korrektur oder Ergänzung eines Papierangebots",
+   "channel": "electronic",
+   "procedure": "restrictedContest",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.165.8.below-threshold"
+   ]
+  },
+  {
+   "document": "juryRecord",
+   "text": "Dokumentation des Preisgerichts",
+   "channel": "electronic",
+   "procedure": "restrictedContest",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.165.8.below-threshold"
+   ]
+  },
+  {
+   "document": "evidence",
+   "text": "Eignungsnachweis oder andere Beilage",
+   "channel": "electronic",
+   "procedure": "restrictedContest",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "tenderDocuments",
+   "text": "Ausschreibungs- und Wettbewerbsunterlagen",
+   "channel": "paper",
+   "procedure": "restrictedContest",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "request",
+   "text": "Teilnahmeantrag",
+   "channel": "paper",
+   "procedure": "restrictedContest",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "offer",
+   "text": "Angebot",
+   "channel": "paper",
+   "procedure": "restrictedContest",
+   "belowThreshold": false,
+   "form": "handwrittenDated",
+   "formText": "Datum und rechtsgültige Unterschrift",
+   "sources": [
+    "bvergg2018.127.1.z9.paper-offer"
+   ]
+  },
+  {
+   "document": "contestEntry",
+   "text": "Wettbewerbsarbeit",
+   "channel": "paper",
+   "procedure": "restrictedContest",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "orderConfirmation",
+   "text": "Auftragsbestätigung",
+   "channel": "paper",
+   "procedure": "restrictedContest",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "correction",
+   "text": "Korrektur oder Ergänzung eines Papierangebots",
+   "channel": "paper",
+   "procedure": "restrictedContest",
+   "belowThreshold": false,
+   "form": "handwrittenDated",
+   "formText": "Datum und rechtsgültige Unterschrift",
+   "sources": [
+    "bvergg2018.126.6.correction"
+   ]
+  },
+  {
+   "document": "juryRecord",
+   "text": "Dokumentation des Preisgerichts",
+   "channel": "paper",
+   "procedure": "restrictedContest",
+   "belowThreshold": false,
+   "form": "handwritten",
+   "formText": "Unterschrift",
+   "sources": [
+    "bvergg2018.165.6.jury"
+   ]
+  },
+  {
+   "document": "evidence",
+   "text": "Eignungsnachweis oder andere Beilage",
+   "channel": "paper",
+   "procedure": "restrictedContest",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "tenderDocuments",
+   "text": "Ausschreibungs- und Wettbewerbsunterlagen",
+   "channel": "electronic",
+   "procedure": "restrictedContest",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.165.8.below-threshold"
+   ]
+  },
+  {
+   "document": "request",
+   "text": "Teilnahmeantrag",
+   "channel": "electronic",
+   "procedure": "restrictedContest",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.165.8.below-threshold"
+   ]
+  },
+  {
+   "document": "offer",
+   "text": "Angebot",
+   "channel": "electronic",
+   "procedure": "restrictedContest",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.165.8.below-threshold"
+   ]
+  },
+  {
+   "document": "contestEntry",
+   "text": "Wettbewerbsarbeit",
+   "channel": "electronic",
+   "procedure": "restrictedContest",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.165.8.below-threshold"
+   ]
+  },
+  {
+   "document": "orderConfirmation",
+   "text": "Auftragsbestätigung",
+   "channel": "electronic",
+   "procedure": "restrictedContest",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.165.8.below-threshold"
+   ]
+  },
+  {
+   "document": "correction",
+   "text": "Korrektur oder Ergänzung eines Papierangebots",
+   "channel": "electronic",
+   "procedure": "restrictedContest",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.165.8.below-threshold"
+   ]
+  },
+  {
+   "document": "juryRecord",
+   "text": "Dokumentation des Preisgerichts",
+   "channel": "electronic",
+   "procedure": "restrictedContest",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.165.8.below-threshold"
+   ]
+  },
+  {
+   "document": "evidence",
+   "text": "Eignungsnachweis oder andere Beilage",
+   "channel": "electronic",
+   "procedure": "restrictedContest",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "tenderDocuments",
+   "text": "Ausschreibungs- und Wettbewerbsunterlagen",
+   "channel": "paper",
+   "procedure": "restrictedContest",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "request",
+   "text": "Teilnahmeantrag",
+   "channel": "paper",
+   "procedure": "restrictedContest",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "offer",
+   "text": "Angebot",
+   "channel": "paper",
+   "procedure": "restrictedContest",
+   "belowThreshold": true,
+   "form": "handwrittenDated",
+   "formText": "Datum und rechtsgültige Unterschrift",
+   "sources": [
+    "bvergg2018.127.1.z9.paper-offer"
+   ]
+  },
+  {
+   "document": "contestEntry",
+   "text": "Wettbewerbsarbeit",
+   "channel": "paper",
+   "procedure": "restrictedContest",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "orderConfirmation",
+   "text": "Auftragsbestätigung",
+   "channel": "paper",
+   "procedure": "restrictedContest",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "correction",
+   "text": "Korrektur oder Ergänzung eines Papierangebots",
+   "channel": "paper",
+   "procedure": "restrictedContest",
+   "belowThreshold": true,
+   "form": "handwrittenDated",
+   "formText": "Datum und rechtsgültige Unterschrift",
+   "sources": [
+    "bvergg2018.126.6.correction"
+   ]
+  },
+  {
+   "document": "juryRecord",
+   "text": "Dokumentation des Preisgerichts",
+   "channel": "paper",
+   "procedure": "restrictedContest",
+   "belowThreshold": true,
+   "form": "handwritten",
+   "formText": "Unterschrift",
+   "sources": [
+    "bvergg2018.165.6.jury"
+   ]
+  },
+  {
+   "document": "evidence",
+   "text": "Eignungsnachweis oder andere Beilage",
+   "channel": "paper",
+   "procedure": "restrictedContest",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "tenderDocuments",
+   "text": "Ausschreibungs- und Wettbewerbsunterlagen",
+   "channel": "electronic",
+   "procedure": "invitedContest",
+   "belowThreshold": false,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "request",
+   "text": "Teilnahmeantrag",
+   "channel": "electronic",
+   "procedure": "invitedContest",
+   "belowThreshold": false,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "offer",
+   "text": "Angebot",
+   "channel": "electronic",
+   "procedure": "invitedContest",
+   "belowThreshold": false,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "contestEntry",
+   "text": "Wettbewerbsarbeit",
+   "channel": "electronic",
+   "procedure": "invitedContest",
+   "belowThreshold": false,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "orderConfirmation",
+   "text": "Auftragsbestätigung",
+   "channel": "electronic",
+   "procedure": "invitedContest",
+   "belowThreshold": false,
+   "form": "qualified",
+   "formText": "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ]
+  },
+  {
+   "document": "correction",
+   "text": "Korrektur oder Ergänzung eines Papierangebots",
+   "channel": "electronic",
+   "procedure": "invitedContest",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.165.8.below-threshold"
+   ]
+  },
+  {
+   "document": "juryRecord",
+   "text": "Dokumentation des Preisgerichts",
+   "channel": "electronic",
+   "procedure": "invitedContest",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.165.8.below-threshold"
+   ]
+  },
+  {
+   "document": "evidence",
+   "text": "Eignungsnachweis oder andere Beilage",
+   "channel": "electronic",
+   "procedure": "invitedContest",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "tenderDocuments",
+   "text": "Ausschreibungs- und Wettbewerbsunterlagen",
+   "channel": "paper",
+   "procedure": "invitedContest",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "request",
+   "text": "Teilnahmeantrag",
+   "channel": "paper",
+   "procedure": "invitedContest",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "offer",
+   "text": "Angebot",
+   "channel": "paper",
+   "procedure": "invitedContest",
+   "belowThreshold": false,
+   "form": "handwrittenDated",
+   "formText": "Datum und rechtsgültige Unterschrift",
+   "sources": [
+    "bvergg2018.127.1.z9.paper-offer"
+   ]
+  },
+  {
+   "document": "contestEntry",
+   "text": "Wettbewerbsarbeit",
+   "channel": "paper",
+   "procedure": "invitedContest",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "orderConfirmation",
+   "text": "Auftragsbestätigung",
+   "channel": "paper",
+   "procedure": "invitedContest",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "correction",
+   "text": "Korrektur oder Ergänzung eines Papierangebots",
+   "channel": "paper",
+   "procedure": "invitedContest",
+   "belowThreshold": false,
+   "form": "handwrittenDated",
+   "formText": "Datum und rechtsgültige Unterschrift",
+   "sources": [
+    "bvergg2018.126.6.correction"
+   ]
+  },
+  {
+   "document": "juryRecord",
+   "text": "Dokumentation des Preisgerichts",
+   "channel": "paper",
+   "procedure": "invitedContest",
+   "belowThreshold": false,
+   "form": "handwritten",
+   "formText": "Unterschrift",
+   "sources": [
+    "bvergg2018.165.6.jury"
+   ]
+  },
+  {
+   "document": "evidence",
+   "text": "Eignungsnachweis oder andere Beilage",
+   "channel": "paper",
+   "procedure": "invitedContest",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "tenderDocuments",
+   "text": "Ausschreibungs- und Wettbewerbsunterlagen",
+   "channel": "electronic",
+   "procedure": "invitedContest",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.165.8.below-threshold"
+   ]
+  },
+  {
+   "document": "request",
+   "text": "Teilnahmeantrag",
+   "channel": "electronic",
+   "procedure": "invitedContest",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.165.8.below-threshold"
+   ]
+  },
+  {
+   "document": "offer",
+   "text": "Angebot",
+   "channel": "electronic",
+   "procedure": "invitedContest",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.165.8.below-threshold"
+   ]
+  },
+  {
+   "document": "contestEntry",
+   "text": "Wettbewerbsarbeit",
+   "channel": "electronic",
+   "procedure": "invitedContest",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.165.8.below-threshold"
+   ]
+  },
+  {
+   "document": "orderConfirmation",
+   "text": "Auftragsbestätigung",
+   "channel": "electronic",
+   "procedure": "invitedContest",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.165.8.below-threshold"
+   ]
+  },
+  {
+   "document": "correction",
+   "text": "Korrektur oder Ergänzung eines Papierangebots",
+   "channel": "electronic",
+   "procedure": "invitedContest",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.165.8.below-threshold"
+   ]
+  },
+  {
+   "document": "juryRecord",
+   "text": "Dokumentation des Preisgerichts",
+   "channel": "electronic",
+   "procedure": "invitedContest",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.165.8.below-threshold"
+   ]
+  },
+  {
+   "document": "evidence",
+   "text": "Eignungsnachweis oder andere Beilage",
+   "channel": "electronic",
+   "procedure": "invitedContest",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "tenderDocuments",
+   "text": "Ausschreibungs- und Wettbewerbsunterlagen",
+   "channel": "paper",
+   "procedure": "invitedContest",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "request",
+   "text": "Teilnahmeantrag",
+   "channel": "paper",
+   "procedure": "invitedContest",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "offer",
+   "text": "Angebot",
+   "channel": "paper",
+   "procedure": "invitedContest",
+   "belowThreshold": true,
+   "form": "handwrittenDated",
+   "formText": "Datum und rechtsgültige Unterschrift",
+   "sources": [
+    "bvergg2018.127.1.z9.paper-offer"
+   ]
+  },
+  {
+   "document": "contestEntry",
+   "text": "Wettbewerbsarbeit",
+   "channel": "paper",
+   "procedure": "invitedContest",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "orderConfirmation",
+   "text": "Auftragsbestätigung",
+   "channel": "paper",
+   "procedure": "invitedContest",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "correction",
+   "text": "Korrektur oder Ergänzung eines Papierangebots",
+   "channel": "paper",
+   "procedure": "invitedContest",
+   "belowThreshold": true,
+   "form": "handwrittenDated",
+   "formText": "Datum und rechtsgültige Unterschrift",
+   "sources": [
+    "bvergg2018.126.6.correction"
+   ]
+  },
+  {
+   "document": "juryRecord",
+   "text": "Dokumentation des Preisgerichts",
+   "channel": "paper",
+   "procedure": "invitedContest",
+   "belowThreshold": true,
+   "form": "handwritten",
+   "formText": "Unterschrift",
+   "sources": [
+    "bvergg2018.165.6.jury"
+   ]
+  },
+  {
+   "document": "evidence",
+   "text": "Eignungsnachweis oder andere Beilage",
+   "channel": "paper",
+   "procedure": "invitedContest",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": []
+  },
+  {
+   "document": "tenderDocuments",
+   "text": "Ausschreibungs- und Wettbewerbsunterlagen",
+   "channel": "electronic",
+   "procedure": "directAward",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.46.1.exclusive"
+   ]
+  },
+  {
+   "document": "request",
+   "text": "Teilnahmeantrag",
+   "channel": "electronic",
+   "procedure": "directAward",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.46.1.exclusive"
+   ]
+  },
+  {
+   "document": "offer",
+   "text": "Angebot",
+   "channel": "electronic",
+   "procedure": "directAward",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.46.1.exclusive"
+   ]
+  },
+  {
+   "document": "contestEntry",
+   "text": "Wettbewerbsarbeit",
+   "channel": "electronic",
+   "procedure": "directAward",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.46.1.exclusive"
+   ]
+  },
+  {
+   "document": "orderConfirmation",
+   "text": "Auftragsbestätigung",
+   "channel": "electronic",
+   "procedure": "directAward",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.46.1.exclusive"
+   ]
+  },
+  {
+   "document": "correction",
+   "text": "Korrektur oder Ergänzung eines Papierangebots",
+   "channel": "electronic",
+   "procedure": "directAward",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.46.1.exclusive"
+   ]
+  },
+  {
+   "document": "juryRecord",
+   "text": "Dokumentation des Preisgerichts",
+   "channel": "electronic",
+   "procedure": "directAward",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.46.1.exclusive"
+   ]
+  },
+  {
+   "document": "evidence",
+   "text": "Eignungsnachweis oder andere Beilage",
+   "channel": "electronic",
+   "procedure": "directAward",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.46.1.exclusive"
+   ]
+  },
+  {
+   "document": "tenderDocuments",
+   "text": "Ausschreibungs- und Wettbewerbsunterlagen",
+   "channel": "paper",
+   "procedure": "directAward",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.46.1.exclusive"
+   ]
+  },
+  {
+   "document": "request",
+   "text": "Teilnahmeantrag",
+   "channel": "paper",
+   "procedure": "directAward",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.46.1.exclusive"
+   ]
+  },
+  {
+   "document": "offer",
+   "text": "Angebot",
+   "channel": "paper",
+   "procedure": "directAward",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.46.1.exclusive"
+   ]
+  },
+  {
+   "document": "contestEntry",
+   "text": "Wettbewerbsarbeit",
+   "channel": "paper",
+   "procedure": "directAward",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.46.1.exclusive"
+   ]
+  },
+  {
+   "document": "orderConfirmation",
+   "text": "Auftragsbestätigung",
+   "channel": "paper",
+   "procedure": "directAward",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.46.1.exclusive"
+   ]
+  },
+  {
+   "document": "correction",
+   "text": "Korrektur oder Ergänzung eines Papierangebots",
+   "channel": "paper",
+   "procedure": "directAward",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.46.1.exclusive"
+   ]
+  },
+  {
+   "document": "juryRecord",
+   "text": "Dokumentation des Preisgerichts",
+   "channel": "paper",
+   "procedure": "directAward",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.46.1.exclusive"
+   ]
+  },
+  {
+   "document": "evidence",
+   "text": "Eignungsnachweis oder andere Beilage",
+   "channel": "paper",
+   "procedure": "directAward",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.46.1.exclusive"
+   ]
+  },
+  {
+   "document": "tenderDocuments",
+   "text": "Ausschreibungs- und Wettbewerbsunterlagen",
+   "channel": "electronic",
+   "procedure": "directAward",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.46.1.exclusive"
+   ]
+  },
+  {
+   "document": "request",
+   "text": "Teilnahmeantrag",
+   "channel": "electronic",
+   "procedure": "directAward",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.46.1.exclusive"
+   ]
+  },
+  {
+   "document": "offer",
+   "text": "Angebot",
+   "channel": "electronic",
+   "procedure": "directAward",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.46.1.exclusive"
+   ]
+  },
+  {
+   "document": "contestEntry",
+   "text": "Wettbewerbsarbeit",
+   "channel": "electronic",
+   "procedure": "directAward",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.46.1.exclusive"
+   ]
+  },
+  {
+   "document": "orderConfirmation",
+   "text": "Auftragsbestätigung",
+   "channel": "electronic",
+   "procedure": "directAward",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.46.1.exclusive"
+   ]
+  },
+  {
+   "document": "correction",
+   "text": "Korrektur oder Ergänzung eines Papierangebots",
+   "channel": "electronic",
+   "procedure": "directAward",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.46.1.exclusive"
+   ]
+  },
+  {
+   "document": "juryRecord",
+   "text": "Dokumentation des Preisgerichts",
+   "channel": "electronic",
+   "procedure": "directAward",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.46.1.exclusive"
+   ]
+  },
+  {
+   "document": "evidence",
+   "text": "Eignungsnachweis oder andere Beilage",
+   "channel": "electronic",
+   "procedure": "directAward",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.46.1.exclusive"
+   ]
+  },
+  {
+   "document": "tenderDocuments",
+   "text": "Ausschreibungs- und Wettbewerbsunterlagen",
+   "channel": "paper",
+   "procedure": "directAward",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.46.1.exclusive"
+   ]
+  },
+  {
+   "document": "request",
+   "text": "Teilnahmeantrag",
+   "channel": "paper",
+   "procedure": "directAward",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.46.1.exclusive"
+   ]
+  },
+  {
+   "document": "offer",
+   "text": "Angebot",
+   "channel": "paper",
+   "procedure": "directAward",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.46.1.exclusive"
+   ]
+  },
+  {
+   "document": "contestEntry",
+   "text": "Wettbewerbsarbeit",
+   "channel": "paper",
+   "procedure": "directAward",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.46.1.exclusive"
+   ]
+  },
+  {
+   "document": "orderConfirmation",
+   "text": "Auftragsbestätigung",
+   "channel": "paper",
+   "procedure": "directAward",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.46.1.exclusive"
+   ]
+  },
+  {
+   "document": "correction",
+   "text": "Korrektur oder Ergänzung eines Papierangebots",
+   "channel": "paper",
+   "procedure": "directAward",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.46.1.exclusive"
+   ]
+  },
+  {
+   "document": "juryRecord",
+   "text": "Dokumentation des Preisgerichts",
+   "channel": "paper",
+   "procedure": "directAward",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.46.1.exclusive"
+   ]
+  },
+  {
+   "document": "evidence",
+   "text": "Eignungsnachweis oder andere Beilage",
+   "channel": "paper",
+   "procedure": "directAward",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.46.1.exclusive"
+   ]
+  },
+  {
+   "document": "tenderDocuments",
+   "text": "Ausschreibungs- und Wettbewerbsunterlagen",
+   "channel": "electronic",
+   "procedure": "directAwardWithNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.47.1.exclusive"
+   ]
+  },
+  {
+   "document": "request",
+   "text": "Teilnahmeantrag",
+   "channel": "electronic",
+   "procedure": "directAwardWithNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.47.1.exclusive"
+   ]
+  },
+  {
+   "document": "offer",
+   "text": "Angebot",
+   "channel": "electronic",
+   "procedure": "directAwardWithNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.47.1.exclusive"
+   ]
+  },
+  {
+   "document": "contestEntry",
+   "text": "Wettbewerbsarbeit",
+   "channel": "electronic",
+   "procedure": "directAwardWithNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.47.1.exclusive"
+   ]
+  },
+  {
+   "document": "orderConfirmation",
+   "text": "Auftragsbestätigung",
+   "channel": "electronic",
+   "procedure": "directAwardWithNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.47.1.exclusive"
+   ]
+  },
+  {
+   "document": "correction",
+   "text": "Korrektur oder Ergänzung eines Papierangebots",
+   "channel": "electronic",
+   "procedure": "directAwardWithNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.47.1.exclusive"
+   ]
+  },
+  {
+   "document": "juryRecord",
+   "text": "Dokumentation des Preisgerichts",
+   "channel": "electronic",
+   "procedure": "directAwardWithNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.47.1.exclusive"
+   ]
+  },
+  {
+   "document": "evidence",
+   "text": "Eignungsnachweis oder andere Beilage",
+   "channel": "electronic",
+   "procedure": "directAwardWithNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.47.1.exclusive"
+   ]
+  },
+  {
+   "document": "tenderDocuments",
+   "text": "Ausschreibungs- und Wettbewerbsunterlagen",
+   "channel": "paper",
+   "procedure": "directAwardWithNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.47.1.exclusive"
+   ]
+  },
+  {
+   "document": "request",
+   "text": "Teilnahmeantrag",
+   "channel": "paper",
+   "procedure": "directAwardWithNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.47.1.exclusive"
+   ]
+  },
+  {
+   "document": "offer",
+   "text": "Angebot",
+   "channel": "paper",
+   "procedure": "directAwardWithNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.47.1.exclusive"
+   ]
+  },
+  {
+   "document": "contestEntry",
+   "text": "Wettbewerbsarbeit",
+   "channel": "paper",
+   "procedure": "directAwardWithNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.47.1.exclusive"
+   ]
+  },
+  {
+   "document": "orderConfirmation",
+   "text": "Auftragsbestätigung",
+   "channel": "paper",
+   "procedure": "directAwardWithNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.47.1.exclusive"
+   ]
+  },
+  {
+   "document": "correction",
+   "text": "Korrektur oder Ergänzung eines Papierangebots",
+   "channel": "paper",
+   "procedure": "directAwardWithNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.47.1.exclusive"
+   ]
+  },
+  {
+   "document": "juryRecord",
+   "text": "Dokumentation des Preisgerichts",
+   "channel": "paper",
+   "procedure": "directAwardWithNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.47.1.exclusive"
+   ]
+  },
+  {
+   "document": "evidence",
+   "text": "Eignungsnachweis oder andere Beilage",
+   "channel": "paper",
+   "procedure": "directAwardWithNotice",
+   "belowThreshold": false,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.47.1.exclusive"
+   ]
+  },
+  {
+   "document": "tenderDocuments",
+   "text": "Ausschreibungs- und Wettbewerbsunterlagen",
+   "channel": "electronic",
+   "procedure": "directAwardWithNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.47.1.exclusive"
+   ]
+  },
+  {
+   "document": "request",
+   "text": "Teilnahmeantrag",
+   "channel": "electronic",
+   "procedure": "directAwardWithNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.47.1.exclusive"
+   ]
+  },
+  {
+   "document": "offer",
+   "text": "Angebot",
+   "channel": "electronic",
+   "procedure": "directAwardWithNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.47.1.exclusive"
+   ]
+  },
+  {
+   "document": "contestEntry",
+   "text": "Wettbewerbsarbeit",
+   "channel": "electronic",
+   "procedure": "directAwardWithNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.47.1.exclusive"
+   ]
+  },
+  {
+   "document": "orderConfirmation",
+   "text": "Auftragsbestätigung",
+   "channel": "electronic",
+   "procedure": "directAwardWithNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.47.1.exclusive"
+   ]
+  },
+  {
+   "document": "correction",
+   "text": "Korrektur oder Ergänzung eines Papierangebots",
+   "channel": "electronic",
+   "procedure": "directAwardWithNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.47.1.exclusive"
+   ]
+  },
+  {
+   "document": "juryRecord",
+   "text": "Dokumentation des Preisgerichts",
+   "channel": "electronic",
+   "procedure": "directAwardWithNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.47.1.exclusive"
+   ]
+  },
+  {
+   "document": "evidence",
+   "text": "Eignungsnachweis oder andere Beilage",
+   "channel": "electronic",
+   "procedure": "directAwardWithNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.47.1.exclusive"
+   ]
+  },
+  {
+   "document": "tenderDocuments",
+   "text": "Ausschreibungs- und Wettbewerbsunterlagen",
+   "channel": "paper",
+   "procedure": "directAwardWithNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.47.1.exclusive"
+   ]
+  },
+  {
+   "document": "request",
+   "text": "Teilnahmeantrag",
+   "channel": "paper",
+   "procedure": "directAwardWithNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.47.1.exclusive"
+   ]
+  },
+  {
+   "document": "offer",
+   "text": "Angebot",
+   "channel": "paper",
+   "procedure": "directAwardWithNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.47.1.exclusive"
+   ]
+  },
+  {
+   "document": "contestEntry",
+   "text": "Wettbewerbsarbeit",
+   "channel": "paper",
+   "procedure": "directAwardWithNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.47.1.exclusive"
+   ]
+  },
+  {
+   "document": "orderConfirmation",
+   "text": "Auftragsbestätigung",
+   "channel": "paper",
+   "procedure": "directAwardWithNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.47.1.exclusive"
+   ]
+  },
+  {
+   "document": "correction",
+   "text": "Korrektur oder Ergänzung eines Papierangebots",
+   "channel": "paper",
+   "procedure": "directAwardWithNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.47.1.exclusive"
+   ]
+  },
+  {
+   "document": "juryRecord",
+   "text": "Dokumentation des Preisgerichts",
+   "channel": "paper",
+   "procedure": "directAwardWithNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.47.1.exclusive"
+   ]
+  },
+  {
+   "document": "evidence",
+   "text": "Eignungsnachweis oder andere Beilage",
+   "channel": "paper",
+   "procedure": "directAwardWithNotice",
+   "belowThreshold": true,
+   "form": null,
+   "formText": "keine Signatur im Gesetz verlangt",
+   "sources": [
+    "bvergg2018.47.1.exclusive"
+   ]
+  }
+ ],
+ "openReadings": [
+  {
+   "id": "formRepairable",
+   "text": "Fehlende gesetzliche Form bei einer bindenden Erklärung: behebbar oder nicht",
+   "review": "L21"
+  }
+ ],
+ "cases": [
+  {
+   "id": "S-A-QES",
+   "description": "Elektronisches Angebot, qualifiziert signiert von der Geschäftsführerin mit Einzelvertretung.",
+   "document": "offer",
+   "documentText": "Angebot",
+   "channel": "electronic",
+   "procedure": "open",
+   "belowThreshold": false,
+   "mark": "qualifiedSignature",
+   "comparable": "no",
+   "dated": "yes",
+   "binding": "yes",
+   "registered": "yes",
+   "proofAttached": false,
+   "proofRule": "notRequired",
+   "signatureRequested": false,
+   "statutoryForm": "qualified",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ],
+   "finding": {
+    "status": "certain",
+    "outcome": "satisfied",
+    "text": "kein Mangel",
+    "grounds": [],
+    "reasons": []
+   }
+  },
+  {
+   "id": "S-A-Siegel",
+   "description": "Elektronisches Angebot mit qualifiziertem elektronischem Siegel des Unternehmens.",
+   "document": "offer",
+   "documentText": "Angebot",
+   "channel": "electronic",
+   "procedure": "open",
+   "belowThreshold": false,
+   "mark": "qualifiedSeal",
+   "comparable": "no",
+   "dated": "yes",
+   "binding": "yes",
+   "registered": "yes",
+   "proofAttached": false,
+   "proofRule": "notRequired",
+   "signatureRequested": false,
+   "statutoryForm": "qualified",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ],
+   "finding": {
+    "status": "certain",
+    "outcome": "satisfied",
+    "text": "kein Mangel",
+    "grounds": [],
+    "reasons": []
+   }
+  },
+  {
+   "id": "S-A-Plattform",
+   "description": "Angebot ohne Signatur; die Vergabeplattform sichert Echtheit und Unverfälschtheit nachweislich gleichwertig.",
+   "document": "offer",
+   "documentText": "Angebot",
+   "channel": "electronic",
+   "procedure": "open",
+   "belowThreshold": false,
+   "mark": "unsigned",
+   "comparable": "yes",
+   "dated": "yes",
+   "binding": "yes",
+   "registered": "yes",
+   "proofAttached": false,
+   "proofRule": "notRequired",
+   "signatureRequested": false,
+   "statutoryForm": "qualified",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ],
+   "finding": {
+    "status": "certain",
+    "outcome": "satisfied",
+    "text": "kein Mangel",
+    "grounds": [],
+    "reasons": []
+   }
+  },
+  {
+   "id": "S-A-Plattform?",
+   "description": "Wie zuvor, ob die Plattform gleichwertig sichert, ist ungeklärt.",
+   "document": "offer",
+   "documentText": "Angebot",
+   "channel": "electronic",
+   "procedure": "open",
+   "belowThreshold": false,
+   "mark": "unsigned",
+   "comparable": "unknown",
+   "dated": "yes",
+   "binding": "yes",
+   "registered": "yes",
+   "proofAttached": false,
+   "proofRule": "notRequired",
+   "signatureRequested": false,
+   "statutoryForm": "qualified",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable",
+    "bvergg2018.141.1.z7.defects"
+   ],
+   "finding": {
+    "status": "open",
+    "outcome": null,
+    "text": "offen",
+    "grounds": [
+     "formMissing"
+    ],
+    "reasons": [
+     "ob die fehlende Form nachgeholt werden kann",
+     "ob die Übermittlung einer qualifizierten Signatur gleichwertig ist"
+    ]
+   }
+  },
+  {
+   "id": "S-A-Scan",
+   "description": "Elektronisches Angebot mit eingescannter Unterschrift einer vertretungsbefugten Person.",
+   "document": "offer",
+   "documentText": "Angebot",
+   "channel": "electronic",
+   "procedure": "open",
+   "belowThreshold": false,
+   "mark": "scanned",
+   "comparable": "no",
+   "dated": "yes",
+   "binding": "yes",
+   "registered": "yes",
+   "proofAttached": false,
+   "proofRule": "notRequired",
+   "signatureRequested": false,
+   "statutoryForm": "qualified",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable",
+    "bvergg2018.141.1.z7.defects"
+   ],
+   "finding": {
+    "status": "open",
+    "outcome": null,
+    "text": "offen",
+    "grounds": [
+     "formMissing"
+    ],
+    "reasons": [
+     "ob die fehlende Form nachgeholt werden kann"
+    ]
+   }
+  },
+  {
+   "id": "S-A-Scan-unbefugt",
+   "description": "Wie zuvor, unterschrieben hat eine Person ohne jede Vollmacht.",
+   "document": "offer",
+   "documentText": "Angebot",
+   "channel": "electronic",
+   "procedure": "open",
+   "belowThreshold": false,
+   "mark": "scanned",
+   "comparable": "no",
+   "dated": "yes",
+   "binding": "no",
+   "registered": "no",
+   "proofAttached": false,
+   "proofRule": "notRequired",
+   "signatureRequested": false,
+   "statutoryForm": "qualified",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable",
+    "bvergg2018.141.1.z7.defects"
+   ],
+   "finding": {
+    "status": "certain",
+    "outcome": "excluded",
+    "text": "nicht behebbarer Mangel",
+    "grounds": [
+     "notBinding",
+     "formMissing"
+    ],
+    "reasons": [
+     "bindet das Unternehmen nicht",
+     "gesetzliche Form fehlt"
+    ]
+   }
+  },
+  {
+   "id": "S-A-Prokura",
+   "description": "Qualifiziert signiert von einem Prokuristen, laut Firmenbuch nur gemeinsam vertretungsbefugt, aber wirksam zur Alleinzeichnung bevollmächtigt; die Ausschreibung verlangt keinen Nachweis.",
+   "document": "offer",
+   "documentText": "Angebot",
+   "channel": "electronic",
+   "procedure": "open",
+   "belowThreshold": false,
+   "mark": "qualifiedSignature",
+   "comparable": "no",
+   "dated": "yes",
+   "binding": "yes",
+   "registered": "no",
+   "proofAttached": false,
+   "proofRule": "notRequired",
+   "signatureRequested": false,
+   "statutoryForm": "qualified",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ],
+   "finding": {
+    "status": "certain",
+    "outcome": "satisfied",
+    "text": "kein Mangel",
+    "grounds": [],
+    "reasons": []
+   }
+  },
+  {
+   "id": "S-A-Prokura-Nachweis",
+   "description": "Wie zuvor; die Ausschreibung verlangt die Vollmacht, sie liegt nicht bei.",
+   "document": "offer",
+   "documentText": "Angebot",
+   "channel": "electronic",
+   "procedure": "open",
+   "belowThreshold": false,
+   "mark": "qualifiedSignature",
+   "comparable": "no",
+   "dated": "yes",
+   "binding": "yes",
+   "registered": "no",
+   "proofAttached": false,
+   "proofRule": "required",
+   "signatureRequested": false,
+   "statutoryForm": "qualified",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable",
+    "bvergg2018.141.1.z7.defects"
+   ],
+   "finding": {
+    "status": "certain",
+    "outcome": "repairable",
+    "text": "behebbarer Mangel",
+    "grounds": [
+     "proofMissing"
+    ],
+    "reasons": [
+     "verlangter Nachweis der Vertretungsmacht fehlt"
+    ]
+   }
+  },
+  {
+   "id": "S-A-Prokura-Ausscheiden",
+   "description": "Wie zuvor; laut Ausschreibung ist die Vollmacht bei sonstigem Ausscheiden mit dem Angebot vorzulegen.",
+   "document": "offer",
+   "documentText": "Angebot",
+   "channel": "electronic",
+   "procedure": "open",
+   "belowThreshold": false,
+   "mark": "qualifiedSignature",
+   "comparable": "no",
+   "dated": "yes",
+   "binding": "yes",
+   "registered": "no",
+   "proofAttached": false,
+   "proofRule": "requiredOrExcluded",
+   "signatureRequested": false,
+   "statutoryForm": "qualified",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable",
+    "bvergg2018.141.1.z7.defects"
+   ],
+   "finding": {
+    "status": "certain",
+    "outcome": "excluded",
+    "text": "nicht behebbarer Mangel",
+    "grounds": [
+     "proofMissing"
+    ],
+    "reasons": [
+     "verlangter Nachweis der Vertretungsmacht fehlt"
+    ]
+   }
+  },
+  {
+   "id": "S-A-Prokura?",
+   "description": "Signiert von einem nur gemeinsam vertretungsbefugten Prokuristen; ob er bevollmächtigt war, ist ungeklärt.",
+   "document": "offer",
+   "documentText": "Angebot",
+   "channel": "electronic",
+   "procedure": "open",
+   "belowThreshold": false,
+   "mark": "qualifiedSignature",
+   "comparable": "no",
+   "dated": "yes",
+   "binding": "unknown",
+   "registered": "no",
+   "proofAttached": false,
+   "proofRule": "notRequired",
+   "signatureRequested": false,
+   "statutoryForm": "qualified",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable",
+    "bvergg2018.141.1.z7.defects"
+   ],
+   "finding": {
+    "status": "open",
+    "outcome": null,
+    "text": "offen",
+    "grounds": [
+     "notBinding"
+    ],
+    "reasons": [
+     "ob die unterzeichnende Person den Unternehmer binden kann"
+    ]
+   }
+  },
+  {
+   "id": "S-A-Papier",
+   "description": "Papierangebot im Unterschwellenbereich, datiert und rechtsgültig unterschrieben.",
+   "document": "offer",
+   "documentText": "Angebot",
+   "channel": "paper",
+   "procedure": "open",
+   "belowThreshold": true,
+   "mark": "handwritten",
+   "comparable": "no",
+   "dated": "yes",
+   "binding": "yes",
+   "registered": "yes",
+   "proofAttached": false,
+   "proofRule": "notRequired",
+   "signatureRequested": false,
+   "statutoryForm": "handwrittenDated",
+   "sources": [
+    "bvergg2018.127.1.z9.paper-offer"
+   ],
+   "finding": {
+    "status": "certain",
+    "outcome": "satisfied",
+    "text": "kein Mangel",
+    "grounds": [],
+    "reasons": []
+   }
+  },
+  {
+   "id": "S-A-Papier-Datum",
+   "description": "Wie zuvor, ohne Datum.",
+   "document": "offer",
+   "documentText": "Angebot",
+   "channel": "paper",
+   "procedure": "open",
+   "belowThreshold": true,
+   "mark": "handwritten",
+   "comparable": "no",
+   "dated": "no",
+   "binding": "yes",
+   "registered": "yes",
+   "proofAttached": false,
+   "proofRule": "notRequired",
+   "signatureRequested": false,
+   "statutoryForm": "handwrittenDated",
+   "sources": [
+    "bvergg2018.127.1.z9.paper-offer",
+    "bvergg2018.141.1.z7.defects"
+   ],
+   "finding": {
+    "status": "open",
+    "outcome": null,
+    "text": "offen",
+    "grounds": [
+     "formMissing"
+    ],
+    "reasons": [
+     "ob die fehlende Form nachgeholt werden kann"
+    ]
+   }
+  },
+  {
+   "id": "S-A-Papier-ohne",
+   "description": "Papierangebot ohne Unterschrift; auch sonst bindet nichts den Bieter.",
+   "document": "offer",
+   "documentText": "Angebot",
+   "channel": "paper",
+   "procedure": "open",
+   "belowThreshold": true,
+   "mark": "unsigned",
+   "comparable": "no",
+   "dated": "yes",
+   "binding": "no",
+   "registered": "yes",
+   "proofAttached": false,
+   "proofRule": "notRequired",
+   "signatureRequested": false,
+   "statutoryForm": "handwrittenDated",
+   "sources": [
+    "bvergg2018.127.1.z9.paper-offer",
+    "bvergg2018.141.1.z7.defects"
+   ],
+   "finding": {
+    "status": "certain",
+    "outcome": "excluded",
+    "text": "nicht behebbarer Mangel",
+    "grounds": [
+     "notBinding",
+     "formMissing"
+    ],
+    "reasons": [
+     "bindet das Unternehmen nicht",
+     "gesetzliche Form fehlt"
+    ]
+   }
+  },
+  {
+   "id": "S-A-Papier-oben",
+   "description": "Unterschriebenes Papierangebot im Oberschwellenbereich.",
+   "document": "offer",
+   "documentText": "Angebot",
+   "channel": "paper",
+   "procedure": "open",
+   "belowThreshold": false,
+   "mark": "handwritten",
+   "comparable": "no",
+   "dated": "yes",
+   "binding": "yes",
+   "registered": "yes",
+   "proofAttached": false,
+   "proofRule": "notRequired",
+   "signatureRequested": false,
+   "statutoryForm": "handwrittenDated",
+   "sources": [
+    "bvergg2018.127.1.z9.paper-offer"
+   ],
+   "finding": {
+    "status": "open",
+    "outcome": null,
+    "text": "offen",
+    "grounds": [],
+    "reasons": [
+     "Papierform ist im Oberschwellenbereich nur ausnahmsweise zulässig (§ 48 Abs. 6, § 126 Abs. 2)"
+    ]
+   }
+  },
+  {
+   "id": "S-T-ohne",
+   "description": "Teilnahmeantrag mit nur einfacher elektronischer Signatur.",
+   "document": "request",
+   "documentText": "Teilnahmeantrag",
+   "channel": "electronic",
+   "procedure": "restrictedWithNotice",
+   "belowThreshold": false,
+   "mark": "simpleElectronic",
+   "comparable": "no",
+   "dated": "yes",
+   "binding": "yes",
+   "registered": "yes",
+   "proofAttached": false,
+   "proofRule": "notRequired",
+   "signatureRequested": false,
+   "statutoryForm": "qualified",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable",
+    "bvergg2018.141.1.z7.defects"
+   ],
+   "finding": {
+    "status": "open",
+    "outcome": null,
+    "text": "offen",
+    "grounds": [
+     "formMissing"
+    ],
+    "reasons": [
+     "ob die fehlende Form nachgeholt werden kann"
+    ]
+   }
+  },
+  {
+   "id": "S-N-ohne",
+   "description": "Firmenbuchauszug ohne Unterschrift; die Ausschreibung verlangt keine.",
+   "document": "evidence",
+   "documentText": "Eignungsnachweis oder andere Beilage",
+   "channel": "electronic",
+   "procedure": "open",
+   "belowThreshold": false,
+   "mark": "unsigned",
+   "comparable": "no",
+   "dated": "yes",
+   "binding": "yes",
+   "registered": "yes",
+   "proofAttached": false,
+   "proofRule": "notRequired",
+   "signatureRequested": false,
+   "statutoryForm": null,
+   "sources": [],
+   "finding": {
+    "status": "certain",
+    "outcome": "satisfied",
+    "text": "kein Mangel",
+    "grounds": [],
+    "reasons": []
+   }
+  },
+  {
+   "id": "S-N-verlangt",
+   "description": "Formblatt ohne Unterschrift, die Ausschreibung verlangt sie auf diesem Blatt.",
+   "document": "evidence",
+   "documentText": "Eignungsnachweis oder andere Beilage",
+   "channel": "electronic",
+   "procedure": "open",
+   "belowThreshold": false,
+   "mark": "unsigned",
+   "comparable": "no",
+   "dated": "yes",
+   "binding": "yes",
+   "registered": "yes",
+   "proofAttached": false,
+   "proofRule": "notRequired",
+   "signatureRequested": true,
+   "statutoryForm": null,
+   "sources": [
+    "bvergg2018.80.3.completion"
+   ],
+   "finding": {
+    "status": "certain",
+    "outcome": "repairable",
+    "text": "behebbarer Mangel",
+    "grounds": [
+     "evidenceUnsigned"
+    ],
+    "reasons": [
+     "verlangte Unterschrift auf dem Nachweis fehlt"
+    ]
+   }
+  },
+  {
+   "id": "S-W-unten",
+   "description": "Teilnahmeantrag bei einem Wettbewerb im Unterschwellenbereich, elektronisch ohne Signatur.",
+   "document": "request",
+   "documentText": "Teilnahmeantrag",
+   "channel": "electronic",
+   "procedure": "restrictedContest",
+   "belowThreshold": true,
+   "mark": "unsigned",
+   "comparable": "no",
+   "dated": "yes",
+   "binding": "yes",
+   "registered": "yes",
+   "proofAttached": false,
+   "proofRule": "notRequired",
+   "signatureRequested": false,
+   "statutoryForm": null,
+   "sources": [
+    "bvergg2018.165.8.below-threshold"
+   ],
+   "finding": {
+    "status": "certain",
+    "outcome": "satisfied",
+    "text": "kein Mangel",
+    "grounds": [],
+    "reasons": []
+   }
+  },
+  {
+   "id": "S-D-Mail",
+   "description": "Angebot bei einer Direktvergabe per E-Mail ohne Signatur; der Absender bindet das Unternehmen.",
+   "document": "offer",
+   "documentText": "Angebot",
+   "channel": "electronic",
+   "procedure": "directAward",
+   "belowThreshold": true,
+   "mark": "unsigned",
+   "comparable": "no",
+   "dated": "yes",
+   "binding": "yes",
+   "registered": "yes",
+   "proofAttached": false,
+   "proofRule": "notRequired",
+   "signatureRequested": false,
+   "statutoryForm": null,
+   "sources": [
+    "bvergg2018.46.1.exclusive"
+   ],
+   "finding": {
+    "status": "certain",
+    "outcome": "satisfied",
+    "text": "kein Mangel",
+    "grounds": [],
+    "reasons": []
+   }
+  },
+  {
+   "id": "S-A-ungeprüft",
+   "description": "Elektronisches Angebot, dessen Signatur noch nicht geprüft wurde.",
+   "document": "offer",
+   "documentText": "Angebot",
+   "channel": "electronic",
+   "procedure": "open",
+   "belowThreshold": false,
+   "mark": null,
+   "comparable": "no",
+   "dated": "yes",
+   "binding": "yes",
+   "registered": "yes",
+   "proofAttached": false,
+   "proofRule": "notRequired",
+   "signatureRequested": false,
+   "statutoryForm": "qualified",
+   "sources": [
+    "bvergg2018.48.2.electronic",
+    "bvergg2018.48.12.documents",
+    "bvergg2018.48.12.qualified",
+    "bvergg2018.48.12.comparable"
+   ],
+   "finding": {
+    "status": "open",
+    "outcome": null,
+    "text": "offen",
+    "grounds": [],
+    "reasons": [
+     "Unterlage ist noch nicht auf Signaturen geprüft"
+    ]
+   }
+  }
+ ]
+}

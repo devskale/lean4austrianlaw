@@ -14,6 +14,7 @@ Verwendung: python3 scripts/gegenprobe.py [demo.json]
 """
 import calendar
 import datetime
+import itertools
 import json
 import re
 import sys
@@ -205,6 +206,67 @@ def expect_certificate(statutory, case):
     return results.pop() if len(results) == 1 else None
 
 
+def signature_rules():
+    """Unterlagen und Formen des § 48 Abs. 12 und der §§ 126, 127, 165 BVergG 2018, aus dem Wortlaut gelesen."""
+    excerpts = excerpt_index()
+    words = {"tenderDocuments": "Ausschreibungs- und Wettbewerbsunterlagen", "request": "Teilnahmeanträgen", "offer": "Angeboten",
+             "contestEntry": "Wettbewerbsarbeiten", "orderConfirmation": "Auftragsbestätigungen", "evidence": "Nachweise"}
+    listed = {key for key, word in words.items() if word in excerpts["bvergg2018.48.12.documents"]}
+    marks = {key for key, word in {"qualifiedSignature": "qualifizierten elektronischen Signatur", "officialSignature": "Amtssignatur",
+                                   "qualifiedSeal": "qualifizierten elektronischen Siegel", "simpleElectronic": "einfachen",
+                                   "scanned": "eingescannt"}.items() if word in excerpts["bvergg2018.48.12.qualified"]}
+    paper = {key: ("Unterschrift" in excerpts[i] or "unterfertig" in excerpts[i].lower(), "Datum" in excerpts[i])
+             for key, i in {"offer": "bvergg2018.127.1.z9.paper-offer", "correction": "bvergg2018.126.6.correction",
+                            "juryRecord": "bvergg2018.165.6.jury"}.items()}
+    if not all(signed for signed, _ in paper.values()):
+        raise SystemExit("BVergG 2018: Unterschrift bei Papierunterlagen nicht gefunden")
+    for i in ("bvergg2018.46.1.exclusive", "bvergg2018.47.1.exclusive"):
+        listed_direct = {int(n) for n in re.findall(r"(?<![\d.])\d+(?= Abs|, |$)", excerpts[i].split("4. Teil")[0])}
+        if listed_direct & {48, 126, 127}:
+            raise SystemExit(f"{i}: Formvorschriften gelten auch für Direktvergaben")
+    return listed, marks, {key: dated for key, (_, dated) in paper.items()}
+
+
+def expect_form(rules, row):
+    listed, _, paper = rules
+    if row["procedure"].startswith("directAward"):
+        return None
+    if row["channel"] == "electronic":
+        exempt = row["procedure"].endswith("Contest") and row["belowThreshold"]
+        return "qualified" if row["document"] in listed and not exempt else None
+    if row["document"] not in paper:
+        return None
+    return "handwrittenDated" if paper[row["document"]] else "handwritten"
+
+
+def expect_signature(rules, case):
+    """Alle Sachverhalte in beiden Lesarten; das schwerste Übel entscheidet."""
+    form = expect_form(rules, case)
+    if form != case["statutoryForm"]:
+        return "gesetzliche Form weicht ab"
+    evidence = case["document"] == "evidence"
+    if case["mark"] is None or case["document"] not in ("offer", "request", "evidence"):
+        return None
+    if evidence:
+        return "repairable" if case["signatureRequested"] and case["mark"] == "unsigned" else "satisfied"
+    if case["channel"] == "paper" and not case["belowThreshold"] and not case["procedure"].startswith("directAward"):
+        return None
+    span = {"yes": (True,), "no": (False,)}
+    fact = {key: span.get(case[key], (True, False)) for key in ("comparable", "dated", "binding", "registered")}
+    results = set()
+    for comparable, dated, binding, registered, lenient in itertools.product(*fact.values(), (True, False)):
+        level = 0 if binding else 2
+        kept = {None: True, "qualified": case["mark"] in rules[1] or comparable,
+                "handwritten": case["mark"] == "handwritten",
+                "handwrittenDated": case["mark"] == "handwritten" and dated}[form]
+        if not kept:
+            level = max(level, 1 if lenient else 2)
+        if case["proofRule"] != "notRequired" and not registered and not case["proofAttached"]:
+            level = max(level, 2 if case["proofRule"] == "requiredOrExcluded" else 1)
+        results.add(("satisfied", "repairable", "excluded")[level])
+    return results.pop() if len(results) == 1 else None
+
+
 def outcome(finding):
     return finding["range"] if finding["status"] == "certain" else None
 
@@ -260,10 +322,16 @@ def main():
         if result != case["finding"]["fits"]:
             errors.append(f"Nachweisfall {case['id']}: {result} erwartet, Lean meldet {case['finding']['fits']}")
 
+    form_rules = signature_rules()
+    for case in demo["signatureCases"]:
+        result = expect_signature(form_rules, case)
+        if result != case["finding"]["outcome"]:
+            errors.append(f"Signaturfall {case['id']}: {result} erwartet, Lean meldet {case['finding']['outcome']}")
+
     if errors:
         print("\n".join(errors), file=sys.stderr)
         raise SystemExit(1)
-    print(f"Gegenprobe: {len(expected)} Tabellenzeilen, {len(demo['cases'])} Fälle, {lots_checked} Lose, {len(demo['leaseCases'])} Mietfälle und {len(demo['certificateCases'])} Nachweisfälle "
+    print(f"Gegenprobe: {len(expected)} Tabellenzeilen, {len(demo['cases'])} Fälle, {lots_checked} Lose, {len(demo['leaseCases'])} Mietfälle, {len(demo['certificateCases'])} Nachweisfälle und {len(demo['signatureCases'])} Signaturfälle "
           "unabhängig nachgerechnet, alle Ergebnisse stimmen mit Lean überein.")
 
 

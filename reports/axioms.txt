@@ -260,6 +260,24 @@
 'AustrianLegalLean.BVergG2018.Certificates.certificate_cases_checked' does not depend on any axioms
 'AustrianLegalLean.BVergG2018.Certificates.certificate_cases_ids_unique' does not depend on any axioms
 'AustrianLegalLean.BVergG2018.Certificates.counting_differs' does not depend on any axioms
+'AustrianLegalLean.BVergG2018.Signatures.evidence_no_statutory_form' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.Signatures.direct_award_no_statutory_form' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.Signatures.electronic_offer_qualified' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.Signatures.readings_complete' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.Signatures.not_binding_excluded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AustrianLegalLean.BVergG2018.Signatures.register_irrelevant' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.Signatures.qualified_offer_satisfied' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.Signatures.reading_irrelevant_if_form_met' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.Signatures.evidence_never_excluded' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.Signatures.mem_situations' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.Signatures.outcome_beq' does not depend on any axioms
+'AustrianLegalLean.BVergG2018.Signatures.assess_sound' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.Signatures.assess_usable' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.Signatures.assess_open_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AustrianLegalLean.BVergG2018.Signatures.signature_cases_checked' does not depend on any axioms
+'AustrianLegalLean.BVergG2018.Signatures.signature_cases_ids_unique' does not depend on any axioms
 'AustrianLegalLean.Rechner.thresholds_constant' depends on axioms: [propext]
 'AustrianLegalLean.Rechner.candidates_constant' depends on axioms: [propext, Quot.sound]
 'AustrianLegalLean.Rechner.labelled_amounts' depends on axioms: [propext]

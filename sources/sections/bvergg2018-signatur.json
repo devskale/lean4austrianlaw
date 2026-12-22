@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "sourceId": "ris-brkons-bvergg2018-20261210",
+  "sections": [
+    {
+      "paragraph": "48",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.48.2.electronic",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Soweit die Kommunikation zwischen öffentlichem Auftraggeber und Unternehmer in einem Vergabeverfahren elektronisch erfolgt oder zu erfolgen hat, gelten die folgenden Absätze.",
+          "status": "modeled",
+          "premises": [
+            "Ob elektronisch übermittelt wurde, ist eine Fallfeststellung."
+          ]
+        },
+        {
+          "id": "bvergg2018.48.12.documents",
+          "absatz": "12",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei Übermittlung von Ausschreibungs- und Wettbewerbsunterlagen, Teilnahmeanträgen, Angeboten, Wettbewerbsarbeiten sowie Auftragsbestätigungen",
+          "status": "modeled",
+          "premises": [
+            "Dass Eignungsnachweise fehlen, ergibt sich aus der Aufzählung.",
+            "Die bis 28.2.2026 geltende Fassung lautet in diesem Absatz gleich."
+          ]
+        },
+        {
+          "id": "bvergg2018.48.12.qualified",
+          "absatz": "12",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "sind diese mit einer qualifizierten elektronischen Signatur, einem qualifizierten elektronischen Siegel oder einer Amtssignatur gemäß § 19 Abs. 1",
+          "status": "modeled",
+          "premises": [
+            "Ob eine Signatur technisch gültig ist, ist eine Fallfeststellung.",
+            "Die bis 28.2.2026 geltende Fassung lautet in diesem Absatz gleich."
+          ]
+        },
+        {
+          "id": "bvergg2018.48.12.comparable",
+          "absatz": "12",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "hat die Übermittlung so zu erfolgen, dass die Vollständigkeit, Echtheit und Unverfälschtheit der Datensätze mit einer Qualität gewährleistet ist, die mit der Qualität einer qualifizierten elektronischen Signatur bzw. eines qualifizierten elektronischen Siegels vergleichbar ist",
+          "status": "modeled",
+          "premises": [
+            "Ob eine Plattform das leistet, ist eine Fallfeststellung.",
+            "Die bis 28.2.2026 geltende Fassung lautet in diesem Absatz gleich."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "126",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.126.2.z1.electronic-offers",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": "1",
+          "excerpt": "ein Vergabeverfahren im Oberschwellenbereich durchgeführt wird",
+          "status": "documented",
+          "premises": [
+            "Nicht modelliert: Ausnahmen nach § 48 Abs. 6; Papierangebote im Oberschwellenbereich bleiben im Modell offen."
+          ]
+        },
+        {
+          "id": "bvergg2018.126.6.correction",
+          "absatz": "6",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Sie müssen unter Angabe des Datums durch rechtsgültige Unterschrift bestätigt werden.",
+          "status": "modeled",
+          "premises": [
+            "Gemeint sind Korrekturen und Ergänzungen in Angeboten in Papierform (Satz 1 und 2)."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "127",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.127.1.z9.paper-offer",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": "9",
+          "excerpt": "bei Angeboten in Papierform Datum und rechtsgültige Unterfertigung des Bieters",
+          "status": "modeled",
+          "premises": [
+            "Ob die Unterfertigung rechtsgültig ist, richtet sich nach Zivilrecht und ist eine Fallfeststellung (Review-Bogen L22)."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "138",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.138.1.clarification",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "werden Mängel festgestellt, so ist, sofern die Unklarheiten für die Beurteilung der Angebote von Bedeutung sind, vom Bieter eine verbindliche Aufklärung zu verlangen",
+          "status": "documented",
+          "premises": [
+            "Nicht modelliert: Ablauf der Aufklärung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "141",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.141.1.z7.defects",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": "7",
+          "excerpt": "fehlerhafte oder unvollständige Angebote, wenn deren Mängel nicht behoben wurden oder nicht behebbar sind",
+          "status": "modeled",
+          "premises": [
+            "Welche Mängel behebbar sind, sagt das Gesetz nicht; für die fehlende Form sind beide Lesarten codiert (Review-Bogen L21)."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "165",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.165.6.jury",
+          "absatz": "6",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Diese Dokumentation ist, falls sie nicht in elektronischer Form erstellt wird, von den Preisrichtern zu unterfertigen.",
+          "status": "modeled",
+          "premises": []
+        },
+        {
+          "id": "bvergg2018.165.8.below-threshold",
+          "absatz": "8",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Abweichend zu § 163 gilt § 48 Abs. 11 und 12 nicht im Unterschwellenbereich.",
+          "status": "modeled",
+          "premises": []
+        }
+      ]
+    }
+  ]
+}

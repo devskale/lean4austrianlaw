@@ -393,6 +393,17 @@
           "premises": [
             "Nicht modelliert: Pflicht zur Nachforderung im Oberschwellenbereich."
           ]
+        },
+        {
+          "id": "bvergg2018.80.3.completion",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der öffentliche Auftraggeber kann die Vorlage, Vervollständigung bzw. Erläuterung bestimmter Nachweise binnen einer angemessenen Frist von bestimmten Bewerbern oder Bietern",
+          "status": "modeled",
+          "premises": [
+            "Dass eine fehlende Unterschrift auf einem Nachweis so nachgeholt werden kann, ist Auslegung (Review-Bogen L22)."
+          ]
         }
       ]
     },

@@ -1,6 +1,7 @@
 import AustrianLegalLean.Statutes.BVergG2018.LotCases
 import AustrianLegalLean.Statutes.MRG.Lease
 import AustrianLegalLean.Statutes.BVergG2018.Certificates
+import AustrianLegalLean.Statutes.BVergG2018.Signatures
 import AustrianLegalLean.Statutes.Generated.BVergG2018References
 import AustrianLegalLean.Statutes.Generated.BVergGKonz2018References
 import AustrianLegalLean.Statutes.Generated.BVergGVS2012References
@@ -39,8 +40,9 @@ def pinnedAggregate := "760c6bf9b93559b172119ae06d4596765c8ebd0bf15a7cd05ff61c34
 /-- RIS-Dokumentnummern der herangezogenen Paragraphen. -/
 def documents : List (String × String) :=
   [("12", "NOR40206713"), ("13", "NOR40206714"), ("14", "NOR40206715"), ("15", "NOR40276039"),
-    ("16", "NOR40276040"), ("46", "NOR40276048"), ("47", "NOR40276049"), ("79", "NOR40276064"),
-    ("81", "NOR40215340"), ("82", "NOR40276066"), ("376", "NOR40276156")]
+    ("16", "NOR40276040"), ("46", "NOR40276048"), ("47", "NOR40276049"), ("48", "NOR40276050"),
+    ("79", "NOR40276064"), ("80", "NOR40276065"), ("81", "NOR40215340"), ("82", "NOR40276066"), ("126", "NOR40207190"),
+    ("127", "NOR40206828"), ("141", "NOR40206842"), ("165", "NOR40206866"), ("376", "NOR40276156")]
 
 namespace Json
 
@@ -380,6 +382,23 @@ def rules : List Rule :=
         "AustrianLegalLean.Date.plusMonths_mono",
         "AustrianLegalLean.Date.minusMonths_le_of_le_plusMonths",
         "AustrianLegalLean.Date.le_plusMonths_iff"] },
+    { ruleId := "signatureForm", sources := Signatures.allStatements,
+      theorems := ["AustrianLegalLean.BVergG2018.Signatures.evidence_no_statutory_form",
+        "AustrianLegalLean.BVergG2018.Signatures.direct_award_no_statutory_form",
+        "AustrianLegalLean.BVergG2018.Signatures.electronic_offer_qualified",
+        "AustrianLegalLean.BVergG2018.Signatures.readings_complete",
+        "AustrianLegalLean.BVergG2018.Signatures.not_binding_excluded",
+        "AustrianLegalLean.BVergG2018.Signatures.register_irrelevant",
+        "AustrianLegalLean.BVergG2018.Signatures.qualified_offer_satisfied",
+        "AustrianLegalLean.BVergG2018.Signatures.reading_irrelevant_if_form_met",
+        "AustrianLegalLean.BVergG2018.Signatures.evidence_never_excluded",
+        "AustrianLegalLean.BVergG2018.Signatures.mem_situations",
+        "AustrianLegalLean.BVergG2018.Signatures.outcome_beq",
+        "AustrianLegalLean.BVergG2018.Signatures.assess_sound",
+        "AustrianLegalLean.BVergG2018.Signatures.assess_usable",
+        "AustrianLegalLean.BVergG2018.Signatures.assess_open_witness",
+        "AustrianLegalLean.BVergG2018.Signatures.signature_cases_checked",
+        "AustrianLegalLean.BVergG2018.Signatures.signature_cases_ids_unique"] },
     { ruleId := "dates", sources := [],
       theorems := ["AustrianLegalLean.Dates.citedDates_calendar", "AustrianLegalLean.Dates.september31_rejected"] },
     { ruleId := "fineReferences", sources := [],
@@ -968,6 +987,126 @@ def certificateRulesJson : String :=
        ("latest", "„letztgültig“: zuletzt ausgestellt oder am maßgeblichen Tag noch zutreffend", "L20")]),
     ("cases", arrayOf certificateCaseJson Certificates.certificateCases)]
 
+def tagDocument : Signatures.Document → String
+  | .tenderDocuments => "tenderDocuments"
+  | .request => "request"
+  | .offer => "offer"
+  | .contestEntry => "contestEntry"
+  | .orderConfirmation => "orderConfirmation"
+  | .correction => "correction"
+  | .juryRecord => "juryRecord"
+  | .evidence => "evidence"
+
+def documentLabel : Signatures.Document → String
+  | .tenderDocuments => "Ausschreibungs- und Wettbewerbsunterlagen"
+  | .request => "Teilnahmeantrag"
+  | .offer => "Angebot"
+  | .contestEntry => "Wettbewerbsarbeit"
+  | .orderConfirmation => "Auftragsbestätigung"
+  | .correction => "Korrektur oder Ergänzung eines Papierangebots"
+  | .juryRecord => "Dokumentation des Preisgerichts"
+  | .evidence => "Eignungsnachweis oder andere Beilage"
+
+def tagChannel : Signatures.Channel → String
+  | .electronic => "electronic"
+  | .paper => "paper"
+
+def tagMark : Signatures.Mark → String
+  | .qualifiedSignature => "qualifiedSignature"
+  | .qualifiedSeal => "qualifiedSeal"
+  | .officialSignature => "officialSignature"
+  | .simpleElectronic => "simpleElectronic"
+  | .scanned => "scanned"
+  | .handwritten => "handwritten"
+  | .unsigned => "unsigned"
+
+def tagFormRule : Signatures.FormRule → String
+  | .qualified => "qualified"
+  | .handwritten => "handwritten"
+  | .handwrittenDated => "handwrittenDated"
+
+def formRuleText : Option Signatures.FormRule → String
+  | some .qualified => "qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung"
+  | some .handwritten => "Unterschrift"
+  | some .handwrittenDated => "Datum und rechtsgültige Unterschrift"
+  | none => "keine Signatur im Gesetz verlangt"
+
+def tagProofRule : Signatures.ProofRule → String
+  | .notRequired => "notRequired"
+  | .required => "required"
+  | .requiredOrExcluded => "requiredOrExcluded"
+
+def tagOutcome : Signatures.Outcome → String
+  | .satisfied => "satisfied"
+  | .repairable => "repairable"
+  | .excluded => "excluded"
+
+def outcomeText : Signatures.Outcome → String
+  | .satisfied => "kein Mangel"
+  | .repairable => "behebbarer Mangel"
+  | .excluded => "nicht behebbarer Mangel"
+
+def tagSignatureGround : Signatures.Ground → String
+  | .notBinding => "notBinding"
+  | .formMissing => "formMissing"
+  | .proofMissing => "proofMissing"
+  | .evidenceUnsigned => "evidenceUnsigned"
+
+def signatureGroundText : Signatures.Ground → String
+  | .notBinding => "bindet das Unternehmen nicht"
+  | .formMissing => "gesetzliche Form fehlt"
+  | .proofMissing => "verlangter Nachweis der Vertretungsmacht fehlt"
+  | .evidenceUnsigned => "verlangte Unterschrift auf dem Nachweis fehlt"
+
+def signatureScope := "Geprüft wird, ob eine Unterlage die Signatur oder Unterschrift trägt, die das BVergG 2018 oder die " ++
+  "Ausschreibung verlangt (§§ 48, 80, 126, 127, 141, 165, für öffentliche Auftraggeber nach dem 2. Teil). Ob eine Signatur " ++
+  "technisch gültig ist, wer unterschrieben hat und ob er das Unternehmen zivilrechtlich binden kann, sind Fallfeststellungen. " ++
+  "Nicht modelliert sind die Prüfung von Zertifikaten, Vertretungsregeln im Einzelnen, Bietergemeinschaften, Subunternehmer, " ++
+  "Vorgaben der Ausschreibung zur Form der Vollmacht, Papierangebote im Oberschwellenbereich und Sektorenauftraggeber."
+
+def signatureCaseJson (c : Signatures.SignatureCase) : String :=
+  let grounds := Signatures.possibleGrounds c
+  obj [
+    ("id", str c.id), ("description", str c.description), ("document", str (tagDocument c.document)),
+    ("documentText", str (documentLabel c.document)), ("channel", str (tagChannel c.channel)),
+    ("procedure", str (tagProcedure c.procedure)), ("belowThreshold", flag c.below),
+    ("mark", optional (fun m => str (tagMark m)) c.mark), ("comparable", str (tagEvidence c.comparable)),
+    ("dated", str (tagEvidence c.dated)), ("binding", str (tagEvidence c.binding)),
+    ("registered", str (tagEvidence c.registered)), ("proofAttached", flag c.proofAttached),
+    ("proofRule", str (tagProofRule c.proofRule)), ("signatureRequested", flag c.signatureRequested),
+    ("statutoryForm", optional (fun r => str (tagFormRule r)) (Signatures.statutoryForm c.document c.channel c.procedure c.below)),
+    ("sources", strings (Signatures.signatureSources c)),
+    ("finding", match Signatures.assess c with
+      | .certain o => obj [("status", str "certain"), ("outcome", str (tagOutcome o)), ("text", str (outcomeText o)),
+          ("grounds", strings (grounds.map tagSignatureGround)), ("reasons", strings (grounds.map signatureGroundText))]
+      | .open reason => obj [("status", str "open"), ("outcome", "null"), ("text", str "offen"),
+          ("grounds", strings (grounds.map tagSignatureGround)), ("reasons", strings (reason.splitOn "; "))])]
+
+def signatureCaseText (c : Signatures.SignatureCase) : String :=
+  s!"{c.id} · {documentLabel c.document} · " ++
+    formRuleText (Signatures.statutoryForm c.document c.channel c.procedure c.below) ++ s!"\n  {c.description}\n  → " ++
+    match Signatures.assess c with
+    | .certain o => String.intercalate " · " (outcomeText o :: (Signatures.possibleGrounds c).map signatureGroundText)
+    | .open reason => "offen · " ++ reason
+
+/-- Regeltabelle für andere Programme: gesetzliche Form je Unterlage und Übermittlungsweg. -/
+def signatureRulesJson : String :=
+  let row := fun (document : Signatures.Document) (channel : Signatures.Channel) (procedure : Certificates.Procedure) (below : Bool) =>
+    let rule := Signatures.statutoryForm document channel procedure below
+    obj [("document", str (tagDocument document)), ("text", str (documentLabel document)),
+      ("channel", str (tagChannel channel)), ("procedure", str (tagProcedure procedure)), ("belowThreshold", flag below),
+      ("form", optional (fun r => str (tagFormRule r)) rule), ("formText", str (formRuleText rule)),
+      ("sources", strings (Signatures.formSources document channel procedure below))]
+  obj [
+    ("schemaVersion", num 1), ("sourceId", str pinnedNormSet), ("fassungVom", str pinnedFassungVom),
+    ("fassungAggregateSha256", str pinnedAggregate), ("scope", str signatureScope),
+    ("rules", arrayOf id (Certificates.allProcedures.flatMap fun procedure => [false, true].flatMap fun below =>
+      [Signatures.Channel.electronic, .paper].flatMap fun channel => Signatures.allDocuments.map fun document =>
+        row document channel procedure below)),
+    ("openReadings", arrayOf (fun (id, text, sheet) => obj [("id", str id), ("text", str text), ("review", str sheet)])
+      [("formRepairable", "Fehlende gesetzliche Form bei einer bindenden Erklärung: behebbar oder nicht", "L21")]),
+    ("cases", arrayOf signatureCaseJson Signatures.signatureCases)]
+
 def demoJson : String :=
   obj [
     ("schemaVersion", num 1),
@@ -980,6 +1119,8 @@ def demoJson : String :=
     ("leaseCases", arrayOf leaseCaseJson MRG.leaseCases),
     ("certificateScope", str certificateScope),
     ("certificateCases", arrayOf certificateCaseJson Certificates.certificateCases),
+    ("signatureScope", str signatureScope),
+    ("signatureCases", arrayOf signatureCaseJson Signatures.signatureCases),
     ("estimations", arrayOf estimationJson estimations),
     ("references", arrayOf referenceAuditJson referenceAudits),
     ("fineReferences", arrayOf fineAuditJson fineAudits),

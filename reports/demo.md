@@ -1,4 +1,4 @@
-# Schwellenwerte nach §§ 12 bis 16 BVergG 2018, Datum von Eignungsnachweisen und Mindestbefristung nach § 29 MRG
+# Schwellenwerte nach §§ 12 bis 16 BVergG 2018, Datum von Eignungsnachweisen, Signatur und Mindestbefristung nach § 29 MRG
 
 Quelle: `ris-brkons-bvergg2018-20261210`, Fassung vom 2026-12-10, Sammelhash `760c6bf9b93559b172119ae06d4596765c8ebd0bf15a7cd05ff61c340fffac29`.
 
@@ -10,8 +10,9 @@ Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach §§ 12 bis 1
 - 10 Losfälle mit 33 Losen, davon 2 offen.
 - 17 Mietfälle zur Mindestbefristung nach § 29 MRG, davon 5 offen. Geprüft wird, ob eine Befristung nach § 29 Abs. 1 Z 3 MRG durchsetzbar ist (Schriftform, Mindestdauer bei Wohnungen, Übergangsrecht des § 49k Abs. 4). Dass § 29 MRG gilt (§ 1 MRG), die Schriftform, die Eigenschaft als Wohnung und die Unternehmereigenschaft des Vermieters sind Fallfeststellungen. Nicht modelliert sind Vereinbarungen vor dem 1.4.2009, das Kündigungsrecht des Mieters, Mietzins und Wertsicherung.
 - 20 Fälle zum Datum von Eignungsnachweisen, davon 8 offen. Geprüft wird nur, ob ein Eignungsnachweis nach seinem Datum verwendbar ist (§§ 46, 47, 79, 81, 82 BVergG 2018, für öffentliche Auftraggeber nach dem 2. Teil). Das Gesetz nennt ein Höchstalter nur für Auskünfte, die der Auftraggeber selbst einholt; für Nachweise der Bieter kommt es aus der Ausschreibung und ist Angabe des Falls. Verfahrensart, Tage und Inhalt des Nachweises sind Fallfeststellungen. Nicht modelliert sind Rahmenvereinbarungen und dynamische Beschaffungssysteme, der spätere Verlust der Eignung, die Nachforderung fehlender Nachweise, Form und Unterschrift, Verfahren vor 2020.
+- 20 Fälle zu Signatur und Unterschrift, davon 7 offen. Geprüft wird, ob eine Unterlage die Signatur oder Unterschrift trägt, die das BVergG 2018 oder die Ausschreibung verlangt (§§ 48, 80, 126, 127, 141, 165, für öffentliche Auftraggeber nach dem 2. Teil). Ob eine Signatur technisch gültig ist, wer unterschrieben hat und ob er das Unternehmen zivilrechtlich binden kann, sind Fallfeststellungen. Nicht modelliert sind die Prüfung von Zertifikaten, Vertretungsregeln im Einzelnen, Bietergemeinschaften, Subunternehmer, Vorgaben der Ausschreibung zur Form der Vollmacht, Papierangebote im Oberschwellenbereich und Sektorenauftraggeber.
 - 16 Einträge der Schwellenwert-Tabelle, jeder gestützt auf Fußnote, Betrag und Anwendungstag der Kundmachung.
-- 11 Regeln mit 240 geprüften Nachweisen.
+- 12 Regeln mit 256 geprüften Nachweisen.
 
 ## Offene Ergebnisse
 
@@ -33,6 +34,13 @@ Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach §§ 12 bis 1
 - **N-RB-ungeklärt**: Bedeutung von „letztgültig“; ob der Inhalt am maßgeblichen Tag noch zutrifft.
 - **N-VS-Bezugstag**: Bezugstag der sechs Monate (Eignungszeitpunkt, Prüfung oder Zuschlag).
 - **N-VS-offen**: Tag des Zuschlags fehlt.
+- **S-A-Plattform?**: ob die fehlende Form nachgeholt werden kann; ob die Übermittlung einer qualifizierten Signatur gleichwertig ist.
+- **S-A-Scan**: ob die fehlende Form nachgeholt werden kann.
+- **S-A-Prokura?**: ob die unterzeichnende Person den Unternehmer binden kann.
+- **S-A-Papier-Datum**: ob die fehlende Form nachgeholt werden kann.
+- **S-A-Papier-oben**: Papierform ist im Oberschwellenbereich nur ausnahmsweise zulässig (§ 48 Abs. 6, § 126 Abs. 2).
+- **S-T-ohne**: ob die fehlende Form nachgeholt werden kann.
+- **S-A-ungeprüft**: Unterlage ist noch nicht auf Signaturen geprüft.
 
 ## Schwellenwerte nach Stichtag
 
@@ -481,5 +489,85 @@ N-NO-Teilnahme · Nachweis der Leistungsfähigkeit · ausgestellt 2.10.2025 · m
   Nicht offenes Verfahren mit Bekanntmachung aus 2025: Nachweis der Leistungsfähigkeit, einen Tag nach Ablauf der Teilnahmeantragsfrist ausgestellt.
   → nicht verwendbar · nach dem maßgeblichen Tag ausgestellt
 
-Verwendung: lake exe legal-demo [--json | --rechner | --mietrechner | --case FALL-ID [--json] | --los LOSFALL-ID [--json] | --miete MIETFALL-ID [--json] | --nachweis NACHWEISFALL-ID [--json] | --nachweisregeln | --inventory QUELL-ID DATEI]
+S-A-QES · Angebot · qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung
+  Elektronisches Angebot, qualifiziert signiert von der Geschäftsführerin mit Einzelvertretung.
+  → kein Mangel
+
+S-A-Siegel · Angebot · qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung
+  Elektronisches Angebot mit qualifiziertem elektronischem Siegel des Unternehmens.
+  → kein Mangel
+
+S-A-Plattform · Angebot · qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung
+  Angebot ohne Signatur; die Vergabeplattform sichert Echtheit und Unverfälschtheit nachweislich gleichwertig.
+  → kein Mangel
+
+S-A-Plattform? · Angebot · qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung
+  Wie zuvor, ob die Plattform gleichwertig sichert, ist ungeklärt.
+  → offen · ob die fehlende Form nachgeholt werden kann; ob die Übermittlung einer qualifizierten Signatur gleichwertig ist
+
+S-A-Scan · Angebot · qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung
+  Elektronisches Angebot mit eingescannter Unterschrift einer vertretungsbefugten Person.
+  → offen · ob die fehlende Form nachgeholt werden kann
+
+S-A-Scan-unbefugt · Angebot · qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung
+  Wie zuvor, unterschrieben hat eine Person ohne jede Vollmacht.
+  → nicht behebbarer Mangel · bindet das Unternehmen nicht · gesetzliche Form fehlt
+
+S-A-Prokura · Angebot · qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung
+  Qualifiziert signiert von einem Prokuristen, laut Firmenbuch nur gemeinsam vertretungsbefugt, aber wirksam zur Alleinzeichnung bevollmächtigt; die Ausschreibung verlangt keinen Nachweis.
+  → kein Mangel
+
+S-A-Prokura-Nachweis · Angebot · qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung
+  Wie zuvor; die Ausschreibung verlangt die Vollmacht, sie liegt nicht bei.
+  → behebbarer Mangel · verlangter Nachweis der Vertretungsmacht fehlt
+
+S-A-Prokura-Ausscheiden · Angebot · qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung
+  Wie zuvor; laut Ausschreibung ist die Vollmacht bei sonstigem Ausscheiden mit dem Angebot vorzulegen.
+  → nicht behebbarer Mangel · verlangter Nachweis der Vertretungsmacht fehlt
+
+S-A-Prokura? · Angebot · qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung
+  Signiert von einem nur gemeinsam vertretungsbefugten Prokuristen; ob er bevollmächtigt war, ist ungeklärt.
+  → offen · ob die unterzeichnende Person den Unternehmer binden kann
+
+S-A-Papier · Angebot · Datum und rechtsgültige Unterschrift
+  Papierangebot im Unterschwellenbereich, datiert und rechtsgültig unterschrieben.
+  → kein Mangel
+
+S-A-Papier-Datum · Angebot · Datum und rechtsgültige Unterschrift
+  Wie zuvor, ohne Datum.
+  → offen · ob die fehlende Form nachgeholt werden kann
+
+S-A-Papier-ohne · Angebot · Datum und rechtsgültige Unterschrift
+  Papierangebot ohne Unterschrift; auch sonst bindet nichts den Bieter.
+  → nicht behebbarer Mangel · bindet das Unternehmen nicht · gesetzliche Form fehlt
+
+S-A-Papier-oben · Angebot · Datum und rechtsgültige Unterschrift
+  Unterschriebenes Papierangebot im Oberschwellenbereich.
+  → offen · Papierform ist im Oberschwellenbereich nur ausnahmsweise zulässig (§ 48 Abs. 6, § 126 Abs. 2)
+
+S-T-ohne · Teilnahmeantrag · qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung
+  Teilnahmeantrag mit nur einfacher elektronischer Signatur.
+  → offen · ob die fehlende Form nachgeholt werden kann
+
+S-N-ohne · Eignungsnachweis oder andere Beilage · keine Signatur im Gesetz verlangt
+  Firmenbuchauszug ohne Unterschrift; die Ausschreibung verlangt keine.
+  → kein Mangel
+
+S-N-verlangt · Eignungsnachweis oder andere Beilage · keine Signatur im Gesetz verlangt
+  Formblatt ohne Unterschrift, die Ausschreibung verlangt sie auf diesem Blatt.
+  → behebbarer Mangel · verlangte Unterschrift auf dem Nachweis fehlt
+
+S-W-unten · Teilnahmeantrag · keine Signatur im Gesetz verlangt
+  Teilnahmeantrag bei einem Wettbewerb im Unterschwellenbereich, elektronisch ohne Signatur.
+  → kein Mangel
+
+S-D-Mail · Angebot · keine Signatur im Gesetz verlangt
+  Angebot bei einer Direktvergabe per E-Mail ohne Signatur; der Absender bindet das Unternehmen.
+  → kein Mangel
+
+S-A-ungeprüft · Angebot · qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung
+  Elektronisches Angebot, dessen Signatur noch nicht geprüft wurde.
+  → offen · Unterlage ist noch nicht auf Signaturen geprüft
+
+Verwendung: lake exe legal-demo [--json | --rechner | --mietrechner | --case FALL-ID [--json] | --los LOSFALL-ID [--json] | --miete MIETFALL-ID [--json] | --nachweis NACHWEISFALL-ID [--json] | --nachweisregeln | --signatur SIGNATURFALL-ID [--json] | --signaturregeln | --inventory QUELL-ID DATEI]
 ```

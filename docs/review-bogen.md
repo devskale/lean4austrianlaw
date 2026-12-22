@@ -6,7 +6,7 @@ Stand: 22. Dezember 2026. Dieser Bogen listet jede Stelle, an der das Modell den
 
 **Was wir erbitten:** je Punkt ein Ergebnis (zutreffend, anders zu lesen, strittig), möglichst mit Beleg aus Kommentar oder Rechtsprechung. Rückmeldungen nimmt das [Issue-Verzeichnis](https://github.com/devskale/lean4austrianlaw/issues) entgegen.
 
-L1 bis L13 betreffen die Schwellenwerte: L2, L3, L5 und L6 entscheiden Fälle, L9 bis L11 betreffen nur die Beispiele zur Schätzung. L14 bis L16 betreffen die Mindestbefristung im Mietrecht, L17 bis L20 das Datum von Eignungsnachweisen im Vergaberecht.
+L1 bis L13 betreffen die Schwellenwerte: L2, L3, L5 und L6 entscheiden Fälle, L9 bis L11 betreffen nur die Beispiele zur Schätzung. L14 bis L16 betreffen die Mindestbefristung im Mietrecht, L17 bis L20 das Datum von Eignungsnachweisen im Vergaberecht, L21 und L22 Signatur und Unterschrift.
 
 ## L1. „mindestens“ und „nicht erreicht“
 
@@ -361,6 +361,48 @@ Wortlaut [bvergg2018.82.2.z4.latest-tax-arrears]: „die letztgültige Rückstan
 - **Auswirkung:** Fälle `N-SV-überholt` und `N-RB-ungeklärt` bleiben offen. Ein Alter in Monaten folgt aus dem Wort nicht, eine Geltung in die Zukunft auch nicht.
 - **In Lean:** `requiresLatest`, `Reading.newest`.
 - **Frage an die Durchsicht:** Gibt es eine Entscheidung zum zeitlichen Sinn des Begriffs?
+
+Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
+
+## L21. Fehlende Signatur: behebbar?
+
+§ 48 BVergG 2018 Abs. 12, RIS-Dokument `NOR40276050`:
+
+Wortlaut [bvergg2018.48.12.qualified]: „sind diese mit einer qualifizierten elektronischen Signatur, einem qualifizierten elektronischen Siegel oder einer Amtssignatur gemäß § 19 Abs. 1“
+
+Wortlaut [bvergg2018.48.12.comparable]: „hat die Übermittlung so zu erfolgen, dass die Vollständigkeit, Echtheit und Unverfälschtheit der Datensätze mit einer Qualität gewährleistet ist, die mit der Qualität einer qualifizierten elektronischen Signatur bzw. eines qualifizierten elektronischen Siegels vergleichbar ist“
+
+§ 127 BVergG 2018 Abs. 1 Z 9, RIS-Dokument `NOR40206828`:
+
+Wortlaut [bvergg2018.127.1.z9.paper-offer]: „bei Angeboten in Papierform Datum und rechtsgültige Unterfertigung des Bieters“
+
+§ 141 BVergG 2018 Abs. 1 Z 7, RIS-Dokument `NOR40206842`:
+
+Wortlaut [bvergg2018.141.1.z7.defects]: „fehlerhafte oder unvollständige Angebote, wenn deren Mängel nicht behoben wurden oder nicht behebbar sind“
+
+- **Unsere Lesart:** Bindet das Angebot den Bieter nicht, ist der Mangel nicht behebbar. Bindet es ihn trotz fehlender Form, sind beide Lesarten codiert. Für die Behebbarkeit spricht VwGH 15.12.2006, 2005/04/0091, zum BVergG 1997: Fehlt einem rechtsverbindlichen Angebot nur die in der Ausschreibung verlangte firmenmäßige Fertigung, ist das verbesserungsfähig. Dagegen spricht die Praxis zur qualifizierten Signatur: BVwG 1.2.2021, W134 2237183-3, bestätigt das Ausscheiden eines unsignierten Zweitangebots, allerdings gestützt auf die Ausschreibung; LVwG Wien 9.7.2020, VGW-123/077/6406/2020, sieht in der fehlenden qualifizierten Signatur einer Vollmacht keinen bloßen Formalmangel.
+- **Andere mögliche Lesart:** Ein elektronisches Angebot ohne qualifizierte Signatur bindet den Bieter nie. Dann entfällt die Frage. Im Modell entspricht das der Angabe „bindet nicht“.
+- **Auswirkung:** Fälle `S-A-Scan`, `S-A-Papier-Datum`, `S-T-ohne` und `S-A-Plattform?` bleiben offen.
+- **In Lean:** `statutoryForm`, `Reading.formRepairable`, `not_binding_excluded`, `reading_irrelevant_if_form_met`.
+- **Frage an die Durchsicht:** Gibt es eine Entscheidung des VwGH zur fehlenden qualifizierten Signatur nach dem BVergG 2018?
+
+Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
+
+## L22. Wer unterschreiben muss
+
+§ 127 BVergG 2018 Abs. 1 Z 9, RIS-Dokument `NOR40206828`:
+
+Wortlaut [bvergg2018.127.1.z9.paper-offer]: „bei Angeboten in Papierform Datum und rechtsgültige Unterfertigung des Bieters“
+
+§ 80 BVergG 2018 Abs. 3, RIS-Dokument `NOR40276065`:
+
+Wortlaut [bvergg2018.80.3.completion]: „Der öffentliche Auftraggeber kann die Vorlage, Vervollständigung bzw. Erläuterung bestimmter Nachweise binnen einer angemessenen Frist von bestimmten Bewerbern oder Bietern“
+
+- **Unsere Lesart:** Es genügt, dass die Erklärung den Bieter zivilrechtlich bindet. Eine Eintragung im Firmenbuch ist nicht nötig, und der Bieter muss die Vollmacht nicht von sich aus vorlegen (VwGH 23.5.2007, 2005/04/0214, und 15.12.2006, 2005/04/0091, beide zum BVergG 1997 und im RIS gelesen). Wir wenden das auch auf elektronische Angebote und Teilnahmeanträge an. Verlangt die Ausschreibung den Nachweis, gilt sie: Fehlt er, ist das behebbar, außer die Ausschreibung droht das Ausscheiden an. So LVwG Vorarlberg 10.2.2025, LVwG-314-3/2024-S2, zum BVergGKonz 2018: Ein nur gemeinsam vertretungsbefugter Prokurist hatte allein signiert, die verlangte Vollmacht lag nicht bei.
+- **Eignungsnachweise:** § 48 Abs. 12 nennt sie nicht; eine Unterschrift ist nur nötig, wenn die Ausschreibung sie verlangt. Dass sie nach § 80 Abs. 3 nachgeholt werden kann, ist unsere Auslegung.
+- **Auswirkung:** Fälle `S-A-Prokura` bis `S-A-Prokura?`, `S-N-ohne`, `S-N-verlangt`.
+- **In Lean:** `register_irrelevant`, `ProofRule`, `evidence_no_statutory_form`, `evidence_never_excluded`.
+- **Frage an die Durchsicht:** Gilt die Rechtsprechung zur Unterfertigung unverändert für die qualifizierte elektronische Signatur?
 
 Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
 

@@ -8,6 +8,7 @@ import AustrianLegalLean.Statutes.BVergG2018.Lots
 import AustrianLegalLean.Statutes.BVergG2018.Cases
 import AustrianLegalLean.Statutes.BVergG2018.LotCases
 import AustrianLegalLean.Statutes.BVergG2018.Certificates
+import AustrianLegalLean.Statutes.BVergG2018.Signatures
 import AustrianLegalLean.Statutes.MRG.Lease
 import AustrianLegalLean.Analysis.Report
 import AustrianLegalLean.Analysis.Rechner

@@ -65,7 +65,25 @@ Vier Fragen beantwortet das Gesetz nicht. Alle Lesarten sind codiert (`Reading`,
 
 Nachgewiesen ist außerdem: Ohne Höchstalter in Gesetz oder Ausschreibung ist kein Nachweis zu alt (`no_limit_never_too_old`). Ein jüngerer Nachweis ist beim Alter nie schlechter (`younger_never_worse`). Die Zählweise ist nur von Belang, wenn es den Tag des Bezugstags im Zielmonat nicht gibt (`counting_irrelevant`).
 
-Nicht modelliert: Rahmenvereinbarungen und dynamische Beschaffungssysteme (mehrere Zeitpunkte), späterer Verlust der Eignung, Nachforderung fehlender Nachweise, Form und Unterschrift, Sektorenauftraggeber, Verfahren vor 2020.
+Nicht modelliert: Rahmenvereinbarungen und dynamische Beschaffungssysteme (mehrere Zeitpunkte), späterer Verlust der Eignung, Nachforderung fehlender Nachweise, Form und Unterschrift (nächster Abschnitt), Sektorenauftraggeber, Verfahren vor 2020.
+
+## Signatur und Unterschrift (§§ 48, 80, 126, 127, 141, 165 BVergG 2018)
+
+Fragen: Verlangt das Gesetz eine Signatur? Ist sie da? Welche Folge hat ein Mangel?
+
+| Unterlage | elektronisch | auf Papier |
+|---|---|---|
+| Angebot | qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung (§ 48 Abs. 12) | Datum und rechtsgültige Unterschrift (§ 127 Abs. 1 Z 9) |
+| Teilnahmeantrag, Wettbewerbsarbeit, Ausschreibungsunterlagen, Auftragsbestätigung | wie beim Angebot, nicht bei Wettbewerben im Unterschwellenbereich (§ 165 Abs. 8) | keine |
+| Korrektur eines Papierangebots | – | Datum und rechtsgültige Unterschrift (§ 126 Abs. 6) |
+| Dokumentation des Preisgerichts | keine | Unterschrift der Preisrichter (§ 165 Abs. 6) |
+| Eignungsnachweise und andere Beilagen | keine | keine |
+
+Bei Direktvergaben gelten diese Vorschriften nicht (`direct_award_no_statutory_form`). Für Nachweise kann nur die Ausschreibung eine Unterschrift verlangen (`evidence_no_statutory_form`).
+
+Das Ergebnis lautet „kein Mangel“, „behebbarer Mangel“ oder „nicht behebbarer Mangel“. Nachgewiesen ist: Ein Angebot, das den Bieter nicht bindet, ist auch mit qualifizierter Signatur nicht zu retten (`not_binding_excluded`). Ohne Vorgabe der Ausschreibung kommt es auf das Firmenbuch nicht an (`register_irrelevant`). Ist die Form eingehalten, spielt die offene Rechtsfrage keine Rolle (`reading_irrelevant_if_form_met`).
+
+Offen ist, ob eine fehlende Form bei einem bindenden Angebot nachgeholt werden kann (Review-Bogen L21). Ob jemand das Unternehmen binden kann und ob eine Signatur technisch gültig ist, sind Angaben des Falls.
 
 ## Mindestbefristung (§ 29 Abs. 1 Z 3, Abs. 3 und 4, § 49k Abs. 4 MRG)
 
@@ -95,7 +113,7 @@ Nicht modelliert: ob § 29 MRG gilt (§ 1 MRG; Fallfeststellung), wer Unternehme
 
 ## Nachweise
 
-Die Ergebnisse aller Fälle und Lose sind durch `decide` geprüft (`cases_checked`, `lot_cases_checked`, `lease_cases_checked`, `certificate_cases_checked`). Die allgemeinen Sätze über Schwellenwerte, Bereich, Auswertung, Lose und Schätzung sind bewiesen; das Axiomprotokoll weist nur `propext`, `Quot.sound` und `Classical.choice` aus. Die Quellenbindung prüft ein Skript: Fundstelle jeder Aussage im XML, Betrag und Stichtag jedes Tabelleneintrags im Wortlaut, Regel- und Fallbezug jeder Aussagen gegen den Bericht.
+Die Ergebnisse aller Fälle und Lose sind durch `decide` geprüft (`cases_checked`, `lot_cases_checked`, `lease_cases_checked`, `certificate_cases_checked`, `signature_cases_checked`). Die allgemeinen Sätze über Schwellenwerte, Bereich, Auswertung, Lose und Schätzung sind bewiesen; das Axiomprotokoll weist nur `propext`, `Quot.sound` und `Classical.choice` aus. Die Quellenbindung prüft ein Skript: Fundstelle jeder Aussage im XML, Betrag und Stichtag jedes Tabelleneintrags im Wortlaut, Regel- und Fallbezug jeder Aussagen gegen den Bericht.
 
 Die Schwellenwert-Tabelle ist zusätzlich in Lean selbst an den Wortlaut gebunden (`Wortlaut.lean`): Der Text der zwölf Fußnoten, der vier Kundmachungen und der vier Ziffern steht dort als Zeichenkette; Lean liest Stichtag und Betrag daraus, und die Sätze `kundmachungen_from_footnotes`, `kundmachungen_from_notices` und `statutory_from_text` zeigen, dass die gelesenen Zeilen der Tabelle gleichen. Ein Skript prüft, dass die Zeichenketten dem Manifest gleichen. Welche Fußnote zu welcher Ziffer gehört, steht nicht im Zitat und bleibt Lesart.
 

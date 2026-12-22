@@ -272,6 +272,23 @@ open AustrianLegalLean AustrianLegalLean.BVergG2018
 #print axioms AustrianLegalLean.BVergG2018.Certificates.certificate_cases_checked
 #print axioms AustrianLegalLean.BVergG2018.Certificates.certificate_cases_ids_unique
 #print axioms AustrianLegalLean.BVergG2018.Certificates.counting_differs
+-- Signatur und Unterschrift (§§ 48, 80, 126, 127, 141, 165 BVergG 2018).
+#print axioms AustrianLegalLean.BVergG2018.Signatures.evidence_no_statutory_form
+#print axioms AustrianLegalLean.BVergG2018.Signatures.direct_award_no_statutory_form
+#print axioms AustrianLegalLean.BVergG2018.Signatures.electronic_offer_qualified
+#print axioms AustrianLegalLean.BVergG2018.Signatures.readings_complete
+#print axioms AustrianLegalLean.BVergG2018.Signatures.not_binding_excluded
+#print axioms AustrianLegalLean.BVergG2018.Signatures.register_irrelevant
+#print axioms AustrianLegalLean.BVergG2018.Signatures.qualified_offer_satisfied
+#print axioms AustrianLegalLean.BVergG2018.Signatures.reading_irrelevant_if_form_met
+#print axioms AustrianLegalLean.BVergG2018.Signatures.evidence_never_excluded
+#print axioms AustrianLegalLean.BVergG2018.Signatures.mem_situations
+#print axioms AustrianLegalLean.BVergG2018.Signatures.outcome_beq
+#print axioms AustrianLegalLean.BVergG2018.Signatures.assess_sound
+#print axioms AustrianLegalLean.BVergG2018.Signatures.assess_usable
+#print axioms AustrianLegalLean.BVergG2018.Signatures.assess_open_witness
+#print axioms AustrianLegalLean.BVergG2018.Signatures.signature_cases_checked
+#print axioms AustrianLegalLean.BVergG2018.Signatures.signature_cases_ids_unique
 -- Daten der Rechner auf der Website.
 #print axioms AustrianLegalLean.Rechner.thresholds_constant
 #print axioms AustrianLegalLean.Rechner.candidates_constant
