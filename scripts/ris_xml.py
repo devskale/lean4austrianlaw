@@ -288,6 +288,11 @@ def absaetze(document):
     return result
 
 
+def place(paragraph):
+    """Fundstelle in der Schreibweise des RIS; Anlagen tragen kein Paragraphenzeichen."""
+    return paragraph if paragraph.startswith("Anl. ") else f"§ {paragraph}"
+
+
 def matches_excerpt(document, statement):
     """Prüfen, ob ein Quellausschnitt im bezeichneten Absatz, einer Ziffer oder einem Buchstaben steht.
 

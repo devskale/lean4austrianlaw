@@ -1,12 +1,13 @@
-import AustrianLegalLean.Statutes.BVergG2018.Certificates
+import AustrianLegalLean.Statutes.BVergG2018.Capacity
 
 /-!
-§§ 20, 78, 80, 87, 109 und 141 BVergG 2018 – strittige Punkte der Eignungsprüfung.
+§§ 2, 20, 78, 80, 85, 86, 87, 109 und 141 sowie Anhänge X und XI BVergG 2018 – strittige Punkte der
+Eignungsprüfung. Angemessenheit und Leistungsfähigkeit stehen in `Capacity.lean`.
 
 Quelle: RIS, Bundesrecht konsolidiert, Fassung vom 10.12.2026. Die herangezogenen Stellen der
 §§ 78 und 80 lauteten bis 28.2.2026 gleich; die §§ 87 und 109 gelten seit 21.8.2018 unverändert.
 
-Zehn Fragen, die bei der Prüfung von Angeboten strittig sind, jede mit Ja oder Nein zu
+Fünfzehn Fragen, die bei der Prüfung von Angeboten strittig sind, jede mit Ja oder Nein zu
 beantworten. Zu jeder werden alle Antworten gesammelt, die nach Beleglage und Lesart möglich
 sind. Stimmen sie überein, ist das Ergebnis sicher, sonst offen.
 -/
@@ -555,6 +556,16 @@ inductive Question where
   | insurance (start : Date) (end_ : Option Date) (day : Date) (released : Evidence)
   /-- Ist die verlangte Haftpflichtversicherung nachgewiesen? -/
   | liability (p : LiabilityProof)
+  /-- Ist die verlangte Versicherungssumme sachlich gerechtfertigt? -/
+  | demandedSum (d : SumDemand)
+  /-- Muss der Bieter die verlangte Summe erreichen? `challenged`: rechtzeitig angefochten. -/
+  | sumBinding (d : SumDemand) (challenged : Bool)
+  /-- Hält der verlangte Mindestumsatz die gesetzliche Obergrenze ein? -/
+  | turnover (t : TurnoverDemand)
+  /-- Ist der verlangte Mindestwert erreicht, auch mit Mitteln anderer Unternehmen? -/
+  | capacity (c : CapacityProof)
+  /-- Genügen die vorgelegten Referenzen? -/
+  | references (p : ReferenceProof)
   deriving DecidableEq, Repr
 
 private def both : List Bool := [false, true]
@@ -575,8 +586,17 @@ def answers : Question → List Bool
     d.matching.options.flatMap fun m => d.limitApplies.options.flatMap fun l => both.map fun f => documentCurrent d m l f
   | .insurance start end_ day released => released.options.map fun x => insured start end_ day x
   | .liability p => liabilityAnswers p
+  | .demandedSum d => sumJustifiedAnswers d
+  | .sumBinding d challenged => sumBindingAnswers d challenged
+  | .turnover t => turnoverAnswers t
+  | .capacity c => capacityAnswers c
+  | .references p => referenceAnswers p
 
 private def doubt (e : Evidence) (text : String) : List String := if e.settled then [] else [text]
+
+private def sumDoubts (d : SumDemand) : List String :=
+  doubt d.related "ob das versicherte Risiko zur ausgeschriebenen Leistung gehört" ++
+  (if sumJustified d true d.damageLow != sumJustified d true d.damageHigh then ["ob der denkbare Schaden die verlangte Summe erreicht"] else [])
 
 /-- Worauf es bei einem offenen Ergebnis ankommt. -/
 def openPoints : Question → List String
@@ -613,6 +633,15 @@ def openPoints : Question → List String
       doubt p.covers "ob die ausgeschriebene Tätigkeit versichert ist" ++
       doubt p.undivided "ob die Summe dem Bieter ungeteilt zusteht") ++
     doubt p.commitmentAllowed "ob die Ausschreibung eine Zusage für den Auftragsfall genügen lässt"
+  | .demandedSum d | .sumBinding d _ => sumDoubts d
+  | .turnover t =>
+    (if (t.basis.values.map fun v => decide (t.demanded ≤ 2 * v)).eraseDups.length != 1 then
+      ["ob der größte Einzelauftrag oder die gleichzeitig ausgeführten Aufträge die Grundlage sind"] else []) ++
+    (if t.reasonsStated then doubt t.specialRisk "ob besondere Risiken die Überschreitung rechtfertigen" else [])
+  | .capacity _ => ["ob die Mittel der anderen Unternehmen tatsächlich zur Verfügung stehen"]
+  | .references p =>
+    (if referenceTotal p false false != referenceTotal p false true then ["ob alle Referenzen mit der Leistung vergleichbar sind"] else []) ++
+    (if referenceTotal p false true != referenceTotal p true true then ["wie der Zeitraum am Monatsende zu rechnen ist"] else [])
 
 def assess (q : Question) : Finding Bool :=
   if (answers q).isEmpty then .open (String.intercalate "; " (openPoints q))
@@ -942,7 +971,75 @@ def suitabilityCases : List SuitabilityCase :=
     { id := "E-H-Konzern-Frist", description := "Wie zuvor; auf Nachfrage legt der Bieter dieselbe Bestätigung noch einmal vor.",
       question := .liability { start := ⟨2026, 1, 1⟩, end_ := some ⟨2026, 12, 31⟩, day := ⟨2026, 10, 15⟩, sum := 1000000, demanded := 1000000, undivided := .unknown, clarified := true } },
     { id := "E-H-Tätigkeit", description := "Die Versicherung ist aufrecht und hoch genug, die ausgeschriebene Tätigkeit ist aber vom Schutz ausgenommen.",
-      question := .liability { start := ⟨2026, 1, 1⟩, end_ := some ⟨2026, 12, 31⟩, day := ⟨2026, 10, 15⟩, sum := 1000000, demanded := 1000000, covers := .no } } ]
+      question := .liability { start := ⟨2026, 1, 1⟩, end_ := some ⟨2026, 12, 31⟩, day := ⟨2026, 10, 15⟩, sum := 1000000, demanded := 1000000, covers := .no } },
+    { id := "E-A-Wohnanlage", description := "Verlangt sind 1,5 Millionen Euro für Arbeiten in einer bewohnten Anlage. Der Auftrag ist nur 90.000 Euro wert, ein Unfall kann aber 2 bis 5 Millionen Euro kosten.",
+      question := .demandedSum { demanded := some 1500000, damageLow := 2000000, damageHigh := 5000000, contractValue := 90000 } },
+    { id := "E-A-Büro", description := "Verlangt sind 5 Millionen Euro für Büroarbeiten. Denkbar sind Schäden von 100.000 bis 300.000 Euro.",
+      question := .demandedSum { demanded := some 5000000, damageLow := 100000, damageHigh := 300000, contractValue := 90000 } },
+    { id := "E-A-Spanne", description := "Verlangt sind 3 Millionen Euro. Der denkbare Schaden wird auf 1 bis 5 Millionen Euro geschätzt.",
+      question := .demandedSum { demanded := some 3000000, damageLow := 1000000, damageHigh := 5000000, contractValue := 400000 } },
+    { id := "E-A-ohne-Summe", description := "Verlangt ist „eine Haftpflichtversicherung“ ohne Angabe einer Summe.",
+      question := .demandedSum { demanded := none, damageLow := 1000000, damageHigh := 1000000, contractValue := 400000 } },
+    { id := "E-A-fremd", description := "Verlangt ist eine Versicherung für ein Risiko, das mit der Leistung nichts zu tun hat.",
+      question := .demandedSum { demanded := some 1000000, damageLow := 2000000, damageHigh := 2000000, contractValue := 400000, related := .no } },
+    { id := "E-A-Pflichtsumme", description := "Verlangt ist genau die Summe, die für den Beruf ohnehin gesetzlich vorgeschrieben ist: 1 Million Euro. Der denkbare Schaden ist kleiner.",
+      question := .demandedSum { demanded := some 1000000, damageLow := 200000, damageHigh := 200000, contractValue := 400000, statutory := 1000000 } },
+    { id := "E-A-Bezug-unklar", description := "Die Summe passt zum denkbaren Schaden; ob das versicherte Risiko zur Leistung gehört, ist unklar.",
+      question := .demandedSum { demanded := some 1000000, damageLow := 2000000, damageHigh := 2000000, contractValue := 400000, related := .unknown } },
+    { id := "E-A-bindend", description := "Überzogene Summe wie bei den Büroarbeiten. Kein Bieter hat die Ausschreibung rechtzeitig angefochten.",
+      question := .sumBinding { demanded := some 5000000, damageLow := 100000, damageHigh := 300000, contractValue := 90000 } false },
+    { id := "E-A-angefochten", description := "Dieselbe überzogene Summe, aber rechtzeitig angefochten.",
+      question := .sumBinding { demanded := some 5000000, damageLow := 100000, damageHigh := 300000, contractValue := 90000 } true },
+    { id := "E-A-angefochten-angemessen", description := "Die Summe für die bewohnte Anlage wird rechtzeitig angefochten.",
+      question := .sumBinding { demanded := some 1500000, damageLow := 2000000, damageHigh := 5000000, contractValue := 90000 } true },
+    { id := "E-A-angefochten-Spanne", description := "Verlangt sind 3 Millionen Euro bei 1 bis 5 Millionen Euro denkbarem Schaden; rechtzeitig angefochten.",
+      question := .sumBinding { demanded := some 3000000, damageLow := 1000000, damageHigh := 5000000, contractValue := 400000 } true },
+    { id := "E-T-zweifach", description := "Auftragswert 1 Million Euro, verlangter Jahresumsatz 2 Millionen Euro.",
+      question := .turnover { demanded := 2000000, basis := .contract 1000000 } },
+    { id := "E-T-dreifach", description := "Auftragswert 1 Million Euro, verlangter Jahresumsatz 3 Millionen Euro, keine besonderen Risiken.",
+      question := .turnover { demanded := 3000000, basis := .contract 1000000 } },
+    { id := "E-T-Risiko", description := "Wie zuvor, es bestehen aber besondere Risiken, und die Gründe stehen im Vergabevermerk.",
+      question := .turnover { demanded := 3000000, basis := .contract 1000000, specialRisk := .yes, reasonsStated := true } },
+    { id := "E-T-ohne-Gründe", description := "Besondere Risiken bestehen; die Gründe stehen weder in der Ausschreibung noch im Vergabevermerk.",
+      question := .turnover { demanded := 3000000, basis := .contract 1000000, specialRisk := .yes } },
+    { id := "E-T-Risiko-strittig", description := "Gründe sind angegeben; strittig ist, ob es ein besonderes Risiko gibt.",
+      question := .turnover { demanded := 3000000, basis := .contract 1000000, specialRisk := .disputed, reasonsStated := true } },
+    { id := "E-T-Rahmen", description := "Rahmenvereinbarung: größter Einzelauftrag 500.000 Euro, gleichzeitig ausgeführte Aufträge 1,5 Millionen Euro. Verlangt sind 2 Millionen Euro.",
+      question := .turnover { demanded := 2000000, basis := .framework (some 500000) (some 1500000) 10000000 } },
+    { id := "E-T-Rahmen-Gesamtwert", description := "Rahmenvereinbarung über 10 Millionen Euro mit größtem Einzelauftrag von 500.000 Euro. Verlangt sind 5 Millionen Euro, gerechnet vom Gesamtwert.",
+      question := .turnover { demanded := 5000000, basis := .framework (some 500000) none 10000000 } },
+    { id := "E-T-Rahmen-unbekannt", description := "Rahmenvereinbarung über 1 Million Euro; Einzelaufträge sind nicht abschätzbar. Verlangt sind 2 Millionen Euro.",
+      question := .turnover { demanded := 2000000, basis := .framework none none 1000000 } },
+    { id := "E-L-allein", description := "Verlangt sind 2 Millionen Euro Jahresumsatz, der Bieter hat 2,5 Millionen.",
+      question := .capacity { demanded := 2000000, own := 2500000, others := [] } },
+    { id := "E-L-zu-wenig", description := "Der Bieter hat 1,5 Millionen Euro Umsatz und niemanden, auf den er sich stützt.",
+      question := .capacity { demanded := 2000000, own := 1500000, others := [] } },
+    { id := "E-L-gestützt", description := "1,5 Millionen Euro eigener Umsatz; ein anderes Unternehmen mit 1 Million Euro sagt seine Mittel verbindlich zu.",
+      question := .capacity { demanded := 2000000, own := 1500000, others := [(1000000, .yes)] } },
+    { id := "E-L-Zusage-fehlt", description := "Wie zuvor, die Zusage des anderen Unternehmens liegt nicht vor.",
+      question := .capacity { demanded := 2000000, own := 1500000, others := [(1000000, .unknown)] } },
+    { id := "E-L-Absage", description := "Das andere Unternehmen stellt seine Mittel nicht zur Verfügung.",
+      question := .capacity { demanded := 2000000, own := 1500000, others := [(1000000, .no)] } },
+    { id := "E-L-reicht-nie", description := "Zwei andere Unternehmen mit je 100.000 Euro, Zusagen fehlen. Auch mit beiden wäre es zu wenig.",
+      question := .capacity { demanded := 2000000, own := 1500000, others := [(100000, .unknown), (100000, .unknown)] } },
+    { id := "E-F-zwei", description := "Dienstleistung, verlangt sind zwei Referenzen. Beide sind in den letzten drei Jahren fertiggestellt worden.",
+      question := .references { type := .services, day := ⟨2026, 10, 15⟩, required := 2, references := [{ completed := ⟨2024, 5, 31⟩ }, { completed := ⟨2025, 3, 31⟩ }] } },
+    { id := "E-F-alt", description := "Dienstleistung; eine der zwei Referenzen ist mehr als vier Jahre alt.",
+      question := .references { type := .services, day := ⟨2026, 10, 15⟩, required := 2, references := [{ completed := ⟨2022, 6, 30⟩ }, { completed := ⟨2025, 3, 31⟩ }] } },
+    { id := "E-F-Bau", description := "Dieselben zwei Referenzen bei einem Bauauftrag: Hier zählen fünf Jahre.",
+      question := .references { type := .works, day := ⟨2026, 10, 15⟩, required := 2, references := [{ completed := ⟨2022, 6, 30⟩ }, { completed := ⟨2025, 3, 31⟩ }] } },
+    { id := "E-F-verlängert", description := "Dienstleistung; die Ausschreibung lässt für mehr Wettbewerb fünf Jahre zu.",
+      question := .references { type := .services, day := ⟨2026, 10, 15⟩, required := 2, references := [{ completed := ⟨2022, 6, 30⟩ }, { completed := ⟨2025, 3, 31⟩ }], extended := some 5 } },
+    { id := "E-F-ARGE-Partner", description := "Eine der zwei Referenzen betrifft den Anteil eines Partners in einer früheren Arbeitsgemeinschaft.",
+      question := .references { type := .services, day := ⟨2026, 10, 15⟩, required := 2, references := [{ completed := ⟨2024, 5, 31⟩ }, { completed := ⟨2025, 3, 31⟩, performer := .partnersShare }] } },
+    { id := "E-F-Dritter-wirkt-mit", description := "Eine Referenz stammt von einem anderen Unternehmen, das diese Leistung auch jetzt ausführen wird.",
+      question := .references { type := .services, day := ⟨2026, 10, 15⟩, required := 2, references := [{ completed := ⟨2024, 5, 31⟩ }, { completed := ⟨2025, 3, 31⟩, performer := .performingOther }] } },
+    { id := "E-F-Dritter-nur-Papier", description := "Eine Referenz stammt von einem anderen Unternehmen, das bei der Ausführung nicht mitwirkt.",
+      question := .references { type := .services, day := ⟨2026, 10, 15⟩, required := 2, references := [{ completed := ⟨2024, 5, 31⟩ }, { completed := ⟨2025, 3, 31⟩, performer := .idleOther }] } },
+    { id := "E-F-vergleichbar", description := "Ob die zweite Referenz mit der ausgeschriebenen Leistung vergleichbar ist, ist strittig.",
+      question := .references { type := .services, day := ⟨2026, 10, 15⟩, required := 2, references := [{ completed := ⟨2024, 5, 31⟩ }, { completed := ⟨2025, 3, 31⟩, comparable := .disputed }] } },
+    { id := "E-F-Angaben-fehlen", description := "Bei einer Referenz fehlen Auskunftsperson und Wert der Leistung.",
+      question := .references { type := .services, day := ⟨2026, 10, 15⟩, required := 2, references := [{ completed := ⟨2024, 5, 31⟩ }, { completed := ⟨2025, 3, 31⟩, complete := false }] } } ]
 
 namespace Statement
   def equalTreatment := "bvergg2018.20.1.equal-treatment"
@@ -958,11 +1055,27 @@ namespace Statement
   def consent := "bvergg2018.80.5.consent"
   def quality := "bvergg2018.87.1.quality"
   def certificates := "bvergg2018.109.1.certificates"
+  def criteria := "bvergg2018.2.z22.c.criteria"
+  def insuranceProof := "bvergg2018.anl10.1.z2.insurance"
+  def turnoverCap := "bvergg2018.anl10.2.cap"
+  def turnoverReasons := "bvergg2018.anl10.2.reasons"
+  def frameworkBasis := "bvergg2018.anl10.4.framework"
+  def frameworkUnknown := "bvergg2018.anl10.4.unknown"
+  def othersCapacity := "bvergg2018.86.others"
+  def othersAvailable := "bvergg2018.86.available"
+  def othersExperience := "bvergg2018.86.experience"
+  def ownShare := "bvergg2018.85.3.own-share"
+  def referenceDetails := "bvergg2018.85.2.details"
+  def suppliesYears := "bvergg2018.anl11.1.z1.supplies"
+  def worksYears := "bvergg2018.anl11.2.z1.works"
+  def servicesYears := "bvergg2018.anl11.3.z1.services"
 end Statement
 
 def allStatements : List String :=
   [Statement.equalTreatment, Statement.reasons, Statement.persons, Statement.arrears, Statement.refrain, Statement.settled, Statement.minor,
-   Statement.disproportionate, Statement.justified, Statement.database, Statement.consent, Statement.quality, Statement.certificates]
+   Statement.disproportionate, Statement.justified, Statement.database, Statement.consent, Statement.quality, Statement.certificates,
+   Statement.criteria, Statement.insuranceProof, Statement.turnoverCap, Statement.turnoverReasons, Statement.frameworkBasis, Statement.frameworkUnknown, Statement.othersCapacity,
+   Statement.othersAvailable, Statement.othersExperience, Statement.ownShare, Statement.referenceDetails, Statement.suppliesYears, Statement.worksYears, Statement.servicesYears]
 
 /-- Quellen einer Frage; für widersprüchliche Mindestsummen und die
     aufrechte Versicherung ist keine Stelle archiviert. -/
@@ -974,6 +1087,17 @@ def Question.sources : Question → List String
   | .review .. => [Statement.refrain, Statement.settled, Statement.minor, Statement.disproportionate, Statement.equalTreatment, Statement.reasons]
   | .minimum _ _ | .insurance .. => []
   | .liability _ => [Statement.justified]
+  | .demandedSum _ | .sumBinding .. => [Statement.justified, Statement.criteria, Statement.insuranceProof]
+  | .turnover t => [Statement.turnoverCap, Statement.turnoverReasons] ++
+      (match t.basis with
+        | .contract _ => []
+        | .framework .. => [Statement.frameworkBasis, Statement.frameworkUnknown])
+  | .capacity _ => [Statement.othersCapacity, Statement.othersAvailable]
+  | .references p => [Statement.referenceDetails, Statement.ownShare, Statement.othersExperience,
+      match p.type with
+        | .supplies => Statement.suppliesYears
+        | .works => Statement.worksYears
+        | .services => Statement.servicesYears]
   | .database _ personal _ => Statement.database :: (if personal then [Statement.consent] else [])
   | .product d => [if d.validUntil.isSome then Statement.quality else Statement.certificates]
 
@@ -989,7 +1113,12 @@ def suitabilityExpected : List (Finding Bool) :=
    .certain true, .open "", .certain false, .certain true, .certain true, .certain false,
    .certain true, .open "", .certain true, .certain false, .certain false,
    .certain true, .open "", .certain false, .certain false, .certain false, .certain true, .certain false, .certain false,
-   .open "", .certain false, .certain false]
+   .open "", .certain false, .certain false,
+   .certain true, .certain false, .open "", .certain false, .certain false, .certain true, .open "", .certain true,
+   .certain false, .certain true, .open "", .certain true, .certain false, .certain true, .certain false, .open "",
+   .open "", .certain false, .certain true, .certain true, .certain false, .certain true, .open "", .certain false,
+   .certain false, .certain true, .certain false, .certain true, .certain true, .certain false, .certain true, .certain false,
+   .open "", .certain false]
 
 theorem suitability_cases_checked :
     (suitabilityCases.map fun c => (assess c.question).replaceOpen) = suitabilityExpected := by

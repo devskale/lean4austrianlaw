@@ -32,7 +32,7 @@ def bind(section_file, demo_path):
                                      if record["inFassung"]}
         source = next(item for item in manifest["sources"] if item["id"] == source_id)
         by_paragraph = paragraphs[source_id]
-        label = f'§ {definition["paragraph"]}'
+        label = ris_xml.place(definition["paragraph"])
         if label not in by_paragraph:
             raise ValueError(f'{label} gehört nicht zur Fassung {source_id}.')
         record = by_paragraph[label]

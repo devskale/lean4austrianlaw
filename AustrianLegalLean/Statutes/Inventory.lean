@@ -254,11 +254,10 @@ private def consistentClass (row : Record) : Bool :=
     | .empty => row.textLength == 0 && not (row.coverage.bound)
     | _ => false
   | .annex =>
-    (annexNumber row.key).isSome && row.label == row.key && row.coverage.isSource &&
-    isoDate row.inForceFrom &&
+    (annexNumber row.key).isSome && row.label == row.key && isoDate row.inForceFrom &&
     match row.status with
-    | .text => row.textLength > 0
-    | .empty => row.textLength == 0
+    | .text => row.textLength > 0 && (row.coverage.isSource || row.coverage.bound)
+    | .empty => row.textLength == 0 && row.coverage.isSource
     | _ => false
   | .provision =>
     provisionLabel row.key == some row.label && row.coverage.isSource &&
@@ -452,6 +451,12 @@ private def fixtureSummary : String :=
   some "Datensatz 2 · Datensatzart, Schlüssel oder Quellenstatus passen nicht zusammen"
 #guard rejected (fixture.replace "Art. 18 § 3" "Art. 18 § 4") ==
   some "Datensatz 5 · Datensatzart, Schlüssel oder Quellenstatus passen nicht zusammen"
+-- Auch ein Anhang kann an Regeln gebunden sein, aber nur mit Text.
+private def boundAnnex (status : String) (length : Nat) : String :=
+  fixture.replace s!"\ttext\t50\t{zeros}\t0\t{ones}\tsource" s!"\t{status}\t{length}\t{zeros}\t0\t{ones}\tmvp"
+#guard (accepted (boundAnnex "text" 50)).isSome
+#guard rejected (boundAnnex "empty" 0) ==
+  some "Datensatz 4 · Datensatzart, Schlüssel oder Quellenstatus passen nicht zusammen"
 #guard (match checkText "anders" fixture with
     | .error message => some message
     | .ok _ => none) == some "Abweichende Quellen-ID im Inventarkopf"

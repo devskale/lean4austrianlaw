@@ -85,9 +85,9 @@ Das Ergebnis lautet „kein Mangel“, „behebbarer Mangel“ oder „nicht beh
 
 Offen ist, ob eine fehlende Form bei einem bindenden Angebot nachgeholt werden kann (Review-Bogen L21). Ob jemand das Unternehmen binden kann und ob eine Signatur technisch gültig ist, sind Angaben des Falls.
 
-## Strittige Punkte der Eignungsprüfung (§§ 20, 78, 80, 87, 109, 141 BVergG 2018)
+## Strittige Punkte der Eignungsprüfung (§§ 2, 20, 78, 80, 85, 86, 87, 109, 141, Anhänge X und XI BVergG 2018)
 
-Zehn Fragen mit Ja oder Nein (`Question`). Zu jeder sammelt das Modell alle Antworten, die nach Beleglage und Lesart möglich sind (`answers`); sicher ist ein Ergebnis nur, wenn alle übereinstimmen (`assess_sound`).
+Fünfzehn Fragen mit Ja oder Nein (`Question`). Zu jeder sammelt das Modell alle Antworten, die nach Beleglage und Lesart möglich sind (`answers`); sicher ist ein Ergebnis nur, wenn alle übereinstimmen (`assess_sound`).
 
 | Frage | Ergebnis |
 |---|---|
@@ -102,8 +102,13 @@ Zehn Fragen mit Ja oder Nein (`Question`). Zu jeder sammelt das Modell alle Antw
 | Datenblatt oder Zertifikat | muss zutreffen und gültig sein; das Alter zählt nur, wenn die Ausschreibung eines festlegt (`age_irrelevant_without_limit`) |
 | Versicherung | aufrecht innerhalb der Laufzeit, solange der Versicherer nicht wegen Zahlungsverzugs leistungsfrei ist (`insured_within_term`) |
 | Verlangte Haftpflichtversicherung | nachgewiesen, wenn sie am maßgeblichen Tag besteht, die Tätigkeit deckt und die verlangte Summe dem Bieter ungeteilt zusteht, oder durch eine zugelassene, rechtzeitige Zusage (`commitment_suffices`); Ungeklärtes ist zuerst aufzuklären und geht danach zulasten des Bieters (`unclear_after_clarification_fails`) |
+| Verlangte Versicherungssumme | angemessen, wenn sie genannt ist, zur Leistung gehört und nicht über den denkbaren Schaden oder die gesetzliche Pflichtsumme hinausgeht; der Auftragswert entscheidet nicht (`contract_value_irrelevant`) |
+| Überzogene Summe | muss trotzdem erreicht werden, wenn niemand rechtzeitig angefochten hat (`unchallenged_binds`) |
+| Verlangter Mindestumsatz | höchstens das Zweifache des Auftragswerts, außer bei besonderen Risiken mit angegebenen Gründen (`cap_without_reasons`) |
+| Verlangter Mindestwert, auch mit Mitteln anderer | erreicht, wenn eigene und nachweislich verfügbare fremde Mittel reichen; ohne Zusage offen, wenn es darauf ankommt (`credited_between`) |
+| Referenzen | vollständig, vergleichbar und in den letzten drei Jahren fertiggestellt, bei Bauaufträgen fünf; fremde nur, wenn das andere Unternehmen die Leistung ausführt (`borrowed_paper_never_counts`) |
 
-Nicht modelliert: die übrigen Ausschlussgründe, § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer, Produktrecht. Lesarten: Review-Bogen L19 und L23 bis L32.
+Nicht modelliert: die übrigen Ausschlussgründe, § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer, Produktrecht. Lesarten: Review-Bogen L19 und L23 bis L34.
 
 ## Mindestbefristung (§ 29 Abs. 1 Z 3, Abs. 3 und 4, § 49k Abs. 4 MRG)
 

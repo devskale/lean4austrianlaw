@@ -12,6 +12,7 @@ import re
 import sys
 from pathlib import Path
 
+import ris_xml
 from fetch_sources import slug as file_slug
 from site_markdown import PAGES, REPO, link, markdown
 from site_parts import (badge, card, case_table, chain_figure, day, e, euro, fold, meter, outcome_bar, page, reasons, step_chart,
@@ -114,7 +115,7 @@ def statements_section(manifest):
             ))
         modeled = sum(1 for statement in section["statements"] if statement["status"] == "modeled")
         blocks.append(fold(
-            f'§ {e(section["paragraph"])} {e(law)}',
+            f'{e(ris_xml.place(section["paragraph"]))} {e(law)}',
             f'<p class="reason">Dokument <code>{e(section["documentId"])}</code></p>'
             + table(["Aussage", "Fundstelle", "Zitat aus dem RIS-XML", "Status und Prämissen", "Regeln", "Fälle"],
                     rows, numeric=(5,)),
@@ -354,7 +355,7 @@ def render(demo, manifest, inventories, axioms, as_of):
     ordinances = [item for item in norm_sets if item.get("lawType") == "V"]
     source = demo["source"]
     paragraphs = sorted({section["paragraph"] for section in manifest.get("sections", [])
-                         if "bvergg2018" in section["sourceId"]}, key=int)
+                         if "bvergg2018" in section["sourceId"] and section["paragraph"].isdigit()}, key=int)
     facts = demo["thresholds"]
     checked_facts = len([fact for fact in facts])
 
@@ -420,7 +421,7 @@ def render(demo, manifest, inventories, axioms, as_of):
     reference_dangling = sum(len(audit["dangling"]) for audit in audits)
     bvergg = next((item for item in norm_sets if item["abbreviation"] == "BVergG 2018"), None)
     bvergg_last = (inventories.get(bvergg["id"], {}).get("checked", {}).get("paragraph", {}).get("maxStem") if bvergg else None) or 382
-    bvergg_done = len({section["paragraph"] for section in manifest.get("sections", []) if bvergg and section["sourceId"] == bvergg["id"]})
+    bvergg_done = len({section["paragraph"] for section in manifest.get("sections", []) if bvergg and section["sourceId"] == bvergg["id"] and section["paragraph"].isdigit()})
     coverage_figure = ('<figure><div class="panel meters">'
                        + meter("Paragraphen des BVergG 2018 inhaltlich bearbeitet", bvergg_done, int(bvergg_last), "Paragraphen")
                        + meter("Erfasste Aussagen als Regel modelliert", len(modeled), len(statements), "Aussagen")
@@ -508,7 +509,8 @@ def render(demo, manifest, inventories, axioms, as_of):
     suitability = demo["suitabilityCases"]
     suitability_open = sum(case["finding"]["status"] == "open" for case in suitability)
     # Ein Ja ist je nach Frage günstig (erreicht) oder ungünstig (auszuschließen).
-    favourable = {"evidence": True, "minor": True, "review": False, "minimum": True, "product": True, "insurance": True, "liability": True,
+    favourable = {"evidence": True, "minor": True, "review": False, "minimum": True, "product": True, "insurance": True, "liability": True, "demandedSum": True, "sumBinding": True,
+                  "turnover": True, "capacity": True, "references": True,
                   "arrears": False, "database": False, "person": False}
     suitability_groups = {}
     for case in suitability:
@@ -699,11 +701,14 @@ Offen ist, ob eine fehlende Signatur nachgeholt werden kann, wenn das Angebot de
 mehr als etwa ein voller Monatsbeitrag ist es nicht, sofern er über 100 Euro liegt. Dazwischen entscheidet der Einzelfall.</li>
 <li>Der Prüfer entscheidet darüber nicht frei: Er muss sein Urteil begründen, die gesetzliche Folge ziehen und gleiche Fälle gleich behandeln.</li>
 <li>Eine Haftpflichtversicherung muss am maßgeblichen Tag bestehen, die Tätigkeit decken und die verlangte Summe erreichen. Am sichersten ist eine Bestätigung des Versicherers mit genau diesen Angaben.</li>
+<li>Wie hoch die Versicherungssumme sein darf, richtet sich nach dem denkbaren Schaden, nicht nach dem Auftragswert. Eine überzogene Summe gilt trotzdem, wenn niemand die Ausschreibung rechtzeitig anficht.</li>
+<li>Ein verlangter Mindestumsatz darf höchstens das Zweifache des Auftragswerts betragen, außer bei begründeten besonderen Risiken.</li>
+<li>Referenzen zählen bei Bauaufträgen fünf Jahre, sonst drei. Fremde Referenzen zählen nur, wenn das andere Unternehmen die Leistung auch ausführt.</li>
 <li>Einen Auszug aus der Insolvenzdatei muss eine Gesellschaft nicht vorlegen; der Auftraggeber sieht selbst nach.</li>
 <li>Datenblätter und Zertifikate haben im Vergaberecht kein Höchstalter. Sie müssen zutreffen und gültig sein.</li>
 </ul>
 {suitability_tables}
-<p class="reason">{e(demo["suitabilityScope"])} Keine Rechtsberatung. Die Lesarten stehen im <a href="review-bogen.html">Review-Bogen</a> (L19, L23 bis L32); Regeln und Fälle maschinenlesbar in {link("reports/eignungsregeln.json")}.</p>
+<p class="reason">{e(demo["suitabilityScope"])} Keine Rechtsberatung. Die Lesarten stehen im <a href="review-bogen.html">Review-Bogen</a> (L19, L23 bis L34); Regeln und Fälle maschinenlesbar in {link("reports/eignungsregeln.json")}.</p>
 
 <h2 id="befristung">Mietrecht: Mindestbefristung</h2>
 <p>Endet ein befristeter Mietvertrag mit Ablauf der Zeit, oder gilt er als unbefristet? Bei Wohnungen verlangt § 29 MRG Schriftform und mindestens drei Jahre.
@@ -765,7 +770,7 @@ Bei Ehrlichkeit und Nachvollziehbarkeit sind wir gleichauf oder besser, bei Umfa
 {table(["Gegenstand", "Stand"], [
  ("Quellen", f"{len(laws)} Gesetze und {len(notices) + len(ordinances)} weitere Vorschriften aus dem RIS (Bundes- und Landesrecht konsolidiert, OGD-RIS API), Fassung vom {e(source['fassungVom'])} und Fassungsverlauf; jede Datei per SHA-256 gebunden, offline geprüft."),
  ("Inventare", "Alle Gesetze in Lean geprüft: eindeutige Schlüssel, aufsteigende und lückenlose Paragraphennummern, Status."),
- ("Aussagen", f"{len(statements)} Aussagen in §§ {', '.join(paragraphs[:-1])} und {paragraphs[-1] if len(paragraphs) > 1 else paragraphs[0]} BVergG 2018, in den Schwellenwert-Kundmachungen und in §§ 29 und 49k MRG mit Fundstelle und Quellausschnitt; {len(modeled)} an Regeln gebunden, {len(statements) - len(modeled)} nur dokumentiert."),
+ ("Aussagen", f"{len(statements)} Aussagen in §§ {', '.join(paragraphs[:-1])} und {paragraphs[-1] if len(paragraphs) > 1 else paragraphs[0]} BVergG 2018 und seinen Anhängen X und XI, in den Schwellenwert-Kundmachungen und in §§ 29 und 49k MRG mit Fundstelle und Quellausschnitt; {len(modeled)} an Regeln gebunden, {len(statements) - len(modeled)} nur dokumentiert."),
  ("Schwellenwerte", f"§ 12 Abs. 1 mit den Fußnoten Anm. 1 bis 3: {checked_facts} Einträge, jeder Betrag im Wortlaut nachgewiesen; Stichtagsabhängigkeit bewiesen. Lean liest Stichtag und Betrag selbst aus dem Wortlaut der Fußnoten und der Kundmachungen; ein Satz zeigt, dass die Tabelle dem Gelesenen gleicht."),
  ("Gegenprobe", f"Zweite Schwellenwert-Funktion in Lean, für jeden gültigen Tag gleich der ersten (bewiesen). Ein Python-Skript liest die Beträge aus dem Quellenmanifest und rechnet {len(demo['thresholds'])} Tabellenzeilen, {len(cases)} Fälle, {len(lots)} Lose, {len(leases)} Mietfälle, {len(certificates)} Nachweisfälle, {len(signatures)} Signaturfälle und {len(suitability)} Eignungsfälle unabhängig von Lean nach; alle Ergebnisse stimmen überein. Beide Fassungen stammen von derselben Hand."),
  ("Bereich", "§ 12 Abs. 1 und 3: Ober- und Unterschwellenbereich, erschöpfend und gegenseitig ausschließend, Grenzfälle „mindestens“ und „nicht erreicht“."),

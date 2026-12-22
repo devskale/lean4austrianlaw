@@ -53,7 +53,7 @@ def bound_sections(manifest, source, in_force):
         if section["documentId"] not in in_force:
             continue
         if section["paragraph"] in bound or section["role"] not in ROLES:
-            raise ValueError(f'Mehrdeutige oder ungültige Manifestbindung für § {section["paragraph"]}.')
+            raise ValueError(f'Mehrdeutige oder ungültige Manifestbindung für {ris_xml.place(section["paragraph"])}.')
         bound[section["paragraph"]] = section
     return bound
 
@@ -193,17 +193,17 @@ def prepare(source_id, destination):
                 for block in ris_xml.structure(document):
                     trail.heading(block)
                 coverage, status = "source", "text" if text else "empty"
-                if key in bound:
-                    section = bound[key]
-                    if (section["documentId"] != record["id"]
-                            or section["fileSha256"] != record["sha256"]
-                            or status != "text"):
-                        raise ValueError(f'Die Manifestbindung für § {key} weicht vom archivierten Dokument ab.')
-                    coverage = section["role"]
-                    bound_seen.add(key)
             else:
                 coverage, status = "source", "text" if text else "empty"
                 trail = Trail()
+            if kind in ("paragraph", "annex") and key in bound:
+                section = bound[key]
+                if (section["documentId"] != record["id"]
+                        or section["fileSha256"] != record["sha256"]
+                        or status != "text"):
+                    raise ValueError(f'Die Manifestbindung für {ris_xml.place(key)} weicht vom archivierten Dokument ab.')
+                coverage = section["role"]
+                bound_seen.add(key)
             row = row_for(record, document, kind, key, coverage, trail.text(), text)
             row["status"] = status
             rows.append(row)
@@ -295,7 +295,7 @@ def report(source_id, checked_path, rows_json, rows_markdown, rejected=None):
         out += ["", f"**Befund:** Die Inventarprüfung lehnt den Normenstand erwartungsgemäß ab: {rejected}", "",
                 source.get("inventoryNote", "")]
     out += ["", "Gebundene Paragraphen mit Quellausschnitten im Manifest:", ""]
-    out += [f"- § {section['paragraph']} (`{section['documentId']}`, {section['role']}, "
+    out += [f"- {ris_xml.place(section['paragraph'])} (`{section['documentId']}`, {section['role']}, "
             f"{len(section['statements'])} Aussagen)" for section in bound] or ["– keine –"]
     Path(rows_markdown).write_text("\n".join(out) + "\n", encoding="utf-8")
 

@@ -3,7 +3,7 @@
  "sourceId": "ris-brkons-bvergg2018-20261210",
  "fassungVom": "2026-12-10",
  "fassungAggregateSha256": "760c6bf9b93559b172119ae06d4596765c8ebd0bf15a7cd05ff61c340fffac29",
- "scope": "Zehn Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 20, 78, 79, 80, 87, 109 und 141 BVergG 2018). Für „geringfügig“ nennt das Gesetz keine Grenze; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander. Ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden, nur E-G-BVwG hat Zahlen aus einer veröffentlichten Entscheidung.",
+ "scope": "Fünfzehn Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 2, 20, 78, 79, 80, 85, 86, 87, 109 und 141 sowie Anhänge X und XI BVergG 2018). Für „geringfügig“ nennt das Gesetz keine Grenze; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander. Wie hoch ein denkbarer Schaden ist, ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden, nur E-G-BVwG hat Zahlen aus einer veröffentlichten Entscheidung.",
  "persons": [
   {
    "demand": "statutory",
@@ -221,6 +221,16 @@
    "id": "liability",
    "text": "Ungeklärtes nach Ablauf der Aufklärungsfrist geht zulasten des Bieters",
    "review": "L32"
+  },
+  {
+   "id": "demandedSum",
+   "text": "Angemessen ist die Versicherungssumme bis zum denkbaren Schaden",
+   "review": "L33"
+  },
+  {
+   "id": "capacity",
+   "text": "Grundlage der Umsatzgrenze bei Rahmenvereinbarungen, Zeitraum und Herkunft der Referenzen",
+   "review": "L34"
   },
   {
    "id": "minimum",
@@ -2238,6 +2248,979 @@
     "status": "certain",
     "answer": false,
     "text": "nicht nachgewiesen",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-A-Wohnanlage",
+   "description": "Verlangt sind 1,5 Millionen Euro für Arbeiten in einer bewohnten Anlage. Der Auftrag ist nur 90.000 Euro wert, ein Unfall kann aber 2 bis 5 Millionen Euro kosten.",
+   "question": "demandedSum",
+   "questionText": "Ist die verlangte Versicherungssumme angemessen?",
+   "facts": {
+    "demanded": 1500000,
+    "related": "yes",
+    "damageLow": 2000000,
+    "damageHigh": 5000000,
+    "statutory": 0,
+    "contractValue": 90000
+   },
+   "sources": [
+    "bvergg2018.80.1.justified",
+    "bvergg2018.2.z22.c.criteria",
+    "bvergg2018.anl10.1.z2.insurance"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "angemessen",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-A-Büro",
+   "description": "Verlangt sind 5 Millionen Euro für Büroarbeiten. Denkbar sind Schäden von 100.000 bis 300.000 Euro.",
+   "question": "demandedSum",
+   "questionText": "Ist die verlangte Versicherungssumme angemessen?",
+   "facts": {
+    "demanded": 5000000,
+    "related": "yes",
+    "damageLow": 100000,
+    "damageHigh": 300000,
+    "statutory": 0,
+    "contractValue": 90000
+   },
+   "sources": [
+    "bvergg2018.80.1.justified",
+    "bvergg2018.2.z22.c.criteria",
+    "bvergg2018.anl10.1.z2.insurance"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht angemessen",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-A-Spanne",
+   "description": "Verlangt sind 3 Millionen Euro. Der denkbare Schaden wird auf 1 bis 5 Millionen Euro geschätzt.",
+   "question": "demandedSum",
+   "questionText": "Ist die verlangte Versicherungssumme angemessen?",
+   "facts": {
+    "demanded": 3000000,
+    "related": "yes",
+    "damageLow": 1000000,
+    "damageHigh": 5000000,
+    "statutory": 0,
+    "contractValue": 400000
+   },
+   "sources": [
+    "bvergg2018.80.1.justified",
+    "bvergg2018.2.z22.c.criteria",
+    "bvergg2018.anl10.1.z2.insurance"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob der denkbare Schaden die verlangte Summe erreicht"
+    ]
+   }
+  },
+  {
+   "id": "E-A-ohne-Summe",
+   "description": "Verlangt ist „eine Haftpflichtversicherung“ ohne Angabe einer Summe.",
+   "question": "demandedSum",
+   "questionText": "Ist die verlangte Versicherungssumme angemessen?",
+   "facts": {
+    "demanded": null,
+    "related": "yes",
+    "damageLow": 1000000,
+    "damageHigh": 1000000,
+    "statutory": 0,
+    "contractValue": 400000
+   },
+   "sources": [
+    "bvergg2018.80.1.justified",
+    "bvergg2018.2.z22.c.criteria",
+    "bvergg2018.anl10.1.z2.insurance"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht angemessen",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-A-fremd",
+   "description": "Verlangt ist eine Versicherung für ein Risiko, das mit der Leistung nichts zu tun hat.",
+   "question": "demandedSum",
+   "questionText": "Ist die verlangte Versicherungssumme angemessen?",
+   "facts": {
+    "demanded": 1000000,
+    "related": "no",
+    "damageLow": 2000000,
+    "damageHigh": 2000000,
+    "statutory": 0,
+    "contractValue": 400000
+   },
+   "sources": [
+    "bvergg2018.80.1.justified",
+    "bvergg2018.2.z22.c.criteria",
+    "bvergg2018.anl10.1.z2.insurance"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht angemessen",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-A-Pflichtsumme",
+   "description": "Verlangt ist genau die Summe, die für den Beruf ohnehin gesetzlich vorgeschrieben ist: 1 Million Euro. Der denkbare Schaden ist kleiner.",
+   "question": "demandedSum",
+   "questionText": "Ist die verlangte Versicherungssumme angemessen?",
+   "facts": {
+    "demanded": 1000000,
+    "related": "yes",
+    "damageLow": 200000,
+    "damageHigh": 200000,
+    "statutory": 1000000,
+    "contractValue": 400000
+   },
+   "sources": [
+    "bvergg2018.80.1.justified",
+    "bvergg2018.2.z22.c.criteria",
+    "bvergg2018.anl10.1.z2.insurance"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "angemessen",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-A-Bezug-unklar",
+   "description": "Die Summe passt zum denkbaren Schaden; ob das versicherte Risiko zur Leistung gehört, ist unklar.",
+   "question": "demandedSum",
+   "questionText": "Ist die verlangte Versicherungssumme angemessen?",
+   "facts": {
+    "demanded": 1000000,
+    "related": "unknown",
+    "damageLow": 2000000,
+    "damageHigh": 2000000,
+    "statutory": 0,
+    "contractValue": 400000
+   },
+   "sources": [
+    "bvergg2018.80.1.justified",
+    "bvergg2018.2.z22.c.criteria",
+    "bvergg2018.anl10.1.z2.insurance"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob das versicherte Risiko zur ausgeschriebenen Leistung gehört"
+    ]
+   }
+  },
+  {
+   "id": "E-A-bindend",
+   "description": "Überzogene Summe wie bei den Büroarbeiten. Kein Bieter hat die Ausschreibung rechtzeitig angefochten.",
+   "question": "sumBinding",
+   "questionText": "Muss der Bieter die verlangte Summe erreichen?",
+   "facts": {
+    "demanded": 5000000,
+    "related": "yes",
+    "damageLow": 100000,
+    "damageHigh": 300000,
+    "statutory": 0,
+    "contractValue": 90000,
+    "challenged": false
+   },
+   "sources": [
+    "bvergg2018.80.1.justified",
+    "bvergg2018.2.z22.c.criteria",
+    "bvergg2018.anl10.1.z2.insurance"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "muss erreicht werden",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-A-angefochten",
+   "description": "Dieselbe überzogene Summe, aber rechtzeitig angefochten.",
+   "question": "sumBinding",
+   "questionText": "Muss der Bieter die verlangte Summe erreichen?",
+   "facts": {
+    "demanded": 5000000,
+    "related": "yes",
+    "damageLow": 100000,
+    "damageHigh": 300000,
+    "statutory": 0,
+    "contractValue": 90000,
+    "challenged": true
+   },
+   "sources": [
+    "bvergg2018.80.1.justified",
+    "bvergg2018.2.z22.c.criteria",
+    "bvergg2018.anl10.1.z2.insurance"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "gilt nicht",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-A-angefochten-angemessen",
+   "description": "Die Summe für die bewohnte Anlage wird rechtzeitig angefochten.",
+   "question": "sumBinding",
+   "questionText": "Muss der Bieter die verlangte Summe erreichen?",
+   "facts": {
+    "demanded": 1500000,
+    "related": "yes",
+    "damageLow": 2000000,
+    "damageHigh": 5000000,
+    "statutory": 0,
+    "contractValue": 90000,
+    "challenged": true
+   },
+   "sources": [
+    "bvergg2018.80.1.justified",
+    "bvergg2018.2.z22.c.criteria",
+    "bvergg2018.anl10.1.z2.insurance"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "muss erreicht werden",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-A-angefochten-Spanne",
+   "description": "Verlangt sind 3 Millionen Euro bei 1 bis 5 Millionen Euro denkbarem Schaden; rechtzeitig angefochten.",
+   "question": "sumBinding",
+   "questionText": "Muss der Bieter die verlangte Summe erreichen?",
+   "facts": {
+    "demanded": 3000000,
+    "related": "yes",
+    "damageLow": 1000000,
+    "damageHigh": 5000000,
+    "statutory": 0,
+    "contractValue": 400000,
+    "challenged": true
+   },
+   "sources": [
+    "bvergg2018.80.1.justified",
+    "bvergg2018.2.z22.c.criteria",
+    "bvergg2018.anl10.1.z2.insurance"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob der denkbare Schaden die verlangte Summe erreicht"
+    ]
+   }
+  },
+  {
+   "id": "E-T-zweifach",
+   "description": "Auftragswert 1 Million Euro, verlangter Jahresumsatz 2 Millionen Euro.",
+   "question": "turnover",
+   "questionText": "Hält der verlangte Mindestumsatz die gesetzliche Obergrenze ein?",
+   "facts": {
+    "demanded": 2000000,
+    "contractValue": 1000000,
+    "specialRisk": "no",
+    "reasonsStated": false
+   },
+   "sources": [
+    "bvergg2018.anl10.2.cap",
+    "bvergg2018.anl10.2.reasons"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "eingehalten",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-T-dreifach",
+   "description": "Auftragswert 1 Million Euro, verlangter Jahresumsatz 3 Millionen Euro, keine besonderen Risiken.",
+   "question": "turnover",
+   "questionText": "Hält der verlangte Mindestumsatz die gesetzliche Obergrenze ein?",
+   "facts": {
+    "demanded": 3000000,
+    "contractValue": 1000000,
+    "specialRisk": "no",
+    "reasonsStated": false
+   },
+   "sources": [
+    "bvergg2018.anl10.2.cap",
+    "bvergg2018.anl10.2.reasons"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "überschritten",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-T-Risiko",
+   "description": "Wie zuvor, es bestehen aber besondere Risiken, und die Gründe stehen im Vergabevermerk.",
+   "question": "turnover",
+   "questionText": "Hält der verlangte Mindestumsatz die gesetzliche Obergrenze ein?",
+   "facts": {
+    "demanded": 3000000,
+    "contractValue": 1000000,
+    "specialRisk": "yes",
+    "reasonsStated": true
+   },
+   "sources": [
+    "bvergg2018.anl10.2.cap",
+    "bvergg2018.anl10.2.reasons"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "eingehalten",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-T-ohne-Gründe",
+   "description": "Besondere Risiken bestehen; die Gründe stehen weder in der Ausschreibung noch im Vergabevermerk.",
+   "question": "turnover",
+   "questionText": "Hält der verlangte Mindestumsatz die gesetzliche Obergrenze ein?",
+   "facts": {
+    "demanded": 3000000,
+    "contractValue": 1000000,
+    "specialRisk": "yes",
+    "reasonsStated": false
+   },
+   "sources": [
+    "bvergg2018.anl10.2.cap",
+    "bvergg2018.anl10.2.reasons"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "überschritten",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-T-Risiko-strittig",
+   "description": "Gründe sind angegeben; strittig ist, ob es ein besonderes Risiko gibt.",
+   "question": "turnover",
+   "questionText": "Hält der verlangte Mindestumsatz die gesetzliche Obergrenze ein?",
+   "facts": {
+    "demanded": 3000000,
+    "contractValue": 1000000,
+    "specialRisk": "disputed",
+    "reasonsStated": true
+   },
+   "sources": [
+    "bvergg2018.anl10.2.cap",
+    "bvergg2018.anl10.2.reasons"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob besondere Risiken die Überschreitung rechtfertigen"
+    ]
+   }
+  },
+  {
+   "id": "E-T-Rahmen",
+   "description": "Rahmenvereinbarung: größter Einzelauftrag 500.000 Euro, gleichzeitig ausgeführte Aufträge 1,5 Millionen Euro. Verlangt sind 2 Millionen Euro.",
+   "question": "turnover",
+   "questionText": "Hält der verlangte Mindestumsatz die gesetzliche Obergrenze ein?",
+   "facts": {
+    "demanded": 2000000,
+    "largestOrder": 500000,
+    "simultaneousOrders": 1500000,
+    "frameworkValue": 10000000,
+    "specialRisk": "no",
+    "reasonsStated": false
+   },
+   "sources": [
+    "bvergg2018.anl10.2.cap",
+    "bvergg2018.anl10.2.reasons",
+    "bvergg2018.anl10.4.framework",
+    "bvergg2018.anl10.4.unknown"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob der größte Einzelauftrag oder die gleichzeitig ausgeführten Aufträge die Grundlage sind"
+    ]
+   }
+  },
+  {
+   "id": "E-T-Rahmen-Gesamtwert",
+   "description": "Rahmenvereinbarung über 10 Millionen Euro mit größtem Einzelauftrag von 500.000 Euro. Verlangt sind 5 Millionen Euro, gerechnet vom Gesamtwert.",
+   "question": "turnover",
+   "questionText": "Hält der verlangte Mindestumsatz die gesetzliche Obergrenze ein?",
+   "facts": {
+    "demanded": 5000000,
+    "largestOrder": 500000,
+    "simultaneousOrders": null,
+    "frameworkValue": 10000000,
+    "specialRisk": "no",
+    "reasonsStated": false
+   },
+   "sources": [
+    "bvergg2018.anl10.2.cap",
+    "bvergg2018.anl10.2.reasons",
+    "bvergg2018.anl10.4.framework",
+    "bvergg2018.anl10.4.unknown"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "überschritten",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-T-Rahmen-unbekannt",
+   "description": "Rahmenvereinbarung über 1 Million Euro; Einzelaufträge sind nicht abschätzbar. Verlangt sind 2 Millionen Euro.",
+   "question": "turnover",
+   "questionText": "Hält der verlangte Mindestumsatz die gesetzliche Obergrenze ein?",
+   "facts": {
+    "demanded": 2000000,
+    "largestOrder": null,
+    "simultaneousOrders": null,
+    "frameworkValue": 1000000,
+    "specialRisk": "no",
+    "reasonsStated": false
+   },
+   "sources": [
+    "bvergg2018.anl10.2.cap",
+    "bvergg2018.anl10.2.reasons",
+    "bvergg2018.anl10.4.framework",
+    "bvergg2018.anl10.4.unknown"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "eingehalten",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-L-allein",
+   "description": "Verlangt sind 2 Millionen Euro Jahresumsatz, der Bieter hat 2,5 Millionen.",
+   "question": "capacity",
+   "questionText": "Ist der verlangte Mindestwert erreicht?",
+   "facts": {
+    "demanded": 2000000,
+    "own": 2500000,
+    "others": []
+   },
+   "sources": [
+    "bvergg2018.86.others",
+    "bvergg2018.86.available"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "erreicht",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-L-zu-wenig",
+   "description": "Der Bieter hat 1,5 Millionen Euro Umsatz und niemanden, auf den er sich stützt.",
+   "question": "capacity",
+   "questionText": "Ist der verlangte Mindestwert erreicht?",
+   "facts": {
+    "demanded": 2000000,
+    "own": 1500000,
+    "others": []
+   },
+   "sources": [
+    "bvergg2018.86.others",
+    "bvergg2018.86.available"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht erreicht",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-L-gestützt",
+   "description": "1,5 Millionen Euro eigener Umsatz; ein anderes Unternehmen mit 1 Million Euro sagt seine Mittel verbindlich zu.",
+   "question": "capacity",
+   "questionText": "Ist der verlangte Mindestwert erreicht?",
+   "facts": {
+    "demanded": 2000000,
+    "own": 1500000,
+    "others": [
+     {
+      "amount": 1000000,
+      "available": "yes"
+     }
+    ]
+   },
+   "sources": [
+    "bvergg2018.86.others",
+    "bvergg2018.86.available"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "erreicht",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-L-Zusage-fehlt",
+   "description": "Wie zuvor, die Zusage des anderen Unternehmens liegt nicht vor.",
+   "question": "capacity",
+   "questionText": "Ist der verlangte Mindestwert erreicht?",
+   "facts": {
+    "demanded": 2000000,
+    "own": 1500000,
+    "others": [
+     {
+      "amount": 1000000,
+      "available": "unknown"
+     }
+    ]
+   },
+   "sources": [
+    "bvergg2018.86.others",
+    "bvergg2018.86.available"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob die Mittel der anderen Unternehmen tatsächlich zur Verfügung stehen"
+    ]
+   }
+  },
+  {
+   "id": "E-L-Absage",
+   "description": "Das andere Unternehmen stellt seine Mittel nicht zur Verfügung.",
+   "question": "capacity",
+   "questionText": "Ist der verlangte Mindestwert erreicht?",
+   "facts": {
+    "demanded": 2000000,
+    "own": 1500000,
+    "others": [
+     {
+      "amount": 1000000,
+      "available": "no"
+     }
+    ]
+   },
+   "sources": [
+    "bvergg2018.86.others",
+    "bvergg2018.86.available"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht erreicht",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-L-reicht-nie",
+   "description": "Zwei andere Unternehmen mit je 100.000 Euro, Zusagen fehlen. Auch mit beiden wäre es zu wenig.",
+   "question": "capacity",
+   "questionText": "Ist der verlangte Mindestwert erreicht?",
+   "facts": {
+    "demanded": 2000000,
+    "own": 1500000,
+    "others": [
+     {
+      "amount": 100000,
+      "available": "unknown"
+     },
+     {
+      "amount": 100000,
+      "available": "unknown"
+     }
+    ]
+   },
+   "sources": [
+    "bvergg2018.86.others",
+    "bvergg2018.86.available"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht erreicht",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-F-zwei",
+   "description": "Dienstleistung, verlangt sind zwei Referenzen. Beide sind in den letzten drei Jahren fertiggestellt worden.",
+   "question": "references",
+   "questionText": "Genügen die vorgelegten Referenzen?",
+   "facts": {
+    "type": "services",
+    "extendedYears": null,
+    "day": "2026-10-15",
+    "required": 2,
+    "references": [
+     {
+      "completed": "2024-05-31",
+      "performer": "bidder",
+      "comparable": "yes",
+      "complete": true
+     },
+     {
+      "completed": "2025-03-31",
+      "performer": "bidder",
+      "comparable": "yes",
+      "complete": true
+     }
+    ]
+   },
+   "sources": [
+    "bvergg2018.85.2.details",
+    "bvergg2018.85.3.own-share",
+    "bvergg2018.86.experience",
+    "bvergg2018.anl11.3.z1.services"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "genügen",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-F-alt",
+   "description": "Dienstleistung; eine der zwei Referenzen ist mehr als vier Jahre alt.",
+   "question": "references",
+   "questionText": "Genügen die vorgelegten Referenzen?",
+   "facts": {
+    "type": "services",
+    "extendedYears": null,
+    "day": "2026-10-15",
+    "required": 2,
+    "references": [
+     {
+      "completed": "2022-06-30",
+      "performer": "bidder",
+      "comparable": "yes",
+      "complete": true
+     },
+     {
+      "completed": "2025-03-31",
+      "performer": "bidder",
+      "comparable": "yes",
+      "complete": true
+     }
+    ]
+   },
+   "sources": [
+    "bvergg2018.85.2.details",
+    "bvergg2018.85.3.own-share",
+    "bvergg2018.86.experience",
+    "bvergg2018.anl11.3.z1.services"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "genügen nicht",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-F-Bau",
+   "description": "Dieselben zwei Referenzen bei einem Bauauftrag: Hier zählen fünf Jahre.",
+   "question": "references",
+   "questionText": "Genügen die vorgelegten Referenzen?",
+   "facts": {
+    "type": "works",
+    "extendedYears": null,
+    "day": "2026-10-15",
+    "required": 2,
+    "references": [
+     {
+      "completed": "2022-06-30",
+      "performer": "bidder",
+      "comparable": "yes",
+      "complete": true
+     },
+     {
+      "completed": "2025-03-31",
+      "performer": "bidder",
+      "comparable": "yes",
+      "complete": true
+     }
+    ]
+   },
+   "sources": [
+    "bvergg2018.85.2.details",
+    "bvergg2018.85.3.own-share",
+    "bvergg2018.86.experience",
+    "bvergg2018.anl11.2.z1.works"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "genügen",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-F-verlängert",
+   "description": "Dienstleistung; die Ausschreibung lässt für mehr Wettbewerb fünf Jahre zu.",
+   "question": "references",
+   "questionText": "Genügen die vorgelegten Referenzen?",
+   "facts": {
+    "type": "services",
+    "extendedYears": 5,
+    "day": "2026-10-15",
+    "required": 2,
+    "references": [
+     {
+      "completed": "2022-06-30",
+      "performer": "bidder",
+      "comparable": "yes",
+      "complete": true
+     },
+     {
+      "completed": "2025-03-31",
+      "performer": "bidder",
+      "comparable": "yes",
+      "complete": true
+     }
+    ]
+   },
+   "sources": [
+    "bvergg2018.85.2.details",
+    "bvergg2018.85.3.own-share",
+    "bvergg2018.86.experience",
+    "bvergg2018.anl11.3.z1.services"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "genügen",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-F-ARGE-Partner",
+   "description": "Eine der zwei Referenzen betrifft den Anteil eines Partners in einer früheren Arbeitsgemeinschaft.",
+   "question": "references",
+   "questionText": "Genügen die vorgelegten Referenzen?",
+   "facts": {
+    "type": "services",
+    "extendedYears": null,
+    "day": "2026-10-15",
+    "required": 2,
+    "references": [
+     {
+      "completed": "2024-05-31",
+      "performer": "bidder",
+      "comparable": "yes",
+      "complete": true
+     },
+     {
+      "completed": "2025-03-31",
+      "performer": "partnersShare",
+      "comparable": "yes",
+      "complete": true
+     }
+    ]
+   },
+   "sources": [
+    "bvergg2018.85.2.details",
+    "bvergg2018.85.3.own-share",
+    "bvergg2018.86.experience",
+    "bvergg2018.anl11.3.z1.services"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "genügen nicht",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-F-Dritter-wirkt-mit",
+   "description": "Eine Referenz stammt von einem anderen Unternehmen, das diese Leistung auch jetzt ausführen wird.",
+   "question": "references",
+   "questionText": "Genügen die vorgelegten Referenzen?",
+   "facts": {
+    "type": "services",
+    "extendedYears": null,
+    "day": "2026-10-15",
+    "required": 2,
+    "references": [
+     {
+      "completed": "2024-05-31",
+      "performer": "bidder",
+      "comparable": "yes",
+      "complete": true
+     },
+     {
+      "completed": "2025-03-31",
+      "performer": "performingOther",
+      "comparable": "yes",
+      "complete": true
+     }
+    ]
+   },
+   "sources": [
+    "bvergg2018.85.2.details",
+    "bvergg2018.85.3.own-share",
+    "bvergg2018.86.experience",
+    "bvergg2018.anl11.3.z1.services"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "genügen",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-F-Dritter-nur-Papier",
+   "description": "Eine Referenz stammt von einem anderen Unternehmen, das bei der Ausführung nicht mitwirkt.",
+   "question": "references",
+   "questionText": "Genügen die vorgelegten Referenzen?",
+   "facts": {
+    "type": "services",
+    "extendedYears": null,
+    "day": "2026-10-15",
+    "required": 2,
+    "references": [
+     {
+      "completed": "2024-05-31",
+      "performer": "bidder",
+      "comparable": "yes",
+      "complete": true
+     },
+     {
+      "completed": "2025-03-31",
+      "performer": "idleOther",
+      "comparable": "yes",
+      "complete": true
+     }
+    ]
+   },
+   "sources": [
+    "bvergg2018.85.2.details",
+    "bvergg2018.85.3.own-share",
+    "bvergg2018.86.experience",
+    "bvergg2018.anl11.3.z1.services"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "genügen nicht",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-F-vergleichbar",
+   "description": "Ob die zweite Referenz mit der ausgeschriebenen Leistung vergleichbar ist, ist strittig.",
+   "question": "references",
+   "questionText": "Genügen die vorgelegten Referenzen?",
+   "facts": {
+    "type": "services",
+    "extendedYears": null,
+    "day": "2026-10-15",
+    "required": 2,
+    "references": [
+     {
+      "completed": "2024-05-31",
+      "performer": "bidder",
+      "comparable": "yes",
+      "complete": true
+     },
+     {
+      "completed": "2025-03-31",
+      "performer": "bidder",
+      "comparable": "disputed",
+      "complete": true
+     }
+    ]
+   },
+   "sources": [
+    "bvergg2018.85.2.details",
+    "bvergg2018.85.3.own-share",
+    "bvergg2018.86.experience",
+    "bvergg2018.anl11.3.z1.services"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob alle Referenzen mit der Leistung vergleichbar sind"
+    ]
+   }
+  },
+  {
+   "id": "E-F-Angaben-fehlen",
+   "description": "Bei einer Referenz fehlen Auskunftsperson und Wert der Leistung.",
+   "question": "references",
+   "questionText": "Genügen die vorgelegten Referenzen?",
+   "facts": {
+    "type": "services",
+    "extendedYears": null,
+    "day": "2026-10-15",
+    "required": 2,
+    "references": [
+     {
+      "completed": "2024-05-31",
+      "performer": "bidder",
+      "comparable": "yes",
+      "complete": true
+     },
+     {
+      "completed": "2025-03-31",
+      "performer": "bidder",
+      "comparable": "yes",
+      "complete": false
+     }
+    ]
+   },
+   "sources": [
+    "bvergg2018.85.2.details",
+    "bvergg2018.85.3.own-share",
+    "bvergg2018.86.experience",
+    "bvergg2018.anl11.3.z1.services"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "genügen nicht",
     "reasons": []
    }
   }

@@ -358,6 +358,34 @@ def expect_suitability(statutory, case):
         results = {(allowed and promised) or (term and not free and covered and whole and enough(facts["sum"]))
                    for free, covered, whole, allowed in itertools.product(
                        known("released", True), known("covers", False), known("undivided", False), options("commitmentAllowed"))}
+    elif kind in ("demandedSum", "sumBinding"):
+        stated = facts["demanded"] is not None
+        ceilings = [max(facts["statutory"], harm) for harm in (facts["damageLow"], facts["damageHigh"])]
+        results = {stated and related and facts["demanded"] <= ceiling
+                   for related, ceiling in itertools.product(options("related"), ceilings)}
+        if kind == "sumBinding" and not facts["challenged"]:
+            results = {stated}
+    elif kind == "turnover":
+        if "contractValue" in facts:
+            bases = [facts["contractValue"]]
+        else:
+            bases = [v for v in (facts["largestOrder"], facts["simultaneousOrders"]) if v is not None] or [facts["frameworkValue"]]
+        results = {Fraction(facts["demanded"], base) <= 2 or (risk and facts["reasonsStated"])
+                   for base, risk in itertools.product(bases, options("specialRisk"))}
+    elif kind == "capacity":
+        # Jede denkbare Verteilung der offenen Zusagen einzeln.
+        spans = [[o["amount"] if there else 0 for there in span.get(o["available"], (True, False))] for o in facts["others"]]
+        results = {facts["own"] + sum(chosen) >= facts["demanded"] for chosen in itertools.product(*spans)}
+    elif kind == "references":
+        years, decisive = max({"works": 5}.get(facts["type"], 3), facts["extendedYears"] or 0), day(facts["day"])
+        usable = [r for r in facts["references"]
+                  if r["complete"] and r["performer"] in ("bidder", "ownShare", "performingOther") and day(r["completed"]) <= decisive]
+        results = set()
+        for forward in (True, False):
+            recent = [r for r in usable if (decisive <= shift(day(r["completed"]), 12 * years) if forward
+                                            else shift(decisive, -12 * years) <= day(r["completed"]))]
+            for chosen in itertools.product(*[span.get(r["comparable"], (True, False)) for r in recent]):
+                results.add(sum(chosen) >= facts["required"])
     else:
         raise SystemExit(f"Unbekannte Eignungsfrage {kind}")
     return results.pop() if len(results) == 1 else None

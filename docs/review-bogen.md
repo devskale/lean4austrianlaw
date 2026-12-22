@@ -6,7 +6,7 @@ Stand: 22. Dezember 2026. Dieser Bogen listet jede Stelle, an der das Modell den
 
 **Was wir erbitten:** je Punkt ein Ergebnis (zutreffend, anders zu lesen, strittig), möglichst mit Beleg aus Kommentar oder Rechtsprechung. Rückmeldungen nimmt das [Issue-Verzeichnis](https://github.com/devskale/lean4austrianlaw/issues) entgegen.
 
-L1 bis L13 betreffen die Schwellenwerte: L2, L3, L5 und L6 entscheiden Fälle, L9 bis L11 betreffen nur die Beispiele zur Schätzung. L14 bis L16 betreffen die Mindestbefristung im Mietrecht, L17 bis L20 das Datum von Eignungsnachweisen im Vergaberecht, L21 und L22 Signatur und Unterschrift, L23 bis L32 strittige Punkte der Eignungsprüfung.
+L1 bis L13 betreffen die Schwellenwerte: L2, L3, L5 und L6 entscheiden Fälle, L9 bis L11 betreffen nur die Beispiele zur Schätzung. L14 bis L16 betreffen die Mindestbefristung im Mietrecht, L17 bis L20 das Datum von Eignungsnachweisen im Vergaberecht, L21 und L22 Signatur und Unterschrift, L23 bis L34 strittige Punkte der Eignungsprüfung.
 
 ## L1. „mindestens“ und „nicht erreicht“
 
@@ -381,7 +381,7 @@ Wortlaut [bvergg2018.127.1.z9.paper-offer]: „bei Angeboten in Papierform Datum
 
 Wortlaut [bvergg2018.141.1.z7.defects]: „fehlerhafte oder unvollständige Angebote, wenn deren Mängel nicht behoben wurden oder nicht behebbar sind“
 
-- **Unsere Lesart:** Bindet das Angebot den Bieter nicht, ist der Mangel nicht behebbar. Bindet es ihn trotz fehlender Form, sind beide Lesarten codiert. Für die Behebbarkeit spricht VwGH 15.12.2006, 2005/04/0091, zum BVergG 1997: Fehlt einem rechtsverbindlichen Angebot nur die in der Ausschreibung verlangte firmenmäßige Fertigung, ist das verbesserungsfähig. Dagegen spricht die Praxis zur qualifizierten Signatur: BVwG 1.2.2021, W134 2237183-3, bestätigt das Ausscheiden eines unsignierten Zweitangebots, allerdings gestützt auf die Ausschreibung; LVwG Wien 9.7.2020, VGW-123/077/6406/2020, sieht in der fehlenden qualifizierten Signatur einer Vollmacht keinen bloßen Formalmangel.
+- **Unsere Lesart:** Bindet das Angebot den Bieter nicht, ist der Mangel nicht behebbar. Bindet es ihn trotz fehlender Form, sind beide Lesarten codiert. Für die Behebbarkeit spricht VwGH 15.12.2006, 2005/04/0091, zum BVergG 1997: Fehlt einem rechtsverbindlichen Angebot nur die in der Ausschreibung verlangte firmenmäßige Fertigung, ist das verbesserungsfähig. Dagegen spricht die Praxis zur qualifizierten Signatur: BVwG 1.2.2021, W134 2237183-3, bestätigt das Ausscheiden eines unsignierten Zweitangebots, allerdings gestützt auf die Ausschreibung; VwG Wien 9.7.2020, VGW-123/077/6406/2020, sieht in der fehlenden qualifizierten Signatur einer Vollmacht keinen bloßen Formalmangel.
 - **Andere mögliche Lesart:** Ein elektronisches Angebot ohne qualifizierte Signatur bindet den Bieter nie. Dann entfällt die Frage. Im Modell entspricht das der Angabe „bindet nicht“.
 - **Auswirkung:** Fälle `S-A-Scan`, `S-A-Papier-Datum`, `S-T-ohne` und `S-A-Plattform?` bleiben offen.
 - **In Lean:** `statutoryForm`, `Reading.formRepairable`, `not_binding_excluded`, `reading_irrelevant_if_form_met`.
@@ -591,7 +591,78 @@ Ob überhaupt eine Haftpflichtversicherung nachzuweisen ist und in welcher Höhe
 - **Unsere Lesart:** Nachgewiesen ist die Versicherung, wenn sie am maßgeblichen Tag besteht, die ausgeschriebene Tätigkeit deckt und die verlangte Summe dem Bieter ungeteilt zusteht. Eine Zusage für den Auftragsfall genügt nur, wenn die Ausschreibung sie zulässt, und nur in voller Höhe und rechtzeitig.
 - **Ungeklärtes:** Zuerst ist aufzuklären, das Ergebnis bleibt offen. Bringt der Bieter trotz Aufforderung nichts Klares, gilt der Nachweis als nicht erbracht.
 - **Annahmen:** Die beiden Entscheidungen betreffen das BVergG 2006. In Verfahren, die ab 1.3.2026 eingeleitet wurden, kann der maßgebliche Tag später liegen als die Angebotsöffnung (§ 79 Abs. 2, siehe L19). Welcher Tag gilt, ist Angabe des Falls.
-- **Nicht modelliert:** ob die verlangte Summe angemessen ist, die Unterscheidung zwischen Summe je Schadensfall und je Jahr, Selbstbehalt, Bietergemeinschaften und Subunternehmer. Gesetzliche Pflichtversicherungen gelten daneben, etwa § 99 Abs. 7 GewO 1994 für Baumeister.
+- **Nicht modelliert:** die Unterscheidung zwischen Summe je Schadensfall und je Jahr, Selbstbehalt, Bietergemeinschaften und Subunternehmer. Gesetzliche Pflichtversicherungen gelten daneben, etwa § 99 Abs. 7 GewO 1994 für Baumeister.
 - **Auswirkung:** Fälle `E-H-…`.
 - **In Lean:** `LiabilityProof`, `liabilityProven`, `burden`, `lapsed_policy_never_proves`, `low_sum_never_proves`, `late_commitment_never_helps`, `commitment_suffices`, `unclear_after_clarification_fails`.
 - **Frage an die Durchsicht:** Genügt eine Polizze mit laufender Vertragsdauer ohne Zahlungsnachweis, wenn die Ausschreibung nur die „Vorlage der Polizze“ verlangt?
+
+## L33. Angemessenheit der verlangten Versicherungssumme
+
+§ 2 BVergG 2018 Z 22 lit. c, RIS-Dokument `NOR40276078`:
+
+Wortlaut [bvergg2018.2.z22.c.criteria]: „Eignungskriterien sind die vom Auftraggeber festgelegten, nicht diskriminierenden, mit dem Auftragsgegenstand in Verbindung stehenden und zu diesem verhältnismäßigen Mindestanforderungen“
+
+Anhang X BVergG 2018 Abs. 1 Z 2, RIS-Dokument `NOR40276165`:
+
+Wortlaut [bvergg2018.anl10.1.z2.insurance]: „den Nachweis einer entsprechenden Berufshaftpflichtversicherung in geeigneter Höhe“
+
+Das Gesetz nennt keinen Betrag. Die Entscheidungen sind im RIS gelesen, aber nicht archiviert.
+
+| Entscheidung | Was sie sagt |
+|---|---|
+| VKS Wien 6.6.2012, VKS-4016/12 | 1,5 Millionen Euro sind trotz geringen Auftragswerts zulässig: Gearbeitet wird in bewohnten Anlagen, Menschen können zu Schaden kommen. |
+| VKS Wien 4.10.2012, VKS-8782/12 | 1 Million Euro ist bei Blitzschutzprüfungen auf Dächern bewohnter Häuser gerechtfertigt; die Prämie kann einkalkuliert werden. |
+| VwG Wien 9.10.2019, VGW-123/077/10956/2019 | Bei Bewachungsleistungen können mehrere Fehler zusammen über 10 Millionen Euro Schaden verursachen. Der Auftraggeber muss die möglichen Schäden nicht im Einzelnen auflisten. |
+| UVS Steiermark 22.4.2005, 44.15-2/2005 (Rechtssatz) | Eine Versicherung ohne Angabe der Summe zu verlangen, verletzt das Transparenzgebot. |
+| VKS Wien 15.7.2005, VKS-2127/05 | Nicht bekämpfte Festlegungen werden unanfechtbar und gelten für das weitere Verfahren. |
+
+- **Unsere Lesart:** Angemessen ist eine Summe, die in der Ausschreibung genannt ist, ein Risiko der ausgeschriebenen Leistung betrifft und nicht über den denkbaren Schaden hinausgeht. Der Auftragswert entscheidet nicht. Liegt die Summe innerhalb der Schätzung des Schadens, ist das Ergebnis offen.
+- **Annahmen:** Die Obergrenze „denkbarer Schaden“ ist unsere Verallgemeinerung; keine gelesene Entscheidung hat eine Summe als zu hoch aufgehoben. Eine Summe bis zur gesetzlichen Pflichtsumme gilt immer als angemessen, wenn sie zur Leistung gehört. Die Schätzung des Schadens ist Angabe des Falls.
+- **Kein Vergleich mit dem Umsatz:** Die Grenze des Zweifachen in Anhang X Abs. 2 gilt für den Mindestumsatz, nicht für die Versicherungssumme.
+- **Anfechtung:** Ob rechtzeitig angefochten wurde, ist Angabe des Falls. Die Fristen stehen in § 343 BVergG 2018: 10 Tage bei elektronischer Bereitstellung, bei einer Angebotsfrist über 17 Tagen bis 7 Tage vor deren Ablauf. Für Länder und Gemeinden gilt Landesrecht.
+- **Auswirkung:** Fälle `E-A-…`.
+- **In Lean:** `SumDemand`, `sumJustified`, `sumBinding`, `contract_value_irrelevant`, `damage_range_covered`, `statutory_sum_justified`, `unstated_sum_never_justified`, `unchallenged_binds`.
+- **Frage an die Durchsicht:** Gibt es Entscheidungen, die eine Versicherungssumme als überhöht aufgehoben haben, und nach welchem Maßstab?
+
+## L34. Leistungsfähigkeit: Umsatz, Mittel anderer, Referenzen
+
+Anhang X BVergG 2018 Abs. 2 und 4, RIS-Dokument `NOR40276165`:
+
+Wortlaut [bvergg2018.anl10.2.cap]: „Der gemäß Abs. 1 Z 7 verlangte Mindestgesamtjahresumsatz darf nicht das Zweifache des geschätzten Auftragswertes überschreiten, außer in hinreichend begründeten Fällen, die mit den speziellen Risiken zusammenhängen, die die Wesensart der Leistung betreffen.“
+
+Wortlaut [bvergg2018.anl10.2.reasons]: „Der Auftraggeber hat die wichtigsten Gründe für eine solche Überschreitung in der Ausschreibung oder im Vergabevermerk anzugeben.“
+
+Wortlaut [bvergg2018.anl10.4.framework]: „Bei einer Rahmenvereinbarung ist der höchstzulässige Gesamtjahresumsatz gemäß Abs. 2 auf Grundlage“
+
+Wortlaut [bvergg2018.anl10.4.unknown]: „so ist als Grundlage der geschätzte Wert der Rahmenvereinbarung heranzuziehen“
+
+§ 85 BVergG 2018 Abs. 2 und 3, RIS-Dokument `NOR40206786`:
+
+Wortlaut [bvergg2018.85.2.details]: „Nachweise über erbrachte Leistungen (Referenzen) müssen jedenfalls folgende Angaben enthalten“
+
+Wortlaut [bvergg2018.85.3.own-share]: „Werden Nachweise über Leistungen vorgelegt, die der Unternehmer in Arbeitsgemeinschaften erbracht hat, ist der vom Unternehmer erbrachte Leistungsteil anzugeben.“
+
+§ 86 BVergG 2018, RIS-Dokument `NOR40206787`:
+
+Wortlaut [bvergg2018.86.others]: „kann sich ein Unternehmer für einen bestimmten Auftrag auf die Kapazitäten anderer Unternehmer ungeachtet des rechtlichen Charakters der zwischen ihm und diesen Unternehmern bestehenden Verbindungen stützen“
+
+Wortlaut [bvergg2018.86.experience]: „nur auf die Kapazitäten jener Unternehmer stützen, die die Leistung tatsächlich erbringen werden, für die diese Kapazitäten benötigt werden“
+
+Wortlaut [bvergg2018.86.available]: „Der Unternehmer kann mit allen geeigneten Mitteln den Nachweis erbringen, dass ihm für die Ausführung des Auftrages die bei den anderen Unternehmern im erforderlichen Ausmaß vorhandenen Mittel auch tatsächlich zur Verfügung stehen.“
+
+Anhang XI BVergG 2018 Abs. 1 bis 3, je Z 1, RIS-Dokument `NOR40207094`:
+
+Wortlaut [bvergg2018.anl11.1.z1.supplies]: „Referenzen über die wesentlichen, in den letzten drei Jahren erbrachten Lieferungen“
+
+Wortlaut [bvergg2018.anl11.2.z1.works]: „Referenzen über die wesentlichen, in den letzten fünf Jahren erbrachten Bauleistungen“
+
+Wortlaut [bvergg2018.anl11.3.z1.services]: „Referenzen über die wesentlichen, in den letzten drei Jahren erbrachten Dienstleistungen“
+
+- **Mindestumsatz:** Über dem Zweifachen des Auftragswerts nur bei besonderen Risiken und angegebenen Gründen. Bei Rahmenvereinbarungen nennt Abs. 4 zwei Grundlagen, verbunden mit „oder“. Sind beide bekannt, rechnen wir beide; weichen sie ab, ist das Ergebnis offen. Dass die Grenze eingehalten ist, heißt nicht, dass der Umsatz sachlich gerechtfertigt ist.
+- **Mittel anderer Unternehmen:** Sie zählen, wenn sie nachweislich zur Verfügung stehen, etwa durch eine verbindliche Zusage (Erläuterungen zu § 86). Fehlt die Zusage, rechnen wir mit und ohne diese Mittel.
+- **Referenzen:** Es zählt die Fertigstellung im Zeitraum. So liest BVwG 21.8.2026, W279 2339150-2, eine Ausschreibung, die das festlegt; dass es ohne Festlegung ebenso gilt, ist unsere Annahme. Fremde Anteile einer Arbeitsgemeinschaft zählen nicht (EuGH C-387/14, Esaprojekt, zitiert nach den Erläuterungen zu § 85). Fremde Referenzen zählen nur, wenn das andere Unternehmen die Leistung ausführt.
+- **Unvollständige Referenz:** Sie zählt nicht, solange die Angaben fehlen. Ob sie verbessert werden darf, ist nicht beantwortet.
+- **Nicht modelliert:** laufende Aufträge und Teilleistungen, Bonität und Rating, Eigenkapitalquote (LVwG Steiermark 2.6.2022, LVwG 443.22-5072/2022, hielt 15 % für gerechtfertigt), Umsatz junger Unternehmen, Umsatz für Gruppen von Losen, dynamische Beschaffungssysteme, Personal und Geräte.
+- **Auswirkung:** Fälle `E-T-…`, `E-L-…` und `E-F-…`.
+- **In Lean:** `TurnoverDemand`, `turnoverWithinCap`, `cap_without_reasons`, `CapacityProof`, `credited_between`, `unavailable_never_counts`, `ReferenceProof`, `referenceCounts`, `borrowed_paper_never_counts`, `more_references_never_hurt`.
+- **Frage an die Durchsicht:** Darf der Auftraggeber bei einer Rahmenvereinbarung zwischen den beiden Grundlagen wählen? Zählt eine Referenz, die vor dem Zeitraum begonnen und darin abgeschlossen wurde, zur Gänze?

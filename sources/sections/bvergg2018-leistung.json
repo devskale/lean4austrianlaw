@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "sourceId": "ris-brkons-bvergg2018-20261210",
+  "sections": [
+    {
+      "paragraph": "2",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.2.z22.c.criteria",
+          "absatz": null,
+          "satz": null,
+          "nummer": "22",
+          "buchstabe": "c",
+          "excerpt": "Eignungskriterien sind die vom Auftraggeber festgelegten, nicht diskriminierenden, mit dem Auftragsgegenstand in Verbindung stehenden und zu diesem verhältnismäßigen Mindestanforderungen",
+          "status": "modeled",
+          "premises": [
+            "Angewendet auf die verlangte Versicherungssumme (Review-Bogen L33)."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "85",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.85.2.details",
+          "absatz": "2",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "Nachweise über erbrachte Leistungen (Referenzen) müssen jedenfalls folgende Angaben enthalten",
+          "status": "modeled",
+          "premises": [
+            "Eine unvollständige Referenz zählt nicht, solange die Angaben fehlen; ob sie nachgereicht werden dürfen, ist hier nicht beantwortet."
+          ]
+        },
+        {
+          "id": "bvergg2018.85.3.own-share",
+          "absatz": "3",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "Werden Nachweise über Leistungen vorgelegt, die der Unternehmer in Arbeitsgemeinschaften erbracht hat, ist der vom Unternehmer erbrachte Leistungsteil anzugeben.",
+          "status": "modeled",
+          "premises": [
+            "Gelesen als: Nur der eigene Leistungsteil zählt (Review-Bogen L34)."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "86",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.86.others",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "kann sich ein Unternehmer für einen bestimmten Auftrag auf die Kapazitäten anderer Unternehmer ungeachtet des rechtlichen Charakters der zwischen ihm und diesen Unternehmern bestehenden Verbindungen stützen",
+          "status": "modeled",
+          "premises": []
+        },
+        {
+          "id": "bvergg2018.86.experience",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "nur auf die Kapazitäten jener Unternehmer stützen, die die Leistung tatsächlich erbringen werden, für die diese Kapazitäten benötigt werden",
+          "status": "modeled",
+          "premises": [
+            "Referenzen gelten als Nachweis der einschlägigen beruflichen Erfahrung (Review-Bogen L34)."
+          ]
+        },
+        {
+          "id": "bvergg2018.86.available",
+          "absatz": null,
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Der Unternehmer kann mit allen geeigneten Mitteln den Nachweis erbringen, dass ihm für die Ausführung des Auftrages die bei den anderen Unternehmern im erforderlichen Ausmaß vorhandenen Mittel auch tatsächlich zur Verfügung stehen.",
+          "status": "modeled",
+          "premises": [
+            "Ob die Mittel zur Verfügung stehen, ist Fallfeststellung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "Anl. 10",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.anl10.1.z2.insurance",
+          "absatz": "1",
+          "satz": null,
+          "nummer": "2",
+          "excerpt": "den Nachweis einer entsprechenden Berufshaftpflichtversicherung in geeigneter Höhe",
+          "status": "modeled",
+          "premises": [
+            "Was geeignet ist, sagt das Gesetz nicht (Review-Bogen L33)."
+          ]
+        },
+        {
+          "id": "bvergg2018.anl10.2.cap",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der gemäß Abs. 1 Z 7 verlangte Mindestgesamtjahresumsatz darf nicht das Zweifache des geschätzten Auftragswertes überschreiten, außer in hinreichend begründeten Fällen, die mit den speziellen Risiken zusammenhängen, die die Wesensart der Leistung betreffen.",
+          "status": "modeled",
+          "premises": [
+            "Gilt für den Gesamtumsatz, nicht für die Versicherungssumme."
+          ]
+        },
+        {
+          "id": "bvergg2018.anl10.2.reasons",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Auftraggeber hat die wichtigsten Gründe für eine solche Überschreitung in der Ausschreibung oder im Vergabevermerk anzugeben.",
+          "status": "modeled",
+          "premises": [
+            "Ohne Angabe der Gründe gilt die Obergrenze als überschritten (Review-Bogen L34)."
+          ]
+        },
+        {
+          "id": "bvergg2018.anl10.4.framework",
+          "absatz": "4",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "Bei einer Rahmenvereinbarung ist der höchstzulässige Gesamtjahresumsatz gemäß Abs. 2 auf Grundlage",
+          "status": "modeled",
+          "premises": [
+            "Sind beide Werte der Z 1 und 2 bekannt, werden beide gerechnet (Review-Bogen L34)."
+          ]
+        },
+        {
+          "id": "bvergg2018.anl10.4.unknown",
+          "absatz": "4",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "so ist als Grundlage der geschätzte Wert der Rahmenvereinbarung heranzuziehen",
+          "status": "modeled",
+          "premises": [
+            "Nur wenn keiner der beiden anderen Werte bekannt ist."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "Anl. 11",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.anl11.1.z1.supplies",
+          "absatz": "1",
+          "satz": null,
+          "nummer": "1",
+          "excerpt": "Referenzen über die wesentlichen, in den letzten drei Jahren erbrachten Lieferungen",
+          "status": "modeled",
+          "premises": [
+            "Maßgeblich ist die Fertigstellung (Review-Bogen L34)."
+          ]
+        },
+        {
+          "id": "bvergg2018.anl11.2.z1.works",
+          "absatz": "2",
+          "satz": null,
+          "nummer": "1",
+          "excerpt": "Referenzen über die wesentlichen, in den letzten fünf Jahren erbrachten Bauleistungen",
+          "status": "modeled",
+          "premises": [
+            "Maßgeblich ist die Fertigstellung (Review-Bogen L34)."
+          ]
+        },
+        {
+          "id": "bvergg2018.anl11.3.z1.services",
+          "absatz": "3",
+          "satz": null,
+          "nummer": "1",
+          "excerpt": "Referenzen über die wesentlichen, in den letzten drei Jahren erbrachten Dienstleistungen",
+          "status": "modeled",
+          "premises": [
+            "Maßgeblich ist die Fertigstellung (Review-Bogen L34)."
+          ]
+        }
+      ]
+    }
+  ]
+}

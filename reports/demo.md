@@ -11,9 +11,9 @@ Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach §§ 12 bis 1
 - 17 Mietfälle zur Mindestbefristung nach § 29 MRG, davon 5 offen. Geprüft wird, ob eine Befristung nach § 29 Abs. 1 Z 3 MRG durchsetzbar ist (Schriftform, Mindestdauer bei Wohnungen, Übergangsrecht des § 49k Abs. 4). Dass § 29 MRG gilt (§ 1 MRG), die Schriftform, die Eigenschaft als Wohnung und die Unternehmereigenschaft des Vermieters sind Fallfeststellungen. Nicht modelliert sind Vereinbarungen vor dem 1.4.2009, das Kündigungsrecht des Mieters, Mietzins und Wertsicherung.
 - 20 Fälle zum Datum von Eignungsnachweisen, davon 8 offen. Geprüft wird nur, ob ein Eignungsnachweis nach seinem Datum verwendbar ist (§§ 46, 47, 79, 81, 82 BVergG 2018, für öffentliche Auftraggeber nach dem 2. Teil). Das Gesetz nennt ein Höchstalter nur für Auskünfte, die der Auftraggeber selbst einholt; für Nachweise der Bieter kommt es aus der Ausschreibung und ist Angabe des Falls. Verfahrensart, Tage und Inhalt des Nachweises sind Fallfeststellungen. Nicht modelliert sind Rahmenvereinbarungen und dynamische Beschaffungssysteme, der spätere Verlust der Eignung, die Nachforderung fehlender Nachweise, Form und Unterschrift, Verfahren vor 2020.
 - 20 Fälle zu Signatur und Unterschrift, davon 7 offen. Geprüft wird, ob eine Unterlage die Signatur oder Unterschrift trägt, die das BVergG 2018 oder die Ausschreibung verlangt (§§ 48, 80, 126, 127, 141, 165, für öffentliche Auftraggeber nach dem 2. Teil). Ob eine Signatur technisch gültig ist, wer unterschrieben hat und ob er das Unternehmen zivilrechtlich binden kann, sind Fallfeststellungen. Nicht modelliert sind die Prüfung von Zertifikaten, Vertretungsregeln im Einzelnen, Bietergemeinschaften, Subunternehmer, Vorgaben der Ausschreibung zur Form der Vollmacht, Papierangebote im Oberschwellenbereich und Sektorenauftraggeber.
-- 67 Fälle zu strittigen Punkten der Eignungsprüfung, davon 18 offen. Zehn Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 20, 78, 79, 80, 87, 109 und 141 BVergG 2018). Für „geringfügig“ nennt das Gesetz keine Grenze; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander. Ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden, nur E-G-BVwG hat Zahlen aus einer veröffentlichten Entscheidung.
+- 101 Fälle zu strittigen Punkten der Eignungsprüfung, davon 25 offen. Fünfzehn Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 2, 20, 78, 79, 80, 85, 86, 87, 109 und 141 sowie Anhänge X und XI BVergG 2018). Für „geringfügig“ nennt das Gesetz keine Grenze; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander. Wie hoch ein denkbarer Schaden ist, ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden, nur E-G-BVwG hat Zahlen aus einer veröffentlichten Entscheidung.
 - 16 Einträge der Schwellenwert-Tabelle, jeder gestützt auf Fußnote, Betrag und Anwendungstag der Kundmachung.
-- 13 Regeln mit 298 geprüften Nachweisen.
+- 13 Regeln mit 310 geprüften Nachweisen.
 
 ## Offene Ergebnisse
 
@@ -60,6 +60,13 @@ Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach §§ 12 bis 1
 - **E-V-Polizze**: ob der Versicherer wegen offener Prämien leistungsfrei ist.
 - **E-H-Polizze**: ob der Versicherer wegen offener Prämien leistungsfrei ist.
 - **E-H-Konzern**: ob die Summe dem Bieter ungeteilt zusteht.
+- **E-A-Spanne**: ob der denkbare Schaden die verlangte Summe erreicht.
+- **E-A-Bezug-unklar**: ob das versicherte Risiko zur ausgeschriebenen Leistung gehört.
+- **E-A-angefochten-Spanne**: ob der denkbare Schaden die verlangte Summe erreicht.
+- **E-T-Risiko-strittig**: ob besondere Risiken die Überschreitung rechtfertigen.
+- **E-T-Rahmen**: ob der größte Einzelauftrag oder die gleichzeitig ausgeführten Aufträge die Grundlage sind.
+- **E-L-Zusage-fehlt**: ob die Mittel der anderen Unternehmen tatsächlich zur Verfügung stehen.
+- **E-F-vergleichbar**: ob alle Referenzen mit der Leistung vergleichbar sind.
 
 ## Schwellenwerte nach Stichtag
 
@@ -855,6 +862,142 @@ E-H-Konzern-Frist · Ist die verlangte Haftpflichtversicherung nachgewiesen?
 E-H-Tätigkeit · Ist die verlangte Haftpflichtversicherung nachgewiesen?
   Die Versicherung ist aufrecht und hoch genug, die ausgeschriebene Tätigkeit ist aber vom Schutz ausgenommen.
   → nicht nachgewiesen
+
+E-A-Wohnanlage · Ist die verlangte Versicherungssumme angemessen?
+  Verlangt sind 1,5 Millionen Euro für Arbeiten in einer bewohnten Anlage. Der Auftrag ist nur 90.000 Euro wert, ein Unfall kann aber 2 bis 5 Millionen Euro kosten.
+  → angemessen
+
+E-A-Büro · Ist die verlangte Versicherungssumme angemessen?
+  Verlangt sind 5 Millionen Euro für Büroarbeiten. Denkbar sind Schäden von 100.000 bis 300.000 Euro.
+  → nicht angemessen
+
+E-A-Spanne · Ist die verlangte Versicherungssumme angemessen?
+  Verlangt sind 3 Millionen Euro. Der denkbare Schaden wird auf 1 bis 5 Millionen Euro geschätzt.
+  → offen · ob der denkbare Schaden die verlangte Summe erreicht
+
+E-A-ohne-Summe · Ist die verlangte Versicherungssumme angemessen?
+  Verlangt ist „eine Haftpflichtversicherung“ ohne Angabe einer Summe.
+  → nicht angemessen
+
+E-A-fremd · Ist die verlangte Versicherungssumme angemessen?
+  Verlangt ist eine Versicherung für ein Risiko, das mit der Leistung nichts zu tun hat.
+  → nicht angemessen
+
+E-A-Pflichtsumme · Ist die verlangte Versicherungssumme angemessen?
+  Verlangt ist genau die Summe, die für den Beruf ohnehin gesetzlich vorgeschrieben ist: 1 Million Euro. Der denkbare Schaden ist kleiner.
+  → angemessen
+
+E-A-Bezug-unklar · Ist die verlangte Versicherungssumme angemessen?
+  Die Summe passt zum denkbaren Schaden; ob das versicherte Risiko zur Leistung gehört, ist unklar.
+  → offen · ob das versicherte Risiko zur ausgeschriebenen Leistung gehört
+
+E-A-bindend · Muss der Bieter die verlangte Summe erreichen?
+  Überzogene Summe wie bei den Büroarbeiten. Kein Bieter hat die Ausschreibung rechtzeitig angefochten.
+  → muss erreicht werden
+
+E-A-angefochten · Muss der Bieter die verlangte Summe erreichen?
+  Dieselbe überzogene Summe, aber rechtzeitig angefochten.
+  → gilt nicht
+
+E-A-angefochten-angemessen · Muss der Bieter die verlangte Summe erreichen?
+  Die Summe für die bewohnte Anlage wird rechtzeitig angefochten.
+  → muss erreicht werden
+
+E-A-angefochten-Spanne · Muss der Bieter die verlangte Summe erreichen?
+  Verlangt sind 3 Millionen Euro bei 1 bis 5 Millionen Euro denkbarem Schaden; rechtzeitig angefochten.
+  → offen · ob der denkbare Schaden die verlangte Summe erreicht
+
+E-T-zweifach · Hält der verlangte Mindestumsatz die gesetzliche Obergrenze ein?
+  Auftragswert 1 Million Euro, verlangter Jahresumsatz 2 Millionen Euro.
+  → eingehalten
+
+E-T-dreifach · Hält der verlangte Mindestumsatz die gesetzliche Obergrenze ein?
+  Auftragswert 1 Million Euro, verlangter Jahresumsatz 3 Millionen Euro, keine besonderen Risiken.
+  → überschritten
+
+E-T-Risiko · Hält der verlangte Mindestumsatz die gesetzliche Obergrenze ein?
+  Wie zuvor, es bestehen aber besondere Risiken, und die Gründe stehen im Vergabevermerk.
+  → eingehalten
+
+E-T-ohne-Gründe · Hält der verlangte Mindestumsatz die gesetzliche Obergrenze ein?
+  Besondere Risiken bestehen; die Gründe stehen weder in der Ausschreibung noch im Vergabevermerk.
+  → überschritten
+
+E-T-Risiko-strittig · Hält der verlangte Mindestumsatz die gesetzliche Obergrenze ein?
+  Gründe sind angegeben; strittig ist, ob es ein besonderes Risiko gibt.
+  → offen · ob besondere Risiken die Überschreitung rechtfertigen
+
+E-T-Rahmen · Hält der verlangte Mindestumsatz die gesetzliche Obergrenze ein?
+  Rahmenvereinbarung: größter Einzelauftrag 500.000 Euro, gleichzeitig ausgeführte Aufträge 1,5 Millionen Euro. Verlangt sind 2 Millionen Euro.
+  → offen · ob der größte Einzelauftrag oder die gleichzeitig ausgeführten Aufträge die Grundlage sind
+
+E-T-Rahmen-Gesamtwert · Hält der verlangte Mindestumsatz die gesetzliche Obergrenze ein?
+  Rahmenvereinbarung über 10 Millionen Euro mit größtem Einzelauftrag von 500.000 Euro. Verlangt sind 5 Millionen Euro, gerechnet vom Gesamtwert.
+  → überschritten
+
+E-T-Rahmen-unbekannt · Hält der verlangte Mindestumsatz die gesetzliche Obergrenze ein?
+  Rahmenvereinbarung über 1 Million Euro; Einzelaufträge sind nicht abschätzbar. Verlangt sind 2 Millionen Euro.
+  → eingehalten
+
+E-L-allein · Ist der verlangte Mindestwert erreicht?
+  Verlangt sind 2 Millionen Euro Jahresumsatz, der Bieter hat 2,5 Millionen.
+  → erreicht
+
+E-L-zu-wenig · Ist der verlangte Mindestwert erreicht?
+  Der Bieter hat 1,5 Millionen Euro Umsatz und niemanden, auf den er sich stützt.
+  → nicht erreicht
+
+E-L-gestützt · Ist der verlangte Mindestwert erreicht?
+  1,5 Millionen Euro eigener Umsatz; ein anderes Unternehmen mit 1 Million Euro sagt seine Mittel verbindlich zu.
+  → erreicht
+
+E-L-Zusage-fehlt · Ist der verlangte Mindestwert erreicht?
+  Wie zuvor, die Zusage des anderen Unternehmens liegt nicht vor.
+  → offen · ob die Mittel der anderen Unternehmen tatsächlich zur Verfügung stehen
+
+E-L-Absage · Ist der verlangte Mindestwert erreicht?
+  Das andere Unternehmen stellt seine Mittel nicht zur Verfügung.
+  → nicht erreicht
+
+E-L-reicht-nie · Ist der verlangte Mindestwert erreicht?
+  Zwei andere Unternehmen mit je 100.000 Euro, Zusagen fehlen. Auch mit beiden wäre es zu wenig.
+  → nicht erreicht
+
+E-F-zwei · Genügen die vorgelegten Referenzen?
+  Dienstleistung, verlangt sind zwei Referenzen. Beide sind in den letzten drei Jahren fertiggestellt worden.
+  → genügen
+
+E-F-alt · Genügen die vorgelegten Referenzen?
+  Dienstleistung; eine der zwei Referenzen ist mehr als vier Jahre alt.
+  → genügen nicht
+
+E-F-Bau · Genügen die vorgelegten Referenzen?
+  Dieselben zwei Referenzen bei einem Bauauftrag: Hier zählen fünf Jahre.
+  → genügen
+
+E-F-verlängert · Genügen die vorgelegten Referenzen?
+  Dienstleistung; die Ausschreibung lässt für mehr Wettbewerb fünf Jahre zu.
+  → genügen
+
+E-F-ARGE-Partner · Genügen die vorgelegten Referenzen?
+  Eine der zwei Referenzen betrifft den Anteil eines Partners in einer früheren Arbeitsgemeinschaft.
+  → genügen nicht
+
+E-F-Dritter-wirkt-mit · Genügen die vorgelegten Referenzen?
+  Eine Referenz stammt von einem anderen Unternehmen, das diese Leistung auch jetzt ausführen wird.
+  → genügen
+
+E-F-Dritter-nur-Papier · Genügen die vorgelegten Referenzen?
+  Eine Referenz stammt von einem anderen Unternehmen, das bei der Ausführung nicht mitwirkt.
+  → genügen nicht
+
+E-F-vergleichbar · Genügen die vorgelegten Referenzen?
+  Ob die zweite Referenz mit der ausgeschriebenen Leistung vergleichbar ist, ist strittig.
+  → offen · ob alle Referenzen mit der Leistung vergleichbar sind
+
+E-F-Angaben-fehlen · Genügen die vorgelegten Referenzen?
+  Bei einer Referenz fehlen Auskunftsperson und Wert der Leistung.
+  → genügen nicht
 
 Verwendung: lake exe legal-demo [--json | --rechner | --mietrechner | --case FALL-ID [--json] | --los LOSFALL-ID [--json] | --miete MIETFALL-ID [--json] | --nachweis NACHWEISFALL-ID [--json] | --nachweisregeln | --signatur SIGNATURFALL-ID [--json] | --signaturregeln | --eignung EIGNUNGSFALL-ID [--json] | --eignungsregeln | --inventory QUELL-ID DATEI]
 ```

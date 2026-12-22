@@ -40,11 +40,12 @@ def pinnedAggregate := "760c6bf9b93559b172119ae06d4596765c8ebd0bf15a7cd05ff61c34
 
 /-- RIS-Dokumentnummern der herangezogenen Paragraphen. -/
 def documents : List (String × String) :=
-  [("12", "NOR40206713"), ("13", "NOR40206714"), ("14", "NOR40206715"), ("15", "NOR40276039"),
+  [("2", "NOR40276078"), ("12", "NOR40206713"), ("13", "NOR40206714"), ("14", "NOR40206715"), ("15", "NOR40276039"),
     ("16", "NOR40276040"), ("46", "NOR40276048"), ("47", "NOR40276049"), ("48", "NOR40276050"),
     ("78", "NOR40276063"), ("79", "NOR40276064"), ("80", "NOR40276065"), ("81", "NOR40215340"), ("82", "NOR40276066"),
-    ("87", "NOR40206788"), ("109", "NOR40206810"), ("126", "NOR40207190"),
-    ("127", "NOR40206828"), ("141", "NOR40206842"), ("165", "NOR40206866"), ("376", "NOR40276156")]
+    ("85", "NOR40206786"), ("86", "NOR40206787"), ("87", "NOR40206788"), ("109", "NOR40206810"), ("126", "NOR40207190"),
+    ("127", "NOR40206828"), ("141", "NOR40206842"), ("165", "NOR40206866"), ("376", "NOR40276156"),
+    ("Anl. 10", "NOR40276165"), ("Anl. 11", "NOR40207094")]
 
 namespace Json
 
@@ -435,6 +436,18 @@ def rules : List Rule :=
         "AustrianLegalLean.BVergG2018.Suitability.commitment_suffices",
         "AustrianLegalLean.BVergG2018.Suitability.higher_sum_never_hurts",
         "AustrianLegalLean.BVergG2018.Suitability.unclear_after_clarification_fails",
+        "AustrianLegalLean.BVergG2018.Suitability.contract_value_irrelevant",
+        "AustrianLegalLean.BVergG2018.Suitability.damage_range_covered",
+        "AustrianLegalLean.BVergG2018.Suitability.statutory_sum_justified",
+        "AustrianLegalLean.BVergG2018.Suitability.unstated_sum_never_justified",
+        "AustrianLegalLean.BVergG2018.Suitability.unchallenged_binds",
+        "AustrianLegalLean.BVergG2018.Suitability.cap_without_reasons",
+        "AustrianLegalLean.BVergG2018.Suitability.values_nonempty",
+        "AustrianLegalLean.BVergG2018.Suitability.credited_between",
+        "AustrianLegalLean.BVergG2018.Suitability.unavailable_never_counts",
+        "AustrianLegalLean.BVergG2018.Suitability.works_longer",
+        "AustrianLegalLean.BVergG2018.Suitability.borrowed_paper_never_counts",
+        "AustrianLegalLean.BVergG2018.Suitability.more_references_never_hurt",
         "AustrianLegalLean.BVergG2018.Suitability.assess_sound",
         "AustrianLegalLean.BVergG2018.Suitability.assess_open_witness",
         "AustrianLegalLean.BVergG2018.Suitability.not_certain_of_mem",
@@ -1190,6 +1203,11 @@ def questionLabel : Suitability.Question → String × String × String × Strin
   | .product _ => ("product", "Ist das Datenblatt oder Zertifikat aktuell?", "aktuell", "nicht aktuell")
   | .insurance .. => ("insurance", "Ist die Versicherung am maßgeblichen Tag aufrecht?", "aufrecht", "nicht aufrecht")
   | .liability _ => ("liability", "Ist die verlangte Haftpflichtversicherung nachgewiesen?", "nachgewiesen", "nicht nachgewiesen")
+  | .demandedSum _ => ("demandedSum", "Ist die verlangte Versicherungssumme angemessen?", "angemessen", "nicht angemessen")
+  | .sumBinding .. => ("sumBinding", "Muss der Bieter die verlangte Summe erreichen?", "muss erreicht werden", "gilt nicht")
+  | .turnover _ => ("turnover", "Hält der verlangte Mindestumsatz die gesetzliche Obergrenze ein?", "eingehalten", "überschritten")
+  | .capacity _ => ("capacity", "Ist der verlangte Mindestwert erreicht?", "erreicht", "nicht erreicht")
+  | .references _ => ("references", "Genügen die vorgelegten Referenzen?", "genügen", "genügen nicht")
 
 def tagDefect : Suitability.ReviewDefect → String
   | .contradictsScales => "contradictsScales"
@@ -1207,6 +1225,27 @@ def defectLabel : Suitability.ReviewDefect → String
 def questionDefects : Suitability.Question → List Suitability.ReviewDefect
   | .review r others => Suitability.reviewDefects r others
   | _ => []
+
+def tagPerformer : Suitability.Performer → String
+  | .bidder => "bidder"
+  | .ownShare => "ownShare"
+  | .partnersShare => "partnersShare"
+  | .performingOther => "performingOther"
+  | .idleOther => "idleOther"
+
+def tagContractType : Suitability.ContractType → String
+  | .supplies => "supplies"
+  | .works => "works"
+  | .services => "services"
+
+def sumFacts (d : Suitability.SumDemand) : List (String × String) := [
+  ("demanded", optional num d.demanded), ("related", str (tagEvidence d.related)), ("damageLow", num d.damageLow),
+  ("damageHigh", num d.damageHigh), ("statutory", num d.statutory), ("contractValue", num d.contractValue)]
+
+def basisFacts : Suitability.TurnoverBasis → List (String × String)
+  | .contract value => [("contractValue", num value)]
+  | .framework largest simultaneous total => [
+      ("largestOrder", optional num largest), ("simultaneousOrders", optional num simultaneous), ("frameworkValue", num total)]
 
 def reviewJson (r : Suitability.Review) : String := obj [
   ("cents", num r.size.cents), ("monthlyDueCents", num r.size.month), ("running", str (tagEvidence r.running)),
@@ -1238,9 +1277,20 @@ def questionFacts : Suitability.Question → String
       ("released", str (tagEvidence p.released)), ("covers", str (tagEvidence p.covers)), ("undivided", str (tagEvidence p.undivided)),
       ("commitmentOn", dateJson (p.commitment.map (·.1))), ("commitmentSum", optional num (p.commitment.map (·.2))),
       ("commitmentAllowed", str (tagEvidence p.commitmentAllowed)), ("clarified", flag p.clarified)]
+  | .demandedSum d => obj (sumFacts d)
+  | .sumBinding d challenged => obj (sumFacts d ++ [("challenged", flag challenged)])
+  | .turnover t => obj ([("demanded", num t.demanded)] ++ basisFacts t.basis ++ [
+      ("specialRisk", str (tagEvidence t.specialRisk)), ("reasonsStated", flag t.reasonsStated)])
+  | .capacity c => obj [("demanded", num c.demanded), ("own", num c.own),
+      ("others", arrayOf (fun o => obj [("amount", num o.1), ("available", str (tagEvidence o.2))]) c.others)]
+  | .references p => obj [
+      ("type", str (tagContractType p.type)), ("extendedYears", optional num p.extended), ("day", str p.day.render),
+      ("required", num p.required), ("references", arrayOf (fun r => obj [
+        ("completed", str r.completed.render), ("performer", str (tagPerformer r.performer)),
+        ("comparable", str (tagEvidence r.comparable)), ("complete", flag r.complete)]) p.references)]
 
-def suitabilityScope := "Zehn Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 20, 78, 79, 80, 87, " ++
-  "109 und 141 BVergG 2018). Für „geringfügig“ nennt das Gesetz keine Grenze; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander. Ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist " ++
+def suitabilityScope := "Fünfzehn Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 2, 20, 78, 79, 80, 85, 86, 87, " ++
+  "109 und 141 sowie Anhänge X und XI BVergG 2018). Für „geringfügig“ nennt das Gesetz keine Grenze; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander. Wie hoch ein denkbarer Schaden ist, ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist " ++
   "und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach " ++
   "§ 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden, " ++
   "nur E-G-BVwG hat Zahlen aus einer veröffentlichten Entscheidung."
@@ -1284,6 +1334,8 @@ def suitabilityRulesJson : String :=
        ("review", "Reichweite der Prüfung einer Prüferentscheidung", "L31"),
        ("insurance", "Aufrechte Versicherung und ihr Nachweis", "L29"),
        ("liability", "Ungeklärtes nach Ablauf der Aufklärungsfrist geht zulasten des Bieters", "L32"),
+       ("demandedSum", "Angemessen ist die Versicherungssumme bis zum denkbaren Schaden", "L33"),
+       ("capacity", "Grundlage der Umsatzgrenze bei Rahmenvereinbarungen, Zeitraum und Herkunft der Referenzen", "L34"),
        ("minimum", "Widersprüchliche Mindestsummen in der Ausschreibung", "L26")]),
     ("reviewDefects", arrayOf (fun d => obj [("id", str (tagDefect d)), ("text", str (defectLabel d))])
       [Suitability.ReviewDefect.contradictsScales, .reasonsMissing, .wrongConsequence, .unequalTreatment]),

@@ -391,7 +391,7 @@
           "excerpt": "Nachweise dürfen nur so weit festgelegt werden, wie es durch den Gegenstand des Auftrages sachlich gerechtfertigt ist.",
           "status": "modeled",
           "premises": [
-            "Ob die verlangte Versicherungssumme angemessen ist, ist nicht modelliert; das Modell nimmt sie als gegeben (Review-Bogen L32).",
+            "Für die Versicherungssumme gelesen als: nicht über den denkbaren Schaden oder die gesetzliche Pflichtsumme hinaus (Review-Bogen L33).",
             "Die bis 28.2.2026 geltende Fassung lautet an dieser Stelle gleich."
           ]
         },

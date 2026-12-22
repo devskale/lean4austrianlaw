@@ -46,13 +46,13 @@ def check_statements(manifest, demo=None):
         source = sources[section["sourceId"]]
         record = next((r for r in load_records(source) if r["id"] == section["documentId"]), None)
         if record is None or record["sha256"] != section["fileSha256"]:
-            raise ValueError(f'Die Dokumentbindung für § {section["paragraph"]} weicht vom Archiv ab ({identity}).')
+            raise ValueError(f'Die Dokumentbindung für {ris_xml.place(section["paragraph"])} weicht vom Archiv ab ({identity}).')
         path = ROOT / record["path"]
         if section["documentId"] not in documents:
             documents[section["documentId"]] = ris_xml.parse(path.read_bytes())
         document = documents[section["documentId"]]
-        if ris_xml.normalized(document["fields"].get("artikel_anlage", "")) != f'§ {section["paragraph"]}':
-            raise ValueError(f'Dokument {section["documentId"]} ist nicht § {section["paragraph"]}.')
+        if ris_xml.normalized(document["fields"].get("artikel_anlage", "")) != ris_xml.place(section["paragraph"]):
+            raise ValueError(f'Dokument {section["documentId"]} ist nicht {ris_xml.place(section["paragraph"])}.')
         if not ris_xml.matches_excerpt(document, statement):
             raise ValueError(f'Quellausschnitt fehlt für {identity}.')
         links = statement["formalizationLinks"]

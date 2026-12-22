@@ -133,7 +133,7 @@
   "references",
   "rules"
  ],
- "levels_note": "structure and references: BVergG 2018, BVergGKonz 2018, BVergGVS 2012, ABGB, MRG, BO für Wien, NÖ BO 2014, Oö. BauO 1994, Stmk. BauG, TBO 2022, K-BO 1996, Sbg. BauPolG, Sbg. BauTG 2015, Vbg. BauG, Bgld. BauG; rules: BVergG 2018 §§ 12-16, 79, 81 and 82 (dates of evidence), 48, 126, 127 and 165 (signatures), 20, 78, 80, 87, 109 and 141 (disputed points of suitability), MRG §§ 29 and 49k",
+ "levels_note": "structure and references: BVergG 2018, BVergGKonz 2018, BVergGVS 2012, ABGB, MRG, BO für Wien, NÖ BO 2014, Oö. BauO 1994, Stmk. BauG, TBO 2022, K-BO 1996, Sbg. BauPolG, Sbg. BauTG 2015, Vbg. BauG, Bgld. BauG; rules: BVergG 2018 §§ 12-16, 79, 81 and 82 (dates of evidence), 48, 126, 127 and 165 (signatures), 2, 20, 78, 80, 85, 86, 87, 109, 141 and annexes X and XI (disputed points of suitability), MRG §§ 29 and 49k",
  "prover": "lean 4.19.0",
  "results": "results/",
  "licence": {
