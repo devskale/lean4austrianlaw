@@ -85,9 +85,9 @@ Das Ergebnis lautet „kein Mangel“, „behebbarer Mangel“ oder „nicht beh
 
 Offen ist, ob eine fehlende Form bei einem bindenden Angebot nachgeholt werden kann (Review-Bogen L21). Ob jemand das Unternehmen binden kann und ob eine Signatur technisch gültig ist, sind Angaben des Falls.
 
-## Strittige Punkte der Eignungsprüfung (§§ 78, 80, 87, 109 BVergG 2018)
+## Strittige Punkte der Eignungsprüfung (§§ 20, 78, 80, 87, 109, 141 BVergG 2018)
 
-Acht Fragen mit Ja oder Nein (`Question`). Zu jeder sammelt das Modell alle Antworten, die nach Beleglage und Lesart möglich sind (`answers`); sicher ist ein Ergebnis nur, wenn alle übereinstimmen (`assess_sound`).
+Neun Fragen mit Ja oder Nein (`Question`). Zu jeder sammelt das Modell alle Antworten, die nach Beleglage und Lesart möglich sind (`answers`); sicher ist ein Ergebnis nur, wenn alle übereinstimmen (`assess_sound`).
 
 | Frage | Ergebnis |
 |---|---|
@@ -96,12 +96,13 @@ Acht Fragen mit Ja oder Nein (`Question`). Zu jeder sammelt das Modell alle Antw
 | Strafregisterauszug für Prokuristen | nötig, außer die Ausschreibung beschränkt ihn auf die Geschäftsführung (`procuration_iff`) |
 | Ausschluss wegen eines Rückstands | nicht, wenn bezahlt, vereinbart, geringfügig oder fremd; ein fester Betrag kann das nicht abbilden (`no_fixed_amount`) |
 | Geringfügiger Rückstand | sicher ja bis 10 % eines Monats, wenn höchstens 5 % oder höchstens 100 Euro und aus einem laufenden oder eben beendeten Zeitraum (`certainly_minor_iff`); sicher nein über 100 Euro ab 9,1 % eines Jahres (`certainly_not_minor_iff`); sonst offen |
+| Entscheidung des Prüfers über einen Rückstand | fehlerhaft, wenn sie allen Maßstäben widerspricht, im offenen Bereich nicht begründet ist (`reasons_required`), die falsche Folge zieht (`consequence_bound`) oder gleich gelagerte Bieter ungleich behandelt (`equal_treatment`); im offenen Bereich sind beide Urteile möglich (`both_judgements_possible`) |
 | Zwei verschiedene Mindestsummen in der Ausschreibung | dazwischen offen (`between_demands_open`) |
 | Fehlender Nachweis, den der Auftraggeber kostenlos abrufen kann | nicht vorzulegen, bei personenbezogenen Daten nur mit Zustimmung (`mustSubmit`) |
 | Datenblatt oder Zertifikat | muss zutreffen und gültig sein; das Alter zählt nur, wenn die Ausschreibung eines festlegt (`age_irrelevant_without_limit`) |
 | Versicherung | aufrecht innerhalb der Laufzeit, solange der Versicherer nicht wegen Zahlungsverzugs leistungsfrei ist (`insured_within_term`) |
 
-Nicht modelliert: die übrigen Ausschlussgründe, § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer, Produktrecht. Lesarten: Review-Bogen L19 und L23 bis L30.
+Nicht modelliert: die übrigen Ausschlussgründe, § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer, Produktrecht. Lesarten: Review-Bogen L19 und L23 bis L31.
 
 ## Mindestbefristung (§ 29 Abs. 1 Z 3, Abs. 3 und 4, § 49k Abs. 4 MRG)
 

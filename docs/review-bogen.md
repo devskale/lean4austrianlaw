@@ -6,7 +6,7 @@ Stand: 22. Dezember 2026. Dieser Bogen listet jede Stelle, an der das Modell den
 
 **Was wir erbitten:** je Punkt ein Ergebnis (zutreffend, anders zu lesen, strittig), möglichst mit Beleg aus Kommentar oder Rechtsprechung. Rückmeldungen nimmt das [Issue-Verzeichnis](https://github.com/devskale/lean4austrianlaw/issues) entgegen.
 
-L1 bis L13 betreffen die Schwellenwerte: L2, L3, L5 und L6 entscheiden Fälle, L9 bis L11 betreffen nur die Beispiele zur Schätzung. L14 bis L16 betreffen die Mindestbefristung im Mietrecht, L17 bis L20 das Datum von Eignungsnachweisen im Vergaberecht, L21 und L22 Signatur und Unterschrift, L23 bis L30 strittige Punkte der Eignungsprüfung.
+L1 bis L13 betreffen die Schwellenwerte: L2, L3, L5 und L6 entscheiden Fälle, L9 bis L11 betreffen nur die Beispiele zur Schätzung. L14 bis L16 betreffen die Mindestbefristung im Mietrecht, L17 bis L20 das Datum von Eignungsnachweisen im Vergaberecht, L21 und L22 Signatur und Unterschrift, L23 bis L31 strittige Punkte der Eignungsprüfung.
 
 ## L1. „mindestens“ und „nicht erreicht“
 
@@ -552,3 +552,24 @@ Der Wortlaut steht bei L25 (§ 78 Abs. 4 Z 2 BVergG 2018). Eine Grenze nennt er 
 - **Auswirkung:** Fälle `E-G-…`. Eine feste Grenze in Euro trifft es nie: Über jeder Grenze gibt es sicher geringfügige Rückstände. Bis 100 Euro ist ein Rückstand aber nie sicher schädlich.
 - **In Lean:** `ArrearsSize`, `Scale`, `minorUnder`, `certainly_minor_iff`, `certainly_not_minor_iff`, `above_any_limit_minor`, `below_limit_not_minor`, `hundred_euro_never_certainly_not_minor`, `minor_monotone`.
 - **Frage an die Durchsicht:** Ist ein voller, eben erst fälliger Monatsbeitrag noch geringfügig? Das Modell lässt es offen; das LVwG Vorarlberg spricht dagegen.
+
+## L31. Entscheidung des Prüfers über einen Rückstand
+
+§ 20 BVergG 2018 Abs. 1, RIS-Dokument `NOR40276042`:
+
+Wortlaut [bvergg2018.20.1.equal-treatment]: „unter Beachtung der unionsrechtlichen Grundsätze wie insbesondere der Gleichbehandlung aller Bewerber und Bieter“
+
+§ 141 BVergG 2018 Abs. 3, RIS-Dokument `NOR40206842`:
+
+Wortlaut [bvergg2018.141.3.reasons]: „Der öffentliche Auftraggeber hat den Bieter vom Ausscheiden seines Angebotes unter Angabe des Grundes zu verständigen.“
+
+- **Unsere Lesart:** Der Prüfer entscheidet nicht frei. Er beurteilt, ob der Rückstand geringfügig ist; ob auszuschließen ist, folgt dann aus § 78 Abs. 4. Das Modell meldet vier Fehler:
+  1. Das Urteil widerspricht allen drei Maßstäben aus L30.
+  2. Die Maßstäbe lassen beide Urteile zu, aber eine der drei Fragen der Erläuterungen ist nicht beantwortet (Zeitraum, Entstehung, Verhältnis zum Unternehmen).
+  3. Die Folge passt nicht: Ausschluss trotz Geringfügigkeit, Zahlung, Vereinbarung oder Unverhältnismäßigkeit, oder kein Ausschluss, obwohl nichts davon vorliegt.
+  4. Ein Bieter, der nicht schlechter steht, ist strenger beurteilt, ohne dass ein sachlicher Unterschied genannt ist.
+- **Annahmen:** Der Rückstand ist der eigene und nachgewiesen. Dass auch die Annahme zu begründen ist, steht so nicht im Gesetz; wir verlangen es, weil sie sonst nicht nachprüfbar ist. „Nicht schlechter“ heißt: Anteil am Monatsbeitrag nicht höher und Zeitraum nicht älter; der Betrag zählt nur bis 100 Euro. Die Ausnahme nach § 78 Abs. 5 ist nicht modelliert.
+- **Grenze:** „Kein Fehler erkennbar“ heißt nicht „richtig“. Ob eine Begründung inhaltlich trägt, entscheidet im Streit das Gericht.
+- **Auswirkung:** Fälle `E-U-…`. Bei 800 Euro Rückstand und 10.000 Euro Monatsbeitrag sind mit Begründung beide Urteile möglich, ohne Begründung keines.
+- **In Lean:** `Review`, `reviewDefects`, `consequence_bound`, `minor_bars_exclusion`, `reasons_required`, `both_judgements_possible`, `equal_treatment`, `noWorse_within`.
+- **Frage an die Durchsicht:** Reicht für eine strengere Beurteilung, dass der Bieter schon früher im Rückstand war?

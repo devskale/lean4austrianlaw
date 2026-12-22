@@ -268,6 +268,41 @@ def expect_signature(rules, case):
     return results.pop() if len(results) == 1 else None
 
 
+def small_arrears(review):
+    """Mögliche Urteile über die Geringfügigkeit; Anteile als Brüche, ein Jahr sind zwölf Monate."""
+    owed, month = review["cents"], review["monthlyDueCents"]
+    small = {owed <= 100_00 or owed <= Fraction(5, 100) * month, owed <= Fraction(10, 100) * month,
+             owed < Fraction(91, 1000) * 12 * month}
+    recent = {"yes": (True,), "no": (False,)}.get(review["running"], (True, False))
+    return {fits and (new or not strict) for fits, new, strict in itertools.product(small, recent, (True, False))}
+
+
+def expect_defects(review, others):
+    """Fehler einer Prüferentscheidung über einen Rückstand."""
+    def share(r):
+        return Fraction(r["cents"], r["monthlyDueCents"]) if r["monthlyDueCents"] else float("inf")
+
+    def milder(a, b):
+        """a steht nicht schlechter als b."""
+        return (a["monthlyDueCents"] > 0 and share(a) <= share(b) and (b["cents"] > 100_00 or a["cents"] <= b["cents"])
+                and (a["running"] == "yes" or b["running"] == "no"))
+
+    possible, found = small_arrears(review), set()
+    if review["minor"] not in possible:
+        found.add("contradictsScales")
+    answered = review["running"] in ("yes", "no") and review["originStated"] and review["proportionStated"]
+    if len(possible) == 2 and not answered:
+        found.add("reasonsMissing")
+    exempt = review["settled"] or review["minor"] or review["disproportionate"] or review["cents"] == 0
+    if review["excluded"] == exempt:
+        found.add("wrongConsequence")
+    for other in others:
+        strict, mild = (other, review) if review["minor"] else (review, other)
+        if review["minor"] != other["minor"] and milder(strict, mild) and not review["distinguished"]:
+            found.add("unequalTreatment")
+    return found
+
+
 def expect_suitability(statutory, case):
     """Strittige Punkte der Eignungsprüfung, nur aus den Fallangaben gerechnet; None heißt offen."""
     facts, span = case["facts"], {"yes": (True,), "no": (False,)}
@@ -293,12 +328,11 @@ def expect_suitability(statutory, case):
                    for own, proven, paid, minor, unfair in itertools.product(
                        *map(options, ("own", "established", "settled", "minor", "disproportionate")))}
     elif kind == "minor":
-        # Anteile als Brüche; ein Jahr sind zwölf Monate.
-        owed, month = facts["cents"], facts["monthlyDueCents"]
-        small = {owed <= 100_00 or owed <= Fraction(5, 100) * month, owed <= Fraction(10, 100) * month,
-                 owed < Fraction(91, 1000) * 12 * month}
-        results = {fits and (recent or not strict)
-                   for fits, recent, strict in itertools.product(small, options("running"), (True, False))}
+        results = small_arrears(facts)
+    elif kind == "review":
+        defects = expect_defects(facts["review"], facts["others"])
+        # Eine abweichende Fehlerliste zählt als falsches Ergebnis.
+        results = {bool(defects)} if defects == set(facts["defects"]) else {f"Fehler {sorted(defects)}"}
     elif kind == "minimum":
         results = {facts["offered"] >= least for least in (min(facts["demanded"]), max(facts["demanded"]))}
     elif kind == "database":

@@ -298,6 +298,15 @@
 'AustrianLegalLean.BVergG2018.Suitability.hundred_euro_never_certainly_not_minor' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'AustrianLegalLean.BVergG2018.Suitability.reviewDefects_nil' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.Suitability.consequence_bound' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.Suitability.minor_bars_exclusion' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.Suitability.reasons_required' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.Suitability.both_judgements_possible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AustrianLegalLean.BVergG2018.Suitability.equal_treatment' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.Suitability.noWorse_within' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AustrianLegalLean.BVergG2018.Suitability.free_database_waives' does not depend on any axioms
 'AustrianLegalLean.BVergG2018.Suitability.no_access_must_submit' does not depend on any axioms
 'AustrianLegalLean.BVergG2018.Suitability.expired_never_current' depends on axioms: [propext]

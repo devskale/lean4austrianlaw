@@ -3,7 +3,7 @@
  "sourceId": "ris-brkons-bvergg2018-20261210",
  "fassungVom": "2026-12-10",
  "fassungAggregateSha256": "760c6bf9b93559b172119ae06d4596765c8ebd0bf15a7cd05ff61c340fffac29",
- "scope": "Acht Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 78, 79, 80, 87 und 109 BVergG 2018). Für „geringfügig“ nennt das Gesetz keine Grenze; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander. Ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden, nur E-G-BVwG hat Zahlen aus einer veröffentlichten Entscheidung.",
+ "scope": "Neun Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 20, 78, 79, 80, 87, 109 und 141 BVergG 2018). Für „geringfügig“ nennt das Gesetz keine Grenze; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander. Ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden, nur E-G-BVwG hat Zahlen aus einer veröffentlichten Entscheidung.",
  "persons": [
   {
    "demand": "statutory",
@@ -208,9 +208,32 @@
    "review": "L30"
   },
   {
+   "id": "review",
+   "text": "Reichweite der Prüfung einer Prüferentscheidung",
+   "review": "L31"
+  },
+  {
    "id": "minimum",
    "text": "Widersprüchliche Mindestsummen in der Ausschreibung",
    "review": "L26"
+  }
+ ],
+ "reviewDefects": [
+  {
+   "id": "contradictsScales",
+   "text": "widerspricht allen Maßstäben für „geringfügig“"
+  },
+  {
+   "id": "reasonsMissing",
+   "text": "Begründung zu Zeitraum, Entstehung oder Verhältnis fehlt"
+  },
+  {
+   "id": "wrongConsequence",
+   "text": "die Folge passt nicht zum Urteil oder zu Zahlung, Vereinbarung oder Unverhältnismäßigkeit"
+  },
+  {
+   "id": "unequalTreatment",
+   "text": "ein anderer Bieter in gleicher oder schlechterer Lage ist milder beurteilt oder umgekehrt"
   }
  ],
  "minorArrears": [
@@ -1123,6 +1146,380 @@
     "status": "certain",
     "answer": false,
     "text": "nicht geringfügig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-U-begründet",
+   "description": "Rückstand von 800 Euro bei 10.000 Euro Beiträgen im Monat. Der Prüfer hält ihn für geringfügig, beantwortet alle drei Fragen und schließt nicht aus.",
+   "question": "review",
+   "questionText": "Ist die Entscheidung des Prüfers über einen Rückstand fehlerhaft?",
+   "facts": {
+    "review": {
+     "cents": 80000,
+     "monthlyDueCents": 1000000,
+     "running": "yes",
+     "originStated": true,
+     "proportionStated": true,
+     "distinguished": false,
+     "minor": true,
+     "settled": false,
+     "disproportionate": false,
+     "excluded": false
+    },
+    "others": [],
+    "defects": []
+   },
+   "sources": [
+    "bvergg2018.78.4.refrain",
+    "bvergg2018.78.4.z1.settled",
+    "bvergg2018.78.4.z2.minor",
+    "bvergg2018.78.4.z3.disproportionate",
+    "bvergg2018.20.1.equal-treatment",
+    "bvergg2018.141.3.reasons"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "kein Fehler erkennbar",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-U-begründet-streng",
+   "description": "Derselbe Rückstand. Der Prüfer hält ihn mit ebenso vollständiger Begründung für nicht geringfügig und schließt aus.",
+   "question": "review",
+   "questionText": "Ist die Entscheidung des Prüfers über einen Rückstand fehlerhaft?",
+   "facts": {
+    "review": {
+     "cents": 80000,
+     "monthlyDueCents": 1000000,
+     "running": "yes",
+     "originStated": true,
+     "proportionStated": true,
+     "distinguished": false,
+     "minor": false,
+     "settled": false,
+     "disproportionate": false,
+     "excluded": true
+    },
+    "others": [],
+    "defects": []
+   },
+   "sources": [
+    "bvergg2018.78.4.refrain",
+    "bvergg2018.78.4.z1.settled",
+    "bvergg2018.78.4.z2.minor",
+    "bvergg2018.78.4.z3.disproportionate",
+    "bvergg2018.20.1.equal-treatment",
+    "bvergg2018.141.3.reasons"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "kein Fehler erkennbar",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-U-ohne",
+   "description": "Derselbe Rückstand. Der Prüfer schließt aus und schreibt nur „Rückstand vorhanden“.",
+   "question": "review",
+   "questionText": "Ist die Entscheidung des Prüfers über einen Rückstand fehlerhaft?",
+   "facts": {
+    "review": {
+     "cents": 80000,
+     "monthlyDueCents": 1000000,
+     "running": "yes",
+     "originStated": false,
+     "proportionStated": false,
+     "distinguished": false,
+     "minor": false,
+     "settled": false,
+     "disproportionate": false,
+     "excluded": true
+    },
+    "others": [],
+    "defects": [
+     "reasonsMissing"
+    ]
+   },
+   "sources": [
+    "bvergg2018.78.4.refrain",
+    "bvergg2018.78.4.z1.settled",
+    "bvergg2018.78.4.z2.minor",
+    "bvergg2018.78.4.z3.disproportionate",
+    "bvergg2018.20.1.equal-treatment",
+    "bvergg2018.141.3.reasons"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "fehlerhaft",
+    "reasons": [
+     "Begründung zu Zeitraum, Entstehung oder Verhältnis fehlt"
+    ]
+   }
+  },
+  {
+   "id": "E-U-ungeklärt",
+   "description": "Derselbe Rückstand; der Prüfer hat nicht geklärt, aus welchem Zeitraum er stammt, und schließt nicht aus.",
+   "question": "review",
+   "questionText": "Ist die Entscheidung des Prüfers über einen Rückstand fehlerhaft?",
+   "facts": {
+    "review": {
+     "cents": 80000,
+     "monthlyDueCents": 1000000,
+     "running": "unknown",
+     "originStated": true,
+     "proportionStated": true,
+     "distinguished": false,
+     "minor": true,
+     "settled": false,
+     "disproportionate": false,
+     "excluded": false
+    },
+    "others": [],
+    "defects": [
+     "reasonsMissing"
+    ]
+   },
+   "sources": [
+    "bvergg2018.78.4.refrain",
+    "bvergg2018.78.4.z1.settled",
+    "bvergg2018.78.4.z2.minor",
+    "bvergg2018.78.4.z3.disproportionate",
+    "bvergg2018.20.1.equal-treatment",
+    "bvergg2018.141.3.reasons"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "fehlerhaft",
+    "reasons": [
+     "Begründung zu Zeitraum, Entstehung oder Verhältnis fehlt"
+    ]
+   }
+  },
+  {
+   "id": "E-U-Betrag",
+   "description": "Rückstand von 300 Euro aus dem letzten Monat bei 10.000 Euro Beiträgen im Monat. Der Prüfer schließt aus, weil der Betrag über 100 Euro liegt.",
+   "question": "review",
+   "questionText": "Ist die Entscheidung des Prüfers über einen Rückstand fehlerhaft?",
+   "facts": {
+    "review": {
+     "cents": 30000,
+     "monthlyDueCents": 1000000,
+     "running": "yes",
+     "originStated": true,
+     "proportionStated": true,
+     "distinguished": false,
+     "minor": false,
+     "settled": false,
+     "disproportionate": false,
+     "excluded": true
+    },
+    "others": [],
+    "defects": [
+     "contradictsScales"
+    ]
+   },
+   "sources": [
+    "bvergg2018.78.4.refrain",
+    "bvergg2018.78.4.z1.settled",
+    "bvergg2018.78.4.z2.minor",
+    "bvergg2018.78.4.z3.disproportionate",
+    "bvergg2018.20.1.equal-treatment",
+    "bvergg2018.141.3.reasons"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "fehlerhaft",
+    "reasons": [
+     "widerspricht allen Maßstäben für „geringfügig“"
+    ]
+   }
+  },
+  {
+   "id": "E-U-Folge",
+   "description": "Der Prüfer hält 800 Euro bei 10.000 Euro im Monat für geringfügig und schließt trotzdem aus.",
+   "question": "review",
+   "questionText": "Ist die Entscheidung des Prüfers über einen Rückstand fehlerhaft?",
+   "facts": {
+    "review": {
+     "cents": 80000,
+     "monthlyDueCents": 1000000,
+     "running": "yes",
+     "originStated": true,
+     "proportionStated": true,
+     "distinguished": false,
+     "minor": true,
+     "settled": false,
+     "disproportionate": false,
+     "excluded": true
+    },
+    "others": [],
+    "defects": [
+     "wrongConsequence"
+    ]
+   },
+   "sources": [
+    "bvergg2018.78.4.refrain",
+    "bvergg2018.78.4.z1.settled",
+    "bvergg2018.78.4.z2.minor",
+    "bvergg2018.78.4.z3.disproportionate",
+    "bvergg2018.20.1.equal-treatment",
+    "bvergg2018.141.3.reasons"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "fehlerhaft",
+    "reasons": [
+     "die Folge passt nicht zum Urteil oder zu Zahlung, Vereinbarung oder Unverhältnismäßigkeit"
+    ]
+   }
+  },
+  {
+   "id": "E-U-Raten",
+   "description": "Zwei volle Monatsbeiträge sind offen, zu Recht nicht geringfügig; es gibt eine verbindliche Ratenvereinbarung. Der Prüfer schließt aus.",
+   "question": "review",
+   "questionText": "Ist die Entscheidung des Prüfers über einen Rückstand fehlerhaft?",
+   "facts": {
+    "review": {
+     "cents": 2000000,
+     "monthlyDueCents": 1000000,
+     "running": "yes",
+     "originStated": true,
+     "proportionStated": true,
+     "distinguished": false,
+     "minor": false,
+     "settled": true,
+     "disproportionate": false,
+     "excluded": true
+    },
+    "others": [],
+    "defects": [
+     "wrongConsequence"
+    ]
+   },
+   "sources": [
+    "bvergg2018.78.4.refrain",
+    "bvergg2018.78.4.z1.settled",
+    "bvergg2018.78.4.z2.minor",
+    "bvergg2018.78.4.z3.disproportionate",
+    "bvergg2018.20.1.equal-treatment",
+    "bvergg2018.141.3.reasons"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "fehlerhaft",
+    "reasons": [
+     "die Folge passt nicht zum Urteil oder zu Zahlung, Vereinbarung oder Unverhältnismäßigkeit"
+    ]
+   }
+  },
+  {
+   "id": "E-U-ungleich",
+   "description": "Ein Bieter mit 1.600 Euro bei 20.000 Euro im Monat gilt als geringfügig; dieser mit 800 Euro bei 10.000 Euro wird bei gleicher Lage ausgeschlossen.",
+   "question": "review",
+   "questionText": "Ist die Entscheidung des Prüfers über einen Rückstand fehlerhaft?",
+   "facts": {
+    "review": {
+     "cents": 80000,
+     "monthlyDueCents": 1000000,
+     "running": "yes",
+     "originStated": true,
+     "proportionStated": true,
+     "distinguished": false,
+     "minor": false,
+     "settled": false,
+     "disproportionate": false,
+     "excluded": true
+    },
+    "others": [
+     {
+      "cents": 160000,
+      "monthlyDueCents": 2000000,
+      "running": "yes",
+      "originStated": true,
+      "proportionStated": true,
+      "distinguished": false,
+      "minor": true,
+      "settled": false,
+      "disproportionate": false,
+      "excluded": false
+     }
+    ],
+    "defects": [
+     "unequalTreatment"
+    ]
+   },
+   "sources": [
+    "bvergg2018.78.4.refrain",
+    "bvergg2018.78.4.z1.settled",
+    "bvergg2018.78.4.z2.minor",
+    "bvergg2018.78.4.z3.disproportionate",
+    "bvergg2018.20.1.equal-treatment",
+    "bvergg2018.141.3.reasons"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "fehlerhaft",
+    "reasons": [
+     "ein anderer Bieter in gleicher oder schlechterer Lage ist milder beurteilt oder umgekehrt"
+    ]
+   }
+  },
+  {
+   "id": "E-U-Unterschied",
+   "description": "Wie zuvor; die Begründung nennt einen sachlichen Unterschied: Dieser Bieter war schon in den drei Monaten davor im Rückstand.",
+   "question": "review",
+   "questionText": "Ist die Entscheidung des Prüfers über einen Rückstand fehlerhaft?",
+   "facts": {
+    "review": {
+     "cents": 80000,
+     "monthlyDueCents": 1000000,
+     "running": "yes",
+     "originStated": true,
+     "proportionStated": true,
+     "distinguished": true,
+     "minor": false,
+     "settled": false,
+     "disproportionate": false,
+     "excluded": true
+    },
+    "others": [
+     {
+      "cents": 160000,
+      "monthlyDueCents": 2000000,
+      "running": "yes",
+      "originStated": true,
+      "proportionStated": true,
+      "distinguished": false,
+      "minor": true,
+      "settled": false,
+      "disproportionate": false,
+      "excluded": false
+     }
+    ],
+    "defects": []
+   },
+   "sources": [
+    "bvergg2018.78.4.refrain",
+    "bvergg2018.78.4.z1.settled",
+    "bvergg2018.78.4.z2.minor",
+    "bvergg2018.78.4.z3.disproportionate",
+    "bvergg2018.20.1.equal-treatment",
+    "bvergg2018.141.3.reasons"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "kein Fehler erkennbar",
     "reasons": []
    }
   },

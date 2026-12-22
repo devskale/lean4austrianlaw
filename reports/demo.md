@@ -11,9 +11,9 @@ Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach §§ 12 bis 1
 - 17 Mietfälle zur Mindestbefristung nach § 29 MRG, davon 5 offen. Geprüft wird, ob eine Befristung nach § 29 Abs. 1 Z 3 MRG durchsetzbar ist (Schriftform, Mindestdauer bei Wohnungen, Übergangsrecht des § 49k Abs. 4). Dass § 29 MRG gilt (§ 1 MRG), die Schriftform, die Eigenschaft als Wohnung und die Unternehmereigenschaft des Vermieters sind Fallfeststellungen. Nicht modelliert sind Vereinbarungen vor dem 1.4.2009, das Kündigungsrecht des Mieters, Mietzins und Wertsicherung.
 - 20 Fälle zum Datum von Eignungsnachweisen, davon 8 offen. Geprüft wird nur, ob ein Eignungsnachweis nach seinem Datum verwendbar ist (§§ 46, 47, 79, 81, 82 BVergG 2018, für öffentliche Auftraggeber nach dem 2. Teil). Das Gesetz nennt ein Höchstalter nur für Auskünfte, die der Auftraggeber selbst einholt; für Nachweise der Bieter kommt es aus der Ausschreibung und ist Angabe des Falls. Verfahrensart, Tage und Inhalt des Nachweises sind Fallfeststellungen. Nicht modelliert sind Rahmenvereinbarungen und dynamische Beschaffungssysteme, der spätere Verlust der Eignung, die Nachforderung fehlender Nachweise, Form und Unterschrift, Verfahren vor 2020.
 - 20 Fälle zu Signatur und Unterschrift, davon 7 offen. Geprüft wird, ob eine Unterlage die Signatur oder Unterschrift trägt, die das BVergG 2018 oder die Ausschreibung verlangt (§§ 48, 80, 126, 127, 141, 165, für öffentliche Auftraggeber nach dem 2. Teil). Ob eine Signatur technisch gültig ist, wer unterschrieben hat und ob er das Unternehmen zivilrechtlich binden kann, sind Fallfeststellungen. Nicht modelliert sind die Prüfung von Zertifikaten, Vertretungsregeln im Einzelnen, Bietergemeinschaften, Subunternehmer, Vorgaben der Ausschreibung zur Form der Vollmacht, Papierangebote im Oberschwellenbereich und Sektorenauftraggeber.
-- 47 Fälle zu strittigen Punkten der Eignungsprüfung, davon 16 offen. Acht Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 78, 79, 80, 87 und 109 BVergG 2018). Für „geringfügig“ nennt das Gesetz keine Grenze; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander. Ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden, nur E-G-BVwG hat Zahlen aus einer veröffentlichten Entscheidung.
+- 56 Fälle zu strittigen Punkten der Eignungsprüfung, davon 16 offen. Neun Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 20, 78, 79, 80, 87, 109 und 141 BVergG 2018). Für „geringfügig“ nennt das Gesetz keine Grenze; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander. Ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden, nur E-G-BVwG hat Zahlen aus einer veröffentlichten Entscheidung.
 - 16 Einträge der Schwellenwert-Tabelle, jeder gestützt auf Fußnote, Betrag und Anwendungstag der Kundmachung.
-- 13 Regeln mit 285 geprüften Nachweisen.
+- 13 Regeln mit 292 geprüften Nachweisen.
 
 ## Offene Ergebnisse
 
@@ -701,6 +701,42 @@ E-G-zwei · Ist der Rückstand geringfügig?
 E-G-BVwG · Ist der Rückstand geringfügig?
   Zahlen aus BVwG 25.7.2014, W187 2008585-2: Abgabenrückstand von 12.968,75 Euro bei 16.843,06 Euro Steuerschuld im Quartal, seit sechs Wochen fällig. Das Gericht sah den Betrag als hoch an.
   → nicht geringfügig
+
+E-U-begründet · Ist die Entscheidung des Prüfers über einen Rückstand fehlerhaft?
+  Rückstand von 800 Euro bei 10.000 Euro Beiträgen im Monat. Der Prüfer hält ihn für geringfügig, beantwortet alle drei Fragen und schließt nicht aus.
+  → kein Fehler erkennbar
+
+E-U-begründet-streng · Ist die Entscheidung des Prüfers über einen Rückstand fehlerhaft?
+  Derselbe Rückstand. Der Prüfer hält ihn mit ebenso vollständiger Begründung für nicht geringfügig und schließt aus.
+  → kein Fehler erkennbar
+
+E-U-ohne · Ist die Entscheidung des Prüfers über einen Rückstand fehlerhaft?
+  Derselbe Rückstand. Der Prüfer schließt aus und schreibt nur „Rückstand vorhanden“.
+  → fehlerhaft · Begründung zu Zeitraum, Entstehung oder Verhältnis fehlt
+
+E-U-ungeklärt · Ist die Entscheidung des Prüfers über einen Rückstand fehlerhaft?
+  Derselbe Rückstand; der Prüfer hat nicht geklärt, aus welchem Zeitraum er stammt, und schließt nicht aus.
+  → fehlerhaft · Begründung zu Zeitraum, Entstehung oder Verhältnis fehlt
+
+E-U-Betrag · Ist die Entscheidung des Prüfers über einen Rückstand fehlerhaft?
+  Rückstand von 300 Euro aus dem letzten Monat bei 10.000 Euro Beiträgen im Monat. Der Prüfer schließt aus, weil der Betrag über 100 Euro liegt.
+  → fehlerhaft · widerspricht allen Maßstäben für „geringfügig“
+
+E-U-Folge · Ist die Entscheidung des Prüfers über einen Rückstand fehlerhaft?
+  Der Prüfer hält 800 Euro bei 10.000 Euro im Monat für geringfügig und schließt trotzdem aus.
+  → fehlerhaft · die Folge passt nicht zum Urteil oder zu Zahlung, Vereinbarung oder Unverhältnismäßigkeit
+
+E-U-Raten · Ist die Entscheidung des Prüfers über einen Rückstand fehlerhaft?
+  Zwei volle Monatsbeiträge sind offen, zu Recht nicht geringfügig; es gibt eine verbindliche Ratenvereinbarung. Der Prüfer schließt aus.
+  → fehlerhaft · die Folge passt nicht zum Urteil oder zu Zahlung, Vereinbarung oder Unverhältnismäßigkeit
+
+E-U-ungleich · Ist die Entscheidung des Prüfers über einen Rückstand fehlerhaft?
+  Ein Bieter mit 1.600 Euro bei 20.000 Euro im Monat gilt als geringfügig; dieser mit 800 Euro bei 10.000 Euro wird bei gleicher Lage ausgeschlossen.
+  → fehlerhaft · ein anderer Bieter in gleicher oder schlechterer Lage ist milder beurteilt oder umgekehrt
+
+E-U-Unterschied · Ist die Entscheidung des Prüfers über einen Rückstand fehlerhaft?
+  Wie zuvor; die Begründung nennt einen sachlichen Unterschied: Dieser Bieter war schon in den drei Monaten davor im Rückstand.
+  → kein Fehler erkennbar
 
 E-M-unter · Ist die Mindestsumme erreicht?
   Die Ausschreibung nennt als Deckungssumme an einer Stelle 500.000, an einer anderen 1.500.000 Euro; versichert sind 400.000 Euro.

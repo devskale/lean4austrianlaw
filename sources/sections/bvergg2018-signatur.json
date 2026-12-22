@@ -131,6 +131,17 @@
           "premises": [
             "Welche Mängel behebbar sind, sagt das Gesetz nicht; für die fehlende Form sind beide Lesarten codiert (Review-Bogen L21)."
           ]
+        },
+        {
+          "id": "bvergg2018.141.3.reasons",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der öffentliche Auftraggeber hat den Bieter vom Ausscheiden seines Angebotes unter Angabe des Grundes zu verständigen.",
+          "status": "modeled",
+          "premises": [
+            "Verwendet für die Prüfung einer Prüferentscheidung über Rückstände (Review-Bogen L31)."
+          ]
         }
       ]
     },

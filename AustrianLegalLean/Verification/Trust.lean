@@ -304,6 +304,13 @@ open AustrianLegalLean AustrianLegalLean.BVergG2018
 #print axioms AustrianLegalLean.BVergG2018.Suitability.above_any_limit_minor
 #print axioms AustrianLegalLean.BVergG2018.Suitability.below_limit_not_minor
 #print axioms AustrianLegalLean.BVergG2018.Suitability.hundred_euro_never_certainly_not_minor
+#print axioms AustrianLegalLean.BVergG2018.Suitability.reviewDefects_nil
+#print axioms AustrianLegalLean.BVergG2018.Suitability.consequence_bound
+#print axioms AustrianLegalLean.BVergG2018.Suitability.minor_bars_exclusion
+#print axioms AustrianLegalLean.BVergG2018.Suitability.reasons_required
+#print axioms AustrianLegalLean.BVergG2018.Suitability.both_judgements_possible
+#print axioms AustrianLegalLean.BVergG2018.Suitability.equal_treatment
+#print axioms AustrianLegalLean.BVergG2018.Suitability.noWorse_within
 #print axioms AustrianLegalLean.BVergG2018.Suitability.free_database_waives
 #print axioms AustrianLegalLean.BVergG2018.Suitability.no_access_must_submit
 #print axioms AustrianLegalLean.BVergG2018.Suitability.expired_never_current

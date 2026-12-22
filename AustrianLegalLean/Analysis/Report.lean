@@ -416,6 +416,13 @@ def rules : List Rule :=
         "AustrianLegalLean.BVergG2018.Suitability.above_any_limit_minor",
         "AustrianLegalLean.BVergG2018.Suitability.below_limit_not_minor",
         "AustrianLegalLean.BVergG2018.Suitability.hundred_euro_never_certainly_not_minor",
+        "AustrianLegalLean.BVergG2018.Suitability.reviewDefects_nil",
+        "AustrianLegalLean.BVergG2018.Suitability.consequence_bound",
+        "AustrianLegalLean.BVergG2018.Suitability.minor_bars_exclusion",
+        "AustrianLegalLean.BVergG2018.Suitability.reasons_required",
+        "AustrianLegalLean.BVergG2018.Suitability.both_judgements_possible",
+        "AustrianLegalLean.BVergG2018.Suitability.equal_treatment",
+        "AustrianLegalLean.BVergG2018.Suitability.noWorse_within",
         "AustrianLegalLean.BVergG2018.Suitability.free_database_waives",
         "AustrianLegalLean.BVergG2018.Suitability.no_access_must_submit",
         "AustrianLegalLean.BVergG2018.Suitability.expired_never_current",
@@ -1171,10 +1178,33 @@ def questionLabel : Suitability.Question → String × String × String × Strin
   | .person .. => ("person", "Ist ein Strafregisterauszug nötig?", "nötig", "nicht nötig")
   | .arrears .. => ("arrears", "Ist wegen des Rückstands auszuschließen?", "auszuschließen", "kein Ausschluss")
   | .minor .. => ("minor", "Ist der Rückstand geringfügig?", "geringfügig", "nicht geringfügig")
+  | .review .. => ("review", "Ist die Entscheidung des Prüfers über einen Rückstand fehlerhaft?", "fehlerhaft", "kein Fehler erkennbar")
   | .minimum .. => ("minimum", "Ist die Mindestsumme erreicht?", "erreicht", "nicht erreicht")
   | .database .. => ("database", "Muss der Bieter den Nachweis selbst vorlegen?", "vorzulegen", "nicht vorzulegen")
   | .product _ => ("product", "Ist das Datenblatt oder Zertifikat aktuell?", "aktuell", "nicht aktuell")
   | .insurance .. => ("insurance", "Ist die Versicherung am maßgeblichen Tag aufrecht?", "aufrecht", "nicht aufrecht")
+
+def tagDefect : Suitability.ReviewDefect → String
+  | .contradictsScales => "contradictsScales"
+  | .reasonsMissing => "reasonsMissing"
+  | .wrongConsequence => "wrongConsequence"
+  | .unequalTreatment => "unequalTreatment"
+
+def defectLabel : Suitability.ReviewDefect → String
+  | .contradictsScales => "widerspricht allen Maßstäben für „geringfügig“"
+  | .reasonsMissing => "Begründung zu Zeitraum, Entstehung oder Verhältnis fehlt"
+  | .wrongConsequence => "die Folge passt nicht zum Urteil oder zu Zahlung, Vereinbarung oder Unverhältnismäßigkeit"
+  | .unequalTreatment => "ein anderer Bieter in gleicher oder schlechterer Lage ist milder beurteilt oder umgekehrt"
+
+/-- Fehler einer Prüferentscheidung; bei anderen Fragen leer. -/
+def questionDefects : Suitability.Question → List Suitability.ReviewDefect
+  | .review r others => Suitability.reviewDefects r others
+  | _ => []
+
+def reviewJson (r : Suitability.Review) : String := obj [
+  ("cents", num r.size.cents), ("monthlyDueCents", num r.size.month), ("running", str (tagEvidence r.running)),
+  ("originStated", flag r.originStated), ("proportionStated", flag r.proportionStated), ("distinguished", flag r.distinguished),
+  ("minor", flag r.minor), ("settled", flag r.settled), ("disproportionate", flag r.disproportionate), ("excluded", flag r.excluded)]
 
 def questionFacts : Suitability.Question → String
   | .evidence c signedOn => obj [
@@ -1185,6 +1215,8 @@ def questionFacts : Suitability.Question → String
       ("settled", str (tagEvidence settled)), ("minor", str (tagEvidence minor)),
       ("disproportionate", str (tagEvidence disproportionate))]
   | .minor size running => obj [("cents", num size.cents), ("monthlyDueCents", num size.month), ("running", str (tagEvidence running))]
+  | .review r others => obj [("review", reviewJson r), ("others", arrayOf reviewJson others),
+      ("defects", strings ((Suitability.reviewDefects r others).map tagDefect))]
   | .minimum demanded offered => obj [("demanded", arrayOf num demanded), ("offered", num offered)]
   | .database free personal consent => obj [
       ("free", str (tagEvidence free)), ("personal", flag personal), ("consent", str (tagEvidence consent))]
@@ -1195,8 +1227,8 @@ def questionFacts : Suitability.Question → String
   | .insurance start end_ day released => obj [
       ("start", str start.render), ("end", dateJson end_), ("day", str day.render), ("released", str (tagEvidence released))]
 
-def suitabilityScope := "Acht Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 78, 79, 80, 87 " ++
-  "und 109 BVergG 2018). Für „geringfügig“ nennt das Gesetz keine Grenze; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander. Ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist " ++
+def suitabilityScope := "Neun Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 20, 78, 79, 80, 87, " ++
+  "109 und 141 BVergG 2018). Für „geringfügig“ nennt das Gesetz keine Grenze; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander. Ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist " ++
   "und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach " ++
   "§ 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden, " ++
   "nur E-G-BVwG hat Zahlen aus einer veröffentlichten Entscheidung."
@@ -1207,7 +1239,8 @@ def suitabilityCaseJson (c : Suitability.SuitabilityCase) : String :=
     ("id", str c.id), ("description", str c.description), ("question", str tag), ("questionText", str text),
     ("facts", questionFacts c.question), ("sources", strings c.question.sources),
     ("finding", match Suitability.assess c.question with
-      | .certain b => obj [("status", str "certain"), ("answer", flag b), ("text", str (if b then yes else no)), ("reasons", strings [])]
+      | .certain b => obj [("status", str "certain"), ("answer", flag b), ("text", str (if b then yes else no)),
+          ("reasons", strings ((questionDefects c.question).map defectLabel))]
       | .open reason => obj [("status", str "open"), ("answer", "null"), ("text", str "offen"),
           ("reasons", strings (reason.splitOn "; "))])]
 
@@ -1215,7 +1248,7 @@ def suitabilityCaseText (c : Suitability.SuitabilityCase) : String :=
   let (_, text, yes, no) := questionLabel c.question
   s!"{c.id} · {text}\n  {c.description}\n  → " ++
     match Suitability.assess c.question with
-    | .certain b => if b then yes else no
+    | .certain b => String.intercalate " · " ((if b then yes else no) :: (questionDefects c.question).map defectLabel)
     | .open reason => "offen · " ++ reason
 
 /-- Regeltabelle für andere Programme: für wen ein Strafregisterauszug nötig ist, offene Lesarten, Fälle. -/
@@ -1236,7 +1269,10 @@ def suitabilityRulesJson : String :=
        ("signatureDate", "Ausstellungsdatum oder spätere Signatur zählt", "L23"),
        ("persons", "Reichweite von „Befugnisse“ und „in der Geschäftsführung tätig“", "L24"),
        ("minor", "Maßstab für „geringfügig“ und Bedeutung des Zeitraums", "L30"),
+       ("review", "Reichweite der Prüfung einer Prüferentscheidung", "L31"),
        ("minimum", "Widersprüchliche Mindestsummen in der Ausschreibung", "L26")]),
+    ("reviewDefects", arrayOf (fun d => obj [("id", str (tagDefect d)), ("text", str (defectLabel d))])
+      [Suitability.ReviewDefect.contradictsScales, .reasonsMissing, .wrongConsequence, .unequalTreatment]),
     ("minorArrears", arrayOf (fun (id, text, source) => obj [("id", str id), ("minorIf", str text), ("source", str source), ("binding", flag false)])
       [("european", "höchstens 100 Euro oder höchstens 5 % des im Monat Geschuldeten", "EuGH 10.7.2014, C-358/12"),
        ("socialInsurance", "höchstens 10 % des im Monat Geschuldeten", "§ 67b Abs. 1 ASVG"),

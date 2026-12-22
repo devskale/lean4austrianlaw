@@ -3,6 +3,24 @@
   "sourceId": "ris-brkons-bvergg2018-20261210",
   "sections": [
     {
+      "paragraph": "20",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.20.1.equal-treatment",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "unter Beachtung der unionsrechtlichen Grundsätze wie insbesondere der Gleichbehandlung aller Bewerber und Bieter",
+          "status": "modeled",
+          "premises": [
+            "Angewendet auf die Beurteilung gleich großer Rückstände (Review-Bogen L31).",
+            "Die bis 28.2.2026 geltende Fassung lautet an dieser Stelle gleich."
+          ]
+        }
+      ]
+    },
+    {
       "paragraph": "78",
       "role": "mvp",
       "statements": [

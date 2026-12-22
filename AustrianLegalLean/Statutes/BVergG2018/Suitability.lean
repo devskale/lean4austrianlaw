@@ -1,12 +1,12 @@
 import AustrianLegalLean.Statutes.BVergG2018.Certificates
 
 /-!
-§§ 78, 80, 87 und 109 BVergG 2018 – strittige Punkte der Eignungsprüfung.
+§§ 20, 78, 80, 87, 109 und 141 BVergG 2018 – strittige Punkte der Eignungsprüfung.
 
 Quelle: RIS, Bundesrecht konsolidiert, Fassung vom 10.12.2026. Die herangezogenen Stellen der
 §§ 78 und 80 lauteten bis 28.2.2026 gleich; die §§ 87 und 109 gelten seit 21.8.2018 unverändert.
 
-Acht Fragen, die bei der Prüfung von Angeboten strittig sind, jede mit Ja oder Nein zu
+Neun Fragen, die bei der Prüfung von Angeboten strittig sind, jede mit Ja oder Nein zu
 beantworten. Zu jeder werden alle Antworten gesammelt, die nach Beleglage und Lesart möglich
 sind. Stimmen sie überein, ist das Ergebnis sicher, sonst offen.
 -/
@@ -190,6 +190,182 @@ theorem exclusion_iff_not_minor (cents : Nat) (h : 0 < cents) (minor : Bool) :
     mustExclude ⟨cents, true, true, false, minor, false⟩ = !minor := by
   simp [mustExclude, h]
 
+/-- Alle Urteile über die Geringfügigkeit, die nach Beleglage und Maßstab möglich sind. -/
+def minorOptions (size : ArrearsSize) (running : Evidence) : List Bool :=
+  running.options.flatMap fun r => Scale.all.flatMap fun scale => [false, true].map (minorUnder size r scale)
+
+/-! ### Entscheidung des Prüfers über einen Rückstand
+
+Der Prüfer entscheidet nicht frei. Geprüft werden vier Fehler; ob eine begründete Beurteilung im
+offenen Bereich vor Gericht hält, sagt das Modell nicht (Review-Bogen L31). -/
+
+structure Review where
+  size : ArrearsSize
+  /-- Frage 1 der Erläuterungen: laufender oder eben beendeter Zeitraum? -/
+  running : Evidence
+  /-- Frage 2 ist in der Begründung beantwortet: wann der Rückstand entstanden ist. -/
+  originStated : Bool
+  /-- Frage 3 ist in der Begründung beantwortet: Höhe im Verhältnis zum Unternehmen. -/
+  proportionStated : Bool
+  /-- Die Begründung nennt einen sachlichen Unterschied zu anders beurteilten Bietern. -/
+  distinguished : Bool := false
+  /-- Urteil des Prüfers: geringfügig? -/
+  minor : Bool
+  /-- Bezahlt oder verbindlich vereinbart. -/
+  settled : Bool := false
+  /-- Ausschluss aus anderen Gründen offensichtlich unverhältnismäßig. -/
+  disproportionate : Bool := false
+  /-- Entscheidung des Prüfers. -/
+  excluded : Bool
+  deriving DecidableEq, Repr
+
+/-- Alle drei Fragen der Erläuterungen sind beantwortet. -/
+def Review.reasoned (r : Review) : Bool := r.running.settled && r.originStated && r.proportionStated
+
+/-- Das Urteil widerspricht jedem Maßstab. -/
+def Review.contradicts (r : Review) : Bool := (minorOptions r.size r.running).all (· != r.minor)
+
+/-- Die Maßstäbe lassen beide Urteile zu. -/
+def Review.undecided (r : Review) : Bool :=
+  (minorOptions r.size r.running).contains true && (minorOptions r.size r.running).contains false
+
+/-- Bei eigenem, nachgewiesenem Rückstand folgt der Ausschluss aus dem Urteil. -/
+def Review.consequence (r : Review) : Bool :=
+  mustExclude ⟨r.size.cents, true, true, r.settled, r.minor, r.disproportionate⟩
+
+/-- `a` steht nicht schlechter als `b`: Anteil am Monat nicht höher, Zeitraum nicht älter. Der
+    Betrag zählt nur bis 100 Euro. -/
+def noWorse (a b : Review) : Bool :=
+  decide (0 < a.size.month) && decide (a.size.cents * b.size.month ≤ b.size.cents * a.size.month) &&
+    (decide (a.size.cents ≤ b.size.cents) || decide (10000 < b.size.cents)) &&
+    (a.running == .yes || b.running == .no)
+
+/-- Ein nicht schlechter stehender Bieter ist strenger beurteilt.
+
+    Wortlaut [bvergg2018.20.1.equal-treatment]: „unter Beachtung der unionsrechtlichen Grundsätze
+      wie insbesondere der Gleichbehandlung aller Bewerber und Bieter“ -/
+def unequal (a b : Review) : Bool :=
+  !a.distinguished && ((noWorse a b && b.minor && !a.minor) || (noWorse b a && a.minor && !b.minor))
+
+inductive ReviewDefect where
+  | contradictsScales
+  | reasonsMissing
+  | wrongConsequence
+  | unequalTreatment
+  deriving DecidableEq, Repr
+
+/-- Fehler einer Entscheidung, verglichen mit den Entscheidungen über andere Bieter desselben
+    Verfahrens. Dass der Grund anzugeben ist, sagt das Gesetz für das Ausscheiden; für die
+    Annahme verlangen wir ihn ebenso, weil sie sonst nicht nachprüfbar ist.
+
+    Wortlaut [bvergg2018.141.3.reasons]: „Der öffentliche Auftraggeber hat den Bieter vom
+      Ausscheiden seines Angebotes unter Angabe des Grundes zu verständigen.“ -/
+def reviewDefects (r : Review) (others : List Review) : List ReviewDefect :=
+  (if r.contradicts then [.contradictsScales] else []) ++
+  (if r.undecided && !r.reasoned then [.reasonsMissing] else []) ++
+  (if r.excluded != r.consequence then [.wrongConsequence] else []) ++
+  (if others.any (unequal r) then [.unequalTreatment] else [])
+
+theorem reviewDefects_nil {r : Review} {others : List Review} (h : reviewDefects r others = []) :
+    r.contradicts = false ∧ (r.undecided = true → r.reasoned = true) ∧ r.excluded = r.consequence ∧
+      ∀ o ∈ others, unequal r o = false := by
+  simp only [reviewDefects, List.append_eq_nil_iff] at h
+  obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := h
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · simpa using h1
+  · simpa using h2
+  · simpa using h3
+  · simpa using h4
+
+/-- Kein Ermessen bei der Folge: Eine fehlerfreie Entscheidung schließt genau dann aus, wenn das
+    Gesetz es nach dem Urteil verlangt. -/
+theorem consequence_bound {r : Review} {others : List Review} (h : reviewDefects r others = []) :
+    r.excluded = r.consequence := (reviewDefects_nil h).2.2.1
+
+/-- Wer als geringfügig beurteilt ist, darf nicht ausgeschlossen werden. -/
+theorem minor_bars_exclusion {r : Review} {others : List Review} (h : reviewDefects r others = [])
+    (minor : r.minor = true) : r.excluded = false := by
+  rw [consequence_bound h]
+  simp [Review.consequence, mustExclude, minor]
+
+/-- Lassen die Maßstäbe beide Urteile zu, braucht es eine Begründung zu allen drei Fragen. -/
+theorem reasons_required {r : Review} {others : List Review} (h : reviewDefects r others = [])
+    (open_ : r.undecided = true) : r.reasoned = true := (reviewDefects_nil h).2.1 open_
+
+/-- Spielraum gibt es nur dort: Dann ist mit Begründung und richtiger Folge jedes der beiden
+    Urteile ohne erkennbaren Fehler. -/
+theorem both_judgements_possible (r : Review) (open_ : r.undecided = true) (reasoned : r.reasoned = true)
+    (minor : Bool) :
+    reviewDefects { r with minor, excluded := ({ r with minor } : Review).consequence } [] = [] := by
+  have o : ({ r with minor, excluded := ({ r with minor } : Review).consequence } : Review).undecided = true := open_
+  have q : ({ r with minor, excluded := ({ r with minor } : Review).consequence } : Review).reasoned = true := reasoned
+  have c : ({ r with minor, excluded := ({ r with minor } : Review).consequence } : Review).contradicts = false := by
+    simp only [Review.undecided, Bool.and_eq_true, List.contains_iff_mem] at open_
+    simp only [Review.contradicts, List.all_eq_false]
+    cases minor
+    · exact ⟨false, open_.2, by simp⟩
+    · exact ⟨true, open_.1, by simp⟩
+  simp only [reviewDefects, c, q, List.any_nil]
+  simp [Review.consequence]
+
+/-- Gleichbehandlung: Ist ein Bieter als geringfügig beurteilt, dann auch jeder, der nicht
+    schlechter steht, wenn kein sachlicher Unterschied genannt ist. -/
+theorem equal_treatment {r o : Review} {others : List Review} (h : reviewDefects r others = [])
+    (mem : o ∈ others) (same : r.distinguished = false) (better : noWorse r o = true) (minor : o.minor = true) :
+    r.minor = true := by
+  have := (reviewDefects_nil h).2.2.2 o mem
+  simp only [unequal, same, better, minor] at this
+  simpa using this
+
+private theorem share_transfer {k n a b c d : Nat} (h : k * b ≤ n * d) (r : a * d ≤ b * c) (pos : 0 < d) :
+    k * a ≤ n * c := by
+  apply Nat.le_of_mul_le_mul_right _ pos
+  calc k * a * d = k * (a * d) := Nat.mul_assoc ..
+    _ ≤ k * (b * c) := Nat.mul_le_mul_left k r
+    _ = k * b * c := (Nat.mul_assoc ..).symm
+    _ ≤ n * d * c := Nat.mul_le_mul_right c h
+    _ = n * c * d := Nat.mul_right_comm ..
+
+private theorem share_transfer_lt {k n a b c d : Nat} (h : k * b < n * d) (r : a * d ≤ b * c) (pos : 0 < c) :
+    k * a < n * c := by
+  apply Nat.lt_of_mul_lt_mul_right (a := d)
+  calc k * a * d = k * (a * d) := Nat.mul_assoc ..
+    _ ≤ k * (b * c) := Nat.mul_le_mul_left k r
+    _ = k * b * c := (Nat.mul_assoc ..).symm
+    _ < n * d * c := Nat.mul_lt_mul_of_pos_right h pos
+    _ = n * c * d := Nat.mul_right_comm ..
+
+/-- Der Vergleich passt zu den Maßstäben: Wer nicht schlechter steht, hält jeden Maßstab ein, den
+    der andere einhält. -/
+theorem noWorse_within (a b : Review) (h : noWorse a b = true) (scale : Scale)
+    (hb : scale.within b.size = true) : scale.within a.size = true := by
+  simp only [noWorse, Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] at h
+  obtain ⟨⟨⟨pos, ratio⟩, amount⟩, -⟩ := h
+  have share : ∀ k, 0 < k → (k * b.size.cents ≤ b.size.month) → k * a.size.cents ≤ a.size.month := by
+    intro k kpos hk
+    rcases Nat.eq_zero_or_pos b.size.month with zero | bpos
+    · have none : b.size.cents = 0 := by
+        rcases Nat.eq_zero_or_pos b.size.cents with z | z
+        · exact z
+        · have := Nat.mul_pos kpos z
+          omega
+      have : a.size.cents = 0 := by omega
+      simp [this]
+    · have := share_transfer (k := k) (n := 1) (by omega) ratio bpos
+      omega
+  cases scale with
+  | european =>
+    simp only [Scale.within, Bool.or_eq_true, decide_eq_true_eq] at hb ⊢
+    rcases hb with hb | hb
+    · left; omega
+    · right; exact share 20 (by omega) hb
+  | socialInsurance =>
+    simp only [Scale.within, decide_eq_true_eq] at hb ⊢
+    exact share 10 (by omega) hb
+  | decided =>
+    simp only [Scale.within, decide_eq_true_eq] at hb ⊢
+    exact share_transfer_lt hb ratio pos
+
 /-! ### Nachweis aus einer Datenbank -/
 
 /-- Muss der Bieter den Nachweis selbst vorlegen?
@@ -275,6 +451,8 @@ inductive Question where
   | arrears (cents : Nat) (own established settled minor disproportionate : Evidence)
   /-- Ist der Rückstand geringfügig? `running`: aus einem laufenden oder eben beendeten Zeitraum. -/
   | minor (size : ArrearsSize) (running : Evidence)
+  /-- Ist die Entscheidung des Prüfers über einen Rückstand fehlerhaft? -/
+  | review (r : Review) (others : List Review)
   /-- Ist die Mindestsumme erreicht? Nennt die Ausschreibung mehrere, zählt jede als Lesart
       (Review-Bogen L26). -/
   | minimum (demanded : List Nat) (offered : Nat)
@@ -295,8 +473,8 @@ def answers : Question → List Bool
   | .arrears cents own established settled minor disproportionate =>
     own.options.flatMap fun o => established.options.flatMap fun e => settled.options.flatMap fun s =>
       minor.options.flatMap fun m => disproportionate.options.map fun d => mustExclude ⟨cents, o, e, s, m, d⟩
-  | .minor size running =>
-    running.options.flatMap fun r => Scale.all.flatMap fun scale => both.map (minorUnder size r scale)
+  | .minor size running => minorOptions size running
+  | .review r others => [!(reviewDefects r others).isEmpty]
   | .minimum demanded offered => demanded.map fun least => decide (least ≤ offered)
   | .database free personal consent =>
     free.options.flatMap fun f => consent.options.map fun c => mustSubmit f personal c
@@ -327,6 +505,7 @@ def openPoints : Question → List String
       | .yes => []
       | .no => ["ob ein älterer kleiner Rückstand noch geringfügig ist"]
       | _ => ["ob der Rückstand aus einem laufenden oder eben beendeten Zeitraum stammt"])
+  | .review .. => []
   | .minimum _ _ => ["welche der widersprüchlichen Mindestsummen gilt"]
   | .database free personal consent =>
     doubt free "ob der Auftraggeber die Datenbank direkt und kostenlos abfragen kann" ++
@@ -383,8 +562,8 @@ theorem not_certain_of_mem {q : Question} (h : false ∈ answers q) : assess q �
 
 theorem mem_minor_answers (size : ArrearsSize) (running x : Bool) (e : Evidence) (he : running ∈ e.options)
     (scale : Scale) (strict : Bool) (hx : minorUnder size running scale strict = x) : x ∈ answers (.minor size e) := by
-  simp only [answers, List.mem_flatMap, List.mem_map]
-  exact ⟨running, he, scale, by cases scale <;> simp [Scale.all], strict, by cases strict <;> simp [both], hx⟩
+  simp only [answers, minorOptions, List.mem_flatMap, List.mem_map]
+  exact ⟨running, he, scale, by cases scale <;> simp [Scale.all], strict, by cases strict <;> simp, hx⟩
 
 /-- Sicher geringfügig ist ein Rückstand genau dann, wenn er aus einem laufenden oder eben
     beendeten Zeitraum stammt, höchstens 10 % eines Monats ausmacht und dabei höchstens 5 %
@@ -409,7 +588,7 @@ theorem certainly_minor_iff (size : ArrearsSize) (e : Evidence) :
     simp [minorUnder, Scale.within] at a b c
     exact ⟨rfl, b, by omega, a⟩
   · rintro ⟨rfl, h1, h0, h2⟩ x hx
-    simp only [answers, List.mem_flatMap, List.mem_map] at hx
+    simp only [answers, minorOptions, List.mem_flatMap, List.mem_map] at hx
     obtain ⟨r, hr, scale, -, strict, -, rfl⟩ := hx
     have : r = true := by simpa [Evidence.options] using hr
     subst this
@@ -428,7 +607,7 @@ theorem certainly_not_minor_iff (size : ArrearsSize) (e : Evidence) :
     simp [minorUnder, Scale.within] at a c
     omega
   · rintro ⟨h1, h2⟩ x hx
-    simp only [answers, List.mem_flatMap, List.mem_map] at hx
+    simp only [answers, minorOptions, List.mem_flatMap, List.mem_map] at hx
     obtain ⟨r, -, scale, -, strict, -, rfl⟩ := hx
     cases scale <;> simp [minorUnder, Scale.within] <;> omega
 
@@ -589,6 +768,24 @@ def suitabilityCases : List SuitabilityCase :=
       question := .minor ⟨2000000, 1000000⟩ .yes },
     { id := "E-G-BVwG", description := "Zahlen aus BVwG 25.7.2014, W187 2008585-2: Abgabenrückstand von 12.968,75 Euro bei 16.843,06 Euro Steuerschuld im Quartal, seit sechs Wochen fällig. Das Gericht sah den Betrag als hoch an.",
       question := .minor ⟨1296875, 561435⟩ .yes },
+    { id := "E-U-begründet", description := "Rückstand von 800 Euro bei 10.000 Euro Beiträgen im Monat. Der Prüfer hält ihn für geringfügig, beantwortet alle drei Fragen und schließt nicht aus.",
+      question := .review { size := ⟨80000, 1000000⟩, running := .yes, originStated := true, proportionStated := true, minor := true, excluded := false } [] },
+    { id := "E-U-begründet-streng", description := "Derselbe Rückstand. Der Prüfer hält ihn mit ebenso vollständiger Begründung für nicht geringfügig und schließt aus.",
+      question := .review { size := ⟨80000, 1000000⟩, running := .yes, originStated := true, proportionStated := true, minor := false, excluded := true } [] },
+    { id := "E-U-ohne", description := "Derselbe Rückstand. Der Prüfer schließt aus und schreibt nur „Rückstand vorhanden“.",
+      question := .review { size := ⟨80000, 1000000⟩, running := .yes, originStated := false, proportionStated := false, minor := false, excluded := true } [] },
+    { id := "E-U-ungeklärt", description := "Derselbe Rückstand; der Prüfer hat nicht geklärt, aus welchem Zeitraum er stammt, und schließt nicht aus.",
+      question := .review { size := ⟨80000, 1000000⟩, running := .unknown, originStated := true, proportionStated := true, minor := true, excluded := false } [] },
+    { id := "E-U-Betrag", description := "Rückstand von 300 Euro aus dem letzten Monat bei 10.000 Euro Beiträgen im Monat. Der Prüfer schließt aus, weil der Betrag über 100 Euro liegt.",
+      question := .review { size := ⟨30000, 1000000⟩, running := .yes, originStated := true, proportionStated := true, minor := false, excluded := true } [] },
+    { id := "E-U-Folge", description := "Der Prüfer hält 800 Euro bei 10.000 Euro im Monat für geringfügig und schließt trotzdem aus.",
+      question := .review { size := ⟨80000, 1000000⟩, running := .yes, originStated := true, proportionStated := true, minor := true, excluded := true } [] },
+    { id := "E-U-Raten", description := "Zwei volle Monatsbeiträge sind offen, zu Recht nicht geringfügig; es gibt eine verbindliche Ratenvereinbarung. Der Prüfer schließt aus.",
+      question := .review { size := ⟨2000000, 1000000⟩, running := .yes, originStated := true, proportionStated := true, minor := false, excluded := true, settled := true } [] },
+    { id := "E-U-ungleich", description := "Ein Bieter mit 1.600 Euro bei 20.000 Euro im Monat gilt als geringfügig; dieser mit 800 Euro bei 10.000 Euro wird bei gleicher Lage ausgeschlossen.",
+      question := .review { size := ⟨80000, 1000000⟩, running := .yes, originStated := true, proportionStated := true, minor := false, excluded := true } [{ size := ⟨160000, 2000000⟩, running := .yes, originStated := true, proportionStated := true, minor := true, excluded := false }] },
+    { id := "E-U-Unterschied", description := "Wie zuvor; die Begründung nennt einen sachlichen Unterschied: Dieser Bieter war schon in den drei Monaten davor im Rückstand.",
+      question := .review { size := ⟨80000, 1000000⟩, running := .yes, originStated := true, proportionStated := true, minor := false, excluded := true, distinguished := true } [{ size := ⟨160000, 2000000⟩, running := .yes, originStated := true, proportionStated := true, minor := true, excluded := false }] },
     { id := "E-M-unter", description := "Die Ausschreibung nennt als Deckungssumme an einer Stelle 500.000, an einer anderen 1.500.000 Euro; versichert sind 400.000 Euro.",
       question := .minimum [500000, 1500000] 400000 },
     { id := "E-M-zwischen", description := "Wie zuvor, versichert ist 1.000.000 Euro.",
@@ -627,6 +824,8 @@ def suitabilityCases : List SuitabilityCase :=
       question := .insurance ⟨2025, 10, 15⟩ (some ⟨2026, 10, 14⟩) ⟨2026, 10, 15⟩ .no } ]
 
 namespace Statement
+  def equalTreatment := "bvergg2018.20.1.equal-treatment"
+  def reasons := "bvergg2018.141.3.reasons"
   def persons := "bvergg2018.78.2.z1.persons"
   def arrears := "bvergg2018.78.1.z6.arrears"
   def refrain := "bvergg2018.78.4.refrain"
@@ -640,7 +839,7 @@ namespace Statement
 end Statement
 
 def allStatements : List String :=
-  [Statement.persons, Statement.arrears, Statement.refrain, Statement.settled, Statement.minor,
+  [Statement.equalTreatment, Statement.reasons, Statement.persons, Statement.arrears, Statement.refrain, Statement.settled, Statement.minor,
    Statement.disproportionate, Statement.database, Statement.consent, Statement.quality, Statement.certificates]
 
 /-- Quellen einer Frage; für widersprüchliche Mindestsummen und die
@@ -650,6 +849,7 @@ def Question.sources : Question → List String
   | .person _ _ => [Statement.persons]
   | .arrears .. => [Statement.arrears, Statement.refrain, Statement.settled, Statement.minor, Statement.disproportionate]
   | .minor .. => [Statement.refrain, Statement.minor]
+  | .review .. => [Statement.refrain, Statement.settled, Statement.minor, Statement.disproportionate, Statement.equalTreatment, Statement.reasons]
   | .minimum _ _ | .insurance .. => []
   | .database _ personal _ => Statement.database :: (if personal then [Statement.consent] else [])
   | .product d => [if d.validUntil.isSome then Statement.quality else Statement.certificates]
@@ -660,6 +860,7 @@ def suitabilityExpected : List (Finding Bool) :=
    .certain true, .certain true, .certain true, .certain false, .certain false, .certain true, .open "", .open "",
    .certain false, .certain false, .open "", .certain false, .certain true, .certain false,
    .certain true, .certain true, .open "", .open "", .open "", .open "", .certain false, .certain false,
+   .certain false, .certain false, .certain true, .certain true, .certain true, .certain true, .certain true, .certain true, .certain false,
    .certain false, .open "", .certain true,
    .certain false, .open "", .open "", .certain true,
    .certain true, .open "", .certain false, .certain true, .certain true, .certain false,
