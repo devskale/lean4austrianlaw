@@ -6,7 +6,7 @@ Stand: 22. Dezember 2026. Dieser Bogen listet jede Stelle, an der das Modell den
 
 **Was wir erbitten:** je Punkt ein Ergebnis (zutreffend, anders zu lesen, strittig), möglichst mit Beleg aus Kommentar oder Rechtsprechung. Rückmeldungen nimmt das [Issue-Verzeichnis](https://github.com/devskale/lean4austrianlaw/issues) entgegen.
 
-L1 bis L13 betreffen die Schwellenwerte: L2, L3, L5 und L6 entscheiden Fälle, L9 bis L11 betreffen nur die Beispiele zur Schätzung. L14 bis L16 betreffen die Mindestbefristung im Mietrecht, L17 bis L20 das Datum von Eignungsnachweisen im Vergaberecht, L21 und L22 Signatur und Unterschrift.
+L1 bis L13 betreffen die Schwellenwerte: L2, L3, L5 und L6 entscheiden Fälle, L9 bis L11 betreffen nur die Beispiele zur Schätzung. L14 bis L16 betreffen die Mindestbefristung im Mietrecht, L17 bis L20 das Datum von Eignungsnachweisen im Vergaberecht, L21 und L22 Signatur und Unterschrift, L23 bis L29 strittige Punkte der Eignungsprüfung.
 
 ## L1. „mindestens“ und „nicht erreicht“
 
@@ -338,10 +338,11 @@ Wortlaut [bvergg2018.79.2.z1.submission-period]: „spätestens zum Zeitpunkt de
 
 Wortlaut [bvergg2018.376.6.z5.a.initiated]: „Bereits eingeleitete Vergabeverfahren sind nach der zum Zeitpunkt der Einleitung des jeweiligen Vergabeverfahrens geltenden Rechtslage zu Ende zu führen.“
 
-- **Unsere Lesart:** Zwei Lesarten sind codiert. Streng: Schon das spätere Datum schadet; so BVwG 19.2.2020, W187 2227326-2 (unter Berufung auf VwGH 24.2.2010, 2005/04/0253). Nach dem Inhalt: Der Nachweis genügt, wenn er den Zustand am maßgeblichen Tag belegt; so LVwG Steiermark 24.9.2014, LVwG 443.15-4395/2014, das dieselbe Entscheidung des VwGH anders liest. Beide Entscheidungen haben wir im RIS gelesen, die des VwGH nur in diesen Zitaten. Belegt der Nachweis den Tag nicht, scheidet er nach beiden Lesarten aus.
+- **Unsere Lesart:** Zwei Lesarten sind codiert. Streng: Schon das spätere Datum schadet; so BVwG 19.2.2020, W187 2227326-2 (unter Berufung auf VwGH 24.2.2010, 2005/04/0253). Nach dem Inhalt: Der Nachweis genügt, wenn er den Zustand am maßgeblichen Tag belegt; so LVwG Steiermark 24.9.2014, LVwG 443.15-4395/2014, das dieselbe Entscheidung des VwGH anders liest. Alle drei Entscheidungen haben wir im RIS gelesen. Der VwGH fragt, ob der Auftraggeber „auf Grund der nachgereichten Unterlage davon ausgehen“ konnte, dass die Leistungsfähigkeit schon am Tag der Öffnung bestand; bei einer später datierten Bankerklärung ohne Aussage dazu verneint er das. Belegt der Nachweis den Tag nicht, scheidet er nach beiden Lesarten aus.
+- **Für die strenge Lesart bei Strafregisterbescheinigungen:** Nach den Erläuterungen zur Novelle 2026 (302 BlgNR 28. GP, zu § 79) vermag eine später datierte Bescheinigung die Zuverlässigkeit zum davorliegenden Zeitpunkt nicht zu belegen; deshalb wurde § 79 Abs. 2 geschaffen. Ebenso BVwG 4.5.2018, W138 2188714-2. BVwG 14.9.2021, W187 2244216-1, räumt ein, dass frühere und spätere Auskünfte zusammen eine Aussage erlauben können, hält diese Prüfung dem Auftraggeber aber nicht für zumutbar, wenn verschiedene Tilgungsfristen in Betracht kommen.
 - **Seit 1.3.2026:** Für Zuverlässigkeit und Leistungsfähigkeit kann der maßgebliche Tag nach § 79 Abs. 2 später liegen (Fristende nach § 80 Abs. 3, Datenbankabfrage, Ende der Frist zur Mängelbehebung). Das gilt nicht für die Befugnis und nicht für vorher eingeleitete Verfahren. Dass die Auskunft nach § 81 Abs. 2 wie die Befugnis behandelt wird, folgt aus ihrer Stellung in § 81.
-- **Auswirkung:** Fälle `N-SR-spät-alt`, `N-SR-spät-neu`, `N-SR-spät-Frist`, `N-BF-spät`, `N-BF-spät-Inhalt`. Das Modell prüft nicht, ob die Eignung später wieder verloren ging; nach den Erläuterungen darf sie das nicht.
-- **In Lean:** `decisiveDay`, `authorization_never_deferred`, `old_law_never_deferred`, `late_without_content_fails`.
+- **Auswirkung:** Fälle `N-SR-spät-alt`, `N-SR-spät-neu`, `N-SR-spät-Frist`, `N-BF-spät`, `N-BF-spät-Inhalt`, `E-N-spät` bis `E-N-spät-neu`. Das Modell prüft nicht, ob die Eignung später wieder verloren ging; nach den Erläuterungen darf sie das nicht.
+- **In Lean:** `decisiveDay`, `authorization_never_deferred`, `old_law_never_deferred`, `late_without_content_fails`, `late_old_law_never_certain`.
 - **Frage an die Durchsicht:** Welche Ansicht hat sich durchgesetzt? Entfallen beim Fristende nach § 79 Abs. 2 die Bedenken gegen spätere Nachweise ganz?
 
 Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
@@ -403,6 +404,123 @@ Wortlaut [bvergg2018.80.3.completion]: „Der öffentliche Auftraggeber kann die
 - **Auswirkung:** Fälle `S-A-Prokura` bis `S-A-Prokura?`, `S-N-ohne`, `S-N-verlangt`.
 - **In Lean:** `register_irrelevant`, `ProofRule`, `evidence_no_statutory_form`, `evidence_never_excluded`.
 - **Frage an die Durchsicht:** Gilt die Rechtsprechung zur Unterfertigung unverändert für die qualifizierte elektronische Signatur?
+
+Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
+
+## L23. Ausstellungsdatum oder Signaturdatum
+
+Das Gesetz sagt nicht, welches Datum zählt, wenn eine Bestätigung später elektronisch signiert wird.
+
+- **Unsere Lesart:** Beide Daten sind geprüft. Nur wenn beide zum selben Ergebnis führen, ist es sicher. Ist der Nachweis nach dem Ausstellungsdatum nicht sicher verwendbar, kann ihn eine spätere Signatur nicht sicher verwendbar machen.
+- **Andere mögliche Lesart:** Die Signatur bestätigt den Inhalt neu; dann zählt nur ihr Datum. Oder sie bestätigt bloß die Herkunft; dann zählt nur die Ausstellung.
+- **Auswirkung:** Fälle `E-N-Signatur-nach`, `E-N-Signatur-nach-ohne`, `E-N-Signatur-vor`.
+- **In Lean:** `evidenceAnswers`, `signature_never_cures`.
+- **Frage an die Durchsicht:** Gibt es dazu eine Entscheidung?
+
+Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
+
+## L24. Für wen ein Strafregisterauszug nötig ist
+
+§ 78 BVergG 2018 Abs. 2 Z 1, RIS-Dokument `NOR40276063`:
+
+Wortlaut [bvergg2018.78.2.z1.persons]: „die Voraussetzung des Abs. 1 Z 1 in Bezug auf eine Person erfüllt ist, die Mitglied im Verwaltungs-, Leitungs- oder Aufsichtsorgan des Unternehmers ist oder die darin Vertretungs-, Entscheidungs- oder Kontrollbefugnisse hat“
+
+- **Unsere Lesart:** Geschäftsführung, Aufsichtsrat und Prokura sind erfasst, Ausgeschiedene nicht. Prokuristen gelten auch dann als erfasst, wenn die Ausschreibung von „in der Geschäftsführung tätigen“ Personen spricht: VwGH 12.9.2016, Ra 2015/04/0081, zu § 68 BVergG 2006, im RIS gelesen. Dort fehlten die Auszüge von 18 Prokuristen eines Mitglieds; die Nichtzulassung hielt. Beschränkt die Ausschreibung den Nachweis ausdrücklich auf die Geschäftsführung, folgen wir ihr.
+- **Offen:** ob Handlungsvollmacht oder eine beherrschende Beteiligung genügt und ob „in der Geschäftsführung tätig“ heute auch den Aufsichtsrat meint. Die Erläuterungen (69 BlgNR 26. GP, zu § 78) verlangen eine typisierende Betrachtung; der Auftraggeber muss nicht prüfen, wer faktisch welche Befugnisse hat.
+- **Auswirkung:** Fälle `E-P-…`.
+- **In Lean:** `certificateNeeded`, `procuration_iff`, `former_never_needed`.
+- **Frage an die Durchsicht:** Darf die Ausschreibung den Kreis enger ziehen als § 78 Abs. 2 Z 1?
+
+Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
+
+## L25. Geringfügiger Rückstand
+
+§ 78 BVergG 2018 Abs. 1 Z 6, RIS-Dokument `NOR40276063`:
+
+Wortlaut [bvergg2018.78.1.z6.arrears]: „der Unternehmer seine Verpflichtungen zur Entrichtung der Sozialversicherungsbeiträge oder der Steuern und Abgaben in Österreich oder nach den Vorschriften des Landes, in dem er seinen Sitz hat, nicht erfüllt hat“
+
+§ 78 BVergG 2018 Abs. 4, RIS-Dokument `NOR40276063`:
+
+Wortlaut [bvergg2018.78.4.refrain]: „Der öffentliche Auftraggeber hat von einem Ausschluss gemäß Abs. 1 Z 6 Abstand zu nehmen, wenn“
+
+§ 78 BVergG 2018 Abs. 4 Z 1, RIS-Dokument `NOR40276063`:
+
+Wortlaut [bvergg2018.78.4.z1.settled]: „er festgestellt hat, dass der Unternehmer seinen Verpflichtungen zur Entrichtung der Sozialversicherungsbeiträge oder der Steuern und Abgaben dadurch nachgekommen ist, dass er die Zahlung vorgenommen oder eine verbindliche Vereinbarung im Hinblick auf die Entrichtung“
+
+§ 78 BVergG 2018 Abs. 4 Z 2, RIS-Dokument `NOR40276063`:
+
+Wortlaut [bvergg2018.78.4.z2.minor]: „nur ein geringfügiger Rückstand hinsichtlich der Sozialversicherungsbeiträge oder der Steuern und Abgaben besteht“
+
+§ 78 BVergG 2018 Abs. 4 Z 3, RIS-Dokument `NOR40276063`:
+
+Wortlaut [bvergg2018.78.4.z3.disproportionate]: „der Ausschluss aus anderen Gründen offensichtlich unverhältnismäßig wäre“
+
+- **Unsere Lesart:** Ob ein Rückstand geringfügig ist, ist Angabe des Falls. Ein fester Betrag kann die Regel nicht wiedergeben. Nach den Erläuterungen (69 BlgNR 26. GP, zu § 78) kommt es auf den Einzelfall an: laufender oder eben beendeter Zeitraum, Zeitpunkt des Entstehens, Höhe im Verhältnis zum Unternehmen, etwa zum Umsatz. LVwG Niederösterreich 25.7.2020, LVwG-VG-6/001-2020, hielt rund 9 und 10 % der jährlichen sozialen Aufwendungen für nicht geringfügig.
+- **Fremder Rückstand:** Bei Z 6 zählt nach den Erläuterungen nur der Verstoß des Unternehmens selbst.
+- **Auswirkung:** Fälle `E-R-…`. Eine Bagatellgrenze in einem Prüfprogramm ist eine Arbeitsregel, keine Rechtsregel.
+- **In Lean:** `mustExclude`, `no_fixed_amount`, `settled_never_excluded`, `foreign_never_excluded`.
+- **Frage an die Durchsicht:** Gibt es Entscheidungen zu sehr kleinen Beträgen?
+
+Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
+
+## L26. Widersprüchliche Mindestsummen in der Ausschreibung
+
+Das Gesetz regelt den Fall nicht.
+
+- **Unsere Lesart:** Jede genannte Summe steht für eine Lesart. Wer die höchste erreicht, erfüllt die Anforderung sicher; wer die niedrigste nicht erreicht, sicher nicht; dazwischen ist das Ergebnis offen. Ausschreibungen sind nach dem objektiven Erklärungswert für einen fachkundigen Bieter auszulegen, im Zweifel gesetzeskonform (VwGH 12.9.2016, Ra 2015/04/0081, mit Verweis auf Ra 2016/04/0015).
+- **Andere mögliche Lesart:** Unklarheiten gehen zu Lasten des Auftraggebers, so die Erläuterungen (69 BlgNR 26. GP); dann gilt die niedrigere Summe.
+- **Auswirkung:** Fall `E-M-zwischen`.
+- **In Lean:** `between_demands_open`, `all_demands_met`.
+- **Frage an die Durchsicht:** Trägt die Regel zu Lasten des Auftraggebers auch bei Eignungskriterien?
+
+Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
+
+## L27. Nachweis über eine Datenbank
+
+§ 80 BVergG 2018 Abs. 5, RIS-Dokument `NOR40276065`:
+
+Wortlaut [bvergg2018.80.5.database]: „Der Unternehmer muss jene Nachweise nicht vorlegen, die der öffentliche Auftraggeber direkt über eine für den öffentlichen Auftraggeber kostenlos zugängliche Datenbank erhalten kann.“
+
+§ 80 BVergG 2018 Abs. 5, RIS-Dokument `NOR40276065`:
+
+Wortlaut [bvergg2018.80.5.consent]: „Enthält ein auf diese Weise verfügbarer Nachweis personenbezogene Daten, muss der Unternehmer der Verwendung seiner Daten zugestimmt haben.“
+
+- **Unsere Lesart:** Kann der Auftraggeber den Nachweis direkt und kostenlos abrufen, darf sein Fehlen im Angebot nicht als Mangel gelten. Für die Insolvenzdatei sagen das die Erläuterungen ausdrücklich: Der Auftraggeber „muss“ selbst zugreifen (69 BlgNR 26. GP, zu § 82). Für Kontobestätigungen der Sozialversicherung gilt es nach den Erläuterungen nicht. Beim Firmenbuch hängt es vom Zugang des Auftraggebers ab.
+- **Grenze:** Auch die Abfrage muss etwas über den maßgeblichen Tag aussagen (L19).
+- **Auswirkung:** Fälle `E-D-…`.
+- **In Lean:** `mustSubmit`, `free_database_waives`, `no_access_must_submit`.
+- **Frage an die Durchsicht:** Gilt das auch, wenn die Ausschreibung die Vorlage ausdrücklich verlangt?
+
+Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
+
+## L28. Aktualität von Datenblättern und Zertifikaten
+
+§ 87 BVergG 2018 Abs. 1, RIS-Dokument `NOR40206788`:
+
+Wortlaut [bvergg2018.87.1.quality]: „so hat er auf Qualitätssicherungssysteme Bezug zu nehmen, die den einschlägigen europäischen Normen genügen und von akkreditierten Stellen zertifiziert sind“
+
+§ 109 BVergG 2018 Abs. 1, RIS-Dokument `NOR40206810`:
+
+Wortlaut [bvergg2018.109.1.certificates]: „die Vorlage eines Testberichtes einer Konformitätsbewertungsstelle oder einer von dieser ausgegebenen Zertifizierung als Nachweis für die Übereinstimmung mit den technischen Spezifikationen“
+
+- **Unsere Lesart:** Das Vergaberecht nennt kein Alter. Ein Datenblatt muss die angebotene Ausführung beschreiben, ein Zertifikat am maßgeblichen Tag gültig sein; der letzte Tag der Gültigkeit zählt mit. Ein Höchstalter gilt nur, wenn die Ausschreibung es auch für diese Unterlagen festlegt.
+- **Offen:** ob eine Klausel im Kapitel über die Eignung („sämtliche geforderten Nachweise“) auch Datenblätter und Zertifikate trifft. Dagegen spricht ihr Platz und ihr Zweck.
+- **Außerhalb des Vergaberechts, nicht modelliert:** EU-Baumusterprüfbescheinigungen für persönliche Schutzausrüstung gelten höchstens fünf Jahre (Verordnung (EU) 2016/425, Anhang V Z 6.1). Sicherheitsdatenblätter haben kein Ablaufdatum, sind aber bei neuen Erkenntnissen unverzüglich zu aktualisieren (Verordnung (EG) Nr. 1907/2006, Art. 31 Abs. 9).
+- **Auswirkung:** Fälle `E-Z-…`.
+- **In Lean:** `documentCurrent`, `expired_never_current`, `age_irrelevant_without_limit`.
+- **Frage an die Durchsicht:** Welcher Tag zählt bei Zertifikaten nach § 109, die keine Eignungsnachweise sind?
+
+Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
+
+## L29. Aufrechte Versicherung
+
+Anhang X Abs. 1 Z 2 BVergG 2018 erlaubt es, den Nachweis einer Berufshaftpflichtversicherung in geeigneter Höhe zu verlangen. Wie er zu führen ist, sagt er nicht.
+
+- **Unsere Lesart:** Nachzuweisen ist der Schutz am maßgeblichen Tag: Laufzeit und keine Leistungsfreiheit wegen Zahlungsverzugs. Eine offene Folgeprämie allein beendet den Schutz nicht; nötig sind eine schriftliche Mahnung mit mindestens zwei Wochen Frist und der Ablauf dieser Frist (§ 39 VersVG, dazu § 38 für die erste Prämie und § 39a für kleine Rückstände; im RIS gelesen, nicht archiviert).
+- **Folge für den Nachweis:** Am besten ist eine Bestätigung des Versicherers über den aufrechten Schutz an diesem Tag. Die Polizze allein lässt die Prämie offen. Verlangt die Ausschreibung zusätzlich einen Zahlungsnachweis, gilt das daneben.
+- **Auswirkung:** Fälle `E-V-…`.
+- **In Lean:** `insured`, `insured_within_term`, `expired_never_insured`.
+- **Frage an die Durchsicht:** Ersetzt die Bestätigung des Versicherers einen ausdrücklich verlangten Zahlungsnachweis?
 
 Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
 

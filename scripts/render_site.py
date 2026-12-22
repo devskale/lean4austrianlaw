@@ -505,6 +505,22 @@ def render(demo, manifest, inventories, axioms, as_of):
                        + "".join(f'<div class="reason">{e(reason)}</div>' for reason in case["finding"]["reasons"]))
                       for case in signatures]
 
+    suitability = demo["suitabilityCases"]
+    suitability_open = sum(case["finding"]["status"] == "open" for case in suitability)
+    # Ein Ja ist je nach Frage günstig (erreicht) oder ungünstig (auszuschließen).
+    favourable = {"evidence": True, "minimum": True, "product": True, "insurance": True,
+                  "arrears": False, "database": False, "person": False}
+    suitability_groups = {}
+    for case in suitability:
+        answer = case["finding"]["answer"]
+        shade = "open" if answer is None else "unter" if answer == favourable[case["question"]] else "ober"
+        suitability_groups.setdefault(case["questionText"], []).append(
+            (f'<code>{e(case["id"])}</code>', e(case["description"]),
+             f'<span class="badge {shade}">{e(case["finding"]["text"])}</span>'
+             + "".join(f'<div class="reason">{e(reason)}</div>' for reason in case["finding"]["reasons"])))
+    suitability_tables = "".join(f"<h3>{e(text)}</h3>" + table(["Fall", "Sachverhalt", "Ergebnis"], rows)
+                                 for text, rows in suitability_groups.items())
+
     source_rows = []
     for item in norm_sets:
         inventory = inventories.get(item["id"], {})
@@ -587,6 +603,7 @@ Wie wir prüfen: <a href="#querverweise">Querverweise</a>.</p>
  ("Mindestbefristung nach § 29 MRG je Zeitraum", '<a href="../../reports/mietrechner.json">JSON</a>', "eigene Werkzeuge; mit Kennung der Quellen"),
  ("Datum von Eignungsnachweisen: Regeln, offene Lesarten, Fälle", '<a href="../../reports/nachweisregeln.json">JSON</a>', "Prüfprogramme für Angebote; jede Regel mit Kennung der Quelle"),
  ("Signatur und Unterschrift: gesetzliche Form je Unterlage, Fälle", '<a href="../../reports/signaturregeln.json">JSON</a>', "Prüfprogramme für Angebote; jede Regel mit Kennung der Quelle"),
+ ("Streitfragen der Eignungsprüfung: Personenkreis, offene Lesarten, Fälle", '<a href="../../reports/eignungsregeln.json">JSON</a>', "Prüfprogramme für Angebote; jede Regel mit Kennung der Quelle"),
  (f"{len(cases)} Fälle und {len(lots)} Lose mit Ergebnis", '<a href="../../reports/demo.json">JSON</a>', "Vergleich mit eigenen Ergebnissen, auch von KI-Systemen"),
  (f"{len(finding_rows)} Befunde", '<a href="../../results/faults.csv">CSV</a>, <a href="../../results/faults.jsonl">JSONL</a>', "gemeinsames Format von awesome-formal-law"),
  ("Regeln und Beweise", '<a href="https://github.com/devskale/lean4austrianlaw">Lean 4 auf GitHub</a>', "prüfen, übernehmen, erweitern"),
@@ -673,6 +690,18 @@ Offen ist, ob eine fehlende Signatur nachgeholt werden kann, wenn das Angebot de
 {table(["Fall", "Unterlage", "Sachverhalt", "Ergebnis"], signature_rows)}
 <p class="reason">{e(demo["signatureScope"])} Keine Rechtsberatung. Die Lesarten stehen im <a href="review-bogen.html">Review-Bogen</a> (L21, L22); Regeln und Fälle maschinenlesbar in {link("reports/signaturregeln.json")}.</p>
 
+<h2 id="streitfragen">Vergaberecht: strittige Punkte der Eignungsprüfung</h2>
+<p>{len(suitability)} Fälle zu Fragen, bei denen Prüfer in der Praxis verschieden entscheiden; {suitability_open} bleiben offen. Die Beispiele sind erfunden.</p>
+<ul>
+<li>In Verfahren, die vor dem 1.3.2026 eingeleitet wurden, ist ein erst nach der Angebotsöffnung ausgestellter Nachweis nie sicher verwendbar. Eine spätere Signatur ändert daran nichts.</li>
+<li>Auch Prokuristen brauchen einen Strafregisterauszug, außer die Ausschreibung nimmt sie aus.</li>
+<li>Kein fester Betrag gibt wieder, wann ein Rückstand geringfügig ist.</li>
+<li>Einen Auszug aus der Insolvenzdatei muss eine Gesellschaft nicht vorlegen; der Auftraggeber sieht selbst nach.</li>
+<li>Datenblätter und Zertifikate haben im Vergaberecht kein Höchstalter. Sie müssen zutreffen und gültig sein.</li>
+</ul>
+{suitability_tables}
+<p class="reason">{e(demo["suitabilityScope"])} Keine Rechtsberatung. Die Lesarten stehen im <a href="review-bogen.html">Review-Bogen</a> (L19, L23 bis L29); Regeln und Fälle maschinenlesbar in {link("reports/eignungsregeln.json")}.</p>
+
 <h2 id="befristung">Mietrecht: Mindestbefristung</h2>
 <p>Endet ein befristeter Mietvertrag mit Ablauf der Zeit, oder gilt er als unbefristet? Bei Wohnungen verlangt § 29 MRG Schriftform und mindestens drei Jahre.
 Für Befristungen, die seit 1.1.2026 vereinbart werden, sind es fünf Jahre, wenn der Vermieter Unternehmer ist. {len(leases)} Fälle, davon {lease_open} offen.</p>
@@ -735,7 +764,7 @@ Bei Ehrlichkeit und Nachvollziehbarkeit sind wir gleichauf oder besser, bei Umfa
  ("Inventare", "Alle Gesetze in Lean geprüft: eindeutige Schlüssel, aufsteigende und lückenlose Paragraphennummern, Status."),
  ("Aussagen", f"{len(statements)} Aussagen in §§ {', '.join(paragraphs[:-1])} und {paragraphs[-1] if len(paragraphs) > 1 else paragraphs[0]} BVergG 2018, in den Schwellenwert-Kundmachungen und in §§ 29 und 49k MRG mit Fundstelle und Quellausschnitt; {len(modeled)} an Regeln gebunden, {len(statements) - len(modeled)} nur dokumentiert."),
  ("Schwellenwerte", f"§ 12 Abs. 1 mit den Fußnoten Anm. 1 bis 3: {checked_facts} Einträge, jeder Betrag im Wortlaut nachgewiesen; Stichtagsabhängigkeit bewiesen. Lean liest Stichtag und Betrag selbst aus dem Wortlaut der Fußnoten und der Kundmachungen; ein Satz zeigt, dass die Tabelle dem Gelesenen gleicht."),
- ("Gegenprobe", f"Zweite Schwellenwert-Funktion in Lean, für jeden gültigen Tag gleich der ersten (bewiesen). Ein Python-Skript liest die Beträge aus dem Quellenmanifest und rechnet {len(demo['thresholds'])} Tabellenzeilen, {len(cases)} Fälle, {len(lots)} Lose, {len(leases)} Mietfälle, {len(certificates)} Nachweisfälle und {len(signatures)} Signaturfälle unabhängig von Lean nach; alle Ergebnisse stimmen überein. Beide Fassungen stammen von derselben Hand."),
+ ("Gegenprobe", f"Zweite Schwellenwert-Funktion in Lean, für jeden gültigen Tag gleich der ersten (bewiesen). Ein Python-Skript liest die Beträge aus dem Quellenmanifest und rechnet {len(demo['thresholds'])} Tabellenzeilen, {len(cases)} Fälle, {len(lots)} Lose, {len(leases)} Mietfälle, {len(certificates)} Nachweisfälle, {len(signatures)} Signaturfälle und {len(suitability)} Eignungsfälle unabhängig von Lean nach; alle Ergebnisse stimmen überein. Beide Fassungen stammen von derselben Hand."),
  ("Bereich", "§ 12 Abs. 1 und 3: Ober- und Unterschwellenbereich, erschöpfend und gegenseitig ausschließend, Grenzfälle „mindestens“ und „nicht erreicht“."),
  ("Schätzung", "§ 13 Abs. 1 und 3, § 15 Abs. 1, § 16 Abs. 2: Wert ohne Umsatzsteuer, Stichtag der Schätzung, 12- und 48-Monats-Grenzen."),
  ("Lose", "§ 14 Abs. 3 und 4, § 15 Abs. 4 und 5, § 16 Abs. 5 und 6: Kumulierung, Losgrenzen, 20-%-Grenze ohne Rundung."),
@@ -820,7 +849,7 @@ Die Tabellen zeigen die gebundenen Paragraphen, die durch die Novelle BGBl. I Nr
         f"<p>{group}</p><ul>" + "".join(f'<li><a href="#{mark}">{e(label)}</a></li>' for mark, label in entries) + "</ul>"
         for group, entries in [
             ("Ergebnisse", [("stand", "Stand"), ("methodik-kurz", "Methodik in Kürze"), ("schwellenwerte", "Schwellenwerte"), ("faelle", "Fälle"),
-                            ("lose", "Lose"), ("nachweisalter", "Alter von Nachweisen"), ("signatur", "Signatur"), ("befristung", "Mietrecht"), ("fremde-befunde", "Fremde Befunde"), ("grenzen", "Grenzen"),
+                            ("lose", "Lose"), ("nachweisalter", "Alter von Nachweisen"), ("signatur", "Signatur"), ("streitfragen", "Streitfragen der Eignung"), ("befristung", "Mietrecht"), ("fremde-befunde", "Fremde Befunde"), ("grenzen", "Grenzen"),
                             ("vergleich", "Vergleich"), ("ausblick", "Ausblick")]),
             ("Nachweise", [("pruefung", "Was geprüft ist"), ("schaetzung", "Schätzung"), ("quellen", "Quellen"),
                            ("querverweise", "Querverweise"), ("aussagen", "Aussagen"), ("nachweise", "Sätze"),

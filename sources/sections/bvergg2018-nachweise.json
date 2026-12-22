@@ -404,6 +404,29 @@
           "premises": [
             "Dass eine fehlende Unterschrift auf einem Nachweis so nachgeholt werden kann, ist Auslegung (Review-Bogen L22)."
           ]
+        },
+        {
+          "id": "bvergg2018.80.5.database",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Unternehmer muss jene Nachweise nicht vorlegen, die der öffentliche Auftraggeber direkt über eine für den öffentlichen Auftraggeber kostenlos zugängliche Datenbank erhalten kann.",
+          "status": "modeled",
+          "premises": [
+            "Ob der Zugriff direkt und kostenlos ist, ist eine Fallfeststellung (Review-Bogen L27).",
+            "Die bis 28.2.2026 geltende Fassung lautet an dieser Stelle gleich."
+          ]
+        },
+        {
+          "id": "bvergg2018.80.5.consent",
+          "absatz": "5",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Enthält ein auf diese Weise verfügbarer Nachweis personenbezogene Daten, muss der Unternehmer der Verwendung seiner Daten zugestimmt haben.",
+          "status": "modeled",
+          "premises": [
+            "Die bis 28.2.2026 geltende Fassung lautet an dieser Stelle gleich."
+          ]
         }
       ]
     },

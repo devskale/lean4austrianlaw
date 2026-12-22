@@ -58,6 +58,8 @@ lake exe legal-demo --nachweis N-SR-Monatsende  # Datum eines Eignungsnachweises
 lake exe legal-demo --nachweisregeln  # Regeln dazu als JSON, auch in reports/nachweisregeln.json
 lake exe legal-demo --signatur S-A-Scan   # Signatur einer Unterlage
 lake exe legal-demo --signaturregeln  # Regeln dazu als JSON, auch in reports/signaturregeln.json
+lake exe legal-demo --eignung E-R-klein   # Streitfrage der Eignungsprüfung
+lake exe legal-demo --eignungsregeln  # Regeln dazu als JSON, auch in reports/eignungsregeln.json
 lake exe legal-demo --json                # Bericht als JSON
 bash scripts/verify.sh                    # Gesamtlauf: Build, verbotene Konstrukte, Axiome, Quellen, Inventare, Berichte, Website
 bash scripts/check_normsets.sh            # nur Inventare
@@ -70,7 +72,7 @@ python3 scripts/fetch_sources.py verify --demo reports/demo.json   # nur Quellen
 |---|---|
 | Quellen | ABGB, BVergG 2018, BVergGKonz 2018, BVergGVS 2012, MRG, zehn Baugesetze der neun Länder und die fünf Schwellenwert-Kundmachungen: Fassung vom 10.12.2026 und Fassungsverlauf, 6.722 RIS-XML-Dokumente, Sammelhash je Normenstand |
 | Inventare | Alle 15 Gesetze in Lean geprüft: Schlüssel, Reihenfolge, lückenlose Paragraphennummern, Status |
-| Aussagen | 141 Aussagen in §§ 12–16, 46–48, 67, 79–82, 126, 127, 138, 141, 165 und 376 BVergG 2018, in den Schwellenwert-Kundmachungen und in §§ 29 und 49k MRG, davon 107 modelliert und 34 nur dokumentiert; jeder Quellausschnitt am XML geprüft |
+| Aussagen | 151 Aussagen in §§ 12–16, 46–48, 67, 78–82, 87, 109, 126, 127, 138, 141, 165 und 376 BVergG 2018, in den Schwellenwert-Kundmachungen und in §§ 29 und 49k MRG, davon 117 modelliert und 34 nur dokumentiert; jeder Quellausschnitt am XML geprüft |
 | Schwellenwerte | § 12 Abs. 1 mit den Fußnoten Anm. 1 bis 3: 16 Einträge, jeder gestützt auf Fußnote, Betrag und Anwendungstag der Kundmachung, Stichtagsabhängigkeit bewiesen |
 | Bereich | § 12 Abs. 1 und 3: Ober- und Unterschwellenbereich, erschöpfend und ausschließend, Grenzfälle "mindestens" und "nicht erreicht" |
 | Schätzung | § 13 Abs. 1 und 3, § 15 Abs. 1, § 16 Abs. 2: Wert ohne Umsatzsteuer, Stichtag der Schätzung, 12- und 48-Monats-Grenzen |
@@ -79,8 +81,9 @@ python3 scripts/fetch_sources.py verify --demo reports/demo.json   # nur Quellen
 | Mindestbefristung | § 29 MRG mit Übergangsrecht: 17 Fälle (12 sicher, 5 offen); bewiesen ist unter anderem, wann es darauf ankommt, ob der Vermieter Unternehmer ist |
 | Datum von Eignungsnachweisen | §§ 79, 81 und 82 BVergG 2018 mit Übergangsrecht: 20 Fälle (12 sicher, 8 offen). Ein gesetzliches Höchstalter gibt es nur für Auskünfte, die der Auftraggeber selbst einholt; vier offene Lesarten sind nebeneinander codiert |
 | Signatur | §§ 48, 126, 127 und 165 BVergG 2018: 20 Fälle (13 sicher, 7 offen). Angebote brauchen elektronisch eine qualifizierte Signatur oder Gleichwertiges, Eignungsnachweise nur, wenn die Ausschreibung es verlangt |
-| Nachweise | 280 Theoreme im Axiomaudit, nur `propext`, `Quot.sound` und `Classical.choice` |
-| Gegenprobe | Schwellenwert-Tabelle in Lean aus dem Wortlaut von Fußnoten und Kundmachungen gelesen und mit der Tabelle verglichen; zweite Schwellenwert-Funktion mit Übereinstimmungssatz; 16 Tabellenzeilen, 36 Fälle, 33 Lose, 17 Mietfälle, 20 Nachweisfälle und 20 Signaturfälle in Python unabhängig nachgerechnet |
+| Streitfragen der Eignung | §§ 78, 80, 87 und 109 BVergG 2018: 39 Fälle (27 sicher, 12 offen) zu nachgereichten Nachweisen, Strafregisterauszügen für Prokuristen, kleinen Rückständen, widersprüchlichen Mindestsummen, Datenbankabfragen, Datenblättern, Zertifikaten und Versicherungen |
+| Nachweise | 301 Theoreme im Axiomaudit, nur `propext`, `Quot.sound` und `Classical.choice` |
+| Gegenprobe | Schwellenwert-Tabelle in Lean aus dem Wortlaut von Fußnoten und Kundmachungen gelesen und mit der Tabelle verglichen; zweite Schwellenwert-Funktion mit Übereinstimmungssatz; 16 Tabellenzeilen, 36 Fälle, 33 Lose, 17 Mietfälle, 20 Nachweisfälle, 20 Signaturfälle und 39 Eignungsfälle in Python unabhängig nachgerechnet |
 | Querverweise | 4.518 innere Verweise in 15 Gesetzen geprüft; ohne geltendes Ziel sind sechs: im ABGB § 870 → § 55, § 904 → § 704, § 953 → § 952, im MRG § 37 → § 44 und § 59 → § 29a, in der K-BO 1996 § 7 → § 7b, bewiesen |
 | Absätze und Ziffern | 2.839 innere Verweise auf Absätze, Ziffern und Buchstaben geprüft (Vergabegesetze, ABGB, MRG; nicht die Bauordnungen); 17 ohne geltendes Ziel (6 im BVergG 2018, 11 im BVergGVS 2012), in Lean geprüft ([Bericht](reports/verweise-fein.json)) |
 | Kalenderdaten | 1.450 Nennungen in den geltenden Fassungen und 6.305 im Fassungsverlauf geprüft, kein unmöglicher Tag; die 473 verschiedenen geltenden Daten prüft Lean |

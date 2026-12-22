@@ -267,6 +267,51 @@ def expect_signature(rules, case):
     return results.pop() if len(results) == 1 else None
 
 
+def expect_suitability(statutory, case):
+    """Strittige Punkte der Eignungsprüfung, nur aus den Fallangaben gerechnet; None heißt offen."""
+    facts, span = case["facts"], {"yes": (True,), "no": (False,)}
+    options = lambda key: span.get(facts[key], (True, False))
+    day = lambda text: datetime.date.fromisoformat(text)
+    kind = case["question"]
+    if kind == "evidence":
+        first = facts["certificate"]
+        variants = [first] + ([{**first, "issued": facts["signedOn"]}] if facts["signedOn"] else [])
+        results = {expect_certificate(statutory, variant) for variant in variants}
+    elif kind == "person":
+        role, demand = facts["role"], facts["demand"]
+        if role in ("manager", "former"):
+            results = {role == "manager"}
+        elif demand == "managersOnly":
+            results = {False}
+        elif role == "procuration" or (role == "supervisoryBoard" and demand == "statutory"):
+            results = {True}
+        else:
+            results = {True, False}
+    elif kind == "arrears":
+        results = {facts["cents"] > 0 and own and proven and not (paid or minor or unfair)
+                   for own, proven, paid, minor, unfair in itertools.product(
+                       *map(options, ("own", "established", "settled", "minor", "disproportionate")))}
+    elif kind == "minimum":
+        results = {facts["offered"] >= least for least in (min(facts["demanded"]), max(facts["demanded"]))}
+    elif kind == "database":
+        results = {not free or (facts["personal"] and not consent)
+                   for free, consent in itertools.product(options("free"), options("consent"))}
+    elif kind == "product":
+        valid = facts["validUntil"] is None or day(facts["day"]) <= day(facts["validUntil"])
+        aged = {False}
+        if facts["limitMonths"] is not None:
+            months, issued, decisive = facts["limitMonths"], day(facts["issued"]), day(facts["day"])
+            aged = {shift(issued, months) < decisive, issued < shift(decisive, -months)}
+        results = {matching and valid and not (applies and old)
+                   for matching, applies, old in itertools.product(options("matching"), options("limitApplies"), aged)}
+    elif kind == "insurance":
+        term = day(facts["start"]) <= day(facts["day"]) and (facts["end"] is None or day(facts["day"]) <= day(facts["end"]))
+        results = {term and not released for released in options("released")}
+    else:
+        raise SystemExit(f"Unbekannte Eignungsfrage {kind}")
+    return results.pop() if len(results) == 1 else None
+
+
 def outcome(finding):
     return finding["range"] if finding["status"] == "certain" else None
 
@@ -328,10 +373,15 @@ def main():
         if result != case["finding"]["outcome"]:
             errors.append(f"Signaturfall {case['id']}: {result} erwartet, Lean meldet {case['finding']['outcome']}")
 
+    for case in demo["suitabilityCases"]:
+        result = expect_suitability(statutory, case)
+        if result != case["finding"]["answer"]:
+            errors.append(f"Eignungsfall {case['id']}: {result} erwartet, Lean meldet {case['finding']['answer']}")
+
     if errors:
         print("\n".join(errors), file=sys.stderr)
         raise SystemExit(1)
-    print(f"Gegenprobe: {len(expected)} Tabellenzeilen, {len(demo['cases'])} Fälle, {lots_checked} Lose, {len(demo['leaseCases'])} Mietfälle, {len(demo['certificateCases'])} Nachweisfälle und {len(demo['signatureCases'])} Signaturfälle "
+    print(f"Gegenprobe: {len(expected)} Tabellenzeilen, {len(demo['cases'])} Fälle, {lots_checked} Lose, {len(demo['leaseCases'])} Mietfälle, {len(demo['certificateCases'])} Nachweisfälle, {len(demo['signatureCases'])} Signaturfälle und {len(demo['suitabilityCases'])} Eignungsfälle "
           "unabhängig nachgerechnet, alle Ergebnisse stimmen mit Lean überein.")
 
 

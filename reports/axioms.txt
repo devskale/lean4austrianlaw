@@ -278,6 +278,29 @@
 'AustrianLegalLean.BVergG2018.Signatures.assess_open_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AustrianLegalLean.BVergG2018.Signatures.signature_cases_checked' does not depend on any axioms
 'AustrianLegalLean.BVergG2018.Signatures.signature_cases_ids_unique' does not depend on any axioms
+'AustrianLegalLean.BVergG2018.Suitability.procuration_iff' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.Suitability.former_never_needed' does not depend on any axioms
+'AustrianLegalLean.BVergG2018.Suitability.no_fixed_amount' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.Suitability.settled_never_excluded' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.Suitability.minor_never_excluded' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.Suitability.foreign_never_excluded' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.Suitability.free_database_waives' does not depend on any axioms
+'AustrianLegalLean.BVergG2018.Suitability.no_access_must_submit' does not depend on any axioms
+'AustrianLegalLean.BVergG2018.Suitability.expired_never_current' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.Suitability.age_irrelevant_without_limit' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.Suitability.expired_never_insured' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.Suitability.insured_within_term' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.Suitability.assess_sound' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.Suitability.assess_open_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AustrianLegalLean.BVergG2018.Suitability.not_certain_of_mem' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.Suitability.late_old_law_never_certain' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.Suitability.signature_never_cures' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.Suitability.between_demands_open' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.Suitability.all_demands_met' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.Suitability.suitability_cases_checked' does not depend on any axioms
+'AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique' does not depend on any axioms
 'AustrianLegalLean.Rechner.thresholds_constant' depends on axioms: [propext]
 'AustrianLegalLean.Rechner.candidates_constant' depends on axioms: [propext, Quot.sound]
 'AustrianLegalLean.Rechner.labelled_amounts' depends on axioms: [propext]

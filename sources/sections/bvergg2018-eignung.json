@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "sourceId": "ris-brkons-bvergg2018-20261210",
+  "sections": [
+    {
+      "paragraph": "78",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.78.1.z6.arrears",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": "6",
+          "excerpt": "der Unternehmer seine Verpflichtungen zur Entrichtung der Sozialversicherungsbeiträge oder der Steuern und Abgaben in Österreich oder nach den Vorschriften des Landes, in dem er seinen Sitz hat, nicht erfüllt hat",
+          "status": "modeled",
+          "premises": [
+            "Ob der Rückstand festgestellt oder nachgewiesen ist (lit. a und b), ist eine Fallfeststellung.",
+            "Die bis 28.2.2026 geltende Fassung lautet an dieser Stelle gleich."
+          ]
+        },
+        {
+          "id": "bvergg2018.78.2.z1.persons",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": "1",
+          "excerpt": "die Voraussetzung des Abs. 1 Z 1 in Bezug auf eine Person erfüllt ist, die Mitglied im Verwaltungs-, Leitungs- oder Aufsichtsorgan des Unternehmers ist oder die darin Vertretungs-, Entscheidungs- oder Kontrollbefugnisse hat",
+          "status": "modeled",
+          "premises": [
+            "Prokuristen haben Vertretungsbefugnis; bei anderen Vollmachten sind zwei Lesarten codiert (Review-Bogen L24).",
+            "Die bis 28.2.2026 geltende Fassung lautet an dieser Stelle gleich."
+          ]
+        },
+        {
+          "id": "bvergg2018.78.4.refrain",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der öffentliche Auftraggeber hat von einem Ausschluss gemäß Abs. 1 Z 6 Abstand zu nehmen, wenn",
+          "status": "modeled",
+          "premises": [
+            "Die bis 28.2.2026 geltende Fassung lautet an dieser Stelle gleich."
+          ]
+        },
+        {
+          "id": "bvergg2018.78.4.z1.settled",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": "1",
+          "excerpt": "er festgestellt hat, dass der Unternehmer seinen Verpflichtungen zur Entrichtung der Sozialversicherungsbeiträge oder der Steuern und Abgaben dadurch nachgekommen ist, dass er die Zahlung vorgenommen oder eine verbindliche Vereinbarung im Hinblick auf die Entrichtung",
+          "status": "modeled",
+          "premises": [
+            "Die bis 28.2.2026 geltende Fassung lautet an dieser Stelle gleich."
+          ]
+        },
+        {
+          "id": "bvergg2018.78.4.z2.minor",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": "2",
+          "excerpt": "nur ein geringfügiger Rückstand hinsichtlich der Sozialversicherungsbeiträge oder der Steuern und Abgaben besteht",
+          "status": "modeled",
+          "premises": [
+            "Das Gesetz nennt keinen Betrag; ob ein Rückstand geringfügig ist, ist eine Fallfeststellung (Review-Bogen L25).",
+            "Die bis 28.2.2026 geltende Fassung lautet an dieser Stelle gleich."
+          ]
+        },
+        {
+          "id": "bvergg2018.78.4.z3.disproportionate",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": "3",
+          "excerpt": "der Ausschluss aus anderen Gründen offensichtlich unverhältnismäßig wäre",
+          "status": "modeled",
+          "premises": [
+            "Die bis 28.2.2026 geltende Fassung lautet an dieser Stelle gleich."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "87",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.87.1.quality",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so hat er auf Qualitätssicherungssysteme Bezug zu nehmen, die den einschlägigen europäischen Normen genügen und von akkreditierten Stellen zertifiziert sind",
+          "status": "modeled",
+          "premises": [
+            "Das Gesetz nennt kein Höchstalter der Bescheinigung (Review-Bogen L28)."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "109",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.109.1.certificates",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die Vorlage eines Testberichtes einer Konformitätsbewertungsstelle oder einer von dieser ausgegebenen Zertifizierung als Nachweis für die Übereinstimmung mit den technischen Spezifikationen",
+          "status": "modeled",
+          "premises": [
+            "Das Gesetz nennt kein Höchstalter; für Datenblätter wenden wir die Stelle entsprechend an (Review-Bogen L28)."
+          ]
+        }
+      ]
+    }
+  ]
+}

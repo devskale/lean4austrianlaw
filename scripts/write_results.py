@@ -105,7 +105,7 @@ def main():
                         "hashes per file are in the capture.json files listed in sources/manifest.json",
         "levels": ["structure", "references", "rules"],
         "levels_note": "structure and references: " + ", ".join(audit["law"] for audit in demo["references"]) + "; "
-                       "rules: BVergG 2018 §§ 12-16, 79, 81 and 82 (dates of evidence), 48, 126, 127 and 165 (signatures), MRG §§ 29 and 49k",
+                       "rules: BVergG 2018 §§ 12-16, 79, 81 and 82 (dates of evidence), 48, 126, 127 and 165 (signatures), 78, 80, 87 and 109 (disputed points of suitability), MRG §§ 29 and 49k",
         "prover": "lean " + (ROOT / "lean-toolchain").read_text().strip().rsplit(":v", 1)[-1],
         "results": "results/", "licence": {"code": "Apache-2.0", "data": "CC-BY-4.0"},
         "licence_note": "see NOTICE for third-party parts"}

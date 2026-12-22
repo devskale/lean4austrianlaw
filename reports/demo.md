@@ -1,4 +1,4 @@
-# Schwellenwerte nach §§ 12 bis 16 BVergG 2018, Datum von Eignungsnachweisen, Signatur und Mindestbefristung nach § 29 MRG
+# Schwellenwerte nach §§ 12 bis 16 BVergG 2018, Datum von Eignungsnachweisen, Signatur, Streitfragen der Eignung und Mindestbefristung nach § 29 MRG
 
 Quelle: `ris-brkons-bvergg2018-20261210`, Fassung vom 2026-12-10, Sammelhash `760c6bf9b93559b172119ae06d4596765c8ebd0bf15a7cd05ff61c340fffac29`.
 
@@ -11,8 +11,9 @@ Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach §§ 12 bis 1
 - 17 Mietfälle zur Mindestbefristung nach § 29 MRG, davon 5 offen. Geprüft wird, ob eine Befristung nach § 29 Abs. 1 Z 3 MRG durchsetzbar ist (Schriftform, Mindestdauer bei Wohnungen, Übergangsrecht des § 49k Abs. 4). Dass § 29 MRG gilt (§ 1 MRG), die Schriftform, die Eigenschaft als Wohnung und die Unternehmereigenschaft des Vermieters sind Fallfeststellungen. Nicht modelliert sind Vereinbarungen vor dem 1.4.2009, das Kündigungsrecht des Mieters, Mietzins und Wertsicherung.
 - 20 Fälle zum Datum von Eignungsnachweisen, davon 8 offen. Geprüft wird nur, ob ein Eignungsnachweis nach seinem Datum verwendbar ist (§§ 46, 47, 79, 81, 82 BVergG 2018, für öffentliche Auftraggeber nach dem 2. Teil). Das Gesetz nennt ein Höchstalter nur für Auskünfte, die der Auftraggeber selbst einholt; für Nachweise der Bieter kommt es aus der Ausschreibung und ist Angabe des Falls. Verfahrensart, Tage und Inhalt des Nachweises sind Fallfeststellungen. Nicht modelliert sind Rahmenvereinbarungen und dynamische Beschaffungssysteme, der spätere Verlust der Eignung, die Nachforderung fehlender Nachweise, Form und Unterschrift, Verfahren vor 2020.
 - 20 Fälle zu Signatur und Unterschrift, davon 7 offen. Geprüft wird, ob eine Unterlage die Signatur oder Unterschrift trägt, die das BVergG 2018 oder die Ausschreibung verlangt (§§ 48, 80, 126, 127, 141, 165, für öffentliche Auftraggeber nach dem 2. Teil). Ob eine Signatur technisch gültig ist, wer unterschrieben hat und ob er das Unternehmen zivilrechtlich binden kann, sind Fallfeststellungen. Nicht modelliert sind die Prüfung von Zertifikaten, Vertretungsregeln im Einzelnen, Bietergemeinschaften, Subunternehmer, Vorgaben der Ausschreibung zur Form der Vollmacht, Papierangebote im Oberschwellenbereich und Sektorenauftraggeber.
+- 39 Fälle zu strittigen Punkten der Eignungsprüfung, davon 12 offen. Sieben Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 78, 79, 80, 87 und 109 BVergG 2018). Ob ein Rückstand geringfügig ist, ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden.
 - 16 Einträge der Schwellenwert-Tabelle, jeder gestützt auf Fußnote, Betrag und Anwendungstag der Kundmachung.
-- 12 Regeln mit 256 geprüften Nachweisen.
+- 13 Regeln mit 277 geprüften Nachweisen.
 
 ## Offene Ergebnisse
 
@@ -41,6 +42,18 @@ Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach §§ 12 bis 1
 - **S-A-Papier-oben**: Papierform ist im Oberschwellenbereich nur ausnahmsweise zulässig (§ 48 Abs. 6, § 126 Abs. 2).
 - **S-T-ohne**: ob die fehlende Form nachgeholt werden kann.
 - **S-A-ungeprüft**: Unterlage ist noch nicht auf Signaturen geprüft.
+- **E-N-spät**: ob ein nach dem maßgeblichen Tag ausgestellter Nachweis genügt, der diesen Tag inhaltlich abdeckt; ob der Nachweis den Zustand am maßgeblichen Tag belegt.
+- **E-N-spät-Inhalt**: ob ein nach dem maßgeblichen Tag ausgestellter Nachweis genügt, der diesen Tag inhaltlich abdeckt.
+- **E-N-Signatur-nach**: ob das Datum der Ausstellung oder der Signatur zählt; ob ein nach dem maßgeblichen Tag ausgestellter Nachweis genügt, der diesen Tag inhaltlich abdeckt.
+- **E-N-Signatur-vor**: ob das Datum der Ausstellung oder der Signatur zählt.
+- **E-P-Aufsichtsrat-tätig**: ob „in der Geschäftsführung tätig“ so weit reicht wie § 78 Abs. 2 Z 1.
+- **E-P-Vollmacht**: ob Vollmacht oder Beteiligung „Vertretungs-, Entscheidungs- oder Kontrollbefugnisse“ gibt.
+- **E-R-klein**: ob der Rückstand für dieses Unternehmen geringfügig ist.
+- **E-M-zwischen**: welche der widersprüchlichen Mindestsummen gilt.
+- **E-D-Insolvenz-Person**: ob der Verwendung personenbezogener Daten zugestimmt wurde.
+- **E-D-Firmenbuch**: ob der Auftraggeber die Datenbank direkt und kostenlos abfragen kann.
+- **E-Z-Datenblatt-Klausel**: ob das Höchstalter der Ausschreibung auch für diese Unterlage gilt.
+- **E-V-Polizze**: ob der Versicherer wegen offener Prämien leistungsfrei ist.
 
 ## Schwellenwerte nach Stichtag
 
@@ -569,5 +582,161 @@ S-A-ungeprüft · Angebot · qualifizierte Signatur, qualifiziertes Siegel, Amts
   Elektronisches Angebot, dessen Signatur noch nicht geprüft wurde.
   → offen · Unterlage ist noch nicht auf Signaturen geprüft
 
-Verwendung: lake exe legal-demo [--json | --rechner | --mietrechner | --case FALL-ID [--json] | --los LOSFALL-ID [--json] | --miete MIETFALL-ID [--json] | --nachweis NACHWEISFALL-ID [--json] | --nachweisregeln | --signatur SIGNATURFALL-ID [--json] | --signaturregeln | --inventory QUELL-ID DATEI]
+E-N-spät · Ist der Nachweis nach seinem Datum verwendbar?
+  Verfahren aus 2025. Strafregisterbescheinigung sechs Tage nach der Angebotsöffnung ausgestellt und fristgerecht nachgereicht; was sie über den Tag der Öffnung aussagt, ist ungeklärt.
+  → offen · ob ein nach dem maßgeblichen Tag ausgestellter Nachweis genügt, der diesen Tag inhaltlich abdeckt; ob der Nachweis den Zustand am maßgeblichen Tag belegt
+
+E-N-spät-ohne · Ist der Nachweis nach seinem Datum verwendbar?
+  Wie zuvor, eine Bankerklärung, die über den Tag der Öffnung nichts aussagt.
+  → nicht verwendbar
+
+E-N-spät-Inhalt · Ist der Nachweis nach seinem Datum verwendbar?
+  Wie zuvor, eine Versicherungsbestätigung, die Deckung seit Jahresbeginn bestätigt.
+  → offen · ob ein nach dem maßgeblichen Tag ausgestellter Nachweis genügt, der diesen Tag inhaltlich abdeckt
+
+E-N-spät-neu · Ist der Nachweis nach seinem Datum verwendbar?
+  Derselbe Ablauf in einem ab 1.3.2026 eingeleiteten Verfahren, ausgestellt innerhalb der gesetzten Frist.
+  → verwendbar
+
+E-N-Signatur-nach · Ist der Nachweis nach seinem Datum verwendbar?
+  Verfahren aus 2025, Höchstalter drei Monate. Bestätigung vom 5.8.2024, elektronisch signiert erst nach der Angebotsöffnung; ihr Inhalt deckt den Tag der Öffnung ab.
+  → offen · ob das Datum der Ausstellung oder der Signatur zählt; ob ein nach dem maßgeblichen Tag ausgestellter Nachweis genügt, der diesen Tag inhaltlich abdeckt
+
+E-N-Signatur-nach-ohne · Ist der Nachweis nach seinem Datum verwendbar?
+  Wie zuvor, ohne Aussage über den Tag der Öffnung.
+  → nicht verwendbar
+
+E-N-Signatur-vor · Ist der Nachweis nach seinem Datum verwendbar?
+  Wie zuvor, signiert zwei Wochen vor der Angebotsöffnung.
+  → offen · ob das Datum der Ausstellung oder der Signatur zählt
+
+E-P-Geschäftsführung · Ist ein Strafregisterauszug nötig?
+  Geschäftsführerin; die Ausschreibung verweist auf § 78.
+  → nötig
+
+E-P-Prokura · Ist ein Strafregisterauszug nötig?
+  Prokurist; die Ausschreibung verweist auf § 78.
+  → nötig
+
+E-P-Prokura-tätig · Ist ein Strafregisterauszug nötig?
+  Prokurist; die Ausschreibung verlangt den Nachweis für alle „in der Geschäftsführung tätigen“ Personen.
+  → nötig
+
+E-P-Prokura-nur · Ist ein Strafregisterauszug nötig?
+  Prokurist; die Ausschreibung verlangt den Nachweis ausdrücklich nur für die Geschäftsführung.
+  → nicht nötig
+
+E-P-ausgeschieden · Ist ein Strafregisterauszug nötig?
+  Frühere Geschäftsführerin, vor Jahren im Firmenbuch gelöscht.
+  → nicht nötig
+
+E-P-Aufsichtsrat · Ist ein Strafregisterauszug nötig?
+  Mitglied des Aufsichtsrats; die Ausschreibung verweist auf § 78.
+  → nötig
+
+E-P-Aufsichtsrat-tätig · Ist ein Strafregisterauszug nötig?
+  Mitglied des Aufsichtsrats; verlangt ist der Nachweis für alle „in der Geschäftsführung tätigen“ Personen.
+  → offen · ob „in der Geschäftsführung tätig“ so weit reicht wie § 78 Abs. 2 Z 1
+
+E-P-Vollmacht · Ist ein Strafregisterauszug nötig?
+  Angestellte mit Handlungsvollmacht; die Ausschreibung verweist auf § 78.
+  → offen · ob Vollmacht oder Beteiligung „Vertretungs-, Entscheidungs- oder Kontrollbefugnisse“ gibt
+
+E-R-null · Ist wegen des Rückstands auszuschließen?
+  Das Abgabenkonto ist ausgeglichen.
+  → kein Ausschluss
+
+E-R-Cent · Ist wegen des Rückstands auszuschließen?
+  Rückstand von zwei Cent, als geringfügig beurteilt.
+  → kein Ausschluss
+
+E-R-klein · Ist wegen des Rückstands auszuschließen?
+  Rückstand von 95 Euro; ob er geringfügig ist, hat noch niemand beurteilt.
+  → offen · ob der Rückstand für dieses Unternehmen geringfügig ist
+
+E-R-Raten · Ist wegen des Rückstands auszuschließen?
+  Rückstand von 40.000 Euro, das Finanzamt hat Raten bewilligt.
+  → kein Ausschluss
+
+E-R-hoch · Ist wegen des Rückstands auszuschließen?
+  Rückstand von 40.000 Euro ohne Vereinbarung, für dieses Unternehmen nicht geringfügig.
+  → auszuschließen
+
+E-R-fremd · Ist wegen des Rückstands auszuschließen?
+  Der Rückstand auf dem vorgelegten Kontoauszug betrifft ein anderes Unternehmen.
+  → kein Ausschluss
+
+E-M-unter · Ist die Mindestsumme erreicht?
+  Die Ausschreibung nennt als Deckungssumme an einer Stelle 500.000, an einer anderen 1.500.000 Euro; versichert sind 400.000 Euro.
+  → nicht erreicht
+
+E-M-zwischen · Ist die Mindestsumme erreicht?
+  Wie zuvor, versichert ist 1.000.000 Euro.
+  → offen · welche der widersprüchlichen Mindestsummen gilt
+
+E-M-über · Ist die Mindestsumme erreicht?
+  Wie zuvor, versichert sind 1.500.000 Euro.
+  → erreicht
+
+E-D-Insolvenz · Muss der Bieter den Nachweis selbst vorlegen?
+  Eine GmbH legt keinen Auszug aus der Insolvenzdatei vor; die Datei ist für den Auftraggeber kostenlos abrufbar.
+  → nicht vorzulegen
+
+E-D-Insolvenz-Person · Muss der Bieter den Nachweis selbst vorlegen?
+  Wie zuvor, der Bieter ist eine natürliche Person; ob sie der Abfrage zugestimmt hat, ist ungeklärt.
+  → offen · ob der Verwendung personenbezogener Daten zugestimmt wurde
+
+E-D-Firmenbuch · Muss der Bieter den Nachweis selbst vorlegen?
+  Eine GmbH legt keinen Firmenbuchauszug vor; ob der Auftraggeber das Firmenbuch kostenlos abfragen kann, ist ungeklärt.
+  → offen · ob der Auftraggeber die Datenbank direkt und kostenlos abfragen kann
+
+E-D-Strafregister · Muss der Bieter den Nachweis selbst vorlegen?
+  Es fehlt eine Strafregisterbescheinigung; der Auftraggeber hat keinen direkten Zugriff.
+  → vorzulegen
+
+E-Z-Datenblatt · Ist das Datenblatt oder Zertifikat aktuell?
+  Produktdatenblatt, zwei Jahre alt, beschreibt das angebotene Modell; die Ausschreibung nennt kein Höchstalter.
+  → aktuell
+
+E-Z-Datenblatt-Klausel · Ist das Datenblatt oder Zertifikat aktuell?
+  Wie zuvor; im Kapitel über die Eignung steht, „sämtliche geforderten Nachweise“ dürften nicht älter als drei Monate sein.
+  → offen · ob das Höchstalter der Ausschreibung auch für diese Unterlage gilt
+
+E-Z-Datenblatt-Modell · Ist das Datenblatt oder Zertifikat aktuell?
+  Datenblatt vom Vormonat, beschreibt aber das Vorgängermodell.
+  → nicht aktuell
+
+E-Z-Zertifikat · Ist das Datenblatt oder Zertifikat aktuell?
+  Zertifikat über ein Qualitätsmanagementsystem, vor zweieinhalb Jahren ausgestellt, am Tag der Öffnung noch gültig.
+  → aktuell
+
+E-Z-Zertifikat-letzter · Ist das Datenblatt oder Zertifikat aktuell?
+  Wie zuvor, der Tag der Öffnung ist der letzte Tag der Gültigkeit.
+  → aktuell
+
+E-Z-Zertifikat-abgelaufen · Ist das Datenblatt oder Zertifikat aktuell?
+  Wie zuvor, am Tag vor der Öffnung abgelaufen.
+  → nicht aktuell
+
+E-V-Bestätigung · Ist die Versicherung am maßgeblichen Tag aufrecht?
+  Bestätigung des Versicherers: aufrechter Schutz am Tag der Angebotsöffnung, keine Prämie offen.
+  → aufrecht
+
+E-V-Polizze · Ist die Versicherung am maßgeblichen Tag aufrecht?
+  Nur die Polizze liegt vor, ihre Laufzeit umfasst den Tag; über die Prämien ist nichts bekannt.
+  → offen · ob der Versicherer wegen offener Prämien leistungsfrei ist
+
+E-V-Folgeprämie · Ist die Versicherung am maßgeblichen Tag aufrecht?
+  Polizze wie zuvor; eine Folgeprämie ist offen, der Versicherer hat noch nicht gemahnt.
+  → aufrecht
+
+E-V-gemahnt · Ist die Versicherung am maßgeblichen Tag aufrecht?
+  Wie zuvor, wirksam gemahnt; die Frist ist vor der Angebotsöffnung ohne Zahlung abgelaufen.
+  → nicht aufrecht
+
+E-V-abgelaufen · Ist die Versicherung am maßgeblichen Tag aufrecht?
+  Bezahlte Polizze, deren Laufzeit einen Tag vor der Angebotsöffnung geendet hat.
+  → nicht aufrecht
+
+Verwendung: lake exe legal-demo [--json | --rechner | --mietrechner | --case FALL-ID [--json] | --los LOSFALL-ID [--json] | --miete MIETFALL-ID [--json] | --nachweis NACHWEISFALL-ID [--json] | --nachweisregeln | --signatur SIGNATURFALL-ID [--json] | --signaturregeln | --eignung EIGNUNGSFALL-ID [--json] | --eignungsregeln | --inventory QUELL-ID DATEI]
 ```

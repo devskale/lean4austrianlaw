@@ -289,6 +289,28 @@ open AustrianLegalLean AustrianLegalLean.BVergG2018
 #print axioms AustrianLegalLean.BVergG2018.Signatures.assess_open_witness
 #print axioms AustrianLegalLean.BVergG2018.Signatures.signature_cases_checked
 #print axioms AustrianLegalLean.BVergG2018.Signatures.signature_cases_ids_unique
+-- Strittige Punkte der Eignungsprüfung (§§ 78, 80, 87, 109 BVergG 2018).
+#print axioms AustrianLegalLean.BVergG2018.Suitability.procuration_iff
+#print axioms AustrianLegalLean.BVergG2018.Suitability.former_never_needed
+#print axioms AustrianLegalLean.BVergG2018.Suitability.no_fixed_amount
+#print axioms AustrianLegalLean.BVergG2018.Suitability.settled_never_excluded
+#print axioms AustrianLegalLean.BVergG2018.Suitability.minor_never_excluded
+#print axioms AustrianLegalLean.BVergG2018.Suitability.foreign_never_excluded
+#print axioms AustrianLegalLean.BVergG2018.Suitability.free_database_waives
+#print axioms AustrianLegalLean.BVergG2018.Suitability.no_access_must_submit
+#print axioms AustrianLegalLean.BVergG2018.Suitability.expired_never_current
+#print axioms AustrianLegalLean.BVergG2018.Suitability.age_irrelevant_without_limit
+#print axioms AustrianLegalLean.BVergG2018.Suitability.expired_never_insured
+#print axioms AustrianLegalLean.BVergG2018.Suitability.insured_within_term
+#print axioms AustrianLegalLean.BVergG2018.Suitability.assess_sound
+#print axioms AustrianLegalLean.BVergG2018.Suitability.assess_open_witness
+#print axioms AustrianLegalLean.BVergG2018.Suitability.not_certain_of_mem
+#print axioms AustrianLegalLean.BVergG2018.Suitability.late_old_law_never_certain
+#print axioms AustrianLegalLean.BVergG2018.Suitability.signature_never_cures
+#print axioms AustrianLegalLean.BVergG2018.Suitability.between_demands_open
+#print axioms AustrianLegalLean.BVergG2018.Suitability.all_demands_met
+#print axioms AustrianLegalLean.BVergG2018.Suitability.suitability_cases_checked
+#print axioms AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique
 -- Daten der Rechner auf der Website.
 #print axioms AustrianLegalLean.Rechner.thresholds_constant
 #print axioms AustrianLegalLean.Rechner.candidates_constant

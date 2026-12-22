@@ -85,6 +85,23 @@ Das Ergebnis lautet „kein Mangel“, „behebbarer Mangel“ oder „nicht beh
 
 Offen ist, ob eine fehlende Form bei einem bindenden Angebot nachgeholt werden kann (Review-Bogen L21). Ob jemand das Unternehmen binden kann und ob eine Signatur technisch gültig ist, sind Angaben des Falls.
 
+## Strittige Punkte der Eignungsprüfung (§§ 78, 80, 87, 109 BVergG 2018)
+
+Sieben Fragen mit Ja oder Nein (`Question`). Zu jeder sammelt das Modell alle Antworten, die nach Beleglage und Lesart möglich sind (`answers`); sicher ist ein Ergebnis nur, wenn alle übereinstimmen (`assess_sound`).
+
+| Frage | Ergebnis |
+|---|---|
+| Nachweis erst nach der Angebotsöffnung ausgestellt, Verfahren vor dem 1.3.2026 eingeleitet | nie sicher verwendbar (`late_old_law_never_certain`) |
+| Alter Nachweis, später signiert | die Signatur macht ihn nie sicher verwendbar (`signature_never_cures`) |
+| Strafregisterauszug für Prokuristen | nötig, außer die Ausschreibung beschränkt ihn auf die Geschäftsführung (`procuration_iff`) |
+| Ausschluss wegen eines Rückstands | nicht, wenn bezahlt, vereinbart, geringfügig oder fremd; ein fester Betrag kann das nicht abbilden (`no_fixed_amount`) |
+| Zwei verschiedene Mindestsummen in der Ausschreibung | dazwischen offen (`between_demands_open`) |
+| Fehlender Nachweis, den der Auftraggeber kostenlos abrufen kann | nicht vorzulegen, bei personenbezogenen Daten nur mit Zustimmung (`mustSubmit`) |
+| Datenblatt oder Zertifikat | muss zutreffen und gültig sein; das Alter zählt nur, wenn die Ausschreibung eines festlegt (`age_irrelevant_without_limit`) |
+| Versicherung | aufrecht innerhalb der Laufzeit, solange der Versicherer nicht wegen Zahlungsverzugs leistungsfrei ist (`insured_within_term`) |
+
+Nicht modelliert: die übrigen Ausschlussgründe, § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer, Produktrecht. Lesarten: Review-Bogen L19 und L23 bis L29.
+
 ## Mindestbefristung (§ 29 Abs. 1 Z 3, Abs. 3 und 4, § 49k Abs. 4 MRG)
 
 Frage: Endet ein befristeter Mietvertrag durch Zeitablauf, oder gilt er als unbefristet?
@@ -113,7 +130,7 @@ Nicht modelliert: ob § 29 MRG gilt (§ 1 MRG; Fallfeststellung), wer Unternehme
 
 ## Nachweise
 
-Die Ergebnisse aller Fälle und Lose sind durch `decide` geprüft (`cases_checked`, `lot_cases_checked`, `lease_cases_checked`, `certificate_cases_checked`, `signature_cases_checked`). Die allgemeinen Sätze über Schwellenwerte, Bereich, Auswertung, Lose und Schätzung sind bewiesen; das Axiomprotokoll weist nur `propext`, `Quot.sound` und `Classical.choice` aus. Die Quellenbindung prüft ein Skript: Fundstelle jeder Aussage im XML, Betrag und Stichtag jedes Tabelleneintrags im Wortlaut, Regel- und Fallbezug jeder Aussagen gegen den Bericht.
+Die Ergebnisse aller Fälle und Lose sind durch `decide` geprüft (`cases_checked`, `lot_cases_checked`, `lease_cases_checked`, `certificate_cases_checked`, `signature_cases_checked`, `suitability_cases_checked`). Die allgemeinen Sätze über Schwellenwerte, Bereich, Auswertung, Lose und Schätzung sind bewiesen; das Axiomprotokoll weist nur `propext`, `Quot.sound` und `Classical.choice` aus. Die Quellenbindung prüft ein Skript: Fundstelle jeder Aussage im XML, Betrag und Stichtag jedes Tabelleneintrags im Wortlaut, Regel- und Fallbezug jeder Aussagen gegen den Bericht.
 
 Die Schwellenwert-Tabelle ist zusätzlich in Lean selbst an den Wortlaut gebunden (`Wortlaut.lean`): Der Text der zwölf Fußnoten, der vier Kundmachungen und der vier Ziffern steht dort als Zeichenkette; Lean liest Stichtag und Betrag daraus, und die Sätze `kundmachungen_from_footnotes`, `kundmachungen_from_notices` und `statutory_from_text` zeigen, dass die gelesenen Zeilen der Tabelle gleichen. Ein Skript prüft, dass die Zeichenketten dem Manifest gleichen. Welche Fußnote zu welcher Ziffer gehört, steht nicht im Zitat und bleibt Lesart.
 

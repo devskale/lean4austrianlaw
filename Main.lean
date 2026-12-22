@@ -6,7 +6,7 @@ import AustrianLegalLean.Statutes.Inventory
 open AustrianLegalLean AustrianLegalLean.Inventory
 
 private def usage : String :=
-  "Verwendung: lake exe legal-demo [--json | --rechner | --mietrechner | --case FALL-ID [--json] | --los LOSFALL-ID [--json] | --miete MIETFALL-ID [--json] | --nachweis NACHWEISFALL-ID [--json] | --nachweisregeln | --signatur SIGNATURFALL-ID [--json] | --signaturregeln | --inventory QUELL-ID DATEI]"
+  "Verwendung: lake exe legal-demo [--json | --rechner | --mietrechner | --case FALL-ID [--json] | --los LOSFALL-ID [--json] | --miete MIETFALL-ID [--json] | --nachweis NACHWEISFALL-ID [--json] | --nachweisregeln | --signatur SIGNATURFALL-ID [--json] | --signaturregeln | --eignung EIGNUNGSFALL-ID [--json] | --eignungsregeln | --inventory QUELL-ID DATEI]"
 
 private def checkInventory (sourceId path : String) : IO UInt32 := do
   let data ← IO.FS.readFile path
@@ -35,6 +35,9 @@ def main (args : List String) : IO UInt32 := do
     return 0
   | ["--signaturregeln"] =>
     IO.println Report.signatureRulesJson
+    return 0
+  | ["--eignungsregeln"] =>
+    IO.println Report.suitabilityRulesJson
     return 0
   | ["--case", id] | ["--case", id, "--json"] =>
     match BVergG2018.cases.find? (·.id == id) with
@@ -91,6 +94,17 @@ def main (args : List String) : IO UInt32 := do
     | none =>
       IO.eprintln ("Unbekannte Signaturfall-ID: " ++ id)
       return 2
+  | ["--eignung", id] | ["--eignung", id, "--json"] =>
+    match BVergG2018.Suitability.suitabilityCases.find? (·.id == id) with
+    | some c =>
+      if args.contains "--json" then
+        IO.println (Report.suitabilityCaseJson c)
+      else
+        IO.println (Report.suitabilityCaseText c)
+      return 0
+    | none =>
+      IO.eprintln ("Unbekannte Eignungsfall-ID: " ++ id)
+      return 2
   | [] =>
     IO.println Report.summary
     IO.println ""
@@ -99,6 +113,7 @@ def main (args : List String) : IO UInt32 := do
     MRG.leaseCases.forM (fun c => do IO.println (Report.leaseCaseText c); IO.println "")
     BVergG2018.Certificates.certificateCases.forM (fun c => do IO.println (Report.certificateCaseText c); IO.println "")
     BVergG2018.Signatures.signatureCases.forM (fun c => do IO.println (Report.signatureCaseText c); IO.println "")
+    BVergG2018.Suitability.suitabilityCases.forM (fun c => do IO.println (Report.suitabilityCaseText c); IO.println "")
     IO.println usage
     return 0
   | ["--help"] =>

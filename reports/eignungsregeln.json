@@ -1,0 +1,1314 @@
+{
+ "schemaVersion": 1,
+ "sourceId": "ris-brkons-bvergg2018-20261210",
+ "fassungVom": "2026-12-10",
+ "fassungAggregateSha256": "760c6bf9b93559b172119ae06d4596765c8ebd0bf15a7cd05ff61c340fffac29",
+ "scope": "Sieben Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 78, 79, 80, 87 und 109 BVergG 2018). Ob ein Rückstand geringfügig ist, ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden.",
+ "persons": [
+  {
+   "demand": "statutory",
+   "demandText": "Verweis auf § 78",
+   "role": "manager",
+   "roleText": "Geschäftsführung, Vorstand",
+   "needed": true,
+   "sources": [
+    "bvergg2018.78.2.z1.persons"
+   ]
+  },
+  {
+   "demand": "statutory",
+   "demandText": "Verweis auf § 78",
+   "role": "supervisoryBoard",
+   "roleText": "Aufsichtsrat",
+   "needed": true,
+   "sources": [
+    "bvergg2018.78.2.z1.persons"
+   ]
+  },
+  {
+   "demand": "statutory",
+   "demandText": "Verweis auf § 78",
+   "role": "procuration",
+   "roleText": "Prokura",
+   "needed": true,
+   "sources": [
+    "bvergg2018.78.2.z1.persons"
+   ]
+  },
+  {
+   "demand": "statutory",
+   "demandText": "Verweis auf § 78",
+   "role": "otherAttorney",
+   "roleText": "Handlungsvollmacht oder andere Vollmacht",
+   "needed": null,
+   "sources": [
+    "bvergg2018.78.2.z1.persons"
+   ]
+  },
+  {
+   "demand": "statutory",
+   "demandText": "Verweis auf § 78",
+   "role": "controllingOwner",
+   "roleText": "beherrschende Beteiligung ohne Organstellung",
+   "needed": null,
+   "sources": [
+    "bvergg2018.78.2.z1.persons"
+   ]
+  },
+  {
+   "demand": "statutory",
+   "demandText": "Verweis auf § 78",
+   "role": "former",
+   "roleText": "ausgeschieden",
+   "needed": false,
+   "sources": [
+    "bvergg2018.78.2.z1.persons"
+   ]
+  },
+  {
+   "demand": "activeInManagement",
+   "demandText": "„in der Geschäftsführung tätige“ Personen",
+   "role": "manager",
+   "roleText": "Geschäftsführung, Vorstand",
+   "needed": true,
+   "sources": [
+    "bvergg2018.78.2.z1.persons"
+   ]
+  },
+  {
+   "demand": "activeInManagement",
+   "demandText": "„in der Geschäftsführung tätige“ Personen",
+   "role": "supervisoryBoard",
+   "roleText": "Aufsichtsrat",
+   "needed": null,
+   "sources": [
+    "bvergg2018.78.2.z1.persons"
+   ]
+  },
+  {
+   "demand": "activeInManagement",
+   "demandText": "„in der Geschäftsführung tätige“ Personen",
+   "role": "procuration",
+   "roleText": "Prokura",
+   "needed": true,
+   "sources": [
+    "bvergg2018.78.2.z1.persons"
+   ]
+  },
+  {
+   "demand": "activeInManagement",
+   "demandText": "„in der Geschäftsführung tätige“ Personen",
+   "role": "otherAttorney",
+   "roleText": "Handlungsvollmacht oder andere Vollmacht",
+   "needed": null,
+   "sources": [
+    "bvergg2018.78.2.z1.persons"
+   ]
+  },
+  {
+   "demand": "activeInManagement",
+   "demandText": "„in der Geschäftsführung tätige“ Personen",
+   "role": "controllingOwner",
+   "roleText": "beherrschende Beteiligung ohne Organstellung",
+   "needed": null,
+   "sources": [
+    "bvergg2018.78.2.z1.persons"
+   ]
+  },
+  {
+   "demand": "activeInManagement",
+   "demandText": "„in der Geschäftsführung tätige“ Personen",
+   "role": "former",
+   "roleText": "ausgeschieden",
+   "needed": false,
+   "sources": [
+    "bvergg2018.78.2.z1.persons"
+   ]
+  },
+  {
+   "demand": "managersOnly",
+   "demandText": "ausdrücklich nur die Geschäftsführung",
+   "role": "manager",
+   "roleText": "Geschäftsführung, Vorstand",
+   "needed": true,
+   "sources": [
+    "bvergg2018.78.2.z1.persons"
+   ]
+  },
+  {
+   "demand": "managersOnly",
+   "demandText": "ausdrücklich nur die Geschäftsführung",
+   "role": "supervisoryBoard",
+   "roleText": "Aufsichtsrat",
+   "needed": false,
+   "sources": [
+    "bvergg2018.78.2.z1.persons"
+   ]
+  },
+  {
+   "demand": "managersOnly",
+   "demandText": "ausdrücklich nur die Geschäftsführung",
+   "role": "procuration",
+   "roleText": "Prokura",
+   "needed": false,
+   "sources": [
+    "bvergg2018.78.2.z1.persons"
+   ]
+  },
+  {
+   "demand": "managersOnly",
+   "demandText": "ausdrücklich nur die Geschäftsführung",
+   "role": "otherAttorney",
+   "roleText": "Handlungsvollmacht oder andere Vollmacht",
+   "needed": false,
+   "sources": [
+    "bvergg2018.78.2.z1.persons"
+   ]
+  },
+  {
+   "demand": "managersOnly",
+   "demandText": "ausdrücklich nur die Geschäftsführung",
+   "role": "controllingOwner",
+   "roleText": "beherrschende Beteiligung ohne Organstellung",
+   "needed": false,
+   "sources": [
+    "bvergg2018.78.2.z1.persons"
+   ]
+  },
+  {
+   "demand": "managersOnly",
+   "demandText": "ausdrücklich nur die Geschäftsführung",
+   "role": "former",
+   "roleText": "ausgeschieden",
+   "needed": false,
+   "sources": [
+    "bvergg2018.78.2.z1.persons"
+   ]
+  }
+ ],
+ "openReadings": [
+  {
+   "id": "lateEvidence",
+   "text": "Nachweis nach dem maßgeblichen Tag ausgestellt: Datum oder Inhalt entscheidet",
+   "review": "L19"
+  },
+  {
+   "id": "signatureDate",
+   "text": "Ausstellungsdatum oder spätere Signatur zählt",
+   "review": "L23"
+  },
+  {
+   "id": "persons",
+   "text": "Reichweite von „Befugnisse“ und „in der Geschäftsführung tätig“",
+   "review": "L24"
+  },
+  {
+   "id": "minimum",
+   "text": "Widersprüchliche Mindestsummen in der Ausschreibung",
+   "review": "L26"
+  }
+ ],
+ "cases": [
+  {
+   "id": "E-N-spät",
+   "description": "Verfahren aus 2025. Strafregisterbescheinigung sechs Tage nach der Angebotsöffnung ausgestellt und fristgerecht nachgereicht; was sie über den Tag der Öffnung aussagt, ist ungeklärt.",
+   "question": "evidence",
+   "questionText": "Ist der Nachweis nach seinem Datum verwendbar?",
+   "facts": {
+    "certificate": {
+     "id": "",
+     "description": "",
+     "kind": "criminalRecord",
+     "kindText": "Strafregisterbescheinigung oder Registerauskunft für Verbände",
+     "procedure": "open",
+     "event": "Angebotsöffnung",
+     "initiatedOn": "2025-08-01",
+     "eventOn": "2025-10-15",
+     "laterOn": null,
+     "checkedOn": null,
+     "awardOn": null,
+     "issued": "2025-10-21",
+     "limitMonths": 3,
+     "limitOn": null,
+     "covers": "unknown",
+     "newest": "yes",
+     "accurate": "yes",
+     "decisiveDay": "2025-10-15",
+     "statutoryMonths": null,
+     "sources": [
+      "bvergg2018alt.79.z1.open",
+      "bvergg2018.376.6.z5.a.initiated"
+     ],
+     "finding": {
+      "status": "open",
+      "fits": null,
+      "text": "offen",
+      "grounds": [
+       "tooLate"
+      ],
+      "reasons": [
+       "ob ein nach dem maßgeblichen Tag ausgestellter Nachweis genügt, der diesen Tag inhaltlich abdeckt",
+       "ob der Nachweis den Zustand am maßgeblichen Tag belegt"
+      ]
+     }
+    },
+    "signedOn": null
+   },
+   "sources": [
+    "bvergg2018alt.79.z1.open",
+    "bvergg2018.376.6.z5.a.initiated"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob ein nach dem maßgeblichen Tag ausgestellter Nachweis genügt, der diesen Tag inhaltlich abdeckt",
+     "ob der Nachweis den Zustand am maßgeblichen Tag belegt"
+    ]
+   }
+  },
+  {
+   "id": "E-N-spät-ohne",
+   "description": "Wie zuvor, eine Bankerklärung, die über den Tag der Öffnung nichts aussagt.",
+   "question": "evidence",
+   "questionText": "Ist der Nachweis nach seinem Datum verwendbar?",
+   "facts": {
+    "certificate": {
+     "id": "",
+     "description": "",
+     "kind": "capacity",
+     "kindText": "Nachweis der Leistungsfähigkeit",
+     "procedure": "open",
+     "event": "Angebotsöffnung",
+     "initiatedOn": "2025-08-01",
+     "eventOn": "2025-10-15",
+     "laterOn": null,
+     "checkedOn": null,
+     "awardOn": null,
+     "issued": "2025-10-21",
+     "limitMonths": 3,
+     "limitOn": null,
+     "covers": "no",
+     "newest": "yes",
+     "accurate": "yes",
+     "decisiveDay": "2025-10-15",
+     "statutoryMonths": null,
+     "sources": [
+      "bvergg2018alt.79.z1.open",
+      "bvergg2018.376.6.z5.a.initiated"
+     ],
+     "finding": {
+      "status": "certain",
+      "fits": false,
+      "text": "nicht verwendbar",
+      "grounds": [
+       "tooLate"
+      ],
+      "reasons": [
+       "nach dem maßgeblichen Tag ausgestellt"
+      ]
+     }
+    },
+    "signedOn": null
+   },
+   "sources": [
+    "bvergg2018alt.79.z1.open",
+    "bvergg2018.376.6.z5.a.initiated"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht verwendbar",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-N-spät-Inhalt",
+   "description": "Wie zuvor, eine Versicherungsbestätigung, die Deckung seit Jahresbeginn bestätigt.",
+   "question": "evidence",
+   "questionText": "Ist der Nachweis nach seinem Datum verwendbar?",
+   "facts": {
+    "certificate": {
+     "id": "",
+     "description": "",
+     "kind": "capacity",
+     "kindText": "Nachweis der Leistungsfähigkeit",
+     "procedure": "open",
+     "event": "Angebotsöffnung",
+     "initiatedOn": "2025-08-01",
+     "eventOn": "2025-10-15",
+     "laterOn": null,
+     "checkedOn": null,
+     "awardOn": null,
+     "issued": "2025-10-21",
+     "limitMonths": 3,
+     "limitOn": null,
+     "covers": "yes",
+     "newest": "yes",
+     "accurate": "yes",
+     "decisiveDay": "2025-10-15",
+     "statutoryMonths": null,
+     "sources": [
+      "bvergg2018alt.79.z1.open",
+      "bvergg2018.376.6.z5.a.initiated"
+     ],
+     "finding": {
+      "status": "open",
+      "fits": null,
+      "text": "offen",
+      "grounds": [
+       "tooLate"
+      ],
+      "reasons": [
+       "ob ein nach dem maßgeblichen Tag ausgestellter Nachweis genügt, der diesen Tag inhaltlich abdeckt"
+      ]
+     }
+    },
+    "signedOn": null
+   },
+   "sources": [
+    "bvergg2018alt.79.z1.open",
+    "bvergg2018.376.6.z5.a.initiated"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob ein nach dem maßgeblichen Tag ausgestellter Nachweis genügt, der diesen Tag inhaltlich abdeckt"
+    ]
+   }
+  },
+  {
+   "id": "E-N-spät-neu",
+   "description": "Derselbe Ablauf in einem ab 1.3.2026 eingeleiteten Verfahren, ausgestellt innerhalb der gesetzten Frist.",
+   "question": "evidence",
+   "questionText": "Ist der Nachweis nach seinem Datum verwendbar?",
+   "facts": {
+    "certificate": {
+     "id": "",
+     "description": "",
+     "kind": "criminalRecord",
+     "kindText": "Strafregisterbescheinigung oder Registerauskunft für Verbände",
+     "procedure": "open",
+     "event": "Angebotsöffnung",
+     "initiatedOn": "2026-08-03",
+     "eventOn": "2026-10-15",
+     "laterOn": "2026-10-28",
+     "checkedOn": null,
+     "awardOn": null,
+     "issued": "2026-10-21",
+     "limitMonths": 3,
+     "limitOn": null,
+     "covers": "unknown",
+     "newest": "yes",
+     "accurate": "yes",
+     "decisiveDay": "2026-10-28",
+     "statutoryMonths": null,
+     "sources": [
+      "bvergg2018.79.1.z1.open",
+      "bvergg2018.376.6.z5.a.initiated",
+      "bvergg2018.79.2.reliability-and-capacity",
+      "bvergg2018.79.2.z1.submission-period"
+     ],
+     "finding": {
+      "status": "certain",
+      "fits": true,
+      "text": "nach Datum verwendbar",
+      "grounds": [],
+      "reasons": []
+     }
+    },
+    "signedOn": null
+   },
+   "sources": [
+    "bvergg2018.79.1.z1.open",
+    "bvergg2018.376.6.z5.a.initiated",
+    "bvergg2018.79.2.reliability-and-capacity",
+    "bvergg2018.79.2.z1.submission-period"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "verwendbar",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-N-Signatur-nach",
+   "description": "Verfahren aus 2025, Höchstalter drei Monate. Bestätigung vom 5.8.2024, elektronisch signiert erst nach der Angebotsöffnung; ihr Inhalt deckt den Tag der Öffnung ab.",
+   "question": "evidence",
+   "questionText": "Ist der Nachweis nach seinem Datum verwendbar?",
+   "facts": {
+    "certificate": {
+     "id": "",
+     "description": "",
+     "kind": "capacity",
+     "kindText": "Nachweis der Leistungsfähigkeit",
+     "procedure": "open",
+     "event": "Angebotsöffnung",
+     "initiatedOn": "2025-08-01",
+     "eventOn": "2025-10-15",
+     "laterOn": null,
+     "checkedOn": null,
+     "awardOn": null,
+     "issued": "2024-08-05",
+     "limitMonths": 3,
+     "limitOn": null,
+     "covers": "yes",
+     "newest": "yes",
+     "accurate": "yes",
+     "decisiveDay": "2025-10-15",
+     "statutoryMonths": null,
+     "sources": [
+      "bvergg2018alt.79.z1.open",
+      "bvergg2018.376.6.z5.a.initiated"
+     ],
+     "finding": {
+      "status": "certain",
+      "fits": false,
+      "text": "nicht verwendbar",
+      "grounds": [
+       "tooOld"
+      ],
+      "reasons": [
+       "zu alt"
+      ]
+     }
+    },
+    "signedOn": "2025-10-20"
+   },
+   "sources": [
+    "bvergg2018alt.79.z1.open",
+    "bvergg2018.376.6.z5.a.initiated"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob das Datum der Ausstellung oder der Signatur zählt",
+     "ob ein nach dem maßgeblichen Tag ausgestellter Nachweis genügt, der diesen Tag inhaltlich abdeckt"
+    ]
+   }
+  },
+  {
+   "id": "E-N-Signatur-nach-ohne",
+   "description": "Wie zuvor, ohne Aussage über den Tag der Öffnung.",
+   "question": "evidence",
+   "questionText": "Ist der Nachweis nach seinem Datum verwendbar?",
+   "facts": {
+    "certificate": {
+     "id": "",
+     "description": "",
+     "kind": "capacity",
+     "kindText": "Nachweis der Leistungsfähigkeit",
+     "procedure": "open",
+     "event": "Angebotsöffnung",
+     "initiatedOn": "2025-08-01",
+     "eventOn": "2025-10-15",
+     "laterOn": null,
+     "checkedOn": null,
+     "awardOn": null,
+     "issued": "2024-08-05",
+     "limitMonths": 3,
+     "limitOn": null,
+     "covers": "no",
+     "newest": "yes",
+     "accurate": "yes",
+     "decisiveDay": "2025-10-15",
+     "statutoryMonths": null,
+     "sources": [
+      "bvergg2018alt.79.z1.open",
+      "bvergg2018.376.6.z5.a.initiated"
+     ],
+     "finding": {
+      "status": "certain",
+      "fits": false,
+      "text": "nicht verwendbar",
+      "grounds": [
+       "tooOld"
+      ],
+      "reasons": [
+       "zu alt"
+      ]
+     }
+    },
+    "signedOn": "2025-10-20"
+   },
+   "sources": [
+    "bvergg2018alt.79.z1.open",
+    "bvergg2018.376.6.z5.a.initiated"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht verwendbar",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-N-Signatur-vor",
+   "description": "Wie zuvor, signiert zwei Wochen vor der Angebotsöffnung.",
+   "question": "evidence",
+   "questionText": "Ist der Nachweis nach seinem Datum verwendbar?",
+   "facts": {
+    "certificate": {
+     "id": "",
+     "description": "",
+     "kind": "capacity",
+     "kindText": "Nachweis der Leistungsfähigkeit",
+     "procedure": "open",
+     "event": "Angebotsöffnung",
+     "initiatedOn": "2025-08-01",
+     "eventOn": "2025-10-15",
+     "laterOn": null,
+     "checkedOn": null,
+     "awardOn": null,
+     "issued": "2024-08-05",
+     "limitMonths": 3,
+     "limitOn": null,
+     "covers": "no",
+     "newest": "yes",
+     "accurate": "yes",
+     "decisiveDay": "2025-10-15",
+     "statutoryMonths": null,
+     "sources": [
+      "bvergg2018alt.79.z1.open",
+      "bvergg2018.376.6.z5.a.initiated"
+     ],
+     "finding": {
+      "status": "certain",
+      "fits": false,
+      "text": "nicht verwendbar",
+      "grounds": [
+       "tooOld"
+      ],
+      "reasons": [
+       "zu alt"
+      ]
+     }
+    },
+    "signedOn": "2025-10-01"
+   },
+   "sources": [
+    "bvergg2018alt.79.z1.open",
+    "bvergg2018.376.6.z5.a.initiated"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob das Datum der Ausstellung oder der Signatur zählt"
+    ]
+   }
+  },
+  {
+   "id": "E-P-Geschäftsführung",
+   "description": "Geschäftsführerin; die Ausschreibung verweist auf § 78.",
+   "question": "person",
+   "questionText": "Ist ein Strafregisterauszug nötig?",
+   "facts": {
+    "role": "manager",
+    "demand": "statutory"
+   },
+   "sources": [
+    "bvergg2018.78.2.z1.persons"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "nötig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-P-Prokura",
+   "description": "Prokurist; die Ausschreibung verweist auf § 78.",
+   "question": "person",
+   "questionText": "Ist ein Strafregisterauszug nötig?",
+   "facts": {
+    "role": "procuration",
+    "demand": "statutory"
+   },
+   "sources": [
+    "bvergg2018.78.2.z1.persons"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "nötig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-P-Prokura-tätig",
+   "description": "Prokurist; die Ausschreibung verlangt den Nachweis für alle „in der Geschäftsführung tätigen“ Personen.",
+   "question": "person",
+   "questionText": "Ist ein Strafregisterauszug nötig?",
+   "facts": {
+    "role": "procuration",
+    "demand": "activeInManagement"
+   },
+   "sources": [
+    "bvergg2018.78.2.z1.persons"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "nötig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-P-Prokura-nur",
+   "description": "Prokurist; die Ausschreibung verlangt den Nachweis ausdrücklich nur für die Geschäftsführung.",
+   "question": "person",
+   "questionText": "Ist ein Strafregisterauszug nötig?",
+   "facts": {
+    "role": "procuration",
+    "demand": "managersOnly"
+   },
+   "sources": [
+    "bvergg2018.78.2.z1.persons"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht nötig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-P-ausgeschieden",
+   "description": "Frühere Geschäftsführerin, vor Jahren im Firmenbuch gelöscht.",
+   "question": "person",
+   "questionText": "Ist ein Strafregisterauszug nötig?",
+   "facts": {
+    "role": "former",
+    "demand": "statutory"
+   },
+   "sources": [
+    "bvergg2018.78.2.z1.persons"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht nötig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-P-Aufsichtsrat",
+   "description": "Mitglied des Aufsichtsrats; die Ausschreibung verweist auf § 78.",
+   "question": "person",
+   "questionText": "Ist ein Strafregisterauszug nötig?",
+   "facts": {
+    "role": "supervisoryBoard",
+    "demand": "statutory"
+   },
+   "sources": [
+    "bvergg2018.78.2.z1.persons"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "nötig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-P-Aufsichtsrat-tätig",
+   "description": "Mitglied des Aufsichtsrats; verlangt ist der Nachweis für alle „in der Geschäftsführung tätigen“ Personen.",
+   "question": "person",
+   "questionText": "Ist ein Strafregisterauszug nötig?",
+   "facts": {
+    "role": "supervisoryBoard",
+    "demand": "activeInManagement"
+   },
+   "sources": [
+    "bvergg2018.78.2.z1.persons"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob „in der Geschäftsführung tätig“ so weit reicht wie § 78 Abs. 2 Z 1"
+    ]
+   }
+  },
+  {
+   "id": "E-P-Vollmacht",
+   "description": "Angestellte mit Handlungsvollmacht; die Ausschreibung verweist auf § 78.",
+   "question": "person",
+   "questionText": "Ist ein Strafregisterauszug nötig?",
+   "facts": {
+    "role": "otherAttorney",
+    "demand": "statutory"
+   },
+   "sources": [
+    "bvergg2018.78.2.z1.persons"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob Vollmacht oder Beteiligung „Vertretungs-, Entscheidungs- oder Kontrollbefugnisse“ gibt"
+    ]
+   }
+  },
+  {
+   "id": "E-R-null",
+   "description": "Das Abgabenkonto ist ausgeglichen.",
+   "question": "arrears",
+   "questionText": "Ist wegen des Rückstands auszuschließen?",
+   "facts": {
+    "cents": 0,
+    "own": "yes",
+    "established": "yes",
+    "settled": "no",
+    "minor": "no",
+    "disproportionate": "no"
+   },
+   "sources": [
+    "bvergg2018.78.1.z6.arrears",
+    "bvergg2018.78.4.refrain",
+    "bvergg2018.78.4.z1.settled",
+    "bvergg2018.78.4.z2.minor",
+    "bvergg2018.78.4.z3.disproportionate"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "kein Ausschluss",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-R-Cent",
+   "description": "Rückstand von zwei Cent, als geringfügig beurteilt.",
+   "question": "arrears",
+   "questionText": "Ist wegen des Rückstands auszuschließen?",
+   "facts": {
+    "cents": 2,
+    "own": "yes",
+    "established": "yes",
+    "settled": "no",
+    "minor": "yes",
+    "disproportionate": "no"
+   },
+   "sources": [
+    "bvergg2018.78.1.z6.arrears",
+    "bvergg2018.78.4.refrain",
+    "bvergg2018.78.4.z1.settled",
+    "bvergg2018.78.4.z2.minor",
+    "bvergg2018.78.4.z3.disproportionate"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "kein Ausschluss",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-R-klein",
+   "description": "Rückstand von 95 Euro; ob er geringfügig ist, hat noch niemand beurteilt.",
+   "question": "arrears",
+   "questionText": "Ist wegen des Rückstands auszuschließen?",
+   "facts": {
+    "cents": 9500,
+    "own": "yes",
+    "established": "yes",
+    "settled": "no",
+    "minor": "unknown",
+    "disproportionate": "no"
+   },
+   "sources": [
+    "bvergg2018.78.1.z6.arrears",
+    "bvergg2018.78.4.refrain",
+    "bvergg2018.78.4.z1.settled",
+    "bvergg2018.78.4.z2.minor",
+    "bvergg2018.78.4.z3.disproportionate"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob der Rückstand für dieses Unternehmen geringfügig ist"
+    ]
+   }
+  },
+  {
+   "id": "E-R-Raten",
+   "description": "Rückstand von 40.000 Euro, das Finanzamt hat Raten bewilligt.",
+   "question": "arrears",
+   "questionText": "Ist wegen des Rückstands auszuschließen?",
+   "facts": {
+    "cents": 4000000,
+    "own": "yes",
+    "established": "yes",
+    "settled": "yes",
+    "minor": "no",
+    "disproportionate": "no"
+   },
+   "sources": [
+    "bvergg2018.78.1.z6.arrears",
+    "bvergg2018.78.4.refrain",
+    "bvergg2018.78.4.z1.settled",
+    "bvergg2018.78.4.z2.minor",
+    "bvergg2018.78.4.z3.disproportionate"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "kein Ausschluss",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-R-hoch",
+   "description": "Rückstand von 40.000 Euro ohne Vereinbarung, für dieses Unternehmen nicht geringfügig.",
+   "question": "arrears",
+   "questionText": "Ist wegen des Rückstands auszuschließen?",
+   "facts": {
+    "cents": 4000000,
+    "own": "yes",
+    "established": "yes",
+    "settled": "no",
+    "minor": "no",
+    "disproportionate": "no"
+   },
+   "sources": [
+    "bvergg2018.78.1.z6.arrears",
+    "bvergg2018.78.4.refrain",
+    "bvergg2018.78.4.z1.settled",
+    "bvergg2018.78.4.z2.minor",
+    "bvergg2018.78.4.z3.disproportionate"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "auszuschließen",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-R-fremd",
+   "description": "Der Rückstand auf dem vorgelegten Kontoauszug betrifft ein anderes Unternehmen.",
+   "question": "arrears",
+   "questionText": "Ist wegen des Rückstands auszuschließen?",
+   "facts": {
+    "cents": 9500,
+    "own": "no",
+    "established": "yes",
+    "settled": "no",
+    "minor": "no",
+    "disproportionate": "no"
+   },
+   "sources": [
+    "bvergg2018.78.1.z6.arrears",
+    "bvergg2018.78.4.refrain",
+    "bvergg2018.78.4.z1.settled",
+    "bvergg2018.78.4.z2.minor",
+    "bvergg2018.78.4.z3.disproportionate"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "kein Ausschluss",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-M-unter",
+   "description": "Die Ausschreibung nennt als Deckungssumme an einer Stelle 500.000, an einer anderen 1.500.000 Euro; versichert sind 400.000 Euro.",
+   "question": "minimum",
+   "questionText": "Ist die Mindestsumme erreicht?",
+   "facts": {
+    "demanded": [
+     500000,
+     1500000
+    ],
+    "offered": 400000
+   },
+   "sources": [],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht erreicht",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-M-zwischen",
+   "description": "Wie zuvor, versichert ist 1.000.000 Euro.",
+   "question": "minimum",
+   "questionText": "Ist die Mindestsumme erreicht?",
+   "facts": {
+    "demanded": [
+     500000,
+     1500000
+    ],
+    "offered": 1000000
+   },
+   "sources": [],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "welche der widersprüchlichen Mindestsummen gilt"
+    ]
+   }
+  },
+  {
+   "id": "E-M-über",
+   "description": "Wie zuvor, versichert sind 1.500.000 Euro.",
+   "question": "minimum",
+   "questionText": "Ist die Mindestsumme erreicht?",
+   "facts": {
+    "demanded": [
+     500000,
+     1500000
+    ],
+    "offered": 1500000
+   },
+   "sources": [],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "erreicht",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-D-Insolvenz",
+   "description": "Eine GmbH legt keinen Auszug aus der Insolvenzdatei vor; die Datei ist für den Auftraggeber kostenlos abrufbar.",
+   "question": "database",
+   "questionText": "Muss der Bieter den Nachweis selbst vorlegen?",
+   "facts": {
+    "free": "yes",
+    "personal": false,
+    "consent": "no"
+   },
+   "sources": [
+    "bvergg2018.80.5.database"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht vorzulegen",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-D-Insolvenz-Person",
+   "description": "Wie zuvor, der Bieter ist eine natürliche Person; ob sie der Abfrage zugestimmt hat, ist ungeklärt.",
+   "question": "database",
+   "questionText": "Muss der Bieter den Nachweis selbst vorlegen?",
+   "facts": {
+    "free": "yes",
+    "personal": true,
+    "consent": "unknown"
+   },
+   "sources": [
+    "bvergg2018.80.5.database",
+    "bvergg2018.80.5.consent"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob der Verwendung personenbezogener Daten zugestimmt wurde"
+    ]
+   }
+  },
+  {
+   "id": "E-D-Firmenbuch",
+   "description": "Eine GmbH legt keinen Firmenbuchauszug vor; ob der Auftraggeber das Firmenbuch kostenlos abfragen kann, ist ungeklärt.",
+   "question": "database",
+   "questionText": "Muss der Bieter den Nachweis selbst vorlegen?",
+   "facts": {
+    "free": "unknown",
+    "personal": false,
+    "consent": "no"
+   },
+   "sources": [
+    "bvergg2018.80.5.database"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob der Auftraggeber die Datenbank direkt und kostenlos abfragen kann"
+    ]
+   }
+  },
+  {
+   "id": "E-D-Strafregister",
+   "description": "Es fehlt eine Strafregisterbescheinigung; der Auftraggeber hat keinen direkten Zugriff.",
+   "question": "database",
+   "questionText": "Muss der Bieter den Nachweis selbst vorlegen?",
+   "facts": {
+    "free": "no",
+    "personal": true,
+    "consent": "yes"
+   },
+   "sources": [
+    "bvergg2018.80.5.database",
+    "bvergg2018.80.5.consent"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "vorzulegen",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-Z-Datenblatt",
+   "description": "Produktdatenblatt, zwei Jahre alt, beschreibt das angebotene Modell; die Ausschreibung nennt kein Höchstalter.",
+   "question": "product",
+   "questionText": "Ist das Datenblatt oder Zertifikat aktuell?",
+   "facts": {
+    "issued": "2024-10-01",
+    "validUntil": null,
+    "day": "2026-10-15",
+    "matching": "yes",
+    "limitMonths": null,
+    "limitApplies": "yes"
+   },
+   "sources": [
+    "bvergg2018.109.1.certificates"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "aktuell",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-Z-Datenblatt-Klausel",
+   "description": "Wie zuvor; im Kapitel über die Eignung steht, „sämtliche geforderten Nachweise“ dürften nicht älter als drei Monate sein.",
+   "question": "product",
+   "questionText": "Ist das Datenblatt oder Zertifikat aktuell?",
+   "facts": {
+    "issued": "2024-10-01",
+    "validUntil": null,
+    "day": "2026-10-15",
+    "matching": "yes",
+    "limitMonths": 3,
+    "limitApplies": "unknown"
+   },
+   "sources": [
+    "bvergg2018.109.1.certificates"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob das Höchstalter der Ausschreibung auch für diese Unterlage gilt"
+    ]
+   }
+  },
+  {
+   "id": "E-Z-Datenblatt-Modell",
+   "description": "Datenblatt vom Vormonat, beschreibt aber das Vorgängermodell.",
+   "question": "product",
+   "questionText": "Ist das Datenblatt oder Zertifikat aktuell?",
+   "facts": {
+    "issued": "2026-09-15",
+    "validUntil": null,
+    "day": "2026-10-15",
+    "matching": "no",
+    "limitMonths": null,
+    "limitApplies": "yes"
+   },
+   "sources": [
+    "bvergg2018.109.1.certificates"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht aktuell",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-Z-Zertifikat",
+   "description": "Zertifikat über ein Qualitätsmanagementsystem, vor zweieinhalb Jahren ausgestellt, am Tag der Öffnung noch gültig.",
+   "question": "product",
+   "questionText": "Ist das Datenblatt oder Zertifikat aktuell?",
+   "facts": {
+    "issued": "2024-04-15",
+    "validUntil": "2027-04-14",
+    "day": "2026-10-15",
+    "matching": "yes",
+    "limitMonths": null,
+    "limitApplies": "yes"
+   },
+   "sources": [
+    "bvergg2018.87.1.quality"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "aktuell",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-Z-Zertifikat-letzter",
+   "description": "Wie zuvor, der Tag der Öffnung ist der letzte Tag der Gültigkeit.",
+   "question": "product",
+   "questionText": "Ist das Datenblatt oder Zertifikat aktuell?",
+   "facts": {
+    "issued": "2023-10-16",
+    "validUntil": "2026-10-15",
+    "day": "2026-10-15",
+    "matching": "yes",
+    "limitMonths": null,
+    "limitApplies": "yes"
+   },
+   "sources": [
+    "bvergg2018.87.1.quality"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "aktuell",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-Z-Zertifikat-abgelaufen",
+   "description": "Wie zuvor, am Tag vor der Öffnung abgelaufen.",
+   "question": "product",
+   "questionText": "Ist das Datenblatt oder Zertifikat aktuell?",
+   "facts": {
+    "issued": "2023-10-15",
+    "validUntil": "2026-10-14",
+    "day": "2026-10-15",
+    "matching": "yes",
+    "limitMonths": null,
+    "limitApplies": "yes"
+   },
+   "sources": [
+    "bvergg2018.87.1.quality"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht aktuell",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-V-Bestätigung",
+   "description": "Bestätigung des Versicherers: aufrechter Schutz am Tag der Angebotsöffnung, keine Prämie offen.",
+   "question": "insurance",
+   "questionText": "Ist die Versicherung am maßgeblichen Tag aufrecht?",
+   "facts": {
+    "start": "2026-01-01",
+    "end": "2026-12-31",
+    "day": "2026-10-15",
+    "released": "no"
+   },
+   "sources": [],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "aufrecht",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-V-Polizze",
+   "description": "Nur die Polizze liegt vor, ihre Laufzeit umfasst den Tag; über die Prämien ist nichts bekannt.",
+   "question": "insurance",
+   "questionText": "Ist die Versicherung am maßgeblichen Tag aufrecht?",
+   "facts": {
+    "start": "2026-01-01",
+    "end": "2026-12-31",
+    "day": "2026-10-15",
+    "released": "unknown"
+   },
+   "sources": [],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob der Versicherer wegen offener Prämien leistungsfrei ist"
+    ]
+   }
+  },
+  {
+   "id": "E-V-Folgeprämie",
+   "description": "Polizze wie zuvor; eine Folgeprämie ist offen, der Versicherer hat noch nicht gemahnt.",
+   "question": "insurance",
+   "questionText": "Ist die Versicherung am maßgeblichen Tag aufrecht?",
+   "facts": {
+    "start": "2026-01-01",
+    "end": "2026-12-31",
+    "day": "2026-10-15",
+    "released": "no"
+   },
+   "sources": [],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "aufrecht",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-V-gemahnt",
+   "description": "Wie zuvor, wirksam gemahnt; die Frist ist vor der Angebotsöffnung ohne Zahlung abgelaufen.",
+   "question": "insurance",
+   "questionText": "Ist die Versicherung am maßgeblichen Tag aufrecht?",
+   "facts": {
+    "start": "2026-01-01",
+    "end": "2026-12-31",
+    "day": "2026-10-15",
+    "released": "yes"
+   },
+   "sources": [],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht aufrecht",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-V-abgelaufen",
+   "description": "Bezahlte Polizze, deren Laufzeit einen Tag vor der Angebotsöffnung geendet hat.",
+   "question": "insurance",
+   "questionText": "Ist die Versicherung am maßgeblichen Tag aufrecht?",
+   "facts": {
+    "start": "2025-10-15",
+    "end": "2026-10-14",
+    "day": "2026-10-15",
+    "released": "no"
+   },
+   "sources": [],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht aufrecht",
+    "reasons": []
+   }
+  }
+ ]
+}

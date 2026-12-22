@@ -2,6 +2,7 @@ import AustrianLegalLean.Statutes.BVergG2018.LotCases
 import AustrianLegalLean.Statutes.MRG.Lease
 import AustrianLegalLean.Statutes.BVergG2018.Certificates
 import AustrianLegalLean.Statutes.BVergG2018.Signatures
+import AustrianLegalLean.Statutes.BVergG2018.Suitability
 import AustrianLegalLean.Statutes.Generated.BVergG2018References
 import AustrianLegalLean.Statutes.Generated.BVergGKonz2018References
 import AustrianLegalLean.Statutes.Generated.BVergGVS2012References
@@ -41,7 +42,8 @@ def pinnedAggregate := "760c6bf9b93559b172119ae06d4596765c8ebd0bf15a7cd05ff61c34
 def documents : List (String × String) :=
   [("12", "NOR40206713"), ("13", "NOR40206714"), ("14", "NOR40206715"), ("15", "NOR40276039"),
     ("16", "NOR40276040"), ("46", "NOR40276048"), ("47", "NOR40276049"), ("48", "NOR40276050"),
-    ("79", "NOR40276064"), ("80", "NOR40276065"), ("81", "NOR40215340"), ("82", "NOR40276066"), ("126", "NOR40207190"),
+    ("78", "NOR40276063"), ("79", "NOR40276064"), ("80", "NOR40276065"), ("81", "NOR40215340"), ("82", "NOR40276066"),
+    ("87", "NOR40206788"), ("109", "NOR40206810"), ("126", "NOR40207190"),
     ("127", "NOR40206828"), ("141", "NOR40206842"), ("165", "NOR40206866"), ("376", "NOR40276156")]
 
 namespace Json
@@ -399,6 +401,28 @@ def rules : List Rule :=
         "AustrianLegalLean.BVergG2018.Signatures.assess_open_witness",
         "AustrianLegalLean.BVergG2018.Signatures.signature_cases_checked",
         "AustrianLegalLean.BVergG2018.Signatures.signature_cases_ids_unique"] },
+    { ruleId := "suitability", sources := Suitability.allStatements,
+      theorems := ["AustrianLegalLean.BVergG2018.Suitability.procuration_iff",
+        "AustrianLegalLean.BVergG2018.Suitability.former_never_needed",
+        "AustrianLegalLean.BVergG2018.Suitability.no_fixed_amount",
+        "AustrianLegalLean.BVergG2018.Suitability.settled_never_excluded",
+        "AustrianLegalLean.BVergG2018.Suitability.minor_never_excluded",
+        "AustrianLegalLean.BVergG2018.Suitability.foreign_never_excluded",
+        "AustrianLegalLean.BVergG2018.Suitability.free_database_waives",
+        "AustrianLegalLean.BVergG2018.Suitability.no_access_must_submit",
+        "AustrianLegalLean.BVergG2018.Suitability.expired_never_current",
+        "AustrianLegalLean.BVergG2018.Suitability.age_irrelevant_without_limit",
+        "AustrianLegalLean.BVergG2018.Suitability.expired_never_insured",
+        "AustrianLegalLean.BVergG2018.Suitability.insured_within_term",
+        "AustrianLegalLean.BVergG2018.Suitability.assess_sound",
+        "AustrianLegalLean.BVergG2018.Suitability.assess_open_witness",
+        "AustrianLegalLean.BVergG2018.Suitability.not_certain_of_mem",
+        "AustrianLegalLean.BVergG2018.Suitability.late_old_law_never_certain",
+        "AustrianLegalLean.BVergG2018.Suitability.signature_never_cures",
+        "AustrianLegalLean.BVergG2018.Suitability.between_demands_open",
+        "AustrianLegalLean.BVergG2018.Suitability.all_demands_met",
+        "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_checked",
+        "AustrianLegalLean.BVergG2018.Suitability.suitability_cases_ids_unique"] },
     { ruleId := "dates", sources := [],
       theorems := ["AustrianLegalLean.Dates.citedDates_calendar", "AustrianLegalLean.Dates.september31_rejected"] },
     { ruleId := "fineReferences", sources := [],
@@ -1107,6 +1131,102 @@ def signatureRulesJson : String :=
       [("formRepairable", "Fehlende gesetzliche Form bei einer bindenden Erklärung: behebbar oder nicht", "L21")]),
     ("cases", arrayOf signatureCaseJson Signatures.signatureCases)]
 
+def tagRole : Suitability.Role → String
+  | .manager => "manager"
+  | .supervisoryBoard => "supervisoryBoard"
+  | .procuration => "procuration"
+  | .otherAttorney => "otherAttorney"
+  | .controllingOwner => "controllingOwner"
+  | .former => "former"
+
+def roleLabel : Suitability.Role → String
+  | .manager => "Geschäftsführung, Vorstand"
+  | .supervisoryBoard => "Aufsichtsrat"
+  | .procuration => "Prokura"
+  | .otherAttorney => "Handlungsvollmacht oder andere Vollmacht"
+  | .controllingOwner => "beherrschende Beteiligung ohne Organstellung"
+  | .former => "ausgeschieden"
+
+def tagDemand : Suitability.Demand → String
+  | .statutory => "statutory"
+  | .activeInManagement => "activeInManagement"
+  | .managersOnly => "managersOnly"
+
+def demandLabel : Suitability.Demand → String
+  | .statutory => "Verweis auf § 78"
+  | .activeInManagement => "„in der Geschäftsführung tätige“ Personen"
+  | .managersOnly => "ausdrücklich nur die Geschäftsführung"
+
+/-- Kennung, Frage und Antworttexte für Ja und Nein. -/
+def questionLabel : Suitability.Question → String × String × String × String
+  | .evidence .. => ("evidence", "Ist der Nachweis nach seinem Datum verwendbar?", "verwendbar", "nicht verwendbar")
+  | .person .. => ("person", "Ist ein Strafregisterauszug nötig?", "nötig", "nicht nötig")
+  | .arrears .. => ("arrears", "Ist wegen des Rückstands auszuschließen?", "auszuschließen", "kein Ausschluss")
+  | .minimum .. => ("minimum", "Ist die Mindestsumme erreicht?", "erreicht", "nicht erreicht")
+  | .database .. => ("database", "Muss der Bieter den Nachweis selbst vorlegen?", "vorzulegen", "nicht vorzulegen")
+  | .product _ => ("product", "Ist das Datenblatt oder Zertifikat aktuell?", "aktuell", "nicht aktuell")
+  | .insurance .. => ("insurance", "Ist die Versicherung am maßgeblichen Tag aufrecht?", "aufrecht", "nicht aufrecht")
+
+def questionFacts : Suitability.Question → String
+  | .evidence c signedOn => obj [
+      ("certificate", certificateCaseJson c), ("signedOn", dateJson signedOn)]
+  | .person role demand => obj [("role", str (tagRole role)), ("demand", str (tagDemand demand))]
+  | .arrears cents own established settled minor disproportionate => obj [
+      ("cents", num cents), ("own", str (tagEvidence own)), ("established", str (tagEvidence established)),
+      ("settled", str (tagEvidence settled)), ("minor", str (tagEvidence minor)),
+      ("disproportionate", str (tagEvidence disproportionate))]
+  | .minimum demanded offered => obj [("demanded", arrayOf num demanded), ("offered", num offered)]
+  | .database free personal consent => obj [
+      ("free", str (tagEvidence free)), ("personal", flag personal), ("consent", str (tagEvidence consent))]
+  | .product d => obj [
+      ("issued", str d.issued.render), ("validUntil", dateJson d.validUntil), ("day", str d.day.render),
+      ("matching", str (tagEvidence d.matching)), ("limitMonths", optional num d.limit),
+      ("limitApplies", str (tagEvidence d.limitApplies))]
+  | .insurance start end_ day released => obj [
+      ("start", str start.render), ("end", dateJson end_), ("day", str day.render), ("released", str (tagEvidence released))]
+
+def suitabilityScope := "Sieben Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 78, 79, 80, 87 " ++
+  "und 109 BVergG 2018). Ob ein Rückstand geringfügig ist, ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist " ++
+  "und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach " ++
+  "§ 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden."
+
+def suitabilityCaseJson (c : Suitability.SuitabilityCase) : String :=
+  let (tag, text, yes, no) := questionLabel c.question
+  obj [
+    ("id", str c.id), ("description", str c.description), ("question", str tag), ("questionText", str text),
+    ("facts", questionFacts c.question), ("sources", strings c.question.sources),
+    ("finding", match Suitability.assess c.question with
+      | .certain b => obj [("status", str "certain"), ("answer", flag b), ("text", str (if b then yes else no)), ("reasons", strings [])]
+      | .open reason => obj [("status", str "open"), ("answer", "null"), ("text", str "offen"),
+          ("reasons", strings (reason.splitOn "; "))])]
+
+def suitabilityCaseText (c : Suitability.SuitabilityCase) : String :=
+  let (_, text, yes, no) := questionLabel c.question
+  s!"{c.id} · {text}\n  {c.description}\n  → " ++
+    match Suitability.assess c.question with
+    | .certain b => if b then yes else no
+    | .open reason => "offen · " ++ reason
+
+/-- Regeltabelle für andere Programme: für wen ein Strafregisterauszug nötig ist, offene Lesarten, Fälle. -/
+def suitabilityRulesJson : String :=
+  obj [
+    ("schemaVersion", num 1), ("sourceId", str pinnedNormSet), ("fassungVom", str pinnedFassungVom),
+    ("fassungAggregateSha256", str pinnedAggregate), ("scope", str suitabilityScope),
+    ("persons", arrayOf id ([Suitability.Demand.statutory, .activeInManagement, .managersOnly].flatMap fun demand =>
+      [Suitability.Role.manager, .supervisoryBoard, .procuration, .otherAttorney, .controllingOwner, .former].map fun role =>
+        obj [("demand", str (tagDemand demand)), ("demandText", str (demandLabel demand)), ("role", str (tagRole role)),
+          ("roleText", str (roleLabel role)),
+          ("needed", match Suitability.assess (.person role demand) with
+            | .certain b => flag b
+            | .open _ => "null"),
+          ("sources", strings [Suitability.Statement.persons])])),
+    ("openReadings", arrayOf (fun (id, text, sheet) => obj [("id", str id), ("text", str text), ("review", str sheet)])
+      [("lateEvidence", "Nachweis nach dem maßgeblichen Tag ausgestellt: Datum oder Inhalt entscheidet", "L19"),
+       ("signatureDate", "Ausstellungsdatum oder spätere Signatur zählt", "L23"),
+       ("persons", "Reichweite von „Befugnisse“ und „in der Geschäftsführung tätig“", "L24"),
+       ("minimum", "Widersprüchliche Mindestsummen in der Ausschreibung", "L26")]),
+    ("cases", arrayOf suitabilityCaseJson Suitability.suitabilityCases)]
+
 def demoJson : String :=
   obj [
     ("schemaVersion", num 1),
@@ -1121,6 +1241,8 @@ def demoJson : String :=
     ("certificateCases", arrayOf certificateCaseJson Certificates.certificateCases),
     ("signatureScope", str signatureScope),
     ("signatureCases", arrayOf signatureCaseJson Signatures.signatureCases),
+    ("suitabilityScope", str suitabilityScope),
+    ("suitabilityCases", arrayOf suitabilityCaseJson Suitability.suitabilityCases),
     ("estimations", arrayOf estimationJson estimations),
     ("references", arrayOf referenceAuditJson referenceAudits),
     ("fineReferences", arrayOf fineAuditJson fineAudits),
