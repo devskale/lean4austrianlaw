@@ -3,216 +3,237 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
 <title>Intro – AustrianLegalLean</title>
+<meta name="color-scheme" content="light dark">
 <style>
+/* Gestaltung der Website. Vorbild ist der Satz eines Gesetzblatts: Papier, Schrift und Linien.
+   Farbe steht nur für Verweise und für die drei Ergebnisse. Keine Fremdressourcen, daher Systemschriften. */
 :root {
-  --bg:#fbfcfd; --panel:#ffffff; --ink:#15202b; --muted:#5b6773; --line:#dde3e8; --soft:#eef2f5;
-  --accent:#0b5cad; --accent-2:#0e7c86; --hero:#0f2233; --hero-ink:#eaf2f8; --hero-muted:#9fb3c2;
-  --ober-bg:#fde6df; --ober:#9a3412; --unter-bg:#dcf3e6; --unter:#166534; --open-bg:#fff2c2; --open:#7a5600;
-  --doc-bg:#e7ecf0; --focus:#8bbcf5; --c-ober:#f47230; --c-unter:#00b894; --c-open:#f2a600; color-scheme: light dark;
+  --papier:#fff; --schrift:#1a1a1a; --leise:#5c5c5c; --linie:#d6d6d6; --strich:#1a1a1a; --grund:#f4f4f3;
+  --verweis:#1d4289; --ober:#96301a; --unter:#256343; --offen:#7a5200;
+  --f-ober:#96301a; --f-unter:#6fa587; --f-offen:#d8a93c;
+  --serif:Charter, "Bitstream Charter", "Sitka Text", Cambria, "Noto Serif", Georgia, serif;
+  --sans:"Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+  color-scheme:light dark;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg:#0e1419; --panel:#151d24; --ink:#e6edf2; --muted:#9aa8b4; --line:#27333d; --soft:#1a242d;
-    --accent:#74b5ff; --accent-2:#5fd3dd; --hero:#0a131a; --hero-ink:#eaf2f8; --hero-muted:#8fa3b3;
-    --ober-bg:#4a2418; --ober:#ffb59d; --unter-bg:#143a26; --unter:#8ee2b4; --open-bg:#4a3b0a; --open:#ffd97a;
-    --doc-bg:#26323c; --focus:#74b5ff; --c-ober:#e76624; --c-unter:#00a888; --c-open:#d28e05;
+    --papier:#161616; --schrift:#e6e6e4; --leise:#a5a5a2; --linie:#3a3a39; --strich:#b9b9b6; --grund:#212120;
+    --verweis:#a3bff2; --ober:#f0a08c; --unter:#93cfae; --offen:#e6bf66;
+    --f-ober:#c65a40; --f-unter:#7fb797; --f-offen:#d8a93c;
   }
 }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  color:var(--ink); background:var(--bg); line-height:1.6; font-size:16px; }
-a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
-a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
-.wrap { max-width: 74rem; margin: 0 auto; padding: 0 1.25rem; }
-.skip { position:absolute; left:-999px; top: 0; background: var(--accent); color:#fff; padding:.5rem 1rem; z-index: 20; }
-.skip:focus { left: 1rem; }
-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: .9em;
-  background: var(--soft); padding: .08rem .35rem; border-radius: .3rem; }
-pre { background: var(--soft); border: 1px solid var(--line); border-radius: .6rem; padding: .8rem 1rem; overflow-x: auto;
-  font-size: .9rem; line-height: 1.5; }
-pre code { background: none; padding: 0; }
 
-.hero { background: linear-gradient(135deg, var(--hero) 0%, #16374f 60%, #1b4a5a 100%); color: var(--hero-ink); padding: 3.25rem 0 2.5rem; }
-@media (prefers-color-scheme: dark) { .hero { background: linear-gradient(135deg, var(--hero) 0%, #102b3d 60%, #123f4a 100%); } }
-.eyebrow { margin: 0 0 .75rem; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--hero-muted); font-weight: 600; }
-.hero h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; letter-spacing: -.01em; font-weight: 750; }
-.hero .lede { margin: 1rem 0 0; max-width: 46rem; font-size: 1.1rem; color: var(--hero-ink); }
-.hero .lede strong { color: #fff; }
-.chips { list-style: none; margin: 1.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
-.chips li { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); color: var(--hero-ink);
-  padding: .3rem .8rem; border-radius: 999px; font-size: .92rem; }
-.chips li b { color: #fff; font-weight: 650; }
-.hero-links { margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: .6rem; }
-.button { display: inline-block; padding: .5rem 1rem; border-radius: .5rem; background: #fff; color: #0f2233; font-weight: 600; text-decoration: none; }
-.button:hover { background: #eaf2f8; }
-.button.ghost { background: transparent; color: var(--hero-ink); border: 1px solid rgba(255,255,255,.45); }
-.button.ghost:hover { background: rgba(255,255,255,.1); }
+/* Grundlagen */
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--papier); color:var(--schrift); font:1.0625rem/1.55 var(--serif); }
+.wrap { max-width:72rem; margin:0 auto; padding:0 1.5rem; }
+a { color:var(--verweis); text-underline-offset:.15em; text-decoration-thickness:1px; }
+a:hover { text-decoration-thickness:2px; }
+:focus-visible { outline:2px solid var(--verweis); outline-offset:2px; }
+.skip { position:absolute; left:-999px; }
+.skip:focus { left:1rem; top:.5rem; background:var(--papier); padding:.5rem; z-index:2; }
+h1, h2, h3 { line-height:1.2; text-wrap:balance; font-weight:700; }
+h1 { font-size:clamp(1.9rem, 4.5vw, 2.6rem); margin:0 0 .75rem; letter-spacing:-.01em; }
+h2 { font-size:1.5rem; margin:3.5rem 0 .75rem; scroll-margin-top:1rem; }
+h3 { font-size:1.1rem; margin:2rem 0 .4rem; scroll-margin-top:1rem; }
+p, ul, ol { max-width:42rem; }
+p { margin:.75rem 0; }
+main { overflow-wrap:break-word; }
+li { margin:.3rem 0; }
+ul, ol { padding-left:1.25rem; }
+code, pre { font-family:ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; font-size:.85em; overflow-wrap:anywhere; }
+pre { background:var(--grund); padding:.9rem 1rem; overflow-x:auto; line-height:1.5; max-width:48rem; }
+pre code { font-size:1em; overflow-wrap:normal; }
+.reason, figcaption, .fold-hint { color:var(--leise); font-size:.93rem; }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 
-.toc { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-.toc .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem 1.1rem; padding-top: .55rem; padding-bottom: .55rem; }
-.toc .group { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.toc .break { flex-basis: 100%; height: 0; }
-@media (max-width: 860px) { .toc .wrap { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; white-space: nowrap;
-  -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); padding-right: 2.5rem; }
-  .toc .wrap::-webkit-scrollbar { display: none; } .toc .break { display: none; } .toc .group { margin-left: .4rem; } }
-.totop { position: fixed; right: 1rem; bottom: 1rem; z-index: 11; width: 2.6rem; height: 2.6rem; display: grid; place-items: center;
-  border-radius: 50%; background: var(--panel); border: 1px solid var(--line); color: var(--accent); text-decoration: none; font-size: 1.2rem;
-  box-shadow: 0 2px 10px rgba(0,0,0,.12); }
-.totop:hover { background: var(--accent); color: #fff; }
-.card h3 { margin: 0 0 .4rem; } .card ul { margin: 0; padding-left: 1.1rem; }
-.divider { display: flex; align-items: center; gap: 1rem; margin: 3.5rem 0 0; color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
-.divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-details.fold { padding: 0; margin: .7rem 0; overflow: hidden; }
-details.fold > summary { list-style: none; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; padding: .65rem .95rem; color: var(--ink); }
-details.fold > summary::-webkit-details-marker { display: none; }
-details.fold > summary::before { content: "▸"; color: var(--accent); width: 1em; transition: transform .15s; }
-details.fold[open] > summary::before { transform: rotate(90deg); }
-details.fold > summary:hover { background: color-mix(in srgb, var(--accent) 7%, transparent); }
-details.fold > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-details.fold[open] > summary { border-bottom: 1px solid var(--line); }
-.fold-title { font-weight: 650; } .fold-title code { font-weight: 500; }
-.fold-hint { margin-left: auto; color: var(--muted); font-size: .88rem; font-weight: 400; display: flex; gap: .35rem; flex-wrap: wrap; align-items: center; }
-details.fold > .scroll { border: 0; border-radius: 0; margin: 0; }
-details.fold > p, details.fold > pre, details.fold > details { margin-left: .95rem; margin-right: .95rem; }
-.lotgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin: 1rem 0; align-items: start; }
-.lotgrid .panel { margin: 0; padding: .85rem 1rem .4rem; }
-.lotgrid h3 { margin: 0 0 .3rem; font-size: 1rem; }
-.lotgrid p { margin: .3rem 0; font-size: .95rem; }
-.lotgrid .scroll { margin: .6rem -1rem 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
-@media (max-width: 860px) { .lotgrid { grid-template-columns: 1fr; } }
-.toc a { font-size: .93rem; text-decoration: none; color: var(--ink); padding: .15rem 0; border-bottom: 2px solid transparent; }
-.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+/* Kopf und Fuß */
+.kopf { border-bottom:1px solid var(--strich); font-family:var(--sans); font-size:.95rem; }
+.kopf .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.2rem 2rem; padding-top:.9rem; padding-bottom:.8rem; }
+.kopf a { color:var(--schrift); text-decoration:none; display:inline-block; padding:.2rem 0; }
+.kopf a:hover, .kopf a[aria-current] { text-decoration:underline; text-underline-offset:.35em; }
+.kopf nav { display:flex; flex-wrap:wrap; gap:0 1.4rem; }
+.marke { font-weight:700; }
+footer { border-top:1px solid var(--strich); margin-top:4.5rem; padding:1.25rem 0 3rem; color:var(--leise); font-size:.93rem; }
 
-main { padding-bottom: 2rem; }
-h2 { margin: 3rem 0 .75rem; font-size: 1.45rem; line-height: 1.25; letter-spacing: -.005em; display: flex; align-items: center; gap: .6rem;
-  scroll-margin-top: 4rem; }
-h2::before { content: ""; width: .9rem; height: .9rem; border-radius: .25rem; background: linear-gradient(135deg, var(--accent), var(--accent-2)); flex: none; }
-h3 { margin: 2rem 0 .4rem; font-size: 1.08rem; scroll-margin-top: 4rem; }
-p { max-width: 48rem; }
-.lede-text { font-size: 1.05rem; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .8rem; margin: 1.25rem 0; }
-.card { background: var(--panel); border: 1px solid var(--line); border-radius: .75rem; padding: .9rem 1.1rem;
-  box-shadow: 0 1px 2px rgba(0,0,0,.04); position: relative; overflow: hidden; }
-.card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, var(--accent), var(--accent-2)); }
-.card .n { font-size: 1.85rem; font-weight: 700; line-height: 1.15; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
-.card .l { color: var(--muted); font-size: .95rem; margin-top: .15rem; }
-.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: .6rem; background: var(--panel); margin: .9rem 0; }
-table { border-collapse: collapse; width: 100%; font-size: .94rem; }
-th, td { border-bottom: 1px solid var(--line); border-collapse: separate; padding: .45rem .7rem; text-align: left; vertical-align: top; }
-th { background: var(--soft); font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 650;
-  position: sticky; top: 0; }
-tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--soft) 45%, transparent); }
-tbody tr:hover td { background: color-mix(in srgb, var(--accent) 7%, transparent); }
-tr:last-child td { border-bottom: 0; }
-th.num, td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.badge { display: inline-block; padding: .1rem .6rem; border-radius: 999px; font-size: .84rem; font-weight: 600; white-space: nowrap; }
-.badge.ober { background: var(--ober-bg); color: var(--ober); }
-.badge.unter { background: var(--unter-bg); color: var(--unter); }
-.badge.open { background: var(--open-bg); color: var(--open); }
-.badge.documented { background: var(--doc-bg); color: var(--muted); }
-.reason { color: var(--muted); font-size: .9rem; margin-top: .2rem; }
-tr.explain td { background: color-mix(in srgb, var(--open-bg) 45%, transparent) !important; color: var(--ink); font-size: .92rem; }
-.note { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: .6rem; padding: .7rem 1rem; margin: 1rem 0; max-width: 48rem; }
-li { margin: .25rem 0; }
-details { border: 1px solid var(--line); border-radius: .6rem; padding: .4rem .9rem; margin: .6rem 0; background: var(--panel); }
-details[open] { padding-bottom: .6rem; }
-summary { cursor: pointer; color: var(--accent); font-weight: 600; }
-details > .scroll { border: 0; margin-bottom: 0; }
-footer { color: var(--muted); font-size: .92rem; border-top: 1px solid var(--line); margin-top: 2rem; padding: 1.5rem 0 3rem; }
-.hero-small { padding: 1.5rem 0 1.25rem; }
-.hero-small .hero-links { margin: .25rem 0 0; }
-.doc h1 { font-size: 2rem; margin: 1.75rem 0 .75rem; line-height: 1.2; }
-.doc p, .doc pre { max-width: 48rem; }
-.doc hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
-figure { margin: 1.25rem 0; }
-figcaption { color: var(--muted); font-size: .9rem; margin-top: .5rem; max-width: 48rem; }
-.fig-title { font-weight: 650; font-size: .98rem; margin: 0 0 .45rem; }
-.panel { background: var(--panel); border: 1px solid var(--line); border-radius: .75rem; padding: 1rem 1.1rem; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
-.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: .8rem; }
-.seg { display: flex; gap: 2px; height: 1.1rem; border-radius: 4px; overflow: hidden; }
-.seg span { display: block; min-width: 3px; }
-.s-ober { background: var(--c-ober); } .s-unter { background: var(--c-unter); } .s-open { background: var(--c-open); }
-.legend { list-style: none; display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; margin: .55rem 0 0; padding: 0; font-size: .9rem; color: var(--muted); }
-.legend li { margin: 0; display: flex; align-items: center; gap: .4rem; }
-.legend i { width: .7rem; height: .7rem; border-radius: 2px; display: inline-block; }
-.legend b { color: var(--ink); font-variant-numeric: tabular-nums; }
-.meters { display: grid; gap: .85rem; }
-.meter .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem 1rem; font-size: .93rem; align-items: baseline; }
-.meter .row span:last-child { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.meter .row b { color: var(--ink); }
-.track { height: .5rem; background: var(--soft); border-radius: 999px; margin-top: .3rem; overflow: hidden; }
-.track span { display: block; height: 100%; min-width: 3px; background: var(--accent); border-radius: 999px; }
-.chain { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.4rem; counter-reset: step; }
-.chain li { margin: 0; position: relative; background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--accent);
-  border-radius: .6rem; padding: .7rem .8rem .8rem; font-size: .9rem; }
-.chain li.read { border-top-color: var(--c-open); border-style: dashed; border-top-style: solid; }
-.chain li:not(:last-child)::after { content: "→"; position: absolute; right: -1.15rem; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 1.1rem; }
-.chain .k { display: block; font-weight: 700; font-size: 1rem; color: var(--ink); }
-.chain .who { display: inline-block; margin: .3rem 0 .35rem; padding: .05rem .5rem; border-radius: 999px; font-size: .78rem; font-weight: 650;
-  background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
-.chain li.read .who { background: var(--open-bg); color: var(--open); }
-.chain .d { color: var(--muted); display: block; line-height: 1.4; }
-@media (max-width: 860px) { .chain { grid-template-columns: 1fr; gap: 1.3rem; }
-  .chain li:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -1.35rem; transform: translateX(-50%); } }
-.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: .8rem; }
-.steps svg { width: 100%; height: auto; display: block; overflow: visible; }
-.steps .line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-.steps .dot { fill: var(--accent); stroke: var(--panel); stroke-width: 2; }
-.steps .axis { stroke: var(--line); stroke-width: 1; }
-.steps text { font-size: 10.5px; fill: var(--muted); font-variant-numeric: tabular-nums; }
-.steps text.v { fill: var(--ink); }
-.steps text.now { fill: var(--ink); font-weight: 700; font-size: 11.5px; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.tag { display: inline-block; padding: .05rem .55rem; border-radius: 999px; font-size: .8rem; font-weight: 650; white-space: nowrap;
-  background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
-.tag.read { background: var(--open-bg); color: var(--open); } .tag.mech { background: var(--doc-bg); color: var(--muted); }
-.rechner { padding: 1.2rem 1.3rem; }
-.rechner .felder { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: .9rem 1.2rem; align-items: end; }
-.rechner label { display: grid; gap: .3rem; font-size: .95rem; font-weight: 600; }
-.rechner label[hidden] { display: none; }
-.rechner select, .rechner input { font: inherit; font-weight: 400; color: var(--ink); background: var(--bg); border: 1px solid var(--muted);
-  border-radius: .45rem; padding: .5rem .6rem; width: 100%; min-height: 2.75rem; }
-.ergebnis { border-top: 1px solid var(--line); margin-top: 1.2rem; padding-top: .6rem; min-height: 11rem; }
-.rechner-kopf { margin: .5rem 0; } .rechner-kopf .badge { font-size: 1.15rem; padding: .3rem 1rem; }
-.rechner-fehler { color: var(--open); font-weight: 600; }
-@media (max-width: 640px) { .hero { padding: 2.25rem 0 1.75rem; } .cards { grid-template-columns: repeat(2, 1fr); } h2 { font-size: 1.3rem; } }
-@media print { .toc, .hero-links, .skip { display: none; } .hero { background: #fff; color: #000; padding: 1rem 0; } .hero .lede, .chips li { color: #000; }
-  h2 { break-after: avoid; } .scroll { overflow: visible; border: 0; } tbody tr:nth-child(even) td { background: #fff; } }
+/* Seiten mit Inhaltsverzeichnis am Rand */
+.mit-rand { display:grid; grid-template-columns:12.5rem minmax(0, 1fr); gap:0 3.5rem; padding-top:2.5rem; }
+.rand { font:.93rem/1.4 var(--sans); position:sticky; top:0; align-self:start; max-height:100vh; overflow-y:auto; padding:.5rem 0 1.5rem; }
+.rand p { margin:1.4rem 0 .3rem; color:var(--leise); } .rand p:first-child { margin-top:0; }
+.rand ul { list-style:none; margin:0; padding:0; }
+.rand li { margin:0; }
+.rand a { display:block; padding:.22rem 0; color:var(--schrift); text-decoration:none; }
+.rand a:hover { text-decoration:underline; }
+.rand a[aria-current] { font-weight:700; }
+.rand ul ul { margin:.1rem 0 .6rem; padding-left:.75rem; border-left:1px solid var(--linie); }
+.rand ul ul a { color:var(--leise); font-size:.88rem; }
+
+/* Startseite */
+.auftakt { padding-top:3rem; }
+.auftakt p { font-size:1.2rem; line-height:1.45; }
+.rechner-abschnitt { border-top:1px solid var(--strich); margin-top:2.75rem; padding-top:1.25rem; }
+.rechner-abschnitt > h2 { margin-top:0; }
+.abschnitt { display:grid; grid-template-columns:15rem minmax(0, 1fr); gap:0 3.5rem; border-top:1px solid var(--strich); margin-top:3.5rem; padding-top:1.25rem; }
+.abschnitt > h2 { margin:0; font-size:1.3rem; }
+.abschnitt > div > :first-child { margin-top:0; }
+.paare { margin:1.25rem 0; }
+.paare > div { display:grid; grid-template-columns:11rem minmax(0, 1fr); gap:0 1.5rem; border-top:1px solid var(--linie); padding:.7rem 0; }
+.paare dt { font-weight:700; }
+.paare dd { margin:0; max-width:36rem; }
+
+/* Rechner: links die Angaben, rechts das Ergebnis */
+.rechner { display:grid; grid-template-columns:minmax(0, 5fr) minmax(0, 6fr); gap:0 3.5rem; margin:1.5rem 0 0;
+  grid-template-areas:"form ergebnis" "vorbehalt ergebnis"; grid-template-rows:auto 1fr; }
+.rechner form { grid-area:form; } .ergebnis { grid-area:ergebnis; } .vorbehalt { grid-area:vorbehalt; margin:.5rem 0 0; font-size:.88rem; }
+.rechner form { font-family:var(--sans); font-size:.97rem; line-height:1.4; }
+.rechner form[hidden], .rechner [hidden] { display:none; }
+.rechner fieldset { border:0; margin:0 0 1.35rem; padding:0; min-width:0; }
+.rechner legend { padding:0; font-weight:700; margin-bottom:.35rem; }
+.rechner .hilfe { display:block; font-weight:400; color:var(--leise); font-size:.9rem; }
+.wahl { display:flex; flex-wrap:wrap; gap:0 1.4rem; }
+.wahl label { display:flex; align-items:center; gap:.45rem; min-height:2.5rem; cursor:pointer; }
+.wahl input { width:1.1rem; height:1.1rem; margin:0; accent-color:var(--verweis); }
+.reihe { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem .7rem; }
+.reihe label { display:flex; align-items:center; gap:.5rem; }
+.reihe input { font:inherit; color:var(--schrift); background:var(--papier); border:1px solid var(--leise); border-radius:2px; padding:.5rem .6rem; min-height:2.75rem; width:9.5rem; }
+.reihe input.kurz { width:4rem; }
+.ergebnis { background:var(--grund); padding:1.4rem 1.6rem 1.2rem; align-self:start; min-height:26rem; }
+.ergebnis > :first-child { margin-top:0; }
+.ergebnis ul { list-style:none; padding:0; }
+.ergebnis li { border-top:1px solid var(--linie); margin:0; padding:.55rem 0; }
+.rechner-kopf { font-size:1.65rem; line-height:1.2; font-weight:700; margin:0 0 .75rem; }
+.rechner-kopf .badge { font:inherit; white-space:normal; }
+.rechner-fehler { font-weight:700; }
+.skala { position:relative; height:5.2rem; margin:1rem 0 .5rem; font:.82rem/1.25 var(--sans); font-variant-numeric:tabular-nums; }
+.skala.zweizeilig { height:7.2rem; }
+.skala .achse { position:absolute; left:0; right:0; top:2.6rem; height:1px; background:var(--strich); }
+.skala .spanne { position:absolute; top:2.35rem; height:.5rem; min-width:.5rem; background:var(--verweis); }
+.skala .punkt { margin-left:-.25rem; }
+.skala .marke-wert { position:absolute; top:1.9rem; height:1.4rem; width:1px; background:var(--strich); }
+.skala .marke-wert.tief { height:3.5rem; }
+.skala span { position:absolute; z-index:1; white-space:nowrap; }
+.skala .wert { top:.6rem; color:var(--verweis); font-weight:700; }
+.skala .name { top:3.4rem; background:var(--grund); padding:0 .25rem; } .skala .name.tief { top:5.4rem; }
+
+/* Tabellen */
+.scroll { overflow-x:auto; margin:1.1rem 0; }
+table { border-collapse:collapse; width:100%; font:.9rem/1.45 var(--sans); }
+th, td { text-align:left; vertical-align:top; padding:.5rem 1.1rem .5rem 0; border-bottom:1px solid var(--linie); }
+th:last-child, td:last-child { padding-right:0; }
+th { border-bottom-color:var(--strich); font-weight:700; vertical-align:bottom; }
+th.num, td.num { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+td:first-child code:not([id]) { white-space:nowrap; }
+td .reason { font-size:.85rem; margin-top:.15rem; }
+td.num .reason { white-space:normal; }
+tr.explain td { color:var(--offen); padding-top:0; }
+tr:has(+ tr.explain) td { border-bottom:0; }
+.badge { font-family:var(--sans); font-weight:700; white-space:nowrap; }
+.badge.ober { color:var(--ober); } .badge.unter { color:var(--unter); } .badge.open { color:var(--offen); }
+.badge.documented { color:var(--leise); font-weight:400; }
+.tag { white-space:nowrap; font-weight:700; }
+.tag.mech { font-weight:400; } .tag.read { font-weight:400; font-style:italic; }
+dt .tag { font-weight:700; }
+
+/* Aufklapper */
+details { border-top:1px solid var(--linie); margin:0; }
+details + :not(details) { margin-top:1.25rem; }
+details + p, details + .scroll { border-top:1px solid var(--linie); padding-top:.75rem; margin-top:0; }
+summary { cursor:pointer; padding:.6rem 0; color:var(--verweis); }
+summary:hover { text-decoration:underline; text-underline-offset:.15em; }
+.fold-hint { margin-left:.75rem; } .fold-hint .badge { font-size:.85rem; }
+details > .scroll { margin-top:.25rem; }
+details[open] { padding-bottom:1rem; }
+
+/* Belege */
+.kennzahlen { margin:1rem 0; max-width:42rem; }
+.card { display:grid; grid-template-columns:7rem 1fr; gap:1.25rem; border-bottom:1px solid var(--linie); padding:.4rem 0; }
+.card .n { text-align:right; font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.spalten { display:grid; grid-template-columns:repeat(auto-fit, minmax(15rem, 1fr)); gap:0 2.5rem; }
+.spalten h3 { margin-top:1rem; }
+.note { max-width:42rem; margin:1.25rem 0; padding:.9rem 0; border-top:1px solid var(--strich); border-bottom:1px solid var(--strich); }
+figure { margin:1.75rem 0; }
+figcaption { max-width:42rem; margin-top:.75rem; }
+.fig-title { font-weight:700; margin:0 0 .4rem; }
+.split { display:grid; grid-template-columns:repeat(auto-fit, minmax(17rem, 1fr)); gap:1.5rem 2.5rem; }
+.seg { display:flex; gap:2px; height:1rem; }
+.seg span { display:block; min-width:3px; }
+.s-ober { background:var(--f-ober); } .s-unter { background:var(--f-unter); } .s-open { background:var(--f-offen); }
+.legend { list-style:none; display:flex; flex-wrap:wrap; gap:.1rem 1.1rem; margin:.45rem 0 0; padding:0; font:.88rem/1.5 var(--sans); }
+.legend li { margin:0; } .legend i { display:inline-block; width:.7rem; height:.7rem; margin-right:.4rem; }
+.meters { display:grid; gap:.9rem; font:.92rem/1.4 var(--sans); }
+.meter .row { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 1rem; }
+.meter .row b { font-weight:400; }
+.track { height:.4rem; background:var(--grund); margin-top:.25rem; }
+.track span { display:block; height:100%; min-width:2px; background:var(--strich); }
+.chain { list-style:none; counter-reset:glied; padding:0; margin:0; max-width:none; border-top:1px solid var(--strich); }
+.chain li { counter-increment:glied; display:grid; grid-template-columns:1.5rem 7rem 8.5rem minmax(0, 1fr); gap:0 1rem; margin:0; padding:.6rem 0; border-bottom:1px solid var(--linie); }
+.chain li::before { content:counter(glied); color:var(--leise); }
+.chain .k { font-weight:700; }
+.chain .read .who { font-style:italic; }
+.steps { display:grid; grid-template-columns:repeat(auto-fit, minmax(19rem, 1fr)); gap:1.5rem 2.5rem; }
+.steps svg { width:100%; height:auto; display:block; overflow:visible; }
+.steps .line { fill:none; stroke:var(--strich); stroke-width:1.5; }
+.steps .dot { fill:var(--papier); stroke:var(--strich); stroke-width:1.5; }
+.steps .axis { stroke:var(--linie); stroke-width:1; }
+.steps text { font:11.5px var(--sans); fill:var(--leise); font-variant-numeric:tabular-nums; }
+.steps text.v { fill:var(--schrift); } .steps text.now { fill:var(--schrift); font-weight:700; }
+.lotgrid { display:grid; grid-template-columns:repeat(auto-fit, minmax(20rem, 1fr)); gap:0 3rem; }
+.lotgrid .panel { border-top:1px solid var(--strich); padding:.75rem 0 1.5rem; }
+.lotgrid h3 { margin:0 0 .3rem; font-size:1rem; }
+.doc hr { border:0; border-top:1px solid var(--linie); margin:2.5rem 0; }
+
+@media (max-width:860px) {
+  .mit-rand { display:block; padding-top:1.25rem; }
+  .rand { position:static; max-height:none; border-bottom:1px solid var(--linie); margin-bottom:2rem; padding-bottom:1rem; }
+  .rand > ul { columns:2; column-gap:1.5rem; } .rand li { break-inside:avoid; } .rand ul ul { display:none; }
+  .rand a { padding:.4rem 0; }
+  .rechner, .abschnitt { grid-template-columns:minmax(0, 1fr); }
+  .rechner { grid-template-areas:"form" "ergebnis" "vorbehalt"; grid-template-rows:none; }
+  .vorbehalt { margin-top:1rem; }
+  .ergebnis { margin:0 -1.25rem; padding:1.25rem; min-height:0; }
+  .abschnitt > h2 { font-size:1.5rem; margin-bottom:.75rem; }
+}
+@media (max-width:560px) {
+  .wrap { padding-left:1.25rem; padding-right:1.25rem; }
+  .auftakt { padding-top:2rem; }
+  .kopf a { padding:.4rem 0; } .kopf nav { gap:0 1.1rem; }
+  .paare > div { grid-template-columns:1fr; gap:.15rem; }
+  .chain li { grid-template-columns:1.5rem 1fr auto; } .chain .d { grid-column:2 / -1; }
+  .card { grid-template-columns:5.5rem 1fr; }
+}
+@media print {
+  .kopf nav, .rand, .skip { display:none; } .mit-rand { display:block; } .scroll { overflow:visible; } h2 { break-after:avoid; }
+}
 </style>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">Zum Inhalt springen</a>
-<header class="hero hero-small">
-<div class="wrap">
-<p class="eyebrow">AustrianLegalLean · Dokumentation</p>
-<p class="hero-links"><a class="button" href="index.html">Zur Startseite</a>
-<a class="button ghost" href="https://github.com/devskale/lean4austrianlaw/blob/main/docs/intro.md">Im Repository ansehen</a></p>
-</div>
-</header>
-<nav class="toc" aria-label="Inhalt"><div class="wrap"><a href="index.html">Startseite</a><a href="intro.html">Intro</a><a href="methodik.html">Methodik</a><a href="quellen.html">Quellen</a><a href="modell.html">Modell und Grenzen</a><a href="lean-nachweise.html">Lean-Nachweise im Vergleich</a><a href="review-bogen.html">Review-Bogen</a><a href="notizen.html">Beobachten</a></div></nav>
-<main id="main" class="wrap doc">
+<header class="kopf"><div class="wrap"><a class="marke" href="index.html">AustrianLegalLean</a>
+<nav aria-label="Hauptnavigation"><a href="index.html#rechner">Vergabe</a><a href="index.html#mietrechner">Mietvertrag</a><a href="index.html#befunde">Befunde</a><a href="index.html#daten">Daten</a><a href="methodik.html">Methodik</a><a href="belege.html">Belege</a><a href="https://github.com/devskale/lean4austrianlaw">GitHub</a></nav></div></header>
+<div class="wrap mit-rand">
+<nav class="rand" aria-label="Verzeichnis"><p>Dokumentation</p><ul><li><a href="intro.html" aria-current=page>Intro</a><ul><li><a href="#worum-es-geht">Worum es geht</a></li><li><a href="#woher-der-text-kommt">Woher der Text kommt</a></li><li><a href="#was-wir-beweisen">Was wir beweisen</a></li><li><a href="#wie-wir-vorgehen">Wie wir vorgehen</a></li><li><a href="#was-kein-beweis-kann">Was kein Beweis kann</a></li><li><a href="#stand">Stand</a></li></ul></li><li><a href="methodik.html">Methodik</a></li><li><a href="quellen.html">Quellen</a></li><li><a href="modell.html">Modell und Grenzen</a></li><li><a href="lean-nachweise.html">Lean-Nachweise im Vergleich</a></li><li><a href="review-bogen.html">Review-Bogen</a></li><li><a href="notizen.html">Beobachten</a></li></ul></nav>
+<main id="main" class="doc">
 <h1 id="intro">Intro</h1>
 <h2 id="worum-es-geht">Worum es geht</h2>
 <p>Gesetze sind Text. Wir übersetzen einzelne Vorschriften so in eine Form, dass ein Computer sie streng nachrechnen kann. Die Sprache dafür heißt <a href="https://lean-lang.org/">Lean 4</a>. Sie ist ein Programm mit einem eingebauten <a href="https://de.wikipedia.org/wiki/Lean_%28Beweisassistent%29">Beweisprüfer</a>: Er akzeptiert nur, was wirklich stimmt.</p>
-<p>Unser erstes Beispiel ist das Vergaberecht: <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=20010295">§ 12 BVergG 2018</a> sagt, ab welchem Auftragswert eine Vergabe im „Oberschwellenbereich&quot; liegt. Etwa: Liegt ein Lieferauftrag einer zentralen Bundesbehörde am 10.12.2026 bei 139 999 €, bleibt er unter der Schwelle von 140 000 €, also Unterschwellenbereich.</p>
+<p>Unser erstes Beispiel ist das Vergaberecht: <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=20010295">§ 12 BVergG 2018</a> sagt, ab welchem Auftragswert eine Vergabe im „Oberschwellenbereich&quot; liegt. Etwa: Liegt ein Lieferauftrag einer zentralen Bundesbehörde am 10.12.2026 bei 139 999 €, bleibt er unter der Schwelle von 140 000 €, also Unterschwellenbereich.</p>
 <h2 id="woher-der-text-kommt">Woher der Text kommt</h2>
 <p>Aus dem <a href="https://www.ris.bka.gv.at/">RIS</a>, dem öffentlichen Rechtsinformationssystem des Bundes. Wir speichern die Gesetzestexte mit einer Prüfsumme (<a href="https://de.wikipedia.org/wiki/SHA-2">SHA-256</a>), damit nachprüfbar ist, welche Fassung wir verwendet haben: 15 Gesetze und die fünf <a href="https://www.ris.bka.gv.at/eli/bgbl/II/2026/214">Kundmachungen zu den Schwellenwerten</a>, Fassung vom 10.12.2026 samt Fassungsverlauf.</p>
 <h2 id="was-wir-beweisen">Was wir beweisen</h2>
-<ol><li><strong>Einzelne Fälle.</strong> 36 Beispielfälle werden vom Beweisprüfer durchgerechnet. Er bestätigt zum Beispiel: genau 140 000 € ergibt Oberschwellenbereich, 139 999 € ergibt Unterschwellenbereich.</li><li><strong>Eigenschaften der Regeln, für alle möglichen Fälle.</strong> Das ist der eigentliche Kern. Drei Beispiele:<ul><li>Sagt das Programm „sicher&quot;, ist das Ergebnis unter jeder denkbaren Bewertung der ungeklärten Punkte gleich.</li><li>Sagt es „offen&quot;, gibt es wirklich einen Grund dafür.</li><li>Am Tag, an dem eine Änderung in Kraft tritt, gilt bereits der neue Wert, am Tag davor noch der alte.</li></ul></li><li><strong>Struktur des Gesetzes.</strong> Vom ganzen Gesetz wird geprüft, ob jeder Paragraph da ist und keine Nummer fehlt. Und ob jeder Verweis innerhalb des Gesetzes eine geltende Stelle nennt. Im <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=10001622">ABGB</a> sind drei Verweise ohne Ziel: § 870 verweist auf den 1938 aufgehobenen § 55, § 904 auf den aufgehobenen § 704, § 953 auf den aufgehobenen § 952. Auf der Ebene der Absätze und Ziffern sind es 17 Verweise in den Vergabegesetzen, mehrere davon seit der Novelle 2026.</li></ol>
+<ol><li><strong>Einzelne Fälle.</strong> 36 Beispielfälle werden vom Beweisprüfer durchgerechnet. Er bestätigt zum Beispiel: genau 140 000 € ergibt Oberschwellenbereich, 139 999 € ergibt Unterschwellenbereich.</li><li><strong>Eigenschaften der Regeln, für alle möglichen Fälle.</strong> Das ist der eigentliche Kern. Drei Beispiele:<ul><li>Sagt das Programm „sicher&quot;, ist das Ergebnis unter jeder denkbaren Bewertung der ungeklärten Punkte gleich.</li><li>Sagt es „offen&quot;, gibt es wirklich einen Grund dafür.</li><li>Am Tag, an dem eine Änderung in Kraft tritt, gilt bereits der neue Wert, am Tag davor noch der alte.</li></ul></li><li><strong>Struktur des Gesetzes.</strong> Vom ganzen Gesetz wird geprüft, ob jeder Paragraph da ist und keine Nummer fehlt. Und ob jeder Verweis innerhalb des Gesetzes eine geltende Stelle nennt. Im <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=10001622">ABGB</a> sind drei Verweise ohne Ziel: § 870 verweist auf den 1938 aufgehobenen § 55, § 904 auf den aufgehobenen § 704, § 953 auf den aufgehobenen § 952. Auf der Ebene der Absätze und Ziffern sind es 17 Verweise in den Vergabegesetzen, mehrere davon seit der Novelle 2026.</li></ol>
 <h2 id="wie-wir-vorgehen">Wie wir vorgehen</h2>
 <ol><li><strong>Quelle sichern.</strong> Gesetzestext aus dem RIS holen, archivieren, Prüfsumme bilden.</li><li><strong>Aussagen aufschreiben.</strong> Für jede einzelne Aussage notieren wir, wo sie im Text steht, und zitieren sie wörtlich.</li><li><strong>In Lean übersetzen.</strong> Wir schreiben die Zahlen und Regeln als Definitionen auf, zum Beispiel: „Oberschwellenbereich, wenn der Wert mindestens dem Schwellenwert entspricht.&quot;</li><li><strong>Beweisen.</strong> Die allgemeinen Eigenschaften werden als Sätze formuliert und bewiesen. Die Fälle lässt der Prüfer rechnen.</li><li><strong>Die Prüfung prüfen.</strong> Ein Skript liest die Beweisprotokolle und achtet darauf, dass nur die drei Grundaxiome von Lean vorkommen. Ein zweites Skript gleicht jede Zahl im Modell mit dem Gesetzestext ab. Versuchen wir, eine Zahl oder ein Zitat zu ändern, schlägt die Prüfung fehl.</li><li><strong>Ehrlich trennen.</strong> Wir legen offen, was bewiesen ist, was nur gelesen und dokumentiert ist und was eine Annahme ist.</li></ol>
 <h2 id="was-kein-beweis-kann">Was kein Beweis kann</h2>
 <p>Der Beweis zeigt, dass unser Modell fehlerfrei rechnet. Er zeigt nicht, dass wir das Gesetz richtig gelesen haben, und nicht, dass die Tatsachen eines echten Falls stimmen. Der Beweisprüfer ist wie ein korrekt rechnender Taschenrechner: Ob die richtige Formel eingegeben wurde, entscheidet der Mensch. Deshalb ist jede Lesart für jeden nachlesbar.</p>
 <h2 id="stand">Stand</h2>
-<p>Archiviert und strukturell geprüft sind 15 Gesetze und fünf Kundmachungen. Vergabe- und Zivilrecht (<a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=20010295">BVergG 2018</a>, <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=20010294">BVergGKonz 2018</a>, <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=20007693">BVergGVS 2012</a>, <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=10001622">ABGB</a>). Dazu das Mietrechtsgesetz (<a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=10002531">MRG</a>) und die Bauordnungen von <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrW&amp;Gesetzesnummer=20000006">Wien</a>, Niederösterreich, Oberösterreich, der Steiermark, Tirol, Kärnten, Salzburg (zwei Gesetze), Vorarlberg und dem Burgenland. Baurecht ist Landesrecht, ein österreichisches Baugesetz gibt es nicht; alle neun Länder sind erfasst. Inhaltlich bearbeitet sind sieben Paragraphen: die §§ 12 bis 16 BVergG 2018 (fünf von 382) und die §§ 29 und 49k MRG (Mindestbefristung). Was auf jeder der fünf Ebenen geprüft wird, wo die Grenzen sind und warum diese Gesetze, steht in der <a href="methodik.html">Methodik</a>; die Zahlen und Nachweise auf der <a href="https://devskale.github.io/lean4austrianlaw/docs/site/">Startseite</a>.</p>
+<p>Archiviert und strukturell geprüft sind 15 Gesetze und fünf Kundmachungen. Vergabe- und Zivilrecht (<a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=20010295">BVergG 2018</a>, <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=20010294">BVergGKonz 2018</a>, <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=20007693">BVergGVS 2012</a>, <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=10001622">ABGB</a>). Dazu das Mietrechtsgesetz (<a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=10002531">MRG</a>) und die Bauordnungen von <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrW&amp;Gesetzesnummer=20000006">Wien</a>, Niederösterreich, Oberösterreich, der Steiermark, Tirol, Kärnten, Salzburg (zwei Gesetze), Vorarlberg und dem Burgenland. Baurecht ist Landesrecht, ein österreichisches Baugesetz gibt es nicht; alle neun Länder sind erfasst. Inhaltlich bearbeitet sind sieben Paragraphen: die §§ 12 bis 16 BVergG 2018 (fünf von 382) und die §§ 29 und 49k MRG (Mindestbefristung). Was auf jeder der fünf Ebenen geprüft wird, wo die Grenzen sind und warum diese Gesetze, steht in der <a href="methodik.html">Methodik</a>; die Zahlen und Nachweise auf der <a href="https://devskale.github.io/lean4austrianlaw/docs/site/">Startseite</a>.</p>
 </main>
+</div>
 <footer><div class="wrap">
-Quelle dieser Seite: <code>docs/intro.md</code> im Repository, gerendert durch <code>scripts/render_site.py</code>.
+Quelle dieser Seite: <a href="https://github.com/devskale/lean4austrianlaw/blob/main/docs/intro.md"><code>docs/intro.md</code></a> im Repository.
 </div></footer>
+
 </body>
 </html>

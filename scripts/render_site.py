@@ -13,411 +13,17 @@ import sys
 from pathlib import Path
 
 from fetch_sources import slug as file_slug
+from site_markdown import PAGES, REPO, link, markdown
+from site_parts import (badge, card, case_table, chain_figure, day, e, euro, fold, meter, outcome_bar, page, reasons, step_chart,
+                        table)
 
 ROOT = Path(__file__).resolve().parents[1]
 TARGET = ROOT / "docs/site/index.html"
-
-
-def e(text):
-    return html.escape(str(text), quote=True)
-
-
-def euro(amount):
-    return f"{int(amount):,}".replace(",", "\u00a0")
-
-
-def day(iso):
-    return f"{int(iso[8:10])}.{int(iso[5:7])}.{iso[0:4]}" if iso else "–"
-
-
-def table(headers, rows, numeric=()):
-    """Tabellenzeilen; Spalten in `numeric` werden rechtsbündig."""
-    head = "".join(f'<th class="num">{e(h)}</th>' if i in numeric else f"<th>{e(h)}</th>"
-                   for i, h in enumerate(headers))
-    body = "".join(
-        "<tr>" + "".join(f'<td class="num">{cell}</td>' if i in numeric else f"<td>{cell}</td>"
-                        for i, cell in enumerate(row)) + "</tr>"
-        for row in rows)
-    return f'<div class="scroll"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
-
-
-def fold(summary, body, opened=False, hint=""):
-    """Aufklappbarer Block ohne JavaScript; `summary` ist bereits HTML."""
-    hint_html = f'<span class="fold-hint">{e(hint)}</span>' if hint else ""
-    return (f'<details class="fold"{" open" if opened else ""}><summary><span class="fold-title">{summary}</span>'
-            f'{hint_html}</summary>{body}</details>')
-
-
-def case_table(cases, category, basis):
-    """Falltabelle in sechs Spalten; offene Gründe stehen in einer eigenen Zeile."""
-    rows = []
-    for case in cases:
-        kind = case["kindText"] + (" · Anhang XVI" if case["socialServices"] else
-                                   " · Anhang XVI ungeklärt" if case["kind"] == "services" and case.get("annexXVI") == "unknown" else
-                                   " · Anhang XVI strittig" if case["kind"] == "services" and case.get("annexXVI") == "disputed" else "")
-        cat = category(case)
-        auftrag = e(kind) + (f'<div class="reason">{e(cat)}</div>' if cat != "–" else "")
-        if case["valueLow"] == case["valueHigh"]:
-            value = euro(case["valueLow"]) + " Euro"
-        else:
-            value = euro(case["valueLow"]) + " bis " + euro(case["valueHigh"]) + " Euro"
-        schwelle = (e(" / ".join(candidate["text"] for candidate in case["candidates"]))
-                    + f'<div class="reason">{e(basis(case))}</div>')
-        rows.append(
-            f'<tr><td><code>{e(case["id"])}</code></td><td>{auftrag}</td><td class="num">{e(day(case["on"]))}</td>'
-            f'<td class="num">{e(value)}</td><td class="num">{schwelle}</td><td>{badge(case["finding"])}</td></tr>')
-        if case["finding"]["status"] == "open" and case["finding"]["reasons"]:
-            rows.append('<tr class="explain"><td colspan="6">Offen: '
-                        + e("; ".join(case["finding"]["reasons"])) + "</td></tr>")
-    head = "".join(f'<th class="num">{e(h)}</th>' if h in ("Stichtag", "Geschätzter Wert", "Schwellenwert")
-                   else f"<th>{e(h)}</th>"
-                   for h in ["Fall", "Auftrag", "Stichtag", "Geschätzter Wert", "Schwellenwert", "Ergebnis"])
-    return (f'<div class="scroll"><table><thead><tr>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
-
-
-def badge(finding):
-    if finding["status"] == "certain":
-        label = "Oberschwellenbereich" if finding["range"] == "ober" else "Unterschwellenbereich"
-        return f'<span class="badge {e(finding["range"])}">{label}</span>'
-    return '<span class="badge open">offen</span>'
-
-
-def reasons(finding):
-    if finding["status"] == "certain" or not finding["reasons"]:
-        return ""
-    return '<div class="reason">' + e("; ".join(finding["reasons"])) + "</div>"
-
-
-REPO = "https://github.com/devskale/lean4austrianlaw/blob/main"
-PAGES = {
-    "docs/intro.md": ("intro.html", "Intro"),
-    "docs/methodik.md": ("methodik.html", "Methodik"),
-    "docs/quellen.md": ("quellen.html", "Quellen"),
-    "docs/modell.md": ("modell.html", "Modell und Grenzen"),
-    "docs/lean-nachweise.md": ("lean-nachweise.html", "Lean-Nachweise im Vergleich"),
-    "docs/review-bogen.md": ("review-bogen.html", "Review-Bogen"),
-    "NOTES.md": ("notizen.html", "Beobachten"),
-}
-
-
-def link(path, text=None):
-    """Verweis auf eine Repository-Datei: Dokumentation liegt als Seite der Website bereit,
-    andere Dateien auf GitHub, Berichte relativ zur ausgelieferten Website."""
-    text = text or path.rsplit("/", 1)[-1]
-    if path in PAGES:
-        return f'<a href="{PAGES[path][0]}">{e(text)}</a>'
-    if path.endswith(".md"):
-        return f'<a href="{REPO}/{e(path)}">{e(text)}</a>'
-    return f'<a href="../../{e(path)}">{e(text)}</a>'
-
-
-CSS = """
-:root {
-  --bg:#fbfcfd; --panel:#ffffff; --ink:#15202b; --muted:#5b6773; --line:#dde3e8; --soft:#eef2f5;
-  --accent:#0b5cad; --accent-2:#0e7c86; --hero:#0f2233; --hero-ink:#eaf2f8; --hero-muted:#9fb3c2;
-  --ober-bg:#fde6df; --ober:#9a3412; --unter-bg:#dcf3e6; --unter:#166534; --open-bg:#fff2c2; --open:#7a5600;
-  --doc-bg:#e7ecf0; --focus:#8bbcf5; --c-ober:#f47230; --c-unter:#00b894; --c-open:#f2a600; color-scheme: light dark;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg:#0e1419; --panel:#151d24; --ink:#e6edf2; --muted:#9aa8b4; --line:#27333d; --soft:#1a242d;
-    --accent:#74b5ff; --accent-2:#5fd3dd; --hero:#0a131a; --hero-ink:#eaf2f8; --hero-muted:#8fa3b3;
-    --ober-bg:#4a2418; --ober:#ffb59d; --unter-bg:#143a26; --unter:#8ee2b4; --open-bg:#4a3b0a; --open:#ffd97a;
-    --doc-bg:#26323c; --focus:#74b5ff; --c-ober:#e76624; --c-unter:#00a888; --c-open:#d28e05;
-  }
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  color:var(--ink); background:var(--bg); line-height:1.6; font-size:16px; }
-a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
-a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
-.wrap { max-width: 74rem; margin: 0 auto; padding: 0 1.25rem; }
-.skip { position:absolute; left:-999px; top: 0; background: var(--accent); color:#fff; padding:.5rem 1rem; z-index: 20; }
-.skip:focus { left: 1rem; }
-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: .9em;
-  background: var(--soft); padding: .08rem .35rem; border-radius: .3rem; }
-pre { background: var(--soft); border: 1px solid var(--line); border-radius: .6rem; padding: .8rem 1rem; overflow-x: auto;
-  font-size: .9rem; line-height: 1.5; }
-pre code { background: none; padding: 0; }
-
-.hero { background: linear-gradient(135deg, var(--hero) 0%, #16374f 60%, #1b4a5a 100%); color: var(--hero-ink); padding: 3.25rem 0 2.5rem; }
-@media (prefers-color-scheme: dark) { .hero { background: linear-gradient(135deg, var(--hero) 0%, #102b3d 60%, #123f4a 100%); } }
-.eyebrow { margin: 0 0 .75rem; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--hero-muted); font-weight: 600; }
-.hero h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; letter-spacing: -.01em; font-weight: 750; }
-.hero .lede { margin: 1rem 0 0; max-width: 46rem; font-size: 1.1rem; color: var(--hero-ink); }
-.hero .lede strong { color: #fff; }
-.chips { list-style: none; margin: 1.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
-.chips li { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); color: var(--hero-ink);
-  padding: .3rem .8rem; border-radius: 999px; font-size: .92rem; }
-.chips li b { color: #fff; font-weight: 650; }
-.hero-links { margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: .6rem; }
-.button { display: inline-block; padding: .5rem 1rem; border-radius: .5rem; background: #fff; color: #0f2233; font-weight: 600; text-decoration: none; }
-.button:hover { background: #eaf2f8; }
-.button.ghost { background: transparent; color: var(--hero-ink); border: 1px solid rgba(255,255,255,.45); }
-.button.ghost:hover { background: rgba(255,255,255,.1); }
-
-.toc { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-.toc .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem 1.1rem; padding-top: .55rem; padding-bottom: .55rem; }
-.toc .group { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.toc .break { flex-basis: 100%; height: 0; }
-@media (max-width: 860px) { .toc .wrap { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; white-space: nowrap;
-  -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); padding-right: 2.5rem; }
-  .toc .wrap::-webkit-scrollbar { display: none; } .toc .break { display: none; } .toc .group { margin-left: .4rem; } }
-.totop { position: fixed; right: 1rem; bottom: 1rem; z-index: 11; width: 2.6rem; height: 2.6rem; display: grid; place-items: center;
-  border-radius: 50%; background: var(--panel); border: 1px solid var(--line); color: var(--accent); text-decoration: none; font-size: 1.2rem;
-  box-shadow: 0 2px 10px rgba(0,0,0,.12); }
-.totop:hover { background: var(--accent); color: #fff; }
-.card h3 { margin: 0 0 .4rem; } .card ul { margin: 0; padding-left: 1.1rem; }
-.divider { display: flex; align-items: center; gap: 1rem; margin: 3.5rem 0 0; color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
-.divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-details.fold { padding: 0; margin: .7rem 0; overflow: hidden; }
-details.fold > summary { list-style: none; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; padding: .65rem .95rem; color: var(--ink); }
-details.fold > summary::-webkit-details-marker { display: none; }
-details.fold > summary::before { content: "▸"; color: var(--accent); width: 1em; transition: transform .15s; }
-details.fold[open] > summary::before { transform: rotate(90deg); }
-details.fold > summary:hover { background: color-mix(in srgb, var(--accent) 7%, transparent); }
-details.fold > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-details.fold[open] > summary { border-bottom: 1px solid var(--line); }
-.fold-title { font-weight: 650; } .fold-title code { font-weight: 500; }
-.fold-hint { margin-left: auto; color: var(--muted); font-size: .88rem; font-weight: 400; display: flex; gap: .35rem; flex-wrap: wrap; align-items: center; }
-details.fold > .scroll { border: 0; border-radius: 0; margin: 0; }
-details.fold > p, details.fold > pre, details.fold > details { margin-left: .95rem; margin-right: .95rem; }
-.lotgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin: 1rem 0; align-items: start; }
-.lotgrid .panel { margin: 0; padding: .85rem 1rem .4rem; }
-.lotgrid h3 { margin: 0 0 .3rem; font-size: 1rem; }
-.lotgrid p { margin: .3rem 0; font-size: .95rem; }
-.lotgrid .scroll { margin: .6rem -1rem 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
-@media (max-width: 860px) { .lotgrid { grid-template-columns: 1fr; } }
-.toc a { font-size: .93rem; text-decoration: none; color: var(--ink); padding: .15rem 0; border-bottom: 2px solid transparent; }
-.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
-
-main { padding-bottom: 2rem; }
-h2 { margin: 3rem 0 .75rem; font-size: 1.45rem; line-height: 1.25; letter-spacing: -.005em; display: flex; align-items: center; gap: .6rem;
-  scroll-margin-top: 4rem; }
-h2::before { content: ""; width: .9rem; height: .9rem; border-radius: .25rem; background: linear-gradient(135deg, var(--accent), var(--accent-2)); flex: none; }
-h3 { margin: 2rem 0 .4rem; font-size: 1.08rem; scroll-margin-top: 4rem; }
-p { max-width: 48rem; }
-.lede-text { font-size: 1.05rem; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .8rem; margin: 1.25rem 0; }
-.card { background: var(--panel); border: 1px solid var(--line); border-radius: .75rem; padding: .9rem 1.1rem;
-  box-shadow: 0 1px 2px rgba(0,0,0,.04); position: relative; overflow: hidden; }
-.card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, var(--accent), var(--accent-2)); }
-.card .n { font-size: 1.85rem; font-weight: 700; line-height: 1.15; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
-.card .l { color: var(--muted); font-size: .95rem; margin-top: .15rem; }
-.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: .6rem; background: var(--panel); margin: .9rem 0; }
-table { border-collapse: collapse; width: 100%; font-size: .94rem; }
-th, td { border-bottom: 1px solid var(--line); border-collapse: separate; padding: .45rem .7rem; text-align: left; vertical-align: top; }
-th { background: var(--soft); font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 650;
-  position: sticky; top: 0; }
-tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--soft) 45%, transparent); }
-tbody tr:hover td { background: color-mix(in srgb, var(--accent) 7%, transparent); }
-tr:last-child td { border-bottom: 0; }
-th.num, td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.badge { display: inline-block; padding: .1rem .6rem; border-radius: 999px; font-size: .84rem; font-weight: 600; white-space: nowrap; }
-.badge.ober { background: var(--ober-bg); color: var(--ober); }
-.badge.unter { background: var(--unter-bg); color: var(--unter); }
-.badge.open { background: var(--open-bg); color: var(--open); }
-.badge.documented { background: var(--doc-bg); color: var(--muted); }
-.reason { color: var(--muted); font-size: .9rem; margin-top: .2rem; }
-tr.explain td { background: color-mix(in srgb, var(--open-bg) 45%, transparent) !important; color: var(--ink); font-size: .92rem; }
-.note { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: .6rem; padding: .7rem 1rem; margin: 1rem 0; max-width: 48rem; }
-li { margin: .25rem 0; }
-details { border: 1px solid var(--line); border-radius: .6rem; padding: .4rem .9rem; margin: .6rem 0; background: var(--panel); }
-details[open] { padding-bottom: .6rem; }
-summary { cursor: pointer; color: var(--accent); font-weight: 600; }
-details > .scroll { border: 0; margin-bottom: 0; }
-footer { color: var(--muted); font-size: .92rem; border-top: 1px solid var(--line); margin-top: 2rem; padding: 1.5rem 0 3rem; }
-.hero-small { padding: 1.5rem 0 1.25rem; }
-.hero-small .hero-links { margin: .25rem 0 0; }
-.doc h1 { font-size: 2rem; margin: 1.75rem 0 .75rem; line-height: 1.2; }
-.doc p, .doc pre { max-width: 48rem; }
-.doc hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
-figure { margin: 1.25rem 0; }
-figcaption { color: var(--muted); font-size: .9rem; margin-top: .5rem; max-width: 48rem; }
-.fig-title { font-weight: 650; font-size: .98rem; margin: 0 0 .45rem; }
-.panel { background: var(--panel); border: 1px solid var(--line); border-radius: .75rem; padding: 1rem 1.1rem; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
-.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: .8rem; }
-.seg { display: flex; gap: 2px; height: 1.1rem; border-radius: 4px; overflow: hidden; }
-.seg span { display: block; min-width: 3px; }
-.s-ober { background: var(--c-ober); } .s-unter { background: var(--c-unter); } .s-open { background: var(--c-open); }
-.legend { list-style: none; display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; margin: .55rem 0 0; padding: 0; font-size: .9rem; color: var(--muted); }
-.legend li { margin: 0; display: flex; align-items: center; gap: .4rem; }
-.legend i { width: .7rem; height: .7rem; border-radius: 2px; display: inline-block; }
-.legend b { color: var(--ink); font-variant-numeric: tabular-nums; }
-.meters { display: grid; gap: .85rem; }
-.meter .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem 1rem; font-size: .93rem; align-items: baseline; }
-.meter .row span:last-child { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.meter .row b { color: var(--ink); }
-.track { height: .5rem; background: var(--soft); border-radius: 999px; margin-top: .3rem; overflow: hidden; }
-.track span { display: block; height: 100%; min-width: 3px; background: var(--accent); border-radius: 999px; }
-.chain { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.4rem; counter-reset: step; }
-.chain li { margin: 0; position: relative; background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--accent);
-  border-radius: .6rem; padding: .7rem .8rem .8rem; font-size: .9rem; }
-.chain li.read { border-top-color: var(--c-open); border-style: dashed; border-top-style: solid; }
-.chain li:not(:last-child)::after { content: "→"; position: absolute; right: -1.15rem; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 1.1rem; }
-.chain .k { display: block; font-weight: 700; font-size: 1rem; color: var(--ink); }
-.chain .who { display: inline-block; margin: .3rem 0 .35rem; padding: .05rem .5rem; border-radius: 999px; font-size: .78rem; font-weight: 650;
-  background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
-.chain li.read .who { background: var(--open-bg); color: var(--open); }
-.chain .d { color: var(--muted); display: block; line-height: 1.4; }
-@media (max-width: 860px) { .chain { grid-template-columns: 1fr; gap: 1.3rem; }
-  .chain li:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -1.35rem; transform: translateX(-50%); } }
-.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: .8rem; }
-.steps svg { width: 100%; height: auto; display: block; overflow: visible; }
-.steps .line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-.steps .dot { fill: var(--accent); stroke: var(--panel); stroke-width: 2; }
-.steps .axis { stroke: var(--line); stroke-width: 1; }
-.steps text { font-size: 10.5px; fill: var(--muted); font-variant-numeric: tabular-nums; }
-.steps text.v { fill: var(--ink); }
-.steps text.now { fill: var(--ink); font-weight: 700; font-size: 11.5px; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.tag { display: inline-block; padding: .05rem .55rem; border-radius: 999px; font-size: .8rem; font-weight: 650; white-space: nowrap;
-  background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
-.tag.read { background: var(--open-bg); color: var(--open); } .tag.mech { background: var(--doc-bg); color: var(--muted); }
-.rechner { padding: 1.2rem 1.3rem; }
-.rechner .felder { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: .9rem 1.2rem; align-items: end; }
-.rechner label { display: grid; gap: .3rem; font-size: .95rem; font-weight: 600; }
-.rechner label[hidden] { display: none; }
-.rechner select, .rechner input { font: inherit; font-weight: 400; color: var(--ink); background: var(--bg); border: 1px solid var(--muted);
-  border-radius: .45rem; padding: .5rem .6rem; width: 100%; min-height: 2.75rem; }
-.ergebnis { border-top: 1px solid var(--line); margin-top: 1.2rem; padding-top: .6rem; min-height: 11rem; }
-.rechner-kopf { margin: .5rem 0; } .rechner-kopf .badge { font-size: 1.15rem; padding: .3rem 1rem; }
-.rechner-fehler { color: var(--open); font-weight: 600; }
-@media (max-width: 640px) { .hero { padding: 2.25rem 0 1.75rem; } .cards { grid-template-columns: repeat(2, 1fr); } h2 { font-size: 1.3rem; } }
-@media print { .toc, .hero-links, .skip { display: none; } .hero { background: #fff; color: #000; padding: 1rem 0; } .hero .lede, .chips li { color: #000; }
-  h2 { break-after: avoid; } .scroll { overflow: visible; border: 0; } tbody tr:nth-child(even) td { background: #fff; } }
-"""
-
-
-def slug(title):
-    """Anker einer Überschrift, wie GitHub ihn bildet."""
-    cleaned = re.sub(r"[^\w\s-]", "", title.strip().lower(), flags=re.UNICODE)
-    return re.sub(r"\s+", "-", cleaned)
-
-
-def resolve_link(label, target, base):
-    """Verweise innerhalb eines Dokuments auflösen."""
-    if target.startswith(("http://", "https://", "mailto:")):
-        return f'<a href="{e(target)}">{e(label)}</a>'
-    path, _, anchor = target.partition("#")
-    if not path:
-        return f'<a href="#{e(anchor)}">{e(label)}</a>'
-    try:
-        relative_path = (ROOT / base / path).resolve().relative_to(ROOT).as_posix()
-    except ValueError:
-        return f'<a href="{REPO}/{e(path)}">{e(label)}</a>'
-    if relative_path in PAGES:
-        return f'<a href="{PAGES[relative_path][0]}{"#" + e(anchor) if anchor else ""}">{e(label)}</a>'
-    return f'<a href="{REPO}/{e(relative_path)}">{e(label)}</a>'
-
-
-def inline_markdown(text, base):
-    """Code, Fettdruck und Verweise innerhalb eines Absatzes."""
-    out = ""
-    for token in re.split(r"(`[^`]+`)", text):
-        if len(token) >= 2 and token.startswith("`") and token.endswith("`"):
-            out += "<code>" + e(token[1:-1]) + "</code>"
-        else:
-            escaped = e(token)
-            escaped = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", escaped)
-            # Label und Ziel sind schon maskiert; resolve_link maskiert genau einmal.
-            escaped = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)",
-                             lambda match: resolve_link(html.unescape(match.group(1)), html.unescape(match.group(2)),
-                                                        base), escaped)
-            escaped = re.sub(r"&lt;(https?://[^\s<>]+?)&gt;", r'<a href="\1">\1</a>', escaped)  # <https://…>
-            out += escaped
-    return out
-
-
-def list_html(items, base):
-    """Aufzählung mit einer Ebene verschachtelter Punkte."""
-    out, depth = [], 0
-    tag = "ol" if re.match(r"^\d+\. ", items[0]) else "ul"
-    out.append(f"<{tag}>")
-    for index, item in enumerate(items):
-        match = re.match(r"^(\s*)(?:- |\* |\d+\. )(.*)$", item)
-        level, text = len(match.group(1)) // 2, match.group(2)
-        if index == 0:
-            pass
-        elif level > depth:
-            out.append("<ul>")
-        elif level < depth:
-            out.append("</li></ul></li>")
-        else:
-            out.append("</li>")
-        out.append("<li>" + inline_markdown(text, base))
-        depth = level
-    if items:
-        if depth > 0:
-            out.append("</li></ul>")
-        out.append("</li>")
-    out.append(f"</{tag}>")
-    return "".join(out)
-
-
-def markdown(text, base):
-    """Die verwendete Teilmenge von Markdown: Überschriften, Absätze, Listen, Tabellen, Code, Verweise."""
-    lines = text.split("\n")
-    out, index = [], 0
-    starts_block = re.compile(r"^(#{1,6} |\||```|- |\* |\d+\. )")
-    while index < len(lines):
-        line = lines[index]
-        if not line.strip():
-            index += 1
-            continue
-        if line.startswith("```"):
-            index += 1
-            buffer = []
-            while index < len(lines) and not lines[index].startswith("```"):
-                buffer.append(lines[index])
-                index += 1
-            index += 1
-            out.append("<pre><code>" + e("\n".join(buffer)) + "</code></pre>")
-        elif (heading := re.match(r"^(#{1,6}) (.*)$", line)):
-            level, title = len(heading.group(1)), heading.group(2)
-            if level == 1 and not out:
-                out.append(f'<h1 id="{e(slug(title))}">{inline_markdown(title, base)}</h1>')
-            else:
-                level = max(level, 2)
-                out.append(f'<h{level} id="{e(slug(title))}">{inline_markdown(title, base)}</h{level}>')
-            index += 1
-        elif line.startswith("|"):
-            rows = []
-            while index < len(lines) and lines[index].startswith("|"):
-                rows.append([cell.strip() for cell in lines[index].strip().strip("|").split("|")])
-                index += 1
-            rows = [row for row in rows if not all(re.fullmatch(r":?-{3,}:?", cell) for cell in row)]
-            head = "".join(f"<th>{inline_markdown(cell, base)}</th>" for cell in rows[0])
-            body = "".join("<tr>" + "".join(f"<td>{inline_markdown(cell, base)}</td>" for cell in row) + "</tr>"
-                           for row in rows[1:])
-            out.append('<div class="scroll"><table><thead><tr>' + head + "</tr></thead><tbody>" + body
-                       + "</tbody></table></div>")
-        elif re.match(r"^(\s*)(- |\* |\d+\. )", line):
-            items = []
-            while index < len(lines) and re.match(r"^(\s*)(- |\* |\d+\. )", lines[index]):
-                items.append(lines[index])
-                index += 1
-            out.append(list_html(items, base))
-        elif re.fullmatch(r"-{3,}|\*{3,}", line.strip()):
-            out.append("<hr>")
-            index += 1
-        else:
-            buffer = [line]
-            index += 1
-            while index < len(lines) and lines[index].strip() and not starts_block.match(lines[index]) \
-                    and not re.fullmatch(r"-{3,}|\*{3,}", lines[index].strip()):
-                buffer.append(lines[index])
-                index += 1
-            out.append("<p>" + inline_markdown(" ".join(buffer), base) + "</p>")
-    return "\n".join(out)
+CSS = (ROOT / "scripts/site.css").read_text(encoding="utf-8")
 
 
 def doc_pages(css):
-    """Dokumentation als Seiten der Website, mit gemeinsamer Gestaltung und Navigation."""
-    nav = "".join(f'<a href="{target}">{e(label)}</a>' for target, label in PAGES.values())
+    """Dokumentation als Seiten der Website; am Rand alle Dokumente und die Abschnitte des geöffneten."""
     written = []
     for path, (target, label) in PAGES.items():
         source = ROOT / path
@@ -427,40 +33,18 @@ def doc_pages(css):
         if path == "docs/methodik.md":
             body = re.sub(r"(<h2[^>]*>2\. Die Vertrauenskette</h2>)", lambda m: m.group(1) + chain_figure(), body, count=1)
         title = re.search(r"<h1[^>]*>(.*?)</h1>", body)
-        heading = re.sub("<[^>]+>", "", title.group(1)) if title else label
-        document = f"""<!doctype html>
-<html lang="de">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<title>{e(heading)} – AustrianLegalLean</title>
-<style>{css}</style>
-</head>
-<body>
-<a class="skip" href="#main">Zum Inhalt springen</a>
-<header class="hero hero-small">
-<div class="wrap">
-<p class="eyebrow">AustrianLegalLean · Dokumentation</p>
-<p class="hero-links"><a class="button" href="index.html">Zur Startseite</a>
-<a class="button ghost" href="https://github.com/devskale/lean4austrianlaw/blob/main/{e(path)}">Im Repository ansehen</a></p>
-</div>
-</header>
-<nav class="toc" aria-label="Inhalt"><div class="wrap"><a href="index.html">Startseite</a>{nav}</div></nav>
-<main id="main" class="wrap doc">
-{body}
-</main>
-<footer><div class="wrap">
-Quelle dieser Seite: <code>{e(path)}</code> im Repository, gerendert durch <code>scripts/render_site.py</code>.
-</div></footer>
-</body>
-</html>
-"""
-        (TARGET.parent / target).write_text(document, encoding="utf-8")
+        heading = html.unescape(re.sub("<[^>]+>", "", title.group(1))) if title else label
+        sections = "".join(f'<li><a href="#{mark}">{re.sub("<[^>]+>", "", text)}</a></li>'
+                           for mark, text in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body))
+        side = "<p>Dokumentation</p><ul>" + "".join(
+            f'<li><a href="{other}"{" aria-current=page" if other == target else ""}>{e(name)}</a>'
+            + (f"<ul>{sections}</ul>" if other == target and sections else "") + "</li>"
+            for other, name in PAGES.values()) + "</ul>"
+        footer = (f'Quelle dieser Seite: <a href="{REPO}/{e(path)}"><code>{e(path)}</code></a> im Repository.')
+        (TARGET.parent / target).write_text(page(target, f"{heading} – AustrianLegalLean", css, body, footer, side),
+                                            encoding="utf-8")
         written.append(target)
     return written
-
-
 
 
 watch_list = "".join(
@@ -481,88 +65,9 @@ evidence_text = {"yes": "in Anhang III genannt", "no": "übriger Auftraggeber",
                  "unknown": "ungeklärte Auftraggeberkategorie", "disputed": "strittige Auftraggeberkategorie"}
 
 
-CHAIN = [
-    ("Quelle", "Maschine prüft", False, "RIS-Dokument als XML, mit SHA-256 archiviert. Ein Skript prüft Prüfsumme, Sammelhash und Zeitgrenzen."),
-    ("Aussage", "Lesart", True, "Fundstelle und wörtliches Zitat. Dass das Zitat an der Stelle steht, prüft ein Skript; die Auswahl ist Lesung."),
-    ("Definition", "Lesart", True, "Zahlen und Regeln in Lean, von Menschen geschrieben. Die Beträge liest Lean zusätzlich aus dem Wortlaut; die Regeln beweist niemand, sie sind nachlesbar."),
-    ("Satz", "Lean-Kernel", False, "Eigenschaft der Definition für alle Eingaben, nur mit den drei Standardaxiomen."),
-    ("Fall", "Lean-Kernel", False, "Konkrete Eingabe und Ergebnis, vom Kernel durchgerechnet."),
-]
-
-
-def chain_figure():
-    """Vertrauenskette als Diagramm: fünf Glieder, Maschinenprüfung und Lesart unterschieden."""
-    items = "".join(
-        f'<li class="{"read" if reading else ""}"><span class="k">{e(name)}</span><span class="who">{e(who)}</span>'
-        f'<span class="d">{e(text)}</span></li>' for name, who, reading, text in CHAIN)
-    return ('<figure><ol class="chain">' + items + '</ol><figcaption>Die Vertrauenskette. Drei Glieder prüft eine Maschine, '
-            'zwei sind Interpretation (gestrichelt): Der Beweis zeigt, dass das Modell richtig rechnet, nicht, dass das Gesetz richtig gelesen ist.'
-            '</figcaption></figure>')
-
-
-def outcome_bar(title, ober, unter, offen):
-    """Verteilung der Ergebnisse als gegliederter Balken mit Legende und Zahlen."""
-    parts = [("s-ober", "Oberschwellenbereich", ober), ("s-unter", "Unterschwellenbereich", unter), ("s-open", "offen", offen)]
-    segments = "".join(f'<span class="{cls}" style="flex:{n}" title="{e(label)}: {n}"></span>' for cls, label, n in parts if n)
-    legend = "".join(f'<li><i class="{cls}"></i>{e(label)} <b>{n}</b></li>' for cls, label, n in parts)
-    return (f'<div class="panel"><p class="fig-title">{e(title)}</p><div class="seg" role="img" '
-            f'aria-label="{e(title)}: {ober} Oberschwellenbereich, {unter} Unterschwellenbereich, {offen} offen">{segments}</div>'
-            f'<ul class="legend">{legend}</ul></div>')
-
-
-def meter(label, part, whole, unit):
-    share = 100 * part / whole if whole else 0
-    percent = f"{share:.1f}".replace(".", ",") if share < 10 or share > 99 and part != whole else f"{share:.0f}"
-    count = f"{part:,}".replace(",", "\u00a0") + " von " + f"{whole:,}".replace(",", "\u00a0")
-    return (f'<div class="meter"><div class="row"><span><b>{e(label)}</b></span><span>{count} {e(unit)} · {percent} %</span></div>'
-            f'<div class="track"><span style="width:{share:.2f}%"></span></div></div>')
-
-
-def year_fraction(iso):
-    return int(iso[0:4]) + (int(iso[5:7]) - 1) / 12 + (int(iso[8:10]) - 1) / 365
-
-
-def step_chart(title, facts, until):
-    """Schwellenwert einer Auftragsart über die Zeit als Treppenlinie; jede Stufe ist beschriftet."""
-    facts = sorted(facts, key=lambda fact: fact["validFrom"])
-    width, height, left, right, top, bottom = 360, 170, 10, 296, 30, 138
-    start, end = 2018.0, max(year_fraction(until), 2027.0)
-    facts = [dict(fact) for fact in facts]
-    low, high = min(f["amount"] for f in facts), max(f["amount"] for f in facts)
-    span = (high - low) or 1
-    def x(value):
-        return left + (value - start) / (end - start) * (right - left)
-    def y(value):
-        return bottom - 14 - (value - low) / span * (bottom - 14 - top - 8)
-    points, marks, labels = [], [], []
-    edges = [year_fraction(f["validFrom"]) for f in facts] + [year_fraction(until)]
-    for index, fact in enumerate(facts):
-        x0, x1, level = x(edges[index]), x(edges[index + 1]), y(fact["amount"])
-        points += [f"{x0:.1f},{level:.1f}", f"{x1:.1f},{level:.1f}"]
-        last = index == len(facts) - 1
-        tip = f'{euro(fact["amount"])} Euro ab {day(fact["validFrom"])}'
-        marks.append(f'<circle class="dot" cx="{x0:.1f}" cy="{level:.1f}" r="4"><title>{e(tip)}</title></circle>')
-        if last:
-            labels.append(f'<text class="now" x="{x1 + 7:.1f}" y="{level + 4:.1f}">{euro(fact["amount"])}</text>')
-        else:
-            labels.append(f'<text class="v" x="{(x0 + x1) / 2:.1f}" y="{level - 8:.1f}" text-anchor="middle">{euro(fact["amount"])}</text>')
-    ticks = "".join(
-        f'<line class="axis" x1="{x(year):.1f}" y1="{bottom}" x2="{x(year):.1f}" y2="{bottom + 4}"/>'
-        f'<text x="{x(year):.1f}" y="{bottom + 17}" text-anchor="middle">{year}</text>' for year in range(2018, int(end) + 1, 2))
-    summary = "; ".join(f'ab {day(f["validFrom"])} {euro(f["amount"])} Euro' for f in facts)
-    return (f'<div class="panel"><p class="fig-title">{e(title)}</p>'
-            f'<svg viewBox="0 0 {width} {height}" role="img" aria-label="{e(title)}: {e(summary)}">'
-            f'<line class="axis" x1="{left}" y1="{bottom}" x2="{right}" y2="{bottom}"/>{ticks}'
-            f'<polyline class="line" points="{" ".join(points)}"/>{"".join(marks)}{"".join(labels)}</svg></div>')
-
-
 def load(name, default):
     path = ROOT / name
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
-
-
-def card(number, label):
-    return f'<div class="card"><div class="n">{e(number)}</div><div class="l">{e(label)}</div></div>'
 
 
 def location(statement):
@@ -775,49 +280,58 @@ def calculator_sources(manifest, wanted):
     return found
 
 
+def choice(name, question, options, identity="", help_text="", hidden=False):
+    """Frage mit sichtbaren Antworten; `options` sind Wert, Beschriftung und Vorauswahl."""
+    answers = "".join(f'<label><input type="radio" name="{name}" value="{value}"{" checked" if chosen else ""}>{e(label)}</label>'
+                      for value, label, chosen in options)
+    help_html = f'<span class="hilfe">{e(help_text)}</span>' if help_text else ""
+    return (f'<fieldset{f" id={identity}" if identity else ""}{" hidden" if hidden else ""}><legend>{e(question)}{help_html}</legend>'
+            f'<div class="wahl">{answers}</div></fieldset>')
+
+
 def calculator_form(data):
     """Formular des Rechners; ohne JavaScript bleibt der Hinweis auf die Tabelle."""
-    def options(values):
-        return "".join(f'<option value="{value}"{" selected" if chosen else ""}>{e(label)}</option>' for value, label, chosen in values)
-    return f"""<div class="panel rechner">
-<noscript><p>Der Rechner braucht JavaScript. Alle Beträge stehen auch als <a href="#schwellenwerte">Tabelle</a> bereit.</p></noscript>
+    return f"""<noscript><p>Der Rechner braucht JavaScript. Alle Beträge stehen auch als <a href="#schwellenwerte">Tabelle</a> bereit.</p></noscript>
+<div class="rechner">
 <form id="rechner-form" hidden autocomplete="off">
-<div class="felder">
-<label>Was wird beschafft?<select name="kind">{options([("supplies", "Waren (Lieferauftrag)", True), ("services", "Dienstleistung", False), ("works", "Bauleistung", False)])}</select></label>
-<label id="feld-xvi" hidden>Soziale oder andere besondere Dienstleistung nach Anhang XVI?<select name="annexXVI">{options([("no", "nein", True), ("yes", "ja", False), ("unknown", "weiß ich nicht", False)])}</select></label>
-<label id="feld-iii">Ist der Auftraggeber in Anhang III genannt (zentrale Stellen des Bundes)?<select name="annexIII">{options([("unknown", "weiß ich nicht", True), ("yes", "ja", False), ("no", "nein", False)])}</select></label>
-<label>Geschätzter Auftragswert ohne Umsatzsteuer, in Euro<input name="low" inputmode="decimal" value="150 000"></label>
-<label>bis höchstens (nur bei einer Spanne)<input name="high" inputmode="decimal" placeholder="freilassen, wenn der Wert feststeht"></label>
-<label>Stichtag (Zeitpunkt der Schätzung, § 13 Abs. 3)<input name="on" type="date" min="{data['periods'][0]['from']}"></label>
-</div>
+{choice("kind", "Was wird beschafft?", [("supplies", "Waren", True), ("services", "Dienstleistung", False), ("works", "Bauleistung", False)])}
+{choice("annexXVI", "Fällt die Dienstleistung unter Anhang XVI?", [("no", "nein", True), ("yes", "ja", False), ("unknown", "weiß ich nicht", False)],
+        "feld-xvi", "Soziale und andere besondere Dienstleistungen", hidden=True)}
+{choice("annexIII", "Ist der Auftraggeber in Anhang III genannt?", [("yes", "ja", False), ("no", "nein", False), ("unknown", "weiß ich nicht", True)],
+        "feld-iii", "Zentrale Stellen des Bundes")}
+<fieldset><legend>Geschätzter Auftragswert in Euro<span class="hilfe">Ohne Umsatzsteuer. Steht der Wert nicht fest, auch die Obergrenze angeben.</span></legend>
+<div class="reihe"><input name="low" inputmode="decimal" value="150 000" aria-label="Auftragswert oder Untergrenze in Euro">
+<label>bis <input name="high" inputmode="decimal" aria-label="Obergrenze in Euro, falls der Wert nicht feststeht"></label></div></fieldset>
+<fieldset><legend>Stichtag<span class="hilfe">Zeitpunkt der Schätzung (§ 13 Abs. 3)</span></legend>
+<div class="reihe"><input name="on" type="date" min="{data['periods'][0]['from']}" aria-label="Stichtag"></div></fieldset>
 </form>
 <div id="rechner-ergebnis" class="ergebnis" aria-live="polite"></div>
-<p class="reason">Gilt für öffentliche Auftraggeber nach dem 2. Teil des BVergG 2018, nicht für Sektorenauftraggeber, Konzessionen und Wettbewerbe. Bei Losen zählt der Gesamtwert; für kleine Lose gibt es <a href="#lose">Ausnahmen</a>.
-Die Beträge kommen aus dem Lean-Modell; den Vergleich im Browser gleichen wir bei jeder Veröffentlichung an {euro(data['checkedProbes'])} Prüffällen mit Lean ab. Keine Rechtsberatung.</p>
+<p class="reason vorbehalt">Keine Rechtsberatung. Gilt für öffentliche Auftraggeber nach dem 2. Teil des BVergG 2018, nicht für Sektorenauftraggeber, Konzessionen und Wettbewerbe.
+Bei Losen zählt der Gesamtwert; für kleine Lose gibt es <a href="#lose">Ausnahmen</a>.
+Die Beträge kommen aus dem Lean-Modell; der Vergleich im Browser ist an {euro(data['checkedProbes'])} Prüffällen mit Lean abgeglichen.</p>
 </div>"""
 
 
 def lease_calculator_form(data):
     """Formular des Befristungsrechners; ohne JavaScript bleibt der Hinweis auf die Fälle."""
     def options(yes, no, chosen):
-        return "".join(f'<option value="{value}"{" selected" if value == chosen else ""}>{e(label)}</option>'
-                       for value, label in (("yes", yes), ("no", no), ("unknown", "weiß ich nicht")))
-    return f"""<div class="panel rechner">
-<noscript><p>Der Rechner braucht JavaScript. Durchgerechnete Beispiele stehen bei den <a href="#befristung">Mietfällen</a>.</p></noscript>
+        return [(value, label, value == chosen) for value, label in (("yes", yes), ("no", no), ("unknown", "weiß ich nicht"))]
+    return f"""<noscript><p>Der Rechner braucht JavaScript. Durchgerechnete Beispiele stehen bei den <a href="#befristung">Mietfällen</a>.</p></noscript>
+<div class="rechner">
 <form id="mietrechner-form" hidden autocomplete="off">
-<div class="felder">
-<label>Was wird gemietet?<select name="dwelling">{options("eine Wohnung", "Geschäftsräume", "yes")}</select></label>
-<label>Ist die Befristung schriftlich vereinbart?<select name="written">{options("ja", "nein", "yes")}</select></label>
-<label id="feld-unternehmer">Ist der Vermieter Unternehmer im Sinn des Konsumentenschutzgesetzes?<select name="entrepreneur">{options("ja", "nein", "unknown")}</select></label>
-<label>Wann vereinbart? (Abschluss oder letzte vertragliche Verlängerung)<input name="agreedOn" type="date" min="{data['periods'][0]['from']}"></label>
-<label>Dauer: volle Jahre<input name="years" inputmode="numeric" value="3"></label>
-<label>und weitere volle Monate<input name="months" inputmode="numeric" value="0"></label>
-</div>
+{choice("dwelling", "Was wird gemietet?", options("Wohnung", "Geschäftsräume", "yes"))}
+{choice("written", "Ist die Befristung schriftlich vereinbart?", options("ja", "nein", "yes"))}
+{choice("entrepreneur", "Ist der Vermieter Unternehmer?", options("ja", "nein", "unknown"), "feld-unternehmer", "Im Sinn des Konsumentenschutzgesetzes")}
+<fieldset><legend>Wann vereinbart?<span class="hilfe">Abschluss oder letzte vertragliche Verlängerung</span></legend>
+<div class="reihe"><input name="agreedOn" type="date" min="{data['periods'][0]['from']}" aria-label="Tag der Vereinbarung"></div></fieldset>
+<fieldset><legend>Vereinbarte Dauer</legend>
+<div class="reihe"><label><input class="kurz" name="years" inputmode="numeric" value="3"> Jahre</label>
+<label><input class="kurz" name="months" inputmode="numeric" value="0"> Monate</label></div></fieldset>
 </form>
 <div id="mietrechner-ergebnis" class="ergebnis" aria-live="polite"></div>
-<p class="reason">Vorausgesetzt ist, dass § 29 MRG für den Vertrag gilt. Ausgenommen sind nach § 1 Abs. 2 MRG zum Beispiel Häuser mit höchstens zwei Wohnungen, Dienstwohnungen und Ferienwohnungen.
+<p class="reason vorbehalt">Keine Rechtsberatung; unsere Lesart ist noch nicht juristisch geprüft. Vorausgesetzt ist, dass § 29 MRG für den Vertrag gilt. Ausgenommen sind nach § 1 Abs. 2 MRG zum Beispiel Häuser mit höchstens zwei Wohnungen, Dienstwohnungen und Ferienwohnungen.
 Ob der Vermieter Unternehmer ist, prüft der Rechner nicht. Bei einer Verlängerung zählt nur deren Dauer; war schon die frühere Befristung unwirksam, erfasst er das nicht.
-Die Fristen kommen aus dem Lean-Modell; den Vergleich im Browser gleichen wir bei jeder Veröffentlichung an {euro(data['checkedProbes'])} Prüffällen mit Lean ab. Unsere Lesart ist noch nicht juristisch geprüft. Keine Rechtsberatung.</p>
+Die Fristen kommen aus dem Lean-Modell; der Vergleich im Browser ist an {euro(data['checkedProbes'])} Prüffällen mit Lean abgeglichen.</p>
 </div>"""
 
 
@@ -882,7 +396,7 @@ def render(demo, manifest, inventories, axioms, as_of):
 
     def case_fold(label, tone, subset, opened):
         return fold(f'<span class="badge {tone}">{label}</span> {len(subset)} Fälle', case_table(subset, category, basis),
-                    opened=opened, hint="" if opened else "aufklappen")
+                    opened=opened, hint="")
     case_rows_html = (
         case_fold("offen", "open", [c for c in cases if c["finding"]["status"] == "open"], True)
         + case_fold("Oberschwellenbereich", "ober", [c for c in cases if c["finding"]["status"] != "open" and c["finding"].get("range") == "ober"], False)
@@ -945,7 +459,11 @@ def render(demo, manifest, inventories, axioms, as_of):
 
     lot_sections = []
     for case in lot_cases:
-        kind = "Bauauftrag" if case["works"] else "Dienstleistungsauftrag gemäß Anhang XVI" if case.get("socialServices") else "Liefer- oder Dienstleistungsauftrag · " + evidence_text[case["annexIII"]]
+        kind = case["kindText"]
+        if case["kind"] == "services" and case["socialServices"]:
+            kind += " gemäß Anhang XVI"
+        elif case["kind"] != "works":
+            kind += " · " + evidence_text[case["annexIII"]]
         facts_line = (f"Gesamt {euro(case['lots'][0]['total'])} Euro · ausgewählt und unter der Losgrenze "
                       f"{euro(case['lots'][0]['selectedTotal'])} Euro · Losgrenze {euro(case['lots'][0]['limit'])} Euro · "
                       f"Auswahl zulässig: {'ja' if case['lots'][0]['selectionAdmissible'] else 'nein'} · "
@@ -998,38 +516,55 @@ def render(demo, manifest, inventories, axioms, as_of):
     faults = [item for item in demo["findings"] if item["claim"] == "fault"]
     finding_table = table(["Befund", "Grundlage", "Woher"], [(e(text), tag, e(basis)) for text, tag, basis in finding_rows])
     index_body = f"""
+<div class="auftakt">
+<h1>Österreichisches Recht zum Nachrechnen</h1>
+<p>Zwei Rechner, zum Vergaberecht und zum Mietrecht. Jedes Ergebnis nennt den Wortlaut im RIS, auf dem es beruht. Reichen die Angaben nicht, bleibt es offen.</p>
+</div>
+<section class="rechner-abschnitt">
 <h2 id="rechner">Ober- oder Unterschwellenbereich?</h2>
-<p class="lede-text">Ab einem bestimmten Auftragswert gelten im Vergaberecht die strengeren, EU-weiten Regeln. Der Rechner sagt, in welchen Bereich ein Auftrag fällt
-und warum. Reichen die Angaben nicht, sagt er das auch.</p>
+<p>Ab einem bestimmten Auftragswert gelten im Vergaberecht die strengeren, EU‑weiten Regeln.</p>
 {calculator_form(rechner)}
+</section>
 
+<section class="rechner-abschnitt">
 <h2 id="mietrechner">Ist die Befristung des Mietvertrags wirksam?</h2>
-<p class="lede-text">Wohnungen dürfen nur schriftlich und nicht beliebig kurz befristet werden. Für Befristungen ab 1.1.2026 sind es mindestens fünf Jahre, wenn der Vermieter Unternehmer ist, sonst drei.
+<p>Wohnungen dürfen nur schriftlich und nicht beliebig kurz befristet werden. Für Befristungen ab 1.1.2026 sind es mindestens fünf Jahre, wenn der Vermieter Unternehmer ist, sonst drei.
 Ist die Befristung zu kurz oder nur mündlich, gilt der Vertrag als unbefristet.</p>
 {lease_calculator_form(mietrechner)}
+</section>
 
+<section class="abschnitt">
 <h2 id="befunde">Was wir im Gesetz gefunden haben</h2>
-<p class="lede-text">Wir haben die inneren Verweise in {len(audits)} Gesetzen geprüft, vom Vergaberecht über das ABGB bis zu Mietrecht und dem Baurecht aller neun Länder: Gibt es die genannte Stelle noch? {len(faults)} Befunde halten wir für mutmaßliche Fehler. Drei Beispiele:</p>
-<ul>
-<li><b>BVergGVS 2012 § 112 Abs. 4</b> spricht von Rahmenvereinbarungen „gemäß § 30 Abs. 3 oder 4 Z 1“. § 30 Abs. 4 hat keine Z 1. Vermutlich ist § 130 gemeint, der genau das regelt.</li>
-<li><b>BVergG 2018 § 151 Abs. 8</b> erklärt § 64 Abs. 6 für anwendbar. Diesen Absatz hat die Novelle 2026 mit 1. Oktober aufgehoben.</li>
-<li><b>ABGB § 870</b> verweist auf § 55, der seit 1938 außer Kraft ist.</li>
-</ul>
-{fold(f"Alle {len(finding_rows)} Befunde mit Grundlage", finding_table, hint="Tabelle aufklappen")}
+<div>
+<p>Wir haben die inneren Verweise in {len(audits)} Gesetzen geprüft, vom Vergaberecht über das ABGB bis zu Mietrecht und dem Baurecht aller neun Länder: Gibt es die genannte Stelle noch? {len(faults)} Befunde halten wir für mutmaßliche Fehler. Drei Beispiele:</p>
+<dl class="paare">
+<div><dt>BVergGVS 2012 § 112 Abs. 4</dt><dd>spricht von Rahmenvereinbarungen „gemäß § 30 Abs. 3 oder 4 Z 1“. § 30 Abs. 4 hat keine Z 1. Vermutlich ist § 130 gemeint, der genau das regelt.</dd></div>
+<div><dt>BVergG 2018 § 151 Abs. 8</dt><dd>erklärt § 64 Abs. 6 für anwendbar. Diesen Absatz hat die Novelle 2026 mit 1. Oktober aufgehoben.</dd></div>
+<div><dt>ABGB § 870</dt><dd>verweist auf § 55, der seit 1938 außer Kraft ist.</dd></div>
+</dl>
+{fold(f"Alle {len(finding_rows)} Befunde mit Grundlage", finding_table)}
 <p class="reason">Ob eine Stelle wirklich ein Fehler ist, entscheidet die fachjuristische Prüfung; die steht noch aus. Die Verweise auf § 44 Abs. 2 Z 2 BVergG 2018 hatte
 <a href="https://github.com/haraldschilly/austrian-law-lean">austrian-law-lean</a> schon vor uns verzeichnet; dort sind über 600 Gesetze auf solche Verweise durchsucht.
 Wie wir prüfen: <a href="#querverweise">Querverweise</a>.</p>
-
-<h2 id="beweis">Was heißt hier „bewiesen“?</h2>
-<p class="lede-text">Die Regeln stehen in <a href="https://lean-lang.org/">Lean 4</a>, einer Sprache mit eingebautem Beweisprüfer. Bei jedem Ergebnis steht, worauf es beruht:</p>
-<div class="cards">
-<div class="card"><h3><span class="tag">bewiesen</span></h3>Gilt für jede mögliche Eingabe, geprüft vom Lean-Kernel. Beispiel: Sagt das Modell „Oberschwellenbereich“, stimmt das für jeden in Betracht kommenden Schwellenwert und jeden Wert in der angegebenen Spanne.</div>
-<div class="card"><h3><span class="tag mech">mechanisch</span></h3>Von einem Skript nachgerechnet. Beispiel: Jedes Zitat steht wörtlich an der genannten Stelle im RIS.</div>
-<div class="card"><h3><span class="tag read">gelesen</span></h3>Eine Auslegung durch Menschen oder KI. Beispiel: was als „Los“ zählt. Hier können wir irren.</div>
 </div>
-<p class="reason">Der Beweis zeigt, dass das Modell richtig rechnet. Er zeigt nicht, dass wir das Gesetz richtig gelesen haben. Alle Lesarten stehen im <a href="review-bogen.html">Review-Bogen</a>.</p>
+</section>
 
+<section class="abschnitt">
+<h2 id="beweis">Was heißt hier „bewiesen“?</h2>
+<div>
+<p>Die Regeln stehen in <a href="https://lean-lang.org/">Lean 4</a>, einer Sprache mit eingebautem Beweisprüfer. Bei jedem Ergebnis steht, worauf es beruht:</p>
+<dl class="paare">
+<div><dt><span class="tag">bewiesen</span></dt><dd>Gilt für jede mögliche Eingabe, geprüft vom Lean-Kernel. Beispiel: Sagt das Modell „Oberschwellenbereich“, stimmt das für jeden in Betracht kommenden Schwellenwert und jeden Wert in der angegebenen Spanne.</dd></div>
+<div><dt><span class="tag mech">mechanisch</span></dt><dd>Von einem Skript nachgerechnet. Beispiel: Jedes Zitat steht wörtlich an der genannten Stelle im RIS.</dd></div>
+<div><dt><span class="tag read">gelesen</span></dt><dd>Eine Auslegung durch Menschen oder KI. Beispiel: was als „Los“ zählt. Hier können wir irren.</dd></div>
+</dl>
+<p class="reason">Der Beweis zeigt, dass das Modell richtig rechnet. Er zeigt nicht, dass wir das Gesetz richtig gelesen haben. Alle Lesarten stehen im <a href="review-bogen.html">Review-Bogen</a>.</p>
+</div>
+</section>
+
+<section class="abschnitt">
 <h2 id="daten">Weiterverwenden</h2>
+<div>
 {table(["Was", "Format", "Wofür"], [
  ("Schwellenwerte je Zeitraum und Auftragslage", '<a href="../../reports/rechner.json">JSON</a>', "eigene Werkzeuge; jeder Betrag mit Kennung seiner Quelle"),
  ("Mindestbefristung nach § 29 MRG je Zeitraum", '<a href="../../reports/mietrechner.json">JSON</a>', "eigene Werkzeuge; mit Kennung der Quellen"),
@@ -1038,20 +573,26 @@ Wie wir prüfen: <a href="#querverweise">Querverweise</a>.</p>
  ("Regeln und Beweise", '<a href="https://github.com/devskale/lean4austrianlaw">Lean 4 auf GitHub</a>', "prüfen, übernehmen, erweitern"),
 ])}
 <p class="reason">Code unter Apache-2.0; einzelne Teile stammen aus einem Projekt ohne Lizenz und sind davon ausgenommen (<a href="https://github.com/devskale/lean4austrianlaw/blob/main/NOTICE">NOTICE</a>). Rechtstexte aus dem RIS (CC BY 4.0).</p>
+</div>
+</section>
 
+<section class="abschnitt">
 <h2 id="umfang">Was das Projekt kann und was nicht</h2>
+<div>
 <ul>
 <li>Inhaltlich bearbeitet sind {bvergg_done} von {bvergg_last} Paragraphen des BVergG 2018: die Schwellenwerte, der geschätzte Auftragswert und die Lose (§§ 12 bis 16). Auf Verweise geprüft sind {len(audits)} Gesetze.</li>
 <li>Mietrecht (MRG) und Baurecht (zehn Gesetze der neun Länder) sind archiviert und auf ihre Struktur geprüft. Codiert ist daraus eine Regel: die <a href="belege.html#befristung">Mindestbefristung von Mietverträgen</a> (§ 29 MRG).</li>
 <li>Nicht erfasst sind Sektorenauftraggeber, Konzessionen, Aufträge im Verteidigungsbereich, Wettbewerbe und die Wahl des Vergabeverfahrens.</li>
 <li>Die juristische Durchsicht der Lesarten durch eine zweite Person steht aus. Wer das tun möchte: Der <a href="review-bogen.html">Review-Bogen</a> liegt bereit, Rückmeldungen gern als <a href="https://github.com/devskale/lean4austrianlaw/issues">Issue</a>.</li>
 </ul>
-<p>Alle Fälle, Nachweise, Quellen und Grenzen im Einzelnen: <a class="more" href="belege.html">Belege und Einzelheiten</a>.</p>
+<p>Alle Fälle, Nachweise, Quellen und Grenzen im Einzelnen: <a href="belege.html">Belege und Einzelheiten</a>. Ohne Vorwissen: das <a href="intro.html">Intro</a>.</p>
+</div>
+</section>
 """
     evidence_body = f"""
 <h1>Belege und Einzelheiten</h1>
 <h2 id="stand">Stand</h2>
-<div class="cards">
+<div class="kennzahlen">
 {card(len(cases), "Fälle, davon " + str(len(open_cases)) + " offen")}
 {card(f"{len(lot_cases)} / {len(lots)}", "Losfälle / Lose, davon " + str(len(lot_open)) + " offen")}
 {card(f"{len(modeled)} / {len(statements)}", "modellierte / erfasste Aussagen")}
@@ -1066,47 +607,47 @@ Jede Zahl auf dieser Seite stammt aus <a href="../../reports/demo.json">reports/
 
 <h2 id="methodik-kurz">Methodik in drei Sätzen</h2>
 {chain_figure()}
-<p class="lede-text">Bewiesen wird, was das Modell unter einer offen daliegenden Lesart folgt; nicht bewiesen wird die Lesart.
+<p>Bewiesen wird, was das Modell unter einer offen daliegenden Lesart folgt; nicht bewiesen wird die Lesart.
 Fünf Ebenen prüfen das Archiv, das Inventar, die Aussagen, das Modell und die Querverweise, jede mit eigener Maschine und eigener Grenze.
 Der Korpus folgt Regeln: die drei Vergabegesetze als Paket, das ABGB als Grundlage und Maßstab, Miet- und Baurecht als nächste Gebiete, weitere Vorschriften nur, wenn eine Frage sie verlangt.
 Kurz und ohne Vorwissen: das <a href="intro.html">Intro</a>. Alles dazu in der <a href="methodik.html">Methodik</a>: Vertrauenskette, Korpusregeln und das, was ein schwächeres Modell übernehmen darf.</p>
 
 <h2 id="schwellenwerte">Schwellenwerte nach Stichtag</h2>
-<p class="lede-text">Der Gesetzestext von 2018 nennt 144 000, 221 000 und 5 548 000 Euro. Die Fußnoten zu § 12 Abs. 1 führen die geänderten Beträge mit Stichtag an.
+<p>Der Gesetzestext von 2018 nennt 144 000, 221 000 und 5 548 000 Euro. Die Fußnoten zu § 12 Abs. 1 führen die geänderten Beträge mit Stichtag an.
 Welcher Betrag gilt, hängt daher vom Stichtag ab: Am Stichtag einer Kundmachung gilt bereits der neue Betrag, am Tag davor noch der alte.</p>
 {step_figure}
-{fold(f"Alle {len(threshold_rows)} Einträge mit Betrag, Stichtag und Quellen", table(["Auftragsart", "ab", "Betrag", "Quelle im Manifest"], threshold_rows, numeric=(1, 2)), hint="Tabelle aufklappen")}
+{fold(f"Alle {len(threshold_rows)} Einträge mit Betrag, Stichtag und Quellen", table(["Auftragsart", "ab", "Betrag", "Quelle im Manifest"], threshold_rows, numeric=(1, 2)))}
 <p class="reason">Jeder Eintrag beruht auf drei Quellen: der Fußnote in § 12, dem Betrag in der Kundmachung und ihrem Anwendungstag („ab 1. Jänner … anzuwenden“).
 Die Fußnoten 2 und 3 nennen ihre Kundmachungsorgane nicht; die fünf Schwellenwert-Kundmachungen (BGBl. II Nr. 358/2019, 560/2021, 374/2023, 214/2026, 215/2026) sind seit dem 10.12.2026 selbst archiviert.
 Ihr Inkrafttreten im RIS (30.11.2019, 18.12.2021, 14.12.2023, 21.7.2026) ist der Tag der Kundmachung; die Anwendung beginnt nach ihrem Wortlaut jeweils am 1. Jänner.</p>
 
 <h2 id="faelle">Fälle</h2>
-<p class="lede-text">Ein Fall nennt Auftragsart, Auftraggeberkategorie mit Beleglage, Stichtag und geschätzten Auftragswert. Das Ergebnis ist nur sicher, wenn es für
+<p>Ein Fall nennt Auftragsart, Auftraggeberkategorie mit Beleglage, Stichtag und geschätzten Auftragswert. Das Ergebnis ist nur sicher, wenn es für
 jeden in Betracht kommenden Schwellenwert und jeden Wert des Intervalls gleich lautet; sonst bleibt es offen, und die Lücken werden benannt.</p>
 {case_rows_html}
 <p class="reason">Z 1 und Z 3 bezeichnen Liefer- und Dienstleistungsaufträge nach der Auftraggeberkategorie, S Dienstleistungen nach Anhang XVI.
 „?“ kennzeichnet eine ungeklärte, „!“ eine strittige Auftraggeberkategorie.</p>
 
 <h2 id="lose">Lose</h2>
-<p class="lede-text">Erreicht der kumulierte Wert aller Lose den Schwellenwert, gelten alle Lose als im Oberschwellenbereich, außer den vom Auftraggeber ausgewählten
+<p>Erreicht der kumulierte Wert aller Lose den Schwellenwert, gelten alle Lose als im Oberschwellenbereich, außer den vom Auftraggeber ausgewählten
 Losen unter der Losgrenze (Bauaufträge 1 000 000 Euro, sonst 80 000 Euro), sofern ihr Wert 20 % des Gesamtwerts nicht übersteigt.</p>
 <div class="lotgrid">{''.join(lot_sections)}</div>
 
 <h2 id="befristung">Mietrecht: Mindestbefristung</h2>
-<p class="lede-text">Endet ein befristeter Mietvertrag mit Ablauf der Zeit, oder gilt er als unbefristet? Bei Wohnungen verlangt § 29 MRG Schriftform und mindestens drei Jahre.
+<p>Endet ein befristeter Mietvertrag mit Ablauf der Zeit, oder gilt er als unbefristet? Bei Wohnungen verlangt § 29 MRG Schriftform und mindestens drei Jahre.
 Für Befristungen, die seit 1.1.2026 vereinbart werden, sind es fünf Jahre, wenn der Vermieter Unternehmer ist. {len(leases)} Fälle, davon {lease_open} offen.</p>
 {table(["Fall", "Sachverhalt", "vereinbart am", "Monate", "Vermieter Unternehmer", "Ergebnis"], lease_rows, numeric=(2, 3))}
 <p class="reason">Bewiesen ist unter anderem: Ob der Vermieter Unternehmer ist, entscheidet genau dann, wenn eine Wohnung nach dem 31.12.2025 schriftlich auf mindestens drei und weniger als fünf Jahre vermietet wird.
 {e(demo["leaseScope"])} Keine Rechtsberatung. Die Lesarten stehen im <a href="review-bogen.html">Review-Bogen</a> (L14 bis L16).</p>
 
 <h2 id="fremde-befunde">Fremde Befunde nachgerechnet</h2>
-<p class="lede-text">Das Projekt <a href="https://github.com/haraldschilly/austrian-law-lean">austrian-law-lean</a> führt eine Liste mutmaßlicher Fehler in österreichischen Gesetzen.
+<p>Das Projekt <a href="https://github.com/haraldschilly/austrian-law-lean">austrian-law-lean</a> führt eine Liste mutmaßlicher Fehler in österreichischen Gesetzen.
 {len(foreign["results"])} Verweisstellen daraus haben wir an einem eigenen RIS-Abruf (Fassung vom {e(foreign["fassungVom"])}) geprüft: {sum(r["confirmed"] for r in foreign["results"])} bestätigt. Grundlage ist ein Skript, kein Lean-Beweis.</p>
 {table(["Stelle", "Verweist auf", "Ergebnis"], foreign_rows)}
 <p class="reason">Einzelheiten im <a href="../../reports/fremdbefunde.json">Bericht</a>. Die fünf fehlenden Ziele findet auch unsere eigene <a href="#querverweise">Prüfung auf Absatz- und Ziffernebene</a>, ohne die Stellen zu kennen. Gefunden hat die Stellen das andere Projekt. Geprüft ist die geltende Fassung; bei EPG § 19 und TEG ist nach dem dort angeführten Übergangsrecht auf ältere Fälle die frühere Fassung anzuwenden, in der es das Ziel gibt. Das Übergangsrecht haben wir nicht nachgeprüft.</p>
 
 <h2 id="grenzen">Grenzen</h2>
-<p class="lede-text">{e(demo["scope"])}</p>
+<p>{e(demo["scope"])}</p>
 <div class="note">Der Beweis zeigt, dass das Modell richtig rechnet. Er zeigt nicht, dass das Gesetz richtig gelesen ist, und nicht, dass die Tatsachen eines Falls stimmen.
 Die fachjuristische Prüfung bleibt eigene Aufgabe; alle Lesarten stehen dafür im <a href="review-bogen.html">Review-Bogen</a>.</div>
 <ul>
@@ -1122,24 +663,24 @@ Die fachjuristische Prüfung bleibt eigene Aufgabe; alle Lesarten stehen dafür 
 <p class="reason">Mehr in {link("docs/modell.md")}; wie wir Lean einsetzen, verglichen mit lean4germanlaw, Lexifina und offenesrecht.at: {link("docs/lean-nachweise.md", "docs/lean-nachweise.md")}.</p>
 
 <h2 id="vergleich">Vergleich mit anderen Projekten</h2>
-<p class="lede-text">Drei Projekte arbeiten mit denselben Grundregeln: nur Lean-Kern, keine eigenen Axiome, Bewiesenes und Gelesenes getrennt.
+<p>Drei Projekte arbeiten mit denselben Grundregeln: nur Lean-Kern, keine eigenen Axiome, Bewiesenes und Gelesenes getrennt.
 Bei Ehrlichkeit und Nachvollziehbarkeit sind wir gleichauf oder besser, bei Umfang und Werkzeugen klar dahinter.</p>
 {table(["", "Dieses Projekt", "lean4germanlaw", "Lexifina lean-us-law", "offenesrecht.at"], [(e(a), e(b), e(c), e(d), e(f)) for a, b, c, d, f in comparison_rows])}
 <p class="reason">Stand 11.12.2026, Angaben zu diesem Projekt laufend. Den Fehler-Explorer von Lexifina und große Teile der Startseite von offenesrecht.at konnten wir nicht abrufen; die Angaben dazu stammen aus README und API-Beschreibung.
 Übernommen haben wir Abdeckung mit Nenner und Befunde mit Grundlage. Mehr in {link("docs/lean-nachweise.md")} und {link("NOTES.md")}.</p>
 
 <h2 id="ausblick">Ausblick</h2>
-<p class="lede-text">Zuerst kommt, was die Aussagekraft des Vorhandenen erhöht, dann der Ausbau. Die Reihenfolge folgt dem Abgleich mit der etablierten Praxis und dem Vergleich oben.</p>
-<div class="cards">
-<div class="card"><h3>Als Nächstes</h3><ul>
+<p>Zuerst kommt, was die Aussagekraft des Vorhandenen erhöht, dann der Ausbau. Die Reihenfolge folgt dem Abgleich mit der etablierten Praxis und dem Vergleich oben.</p>
+<div class="spalten">
+<div><h3>Als Nächstes</h3><ul>
 <li>Auftragsart als ungeklärte Tatsache; Sektorenauftraggeber und Konzessionen</li>
 <li>Testfragen für KI-Systeme aus den Fällen; englische Kurzfassung</li>
 </ul></div>
-<div class="card"><h3>Danach</h3><ul>
+<div><h3>Danach</h3><ul>
 <li>Gerüstwerkzeug, Satzkatalog und Arbeitsanleitung für weitere Paragraphen</li>
 <li>Verhältnis der Novelle BGBl. I Nr. 8/2026 zur Vergabeverordnung klären</li>
 </ul></div>
-<div class="card"><h3>Größer</h3><ul>
+<div><h3>Größer</h3><ul>
 <li>Juristische Durchsicht der Lesarten durch eine zweite Person; der <a href="review-bogen.html">Review-Bogen</a> liegt vor</li>
 <li>Ausschlussgründe, Fristen, Zuschlag, Nachprüfungsverfahren</li>
 <li>Rechtsprechung aus dem RIS als Anschlussquelle</li>
@@ -1147,7 +688,6 @@ Bei Ehrlichkeit und Nachvollziehbarkeit sind wir gleichauf oder besser, bei Umfa
 </div>
 <p class="reason">Vollständig in {link("STATUS.md", "Arbeitsstand und Ausblick")}.</p>
 
-<p class="divider"><span>Belege</span></p>
 
 <h2 id="pruefung">Was geprüft ist</h2>
 {table(["Gegenstand", "Stand"], [
@@ -1170,13 +710,13 @@ Bei Ehrlichkeit und Nachvollziehbarkeit sind wir gleichauf oder besser, bei Umfa
 {table(["Beispiel", "Angaben", "Geschätzter Wert"], estimation_rows, numeric=(2,))}
 
 <h2 id="quellen">Quellen</h2>
-<p class="lede-text">Alle Normtexte stammen aus dem Rechtsinformationssystem des Bundes, abgerufen über die OGD-RIS API v2.6 (Applikationen <code>BrKons</code> für Bundesrecht und <code>LrKons</code> für Landesrecht).
+<p>Alle Normtexte stammen aus dem Rechtsinformationssystem des Bundes, abgerufen über die OGD-RIS API v2.6 (Applikationen <code>BrKons</code> für Bundesrecht und <code>LrKons</code> für Landesrecht).
 Je Gesetz sind die Fassung vom Stichtag und der gesamte Fassungsverlauf archiviert; außer Kraft getretene Paragraphen erklären die Nummernlücken der Fassung.</p>
 {table(["Abkürzung", "Art", "Vorschrift", "Gesetzesnummer", "Dokumente Fassung / Verlauf", "Fassung vom", "Stammnummern", "außer Kraft", "Bericht"], source_rows, numeric=(3, 4, 6))}
 <p class="reason">Die konsolidierte Fassung im RIS dient der Information und ist rechtlich nicht verbindlich.
 Details: {link("docs/quellen.md")} und {link("sources/manifest.json")}.</p>
-<details class="fold"><summary><span class="fold-title">Quellenarchiv aktualisieren</span><span class="fold-hint">Anleitung aufklappen</span></summary>
-<p class="lede-text">Das Quellenarchiv ist nicht Teil dieser Website; es liegt im Repository. Dieses Skript ruft die Fassung aller Gesetze am heutigen Stichtag erneut ab,
+<details class="fold"><summary><span class="fold-title">Quellenarchiv aktualisieren</span></summary>
+<p>Das Quellenarchiv ist nicht Teil dieser Website; es liegt im Repository. Dieses Skript ruft die Fassung aller Gesetze am heutigen Stichtag erneut ab,
 vergleicht sie mit dem Archiv und archiviert eine neuere Fassung als eigenen Abruf, ohne den Normenstand des Modells zu ändern:</p>
 <pre><code>git clone https://github.com/devskale/lean4austrianlaw
 cd lean4austrianlaw
@@ -1188,7 +728,7 @@ Erläuterung in {link("docs/quellen.md", "docs/quellen.md, Abschnitt Aktualisier
 </details>
 
 <h2 id="querverweise">Querverweise</h2>
-<p class="lede-text">Ein Gesetz nennt andere seiner Stellen: „§ 12 Abs. 1“, „§§ 14 und 15“, „Anhang I“. Ein Skript sammelt die Hinweise aus dem Text und ordnet sie:
+<p>Ein Gesetz nennt andere seiner Stellen: „§ 12 Abs. 1“, „§§ 14 und 15“, „Anhang I“. Ein Skript sammelt die Hinweise aus dem Text und ordnet sie:
 innerlich (Ziel in derselben Vorschrift), äußere (Ziel in einem anderen Gesetz), zeitlich bestimmt („in der Fassung …“) oder Teil einer Änderungsanweisung.
 Nur die innerlichen Verweise werden geprüft: Ihre Ziele werden als Zahlen in einem Suchbaum gesammelt, Lean beweist, dass der Baum sortiert ist und genau die geltenden Stellen trägt,
 dass die Zahlen die Schlüssel unterscheiden, und dass jeder innere Verweis sein Ziel findet oder in der Liste ohne Ziel steht.</p>
@@ -1198,7 +738,7 @@ dass die Zahlen die Schlüssel unterscheiden, und dass jeder innere Verweis sein
 das RIS führt alle drei nur im Fassungsverlauf. Details: {link("docs/methodik.md", "Methodik, Prüfebene Querverweise")} und {link("docs/lean-nachweise.md")}.</p>
 
 <h3>Absätze, Ziffern und Buchstaben</h3>
-<p class="lede-text">Dieselbe Prüfung eine Ebene tiefer: Gibt es bei „§ 44 Abs. 2 Z 2“ auch die Z 2? Verweise ohne Paragraph („Abs. 2“) gelten für die Stelle, an der sie stehen.
+<p>Dieselbe Prüfung eine Ebene tiefer: Gibt es bei „§ 44 Abs. 2 Z 2“ auch die Z 2? Verweise ohne Paragraph („Abs. 2“) gelten für die Stelle, an der sie stehen.
 Lean beweist, dass genau die genannten Verweise kein Ziel in der Liste der geltenden Stellen haben.</p>
 {fine_references_section(demo)}
 <p class="reason">Was als Verweis gilt und welche Stellen es gibt, liest ein Skript aus dem RIS-Text. Nicht geprüft sind Verweise auf andere Gesetze, auf einzelne Sätze und auf Anhänge sowie die Schluss- und Übergangsbestimmungen.
@@ -1206,17 +746,17 @@ Ein Ziel, das noch besteht, aber einen anderen Inhalt bekommen hat, fällt nicht
 Fundstellen und frühere Fassungen im <a href="../../reports/verweise-fein.json">Bericht</a>.</p>
 
 <h2 id="aussagen">Aussagen</h2>
-<p class="lede-text">Jede Aussage ist an eine Fundstelle im archivierten RIS-Dokument gebunden. Das Zitat steht wörtlich an dieser Stelle; ein Skript prüft das beim Gesamtlauf.
+<p>Jede Aussage ist an eine Fundstelle im archivierten RIS-Dokument gebunden. Das Zitat steht wörtlich an dieser Stelle; ein Skript prüft das beim Gesamtlauf.
 Modellierte Aussagen tragen eine Regel in Lean; nur dokumentierte Aussagen markieren die Grenze des Modells.</p>
 {statements_section(manifest)}
 
 <h2 id="nachweise">Nachweise</h2>
-<p class="lede-text">Die Axiomabhängigkeit jedes Satzes steht im {link("reports/axioms.txt", "Axiomprotokoll")}. Zulässig sind nur <code>propext</code>,
+<p>Die Axiomabhängigkeit jedes Satzes steht im {link("reports/axioms.txt", "Axiomprotokoll")}. Zulässig sind nur <code>propext</code>,
 <code>Quot.sound</code> und <code>Classical.choice</code>. Die Fallergebnisse selbst sind durch <code>decide</code> geprüft.</p>
 {proofs_section(demo, axioms)}
 
 <h2 id="verlauf">Fassungsverlauf</h2>
-<p class="lede-text">Für jedes Gesetz ist der gesamte Fassungsverlauf aus dem RIS archiviert: jede Fassung eines Paragraphen mit Inkrafttreten, Außerkrafttreten und der Novelle.
+<p>Für jedes Gesetz ist der gesamte Fassungsverlauf aus dem RIS archiviert: jede Fassung eines Paragraphen mit Inkrafttreten, Außerkrafttreten und der Novelle.
 Die Tabellen zeigen die gebundenen Paragraphen, die durch die Novelle BGBl. I Nr. 8/2026 entfallenen §§ 94 und 182 BVergG 2018 sowie Beispiele aus dem ABGB.</p>
 {history_section(manifest)}
 
@@ -1234,39 +774,17 @@ Die Tabellen zeigen die gebundenen Paragraphen, die durch die Novelle BGBl. I Nr
 </ul>
 
 """
-    footer = f"""<footer><div class="wrap">
-Rechtsstand {e(day(as_of))}. Erzeugt durch <code>scripts/render_site.py</code> aus den Berichten im Repository. Keine Rechtsberatung, keine amtliche Auskunft.
-Ohne Fremdressourcen; Eingaben in den Rechnern bleiben im Browser. Fehler melden: <a href="https://github.com/devskale/lean4austrianlaw/issues">Issues</a>. Quellcode: <a href="https://github.com/devskale/lean4austrianlaw">github.com/devskale/lean4austrianlaw</a>, Apache-2.0 mit Ausnahmen laut <a href="https://github.com/devskale/lean4austrianlaw/blob/main/NOTICE">NOTICE</a>; Rechtstexte aus dem RIS (CC BY 4.0).
-</div></footer>"""
-    index_hero = f"""<header class="hero">
-<div class="wrap">
-<p class="eyebrow">AustrianLegalLean · Law as Code für Österreich</p>
-<h1>Vergaberecht zum Nachrechnen</h1>
-<p class="lede">Wir übersetzen österreichisches Recht in geprüften Code. Jedes Ergebnis führt zurück zum Wortlaut im RIS, und was nicht feststeht, bleibt <strong>offen</strong>.</p>
-<p class="hero-links">
-<a class="button" href="#rechner">Vergaberechner</a>
-<a class="button" href="#mietrechner">Mietrechner</a>
-<a class="button ghost" href="#befunde">Befunde</a>
-<a class="button ghost" href="#daten">Daten</a>
-<a class="button ghost" href="https://github.com/devskale/lean4austrianlaw">GitHub</a>
-</p>
-</div>
-</header>"""
-    index_nav = """<a href="#rechner">Vergaberechner</a><a href="#mietrechner">Mietrechner</a><a href="#befunde">Befunde</a><a href="#beweis">Was „bewiesen“ heißt</a><a href="#daten">Daten</a>
-<a href="#umfang">Umfang</a><a href="intro.html">Intro</a><a href="methodik.html">Methodik</a><a href="belege.html">Belege</a>"""
-    evidence_hero = """<header class="hero hero-small">
-<div class="wrap">
-<p class="eyebrow">AustrianLegalLean · Belege</p>
-<p class="hero-links"><a class="button" href="index.html">Zur Startseite</a></p>
-</div>
-</header>"""
-    evidence_nav = """<a href="index.html">Startseite</a>
-<span class="group">Ergebnisse</span><a href="#stand">Stand</a><a href="#schwellenwerte">Schwellenwerte</a><a href="#faelle">Fälle</a><a href="#lose">Lose</a><a href="#befristung">Mietrecht</a>
-<a href="#fremde-befunde">Fremde Befunde</a><a href="#grenzen">Grenzen</a><a href="#vergleich">Vergleich</a><a href="#ausblick">Ausblick</a>
-<span class="break"></span>
-<span class="group">Belege</span><a href="#pruefung">Was geprüft ist</a><a href="#schaetzung">Schätzung</a><a href="#quellen">Quellen</a>
-<a href="#querverweise">Querverweise</a><a href="#aussagen">Aussagen</a><a href="#nachweise">Nachweise</a>
-<a href="#verlauf">Fassungsverlauf</a><a href="#beobachten">Beobachten</a><a href="methodik.html">Methodik</a>"""
+    footer = f"""Rechtsstand {e(day(as_of))}. Keine Rechtsberatung, keine amtliche Auskunft. Eingaben in den Rechnern bleiben im Browser.<br>
+<a href="https://github.com/devskale/lean4austrianlaw/issues">Fehler melden</a> · Code unter Apache-2.0 mit Ausnahmen laut <a href="{REPO}/NOTICE">NOTICE</a> · Rechtstexte aus dem RIS (CC BY 4.0) · erzeugt durch <code>scripts/render_site.py</code>"""
+    evidence_side = "".join(
+        f"<p>{group}</p><ul>" + "".join(f'<li><a href="#{mark}">{e(label)}</a></li>' for mark, label in entries) + "</ul>"
+        for group, entries in [
+            ("Ergebnisse", [("stand", "Stand"), ("methodik-kurz", "Methodik in Kürze"), ("schwellenwerte", "Schwellenwerte"), ("faelle", "Fälle"),
+                            ("lose", "Lose"), ("befristung", "Mietrecht"), ("fremde-befunde", "Fremde Befunde"), ("grenzen", "Grenzen"),
+                            ("vergleich", "Vergleich"), ("ausblick", "Ausblick")]),
+            ("Nachweise", [("pruefung", "Was geprüft ist"), ("schaetzung", "Schätzung"), ("quellen", "Quellen"),
+                           ("querverweise", "Querverweise"), ("aussagen", "Aussagen"), ("nachweise", "Sätze"),
+                           ("verlauf", "Fassungsverlauf"), ("beobachten", "Beobachten")])])
     script = (ROOT / "scripts/rechner.js").read_text(encoding="utf-8")
     lease_script = (ROOT / "scripts/mietrechner.js").read_text(encoding="utf-8")
 
@@ -1278,13 +796,13 @@ Ohne Fremdressourcen; Eingaben in den Rechnern bleiben im Browser. Fehler melden
     index_tail = (f'<script type="application/json" id="rechner-daten">{embedded(rechner)}</script>\n'
                   f'<script type="application/json" id="mietrechner-daten">{embedded(mietrechner)}</script>\n'
                   f"<script>\n{script}</script>\n<script>\n{lease_script}</script>\n<script>{redirect}</script>")
-    pages = {"index.html": ("AustrianLegalLean – Vergaberecht zum Nachrechnen", index_hero, index_nav, index_body, index_tail),
-             "belege.html": ("Belege – AustrianLegalLean", evidence_hero, evidence_nav, evidence_body, "")}
-    ids = {name: set(re.findall(r'\bid="([^"]+)"', page[3])) | {"top", "main"} for name, page in pages.items()}
+    pages = {"index.html": ("AustrianLegalLean – Österreichisches Recht zum Nachrechnen", "", index_body, index_tail),
+             "belege.html": ("Belege – AustrianLegalLean", evidence_side, evidence_body, "")}
+    ids = {name: set(re.findall(r'\bid="([^"]+)"', content[2])) | {"top", "main"} for name, content in pages.items()}
 
     def cross(name, html_text):
         """Sprungmarken auf die andere Seite ergänzen; eine Marke ohne Ziel ist ein Fehler."""
-        other = next(page for page in pages if page != name)
+        other = next(candidate for candidate in pages if candidate != name)
 
         def target(match):
             mark = html.unescape(match[1])
@@ -1295,31 +813,10 @@ Ohne Fremdressourcen; Eingaben in den Rechnern bleiben im Browser. Fehler melden
             raise ValueError(f"{name}: Sprungmarke ohne Ziel: #{mark}")
         return re.sub(r'href="#([^"]+)"', target, html_text)
 
-    return {name: f"""<!doctype html>
-<html lang="de">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}</title>
-<meta name="description" content="Rechner zu den Schwellenwerten des BVergG 2018 und zur Mindestbefristung von Mietverträgen, Fehlersuche in österreichischen Gesetzen: an das RIS gebunden, in Lean 4 geprüft.">
-<meta name="color-scheme" content="light dark">
-<style>{css}</style>
-</head>
-<body id="top">
-<a class="skip" href="#main">Zum Inhalt springen</a>
-{cross(name, hero)}
-<nav class="toc" aria-label="Inhalt"><div class="wrap">
-{cross(name, nav)}
-</div></nav>
-<a class="totop" href="#top" aria-label="Nach oben" title="Nach oben">↑</a>
-<main id="main" class="wrap{' doc' if name != 'index.html' else ''}">
-{cross(name, body)}
-</main>
-{footer}
-{tail}
-</body>
-</html>
-""" for name, (title, hero, nav, body, tail) in pages.items()}
+    description = ("Rechner zu den Schwellenwerten des BVergG 2018 und zur Mindestbefristung von Mietverträgen, Fehlersuche in "
+                   "österreichischen Gesetzen: an das RIS gebunden, in Lean 4 geprüft.")
+    return {name: page(name, title, css, cross(name, body), footer, cross(name, side), tail, description)
+            for name, (title, side, body, tail) in pages.items()}
 
 
 def main():

@@ -40,7 +40,7 @@ if (typeof document !== "undefined") (function () {
   const form = document.getElementById("mietrechner-form");
   const ausgabe = document.getElementById("mietrechner-ergebnis");
   const wert = (name) => form.elements[name].value;
-  const NAMEN = { expires: "endet mit Ablauf der Zeit", indefinite: "gilt als unbefristet", open: "offen" };
+  const NAMEN = { expires: "endet mit Ablauf der Zeit", indefinite: "gilt als unbefristet", open: "Offen" };
   const FARBEN = { expires: "unter", indefinite: "ober", open: "open" };
   const dauer = (monate) => {
     const jahre = Math.floor(monate / 12), rest = monate % 12;
@@ -87,6 +87,13 @@ if (typeof document !== "undefined") (function () {
     const kopf = el("p", ergebnis.status === "open" ? "" : "Der Mietvertrag ", "rechner-kopf");
     kopf.append(el("span", NAMEN[ergebnis.status], "badge " + FARBEN[ergebnis.status]));
     ausgabe.append(kopf);
+    if (fall.dwelling !== "no" && fall.written !== "no") {
+      const { entrepreneur: gewerblich, other: privat } = ergebnis.zeitraum.minimumMonths;
+      const marken = gewerblich === privat ? [{ wert: privat, name: "mindestens " + dauer(privat) }]
+        : [["no", privat, "sonst: "], ["yes", gewerblich, "Unternehmer: "]].filter(([angabe]) => ["unknown", angabe].includes(fall.entrepreneur))
+          .map(([, wert, wer]) => ({ wert, name: wer + "mindestens " + dauer(wert) }));
+      ausgabe.append(skala(marken, fall.months, fall.months, dauer(fall.months)));
+    }
     if (ergebnis.status === "open") {
       ausgabe.append(el("p", "Mit diesen Angaben steht das Ergebnis nicht fest. Es kommt darauf an: " + ergebnis.offen.join("; ") + "."));
     } else if ([fall.written, fall.dwelling, fall.dwelling === "no" ? "no" : fall.entrepreneur].includes("unknown")) {

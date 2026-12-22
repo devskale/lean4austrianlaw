@@ -64,10 +64,40 @@ function el(name, text, klasse) {
   return knoten;
 }
 
+/** Zahlenstrahl: die angegebene Spanne über den Schwellen. Nur Bild, der Text daneben sagt dasselbe. */
+function skala(marken, low, high, text) {
+  const ende = Math.max(...marken.map((m) => m.wert)) * 1.35;
+  const ort = (wert) => Math.min(wert / ende, 1) * 100;
+  const bild = el("div", undefined, "skala");
+  bild.setAttribute("aria-hidden", "true");
+  // Beschriftungen rücken am Rand nach innen: bei 0 % linksbündig, bei 100 % rechtsbündig.
+  const setze = (knoten, stelle, schrift) => {
+    knoten.style.left = stelle + "%";
+    if (schrift) knoten.style.transform = "translateX(-" + stelle + "%)";
+    bild.append(knoten);
+    return knoten;
+  };
+  bild.append(el("div", undefined, "achse"));
+  let davor = -100, tief = false;
+  for (const m of [...marken].sort((a, b) => a.wert - b.wert)) {
+    const stelle = ort(m.wert);
+    tief = !tief && stelle - davor < 40;
+    davor = stelle;
+    setze(el("div", undefined, "marke-wert" + (tief ? " tief" : "")), stelle);
+    setze(el("span", m.name, "name" + (tief ? " tief" : "")), stelle, true);
+  }
+  if (bild.querySelector(".tief")) bild.classList.add("zweizeilig");
+  const von = ort(low), bis = ort(high);
+  const balken = setze(el("div", undefined, low === high ? "spanne punkt" : "spanne"), Math.min(von, 99));
+  balken.style.width = Math.min(bis, 100) - von + "%";
+  setze(el("span", text + (low > ende ? " →" : ""), "wert"), (von + bis) / 2, true);
+  return bild;
+}
+
 function quelle(q) {
   const punkt = el("li");
   punkt.append("„" + q.zitat + "“ – ");
-  const verweis = el("a", q.stelle);
+  const verweis = el("a", q.stelle.replace(/(§|Abs\.|Z|Nr\.) (?=\d)/g, "$1\u00a0"));
   verweis.href = q.url;
   punkt.append(verweis);
   return punkt;
@@ -81,7 +111,7 @@ if (typeof document !== "undefined") (function () {
   const ausgabe = document.getElementById("rechner-ergebnis");
   const feld = (name) => form.elements[name];
   const euro = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, " ") + " Euro";
-  const NAMEN = { ober: "Oberschwellenbereich", unter: "Unterschwellenbereich", open: "offen", invalid: "nicht auswertbar" };
+  const NAMEN = { ober: "Oberschwellenbereich", unter: "Unterschwellenbereich", open: "Offen", invalid: "nicht auswertbar" };
 
   /** Bedingungen, unter denen eine von mehreren in Betracht kommenden Ziffern gilt. */
   function wann(ziffer, fall) {
@@ -118,7 +148,8 @@ if (typeof document !== "undefined") (function () {
     const ergebnis = bewerte(daten, fall);
     const kopf = el("p", undefined, "rechner-kopf");
     kopf.append(el("span", NAMEN[ergebnis.status], "badge " + ergebnis.status));
-    ausgabe.append(kopf);
+    ausgabe.append(kopf, skala(ergebnis.candidates.map((c) => ({ wert: c.amount, name: "Z " + c.ziffer + ": " + euro(c.amount) })),
+      low, high, low === high ? euro(low) : euro(low).replace(/\s*Euro$/, "") + " bis " + euro(high)));
     const viele = ergebnis.candidates.length > 1;
     if (ergebnis.status === "open") {
       ausgabe.append(el("p", "Mit diesen Angaben steht der Bereich nicht fest. Es kommt darauf an:"));

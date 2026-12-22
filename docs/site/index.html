@@ -3,291 +3,323 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AustrianLegalLean – Vergaberecht zum Nachrechnen</title>
+<title>AustrianLegalLean – Österreichisches Recht zum Nachrechnen</title>
 <meta name="description" content="Rechner zu den Schwellenwerten des BVergG 2018 und zur Mindestbefristung von Mietverträgen, Fehlersuche in österreichischen Gesetzen: an das RIS gebunden, in Lean 4 geprüft.">
 <meta name="color-scheme" content="light dark">
 <style>
+/* Gestaltung der Website. Vorbild ist der Satz eines Gesetzblatts: Papier, Schrift und Linien.
+   Farbe steht nur für Verweise und für die drei Ergebnisse. Keine Fremdressourcen, daher Systemschriften. */
 :root {
-  --bg:#fbfcfd; --panel:#ffffff; --ink:#15202b; --muted:#5b6773; --line:#dde3e8; --soft:#eef2f5;
-  --accent:#0b5cad; --accent-2:#0e7c86; --hero:#0f2233; --hero-ink:#eaf2f8; --hero-muted:#9fb3c2;
-  --ober-bg:#fde6df; --ober:#9a3412; --unter-bg:#dcf3e6; --unter:#166534; --open-bg:#fff2c2; --open:#7a5600;
-  --doc-bg:#e7ecf0; --focus:#8bbcf5; --c-ober:#f47230; --c-unter:#00b894; --c-open:#f2a600; color-scheme: light dark;
+  --papier:#fff; --schrift:#1a1a1a; --leise:#5c5c5c; --linie:#d6d6d6; --strich:#1a1a1a; --grund:#f4f4f3;
+  --verweis:#1d4289; --ober:#96301a; --unter:#256343; --offen:#7a5200;
+  --f-ober:#96301a; --f-unter:#6fa587; --f-offen:#d8a93c;
+  --serif:Charter, "Bitstream Charter", "Sitka Text", Cambria, "Noto Serif", Georgia, serif;
+  --sans:"Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+  color-scheme:light dark;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg:#0e1419; --panel:#151d24; --ink:#e6edf2; --muted:#9aa8b4; --line:#27333d; --soft:#1a242d;
-    --accent:#74b5ff; --accent-2:#5fd3dd; --hero:#0a131a; --hero-ink:#eaf2f8; --hero-muted:#8fa3b3;
-    --ober-bg:#4a2418; --ober:#ffb59d; --unter-bg:#143a26; --unter:#8ee2b4; --open-bg:#4a3b0a; --open:#ffd97a;
-    --doc-bg:#26323c; --focus:#74b5ff; --c-ober:#e76624; --c-unter:#00a888; --c-open:#d28e05;
+    --papier:#161616; --schrift:#e6e6e4; --leise:#a5a5a2; --linie:#3a3a39; --strich:#b9b9b6; --grund:#212120;
+    --verweis:#a3bff2; --ober:#f0a08c; --unter:#93cfae; --offen:#e6bf66;
+    --f-ober:#c65a40; --f-unter:#7fb797; --f-offen:#d8a93c;
   }
 }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  color:var(--ink); background:var(--bg); line-height:1.6; font-size:16px; }
-a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
-a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
-.wrap { max-width: 74rem; margin: 0 auto; padding: 0 1.25rem; }
-.skip { position:absolute; left:-999px; top: 0; background: var(--accent); color:#fff; padding:.5rem 1rem; z-index: 20; }
-.skip:focus { left: 1rem; }
-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: .9em;
-  background: var(--soft); padding: .08rem .35rem; border-radius: .3rem; }
-pre { background: var(--soft); border: 1px solid var(--line); border-radius: .6rem; padding: .8rem 1rem; overflow-x: auto;
-  font-size: .9rem; line-height: 1.5; }
-pre code { background: none; padding: 0; }
 
-.hero { background: linear-gradient(135deg, var(--hero) 0%, #16374f 60%, #1b4a5a 100%); color: var(--hero-ink); padding: 3.25rem 0 2.5rem; }
-@media (prefers-color-scheme: dark) { .hero { background: linear-gradient(135deg, var(--hero) 0%, #102b3d 60%, #123f4a 100%); } }
-.eyebrow { margin: 0 0 .75rem; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--hero-muted); font-weight: 600; }
-.hero h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; letter-spacing: -.01em; font-weight: 750; }
-.hero .lede { margin: 1rem 0 0; max-width: 46rem; font-size: 1.1rem; color: var(--hero-ink); }
-.hero .lede strong { color: #fff; }
-.chips { list-style: none; margin: 1.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
-.chips li { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); color: var(--hero-ink);
-  padding: .3rem .8rem; border-radius: 999px; font-size: .92rem; }
-.chips li b { color: #fff; font-weight: 650; }
-.hero-links { margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: .6rem; }
-.button { display: inline-block; padding: .5rem 1rem; border-radius: .5rem; background: #fff; color: #0f2233; font-weight: 600; text-decoration: none; }
-.button:hover { background: #eaf2f8; }
-.button.ghost { background: transparent; color: var(--hero-ink); border: 1px solid rgba(255,255,255,.45); }
-.button.ghost:hover { background: rgba(255,255,255,.1); }
+/* Grundlagen */
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--papier); color:var(--schrift); font:1.0625rem/1.55 var(--serif); }
+.wrap { max-width:72rem; margin:0 auto; padding:0 1.5rem; }
+a { color:var(--verweis); text-underline-offset:.15em; text-decoration-thickness:1px; }
+a:hover { text-decoration-thickness:2px; }
+:focus-visible { outline:2px solid var(--verweis); outline-offset:2px; }
+.skip { position:absolute; left:-999px; }
+.skip:focus { left:1rem; top:.5rem; background:var(--papier); padding:.5rem; z-index:2; }
+h1, h2, h3 { line-height:1.2; text-wrap:balance; font-weight:700; }
+h1 { font-size:clamp(1.9rem, 4.5vw, 2.6rem); margin:0 0 .75rem; letter-spacing:-.01em; }
+h2 { font-size:1.5rem; margin:3.5rem 0 .75rem; scroll-margin-top:1rem; }
+h3 { font-size:1.1rem; margin:2rem 0 .4rem; scroll-margin-top:1rem; }
+p, ul, ol { max-width:42rem; }
+p { margin:.75rem 0; }
+main { overflow-wrap:break-word; }
+li { margin:.3rem 0; }
+ul, ol { padding-left:1.25rem; }
+code, pre { font-family:ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; font-size:.85em; overflow-wrap:anywhere; }
+pre { background:var(--grund); padding:.9rem 1rem; overflow-x:auto; line-height:1.5; max-width:48rem; }
+pre code { font-size:1em; overflow-wrap:normal; }
+.reason, figcaption, .fold-hint { color:var(--leise); font-size:.93rem; }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 
-.toc { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-.toc .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem 1.1rem; padding-top: .55rem; padding-bottom: .55rem; }
-.toc .group { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.toc .break { flex-basis: 100%; height: 0; }
-@media (max-width: 860px) { .toc .wrap { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; white-space: nowrap;
-  -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); padding-right: 2.5rem; }
-  .toc .wrap::-webkit-scrollbar { display: none; } .toc .break { display: none; } .toc .group { margin-left: .4rem; } }
-.totop { position: fixed; right: 1rem; bottom: 1rem; z-index: 11; width: 2.6rem; height: 2.6rem; display: grid; place-items: center;
-  border-radius: 50%; background: var(--panel); border: 1px solid var(--line); color: var(--accent); text-decoration: none; font-size: 1.2rem;
-  box-shadow: 0 2px 10px rgba(0,0,0,.12); }
-.totop:hover { background: var(--accent); color: #fff; }
-.card h3 { margin: 0 0 .4rem; } .card ul { margin: 0; padding-left: 1.1rem; }
-.divider { display: flex; align-items: center; gap: 1rem; margin: 3.5rem 0 0; color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
-.divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-details.fold { padding: 0; margin: .7rem 0; overflow: hidden; }
-details.fold > summary { list-style: none; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; padding: .65rem .95rem; color: var(--ink); }
-details.fold > summary::-webkit-details-marker { display: none; }
-details.fold > summary::before { content: "▸"; color: var(--accent); width: 1em; transition: transform .15s; }
-details.fold[open] > summary::before { transform: rotate(90deg); }
-details.fold > summary:hover { background: color-mix(in srgb, var(--accent) 7%, transparent); }
-details.fold > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-details.fold[open] > summary { border-bottom: 1px solid var(--line); }
-.fold-title { font-weight: 650; } .fold-title code { font-weight: 500; }
-.fold-hint { margin-left: auto; color: var(--muted); font-size: .88rem; font-weight: 400; display: flex; gap: .35rem; flex-wrap: wrap; align-items: center; }
-details.fold > .scroll { border: 0; border-radius: 0; margin: 0; }
-details.fold > p, details.fold > pre, details.fold > details { margin-left: .95rem; margin-right: .95rem; }
-.lotgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin: 1rem 0; align-items: start; }
-.lotgrid .panel { margin: 0; padding: .85rem 1rem .4rem; }
-.lotgrid h3 { margin: 0 0 .3rem; font-size: 1rem; }
-.lotgrid p { margin: .3rem 0; font-size: .95rem; }
-.lotgrid .scroll { margin: .6rem -1rem 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
-@media (max-width: 860px) { .lotgrid { grid-template-columns: 1fr; } }
-.toc a { font-size: .93rem; text-decoration: none; color: var(--ink); padding: .15rem 0; border-bottom: 2px solid transparent; }
-.toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+/* Kopf und Fuß */
+.kopf { border-bottom:1px solid var(--strich); font-family:var(--sans); font-size:.95rem; }
+.kopf .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.2rem 2rem; padding-top:.9rem; padding-bottom:.8rem; }
+.kopf a { color:var(--schrift); text-decoration:none; display:inline-block; padding:.2rem 0; }
+.kopf a:hover, .kopf a[aria-current] { text-decoration:underline; text-underline-offset:.35em; }
+.kopf nav { display:flex; flex-wrap:wrap; gap:0 1.4rem; }
+.marke { font-weight:700; }
+footer { border-top:1px solid var(--strich); margin-top:4.5rem; padding:1.25rem 0 3rem; color:var(--leise); font-size:.93rem; }
 
-main { padding-bottom: 2rem; }
-h2 { margin: 3rem 0 .75rem; font-size: 1.45rem; line-height: 1.25; letter-spacing: -.005em; display: flex; align-items: center; gap: .6rem;
-  scroll-margin-top: 4rem; }
-h2::before { content: ""; width: .9rem; height: .9rem; border-radius: .25rem; background: linear-gradient(135deg, var(--accent), var(--accent-2)); flex: none; }
-h3 { margin: 2rem 0 .4rem; font-size: 1.08rem; scroll-margin-top: 4rem; }
-p { max-width: 48rem; }
-.lede-text { font-size: 1.05rem; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .8rem; margin: 1.25rem 0; }
-.card { background: var(--panel); border: 1px solid var(--line); border-radius: .75rem; padding: .9rem 1.1rem;
-  box-shadow: 0 1px 2px rgba(0,0,0,.04); position: relative; overflow: hidden; }
-.card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, var(--accent), var(--accent-2)); }
-.card .n { font-size: 1.85rem; font-weight: 700; line-height: 1.15; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
-.card .l { color: var(--muted); font-size: .95rem; margin-top: .15rem; }
-.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: .6rem; background: var(--panel); margin: .9rem 0; }
-table { border-collapse: collapse; width: 100%; font-size: .94rem; }
-th, td { border-bottom: 1px solid var(--line); border-collapse: separate; padding: .45rem .7rem; text-align: left; vertical-align: top; }
-th { background: var(--soft); font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 650;
-  position: sticky; top: 0; }
-tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--soft) 45%, transparent); }
-tbody tr:hover td { background: color-mix(in srgb, var(--accent) 7%, transparent); }
-tr:last-child td { border-bottom: 0; }
-th.num, td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.badge { display: inline-block; padding: .1rem .6rem; border-radius: 999px; font-size: .84rem; font-weight: 600; white-space: nowrap; }
-.badge.ober { background: var(--ober-bg); color: var(--ober); }
-.badge.unter { background: var(--unter-bg); color: var(--unter); }
-.badge.open { background: var(--open-bg); color: var(--open); }
-.badge.documented { background: var(--doc-bg); color: var(--muted); }
-.reason { color: var(--muted); font-size: .9rem; margin-top: .2rem; }
-tr.explain td { background: color-mix(in srgb, var(--open-bg) 45%, transparent) !important; color: var(--ink); font-size: .92rem; }
-.note { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: .6rem; padding: .7rem 1rem; margin: 1rem 0; max-width: 48rem; }
-li { margin: .25rem 0; }
-details { border: 1px solid var(--line); border-radius: .6rem; padding: .4rem .9rem; margin: .6rem 0; background: var(--panel); }
-details[open] { padding-bottom: .6rem; }
-summary { cursor: pointer; color: var(--accent); font-weight: 600; }
-details > .scroll { border: 0; margin-bottom: 0; }
-footer { color: var(--muted); font-size: .92rem; border-top: 1px solid var(--line); margin-top: 2rem; padding: 1.5rem 0 3rem; }
-.hero-small { padding: 1.5rem 0 1.25rem; }
-.hero-small .hero-links { margin: .25rem 0 0; }
-.doc h1 { font-size: 2rem; margin: 1.75rem 0 .75rem; line-height: 1.2; }
-.doc p, .doc pre { max-width: 48rem; }
-.doc hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
-figure { margin: 1.25rem 0; }
-figcaption { color: var(--muted); font-size: .9rem; margin-top: .5rem; max-width: 48rem; }
-.fig-title { font-weight: 650; font-size: .98rem; margin: 0 0 .45rem; }
-.panel { background: var(--panel); border: 1px solid var(--line); border-radius: .75rem; padding: 1rem 1.1rem; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
-.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: .8rem; }
-.seg { display: flex; gap: 2px; height: 1.1rem; border-radius: 4px; overflow: hidden; }
-.seg span { display: block; min-width: 3px; }
-.s-ober { background: var(--c-ober); } .s-unter { background: var(--c-unter); } .s-open { background: var(--c-open); }
-.legend { list-style: none; display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; margin: .55rem 0 0; padding: 0; font-size: .9rem; color: var(--muted); }
-.legend li { margin: 0; display: flex; align-items: center; gap: .4rem; }
-.legend i { width: .7rem; height: .7rem; border-radius: 2px; display: inline-block; }
-.legend b { color: var(--ink); font-variant-numeric: tabular-nums; }
-.meters { display: grid; gap: .85rem; }
-.meter .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem 1rem; font-size: .93rem; align-items: baseline; }
-.meter .row span:last-child { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.meter .row b { color: var(--ink); }
-.track { height: .5rem; background: var(--soft); border-radius: 999px; margin-top: .3rem; overflow: hidden; }
-.track span { display: block; height: 100%; min-width: 3px; background: var(--accent); border-radius: 999px; }
-.chain { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.4rem; counter-reset: step; }
-.chain li { margin: 0; position: relative; background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--accent);
-  border-radius: .6rem; padding: .7rem .8rem .8rem; font-size: .9rem; }
-.chain li.read { border-top-color: var(--c-open); border-style: dashed; border-top-style: solid; }
-.chain li:not(:last-child)::after { content: "→"; position: absolute; right: -1.15rem; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 1.1rem; }
-.chain .k { display: block; font-weight: 700; font-size: 1rem; color: var(--ink); }
-.chain .who { display: inline-block; margin: .3rem 0 .35rem; padding: .05rem .5rem; border-radius: 999px; font-size: .78rem; font-weight: 650;
-  background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
-.chain li.read .who { background: var(--open-bg); color: var(--open); }
-.chain .d { color: var(--muted); display: block; line-height: 1.4; }
-@media (max-width: 860px) { .chain { grid-template-columns: 1fr; gap: 1.3rem; }
-  .chain li:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -1.35rem; transform: translateX(-50%); } }
-.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: .8rem; }
-.steps svg { width: 100%; height: auto; display: block; overflow: visible; }
-.steps .line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-.steps .dot { fill: var(--accent); stroke: var(--panel); stroke-width: 2; }
-.steps .axis { stroke: var(--line); stroke-width: 1; }
-.steps text { font-size: 10.5px; fill: var(--muted); font-variant-numeric: tabular-nums; }
-.steps text.v { fill: var(--ink); }
-.steps text.now { fill: var(--ink); font-weight: 700; font-size: 11.5px; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.tag { display: inline-block; padding: .05rem .55rem; border-radius: 999px; font-size: .8rem; font-weight: 650; white-space: nowrap;
-  background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
-.tag.read { background: var(--open-bg); color: var(--open); } .tag.mech { background: var(--doc-bg); color: var(--muted); }
-.rechner { padding: 1.2rem 1.3rem; }
-.rechner .felder { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: .9rem 1.2rem; align-items: end; }
-.rechner label { display: grid; gap: .3rem; font-size: .95rem; font-weight: 600; }
-.rechner label[hidden] { display: none; }
-.rechner select, .rechner input { font: inherit; font-weight: 400; color: var(--ink); background: var(--bg); border: 1px solid var(--muted);
-  border-radius: .45rem; padding: .5rem .6rem; width: 100%; min-height: 2.75rem; }
-.ergebnis { border-top: 1px solid var(--line); margin-top: 1.2rem; padding-top: .6rem; min-height: 11rem; }
-.rechner-kopf { margin: .5rem 0; } .rechner-kopf .badge { font-size: 1.15rem; padding: .3rem 1rem; }
-.rechner-fehler { color: var(--open); font-weight: 600; }
-@media (max-width: 640px) { .hero { padding: 2.25rem 0 1.75rem; } .cards { grid-template-columns: repeat(2, 1fr); } h2 { font-size: 1.3rem; } }
-@media print { .toc, .hero-links, .skip { display: none; } .hero { background: #fff; color: #000; padding: 1rem 0; } .hero .lede, .chips li { color: #000; }
-  h2 { break-after: avoid; } .scroll { overflow: visible; border: 0; } tbody tr:nth-child(even) td { background: #fff; } }
+/* Seiten mit Inhaltsverzeichnis am Rand */
+.mit-rand { display:grid; grid-template-columns:12.5rem minmax(0, 1fr); gap:0 3.5rem; padding-top:2.5rem; }
+.rand { font:.93rem/1.4 var(--sans); position:sticky; top:0; align-self:start; max-height:100vh; overflow-y:auto; padding:.5rem 0 1.5rem; }
+.rand p { margin:1.4rem 0 .3rem; color:var(--leise); } .rand p:first-child { margin-top:0; }
+.rand ul { list-style:none; margin:0; padding:0; }
+.rand li { margin:0; }
+.rand a { display:block; padding:.22rem 0; color:var(--schrift); text-decoration:none; }
+.rand a:hover { text-decoration:underline; }
+.rand a[aria-current] { font-weight:700; }
+.rand ul ul { margin:.1rem 0 .6rem; padding-left:.75rem; border-left:1px solid var(--linie); }
+.rand ul ul a { color:var(--leise); font-size:.88rem; }
+
+/* Startseite */
+.auftakt { padding-top:3rem; }
+.auftakt p { font-size:1.2rem; line-height:1.45; }
+.rechner-abschnitt { border-top:1px solid var(--strich); margin-top:2.75rem; padding-top:1.25rem; }
+.rechner-abschnitt > h2 { margin-top:0; }
+.abschnitt { display:grid; grid-template-columns:15rem minmax(0, 1fr); gap:0 3.5rem; border-top:1px solid var(--strich); margin-top:3.5rem; padding-top:1.25rem; }
+.abschnitt > h2 { margin:0; font-size:1.3rem; }
+.abschnitt > div > :first-child { margin-top:0; }
+.paare { margin:1.25rem 0; }
+.paare > div { display:grid; grid-template-columns:11rem minmax(0, 1fr); gap:0 1.5rem; border-top:1px solid var(--linie); padding:.7rem 0; }
+.paare dt { font-weight:700; }
+.paare dd { margin:0; max-width:36rem; }
+
+/* Rechner: links die Angaben, rechts das Ergebnis */
+.rechner { display:grid; grid-template-columns:minmax(0, 5fr) minmax(0, 6fr); gap:0 3.5rem; margin:1.5rem 0 0;
+  grid-template-areas:"form ergebnis" "vorbehalt ergebnis"; grid-template-rows:auto 1fr; }
+.rechner form { grid-area:form; } .ergebnis { grid-area:ergebnis; } .vorbehalt { grid-area:vorbehalt; margin:.5rem 0 0; font-size:.88rem; }
+.rechner form { font-family:var(--sans); font-size:.97rem; line-height:1.4; }
+.rechner form[hidden], .rechner [hidden] { display:none; }
+.rechner fieldset { border:0; margin:0 0 1.35rem; padding:0; min-width:0; }
+.rechner legend { padding:0; font-weight:700; margin-bottom:.35rem; }
+.rechner .hilfe { display:block; font-weight:400; color:var(--leise); font-size:.9rem; }
+.wahl { display:flex; flex-wrap:wrap; gap:0 1.4rem; }
+.wahl label { display:flex; align-items:center; gap:.45rem; min-height:2.5rem; cursor:pointer; }
+.wahl input { width:1.1rem; height:1.1rem; margin:0; accent-color:var(--verweis); }
+.reihe { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem .7rem; }
+.reihe label { display:flex; align-items:center; gap:.5rem; }
+.reihe input { font:inherit; color:var(--schrift); background:var(--papier); border:1px solid var(--leise); border-radius:2px; padding:.5rem .6rem; min-height:2.75rem; width:9.5rem; }
+.reihe input.kurz { width:4rem; }
+.ergebnis { background:var(--grund); padding:1.4rem 1.6rem 1.2rem; align-self:start; min-height:26rem; }
+.ergebnis > :first-child { margin-top:0; }
+.ergebnis ul { list-style:none; padding:0; }
+.ergebnis li { border-top:1px solid var(--linie); margin:0; padding:.55rem 0; }
+.rechner-kopf { font-size:1.65rem; line-height:1.2; font-weight:700; margin:0 0 .75rem; }
+.rechner-kopf .badge { font:inherit; white-space:normal; }
+.rechner-fehler { font-weight:700; }
+.skala { position:relative; height:5.2rem; margin:1rem 0 .5rem; font:.82rem/1.25 var(--sans); font-variant-numeric:tabular-nums; }
+.skala.zweizeilig { height:7.2rem; }
+.skala .achse { position:absolute; left:0; right:0; top:2.6rem; height:1px; background:var(--strich); }
+.skala .spanne { position:absolute; top:2.35rem; height:.5rem; min-width:.5rem; background:var(--verweis); }
+.skala .punkt { margin-left:-.25rem; }
+.skala .marke-wert { position:absolute; top:1.9rem; height:1.4rem; width:1px; background:var(--strich); }
+.skala .marke-wert.tief { height:3.5rem; }
+.skala span { position:absolute; z-index:1; white-space:nowrap; }
+.skala .wert { top:.6rem; color:var(--verweis); font-weight:700; }
+.skala .name { top:3.4rem; background:var(--grund); padding:0 .25rem; } .skala .name.tief { top:5.4rem; }
+
+/* Tabellen */
+.scroll { overflow-x:auto; margin:1.1rem 0; }
+table { border-collapse:collapse; width:100%; font:.9rem/1.45 var(--sans); }
+th, td { text-align:left; vertical-align:top; padding:.5rem 1.1rem .5rem 0; border-bottom:1px solid var(--linie); }
+th:last-child, td:last-child { padding-right:0; }
+th { border-bottom-color:var(--strich); font-weight:700; vertical-align:bottom; }
+th.num, td.num { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+td:first-child code:not([id]) { white-space:nowrap; }
+td .reason { font-size:.85rem; margin-top:.15rem; }
+td.num .reason { white-space:normal; }
+tr.explain td { color:var(--offen); padding-top:0; }
+tr:has(+ tr.explain) td { border-bottom:0; }
+.badge { font-family:var(--sans); font-weight:700; white-space:nowrap; }
+.badge.ober { color:var(--ober); } .badge.unter { color:var(--unter); } .badge.open { color:var(--offen); }
+.badge.documented { color:var(--leise); font-weight:400; }
+.tag { white-space:nowrap; font-weight:700; }
+.tag.mech { font-weight:400; } .tag.read { font-weight:400; font-style:italic; }
+dt .tag { font-weight:700; }
+
+/* Aufklapper */
+details { border-top:1px solid var(--linie); margin:0; }
+details + :not(details) { margin-top:1.25rem; }
+details + p, details + .scroll { border-top:1px solid var(--linie); padding-top:.75rem; margin-top:0; }
+summary { cursor:pointer; padding:.6rem 0; color:var(--verweis); }
+summary:hover { text-decoration:underline; text-underline-offset:.15em; }
+.fold-hint { margin-left:.75rem; } .fold-hint .badge { font-size:.85rem; }
+details > .scroll { margin-top:.25rem; }
+details[open] { padding-bottom:1rem; }
+
+/* Belege */
+.kennzahlen { margin:1rem 0; max-width:42rem; }
+.card { display:grid; grid-template-columns:7rem 1fr; gap:1.25rem; border-bottom:1px solid var(--linie); padding:.4rem 0; }
+.card .n { text-align:right; font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.spalten { display:grid; grid-template-columns:repeat(auto-fit, minmax(15rem, 1fr)); gap:0 2.5rem; }
+.spalten h3 { margin-top:1rem; }
+.note { max-width:42rem; margin:1.25rem 0; padding:.9rem 0; border-top:1px solid var(--strich); border-bottom:1px solid var(--strich); }
+figure { margin:1.75rem 0; }
+figcaption { max-width:42rem; margin-top:.75rem; }
+.fig-title { font-weight:700; margin:0 0 .4rem; }
+.split { display:grid; grid-template-columns:repeat(auto-fit, minmax(17rem, 1fr)); gap:1.5rem 2.5rem; }
+.seg { display:flex; gap:2px; height:1rem; }
+.seg span { display:block; min-width:3px; }
+.s-ober { background:var(--f-ober); } .s-unter { background:var(--f-unter); } .s-open { background:var(--f-offen); }
+.legend { list-style:none; display:flex; flex-wrap:wrap; gap:.1rem 1.1rem; margin:.45rem 0 0; padding:0; font:.88rem/1.5 var(--sans); }
+.legend li { margin:0; } .legend i { display:inline-block; width:.7rem; height:.7rem; margin-right:.4rem; }
+.meters { display:grid; gap:.9rem; font:.92rem/1.4 var(--sans); }
+.meter .row { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 1rem; }
+.meter .row b { font-weight:400; }
+.track { height:.4rem; background:var(--grund); margin-top:.25rem; }
+.track span { display:block; height:100%; min-width:2px; background:var(--strich); }
+.chain { list-style:none; counter-reset:glied; padding:0; margin:0; max-width:none; border-top:1px solid var(--strich); }
+.chain li { counter-increment:glied; display:grid; grid-template-columns:1.5rem 7rem 8.5rem minmax(0, 1fr); gap:0 1rem; margin:0; padding:.6rem 0; border-bottom:1px solid var(--linie); }
+.chain li::before { content:counter(glied); color:var(--leise); }
+.chain .k { font-weight:700; }
+.chain .read .who { font-style:italic; }
+.steps { display:grid; grid-template-columns:repeat(auto-fit, minmax(19rem, 1fr)); gap:1.5rem 2.5rem; }
+.steps svg { width:100%; height:auto; display:block; overflow:visible; }
+.steps .line { fill:none; stroke:var(--strich); stroke-width:1.5; }
+.steps .dot { fill:var(--papier); stroke:var(--strich); stroke-width:1.5; }
+.steps .axis { stroke:var(--linie); stroke-width:1; }
+.steps text { font:11.5px var(--sans); fill:var(--leise); font-variant-numeric:tabular-nums; }
+.steps text.v { fill:var(--schrift); } .steps text.now { fill:var(--schrift); font-weight:700; }
+.lotgrid { display:grid; grid-template-columns:repeat(auto-fit, minmax(20rem, 1fr)); gap:0 3rem; }
+.lotgrid .panel { border-top:1px solid var(--strich); padding:.75rem 0 1.5rem; }
+.lotgrid h3 { margin:0 0 .3rem; font-size:1rem; }
+.doc hr { border:0; border-top:1px solid var(--linie); margin:2.5rem 0; }
+
+@media (max-width:860px) {
+  .mit-rand { display:block; padding-top:1.25rem; }
+  .rand { position:static; max-height:none; border-bottom:1px solid var(--linie); margin-bottom:2rem; padding-bottom:1rem; }
+  .rand > ul { columns:2; column-gap:1.5rem; } .rand li { break-inside:avoid; } .rand ul ul { display:none; }
+  .rand a { padding:.4rem 0; }
+  .rechner, .abschnitt { grid-template-columns:minmax(0, 1fr); }
+  .rechner { grid-template-areas:"form" "ergebnis" "vorbehalt"; grid-template-rows:none; }
+  .vorbehalt { margin-top:1rem; }
+  .ergebnis { margin:0 -1.25rem; padding:1.25rem; min-height:0; }
+  .abschnitt > h2 { font-size:1.5rem; margin-bottom:.75rem; }
+}
+@media (max-width:560px) {
+  .wrap { padding-left:1.25rem; padding-right:1.25rem; }
+  .auftakt { padding-top:2rem; }
+  .kopf a { padding:.4rem 0; } .kopf nav { gap:0 1.1rem; }
+  .paare > div { grid-template-columns:1fr; gap:.15rem; }
+  .chain li { grid-template-columns:1.5rem 1fr auto; } .chain .d { grid-column:2 / -1; }
+  .card { grid-template-columns:5.5rem 1fr; }
+}
+@media print {
+  .kopf nav, .rand, .skip { display:none; } .mit-rand { display:block; } .scroll { overflow:visible; } h2 { break-after:avoid; }
+}
 </style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Zum Inhalt springen</a>
-<header class="hero">
+<header class="kopf"><div class="wrap"><a class="marke" href="index.html">AustrianLegalLean</a>
+<nav aria-label="Hauptnavigation"><a href="index.html#rechner">Vergabe</a><a href="index.html#mietrechner">Mietvertrag</a><a href="index.html#befunde">Befunde</a><a href="index.html#daten">Daten</a><a href="methodik.html">Methodik</a><a href="belege.html">Belege</a><a href="https://github.com/devskale/lean4austrianlaw">GitHub</a></nav></div></header>
 <div class="wrap">
-<p class="eyebrow">AustrianLegalLean · Law as Code für Österreich</p>
-<h1>Vergaberecht zum Nachrechnen</h1>
-<p class="lede">Wir übersetzen österreichisches Recht in geprüften Code. Jedes Ergebnis führt zurück zum Wortlaut im RIS, und was nicht feststeht, bleibt <strong>offen</strong>.</p>
-<p class="hero-links">
-<a class="button" href="#rechner">Vergaberechner</a>
-<a class="button" href="#mietrechner">Mietrechner</a>
-<a class="button ghost" href="#befunde">Befunde</a>
-<a class="button ghost" href="#daten">Daten</a>
-<a class="button ghost" href="https://github.com/devskale/lean4austrianlaw">GitHub</a>
-</p>
-</div>
-</header>
-<nav class="toc" aria-label="Inhalt"><div class="wrap">
-<a href="#rechner">Vergaberechner</a><a href="#mietrechner">Mietrechner</a><a href="#befunde">Befunde</a><a href="#beweis">Was „bewiesen“ heißt</a><a href="#daten">Daten</a>
-<a href="#umfang">Umfang</a><a href="intro.html">Intro</a><a href="methodik.html">Methodik</a><a href="belege.html">Belege</a>
-</div></nav>
-<a class="totop" href="#top" aria-label="Nach oben" title="Nach oben">↑</a>
-<main id="main" class="wrap">
+<main id="main" class="doc">
 
-<h2 id="rechner">Ober- oder Unterschwellenbereich?</h2>
-<p class="lede-text">Ab einem bestimmten Auftragswert gelten im Vergaberecht die strengeren, EU-weiten Regeln. Der Rechner sagt, in welchen Bereich ein Auftrag fällt
-und warum. Reichen die Angaben nicht, sagt er das auch.</p>
-<div class="panel rechner">
-<noscript><p>Der Rechner braucht JavaScript. Alle Beträge stehen auch als <a href="belege.html#schwellenwerte">Tabelle</a> bereit.</p></noscript>
-<form id="rechner-form" hidden autocomplete="off">
-<div class="felder">
-<label>Was wird beschafft?<select name="kind"><option value="supplies" selected>Waren (Lieferauftrag)</option><option value="services">Dienstleistung</option><option value="works">Bauleistung</option></select></label>
-<label id="feld-xvi" hidden>Soziale oder andere besondere Dienstleistung nach Anhang XVI?<select name="annexXVI"><option value="no" selected>nein</option><option value="yes">ja</option><option value="unknown">weiß ich nicht</option></select></label>
-<label id="feld-iii">Ist der Auftraggeber in Anhang III genannt (zentrale Stellen des Bundes)?<select name="annexIII"><option value="unknown" selected>weiß ich nicht</option><option value="yes">ja</option><option value="no">nein</option></select></label>
-<label>Geschätzter Auftragswert ohne Umsatzsteuer, in Euro<input name="low" inputmode="decimal" value="150 000"></label>
-<label>bis höchstens (nur bei einer Spanne)<input name="high" inputmode="decimal" placeholder="freilassen, wenn der Wert feststeht"></label>
-<label>Stichtag (Zeitpunkt der Schätzung, § 13 Abs. 3)<input name="on" type="date" min="2018-08-21"></label>
+<div class="auftakt">
+<h1>Österreichisches Recht zum Nachrechnen</h1>
+<p>Zwei Rechner, zum Vergaberecht und zum Mietrecht. Jedes Ergebnis nennt den Wortlaut im RIS, auf dem es beruht. Reichen die Angaben nicht, bleibt es offen.</p>
 </div>
+<section class="rechner-abschnitt">
+<h2 id="rechner">Ober- oder Unterschwellenbereich?</h2>
+<p>Ab einem bestimmten Auftragswert gelten im Vergaberecht die strengeren, EU‑weiten Regeln.</p>
+<noscript><p>Der Rechner braucht JavaScript. Alle Beträge stehen auch als <a href="belege.html#schwellenwerte">Tabelle</a> bereit.</p></noscript>
+<div class="rechner">
+<form id="rechner-form" hidden autocomplete="off">
+<fieldset><legend>Was wird beschafft?</legend><div class="wahl"><label><input type="radio" name="kind" value="supplies" checked>Waren</label><label><input type="radio" name="kind" value="services">Dienstleistung</label><label><input type="radio" name="kind" value="works">Bauleistung</label></div></fieldset>
+<fieldset id=feld-xvi hidden><legend>Fällt die Dienstleistung unter Anhang XVI?<span class="hilfe">Soziale und andere besondere Dienstleistungen</span></legend><div class="wahl"><label><input type="radio" name="annexXVI" value="no" checked>nein</label><label><input type="radio" name="annexXVI" value="yes">ja</label><label><input type="radio" name="annexXVI" value="unknown">weiß ich nicht</label></div></fieldset>
+<fieldset id=feld-iii><legend>Ist der Auftraggeber in Anhang III genannt?<span class="hilfe">Zentrale Stellen des Bundes</span></legend><div class="wahl"><label><input type="radio" name="annexIII" value="yes">ja</label><label><input type="radio" name="annexIII" value="no">nein</label><label><input type="radio" name="annexIII" value="unknown" checked>weiß ich nicht</label></div></fieldset>
+<fieldset><legend>Geschätzter Auftragswert in Euro<span class="hilfe">Ohne Umsatzsteuer. Steht der Wert nicht fest, auch die Obergrenze angeben.</span></legend>
+<div class="reihe"><input name="low" inputmode="decimal" value="150 000" aria-label="Auftragswert oder Untergrenze in Euro">
+<label>bis <input name="high" inputmode="decimal" aria-label="Obergrenze in Euro, falls der Wert nicht feststeht"></label></div></fieldset>
+<fieldset><legend>Stichtag<span class="hilfe">Zeitpunkt der Schätzung (§ 13 Abs. 3)</span></legend>
+<div class="reihe"><input name="on" type="date" min="2018-08-21" aria-label="Stichtag"></div></fieldset>
 </form>
 <div id="rechner-ergebnis" class="ergebnis" aria-live="polite"></div>
-<p class="reason">Gilt für öffentliche Auftraggeber nach dem 2. Teil des BVergG 2018, nicht für Sektorenauftraggeber, Konzessionen und Wettbewerbe. Bei Losen zählt der Gesamtwert; für kleine Lose gibt es <a href="belege.html#lose">Ausnahmen</a>.
-Die Beträge kommen aus dem Lean-Modell; den Vergleich im Browser gleichen wir bei jeder Veröffentlichung an 6 468 Prüffällen mit Lean ab. Keine Rechtsberatung.</p>
+<p class="reason vorbehalt">Keine Rechtsberatung. Gilt für öffentliche Auftraggeber nach dem 2. Teil des BVergG 2018, nicht für Sektorenauftraggeber, Konzessionen und Wettbewerbe.
+Bei Losen zählt der Gesamtwert; für kleine Lose gibt es <a href="belege.html#lose">Ausnahmen</a>.
+Die Beträge kommen aus dem Lean-Modell; der Vergleich im Browser ist an 6 468 Prüffällen mit Lean abgeglichen.</p>
 </div>
+</section>
 
+<section class="rechner-abschnitt">
 <h2 id="mietrechner">Ist die Befristung des Mietvertrags wirksam?</h2>
-<p class="lede-text">Wohnungen dürfen nur schriftlich und nicht beliebig kurz befristet werden. Für Befristungen ab 1.1.2026 sind es mindestens fünf Jahre, wenn der Vermieter Unternehmer ist, sonst drei.
+<p>Wohnungen dürfen nur schriftlich und nicht beliebig kurz befristet werden. Für Befristungen ab 1.1.2026 sind es mindestens fünf Jahre, wenn der Vermieter Unternehmer ist, sonst drei.
 Ist die Befristung zu kurz oder nur mündlich, gilt der Vertrag als unbefristet.</p>
-<div class="panel rechner">
 <noscript><p>Der Rechner braucht JavaScript. Durchgerechnete Beispiele stehen bei den <a href="belege.html#befristung">Mietfällen</a>.</p></noscript>
+<div class="rechner">
 <form id="mietrechner-form" hidden autocomplete="off">
-<div class="felder">
-<label>Was wird gemietet?<select name="dwelling"><option value="yes" selected>eine Wohnung</option><option value="no">Geschäftsräume</option><option value="unknown">weiß ich nicht</option></select></label>
-<label>Ist die Befristung schriftlich vereinbart?<select name="written"><option value="yes" selected>ja</option><option value="no">nein</option><option value="unknown">weiß ich nicht</option></select></label>
-<label id="feld-unternehmer">Ist der Vermieter Unternehmer im Sinn des Konsumentenschutzgesetzes?<select name="entrepreneur"><option value="yes">ja</option><option value="no">nein</option><option value="unknown" selected>weiß ich nicht</option></select></label>
-<label>Wann vereinbart? (Abschluss oder letzte vertragliche Verlängerung)<input name="agreedOn" type="date" min="2009-04-01"></label>
-<label>Dauer: volle Jahre<input name="years" inputmode="numeric" value="3"></label>
-<label>und weitere volle Monate<input name="months" inputmode="numeric" value="0"></label>
-</div>
+<fieldset><legend>Was wird gemietet?</legend><div class="wahl"><label><input type="radio" name="dwelling" value="yes" checked>Wohnung</label><label><input type="radio" name="dwelling" value="no">Geschäftsräume</label><label><input type="radio" name="dwelling" value="unknown">weiß ich nicht</label></div></fieldset>
+<fieldset><legend>Ist die Befristung schriftlich vereinbart?</legend><div class="wahl"><label><input type="radio" name="written" value="yes" checked>ja</label><label><input type="radio" name="written" value="no">nein</label><label><input type="radio" name="written" value="unknown">weiß ich nicht</label></div></fieldset>
+<fieldset id=feld-unternehmer><legend>Ist der Vermieter Unternehmer?<span class="hilfe">Im Sinn des Konsumentenschutzgesetzes</span></legend><div class="wahl"><label><input type="radio" name="entrepreneur" value="yes">ja</label><label><input type="radio" name="entrepreneur" value="no">nein</label><label><input type="radio" name="entrepreneur" value="unknown" checked>weiß ich nicht</label></div></fieldset>
+<fieldset><legend>Wann vereinbart?<span class="hilfe">Abschluss oder letzte vertragliche Verlängerung</span></legend>
+<div class="reihe"><input name="agreedOn" type="date" min="2009-04-01" aria-label="Tag der Vereinbarung"></div></fieldset>
+<fieldset><legend>Vereinbarte Dauer</legend>
+<div class="reihe"><label><input class="kurz" name="years" inputmode="numeric" value="3"> Jahre</label>
+<label><input class="kurz" name="months" inputmode="numeric" value="0"> Monate</label></div></fieldset>
 </form>
 <div id="mietrechner-ergebnis" class="ergebnis" aria-live="polite"></div>
-<p class="reason">Vorausgesetzt ist, dass § 29 MRG für den Vertrag gilt. Ausgenommen sind nach § 1 Abs. 2 MRG zum Beispiel Häuser mit höchstens zwei Wohnungen, Dienstwohnungen und Ferienwohnungen.
+<p class="reason vorbehalt">Keine Rechtsberatung; unsere Lesart ist noch nicht juristisch geprüft. Vorausgesetzt ist, dass § 29 MRG für den Vertrag gilt. Ausgenommen sind nach § 1 Abs. 2 MRG zum Beispiel Häuser mit höchstens zwei Wohnungen, Dienstwohnungen und Ferienwohnungen.
 Ob der Vermieter Unternehmer ist, prüft der Rechner nicht. Bei einer Verlängerung zählt nur deren Dauer; war schon die frühere Befristung unwirksam, erfasst er das nicht.
-Die Fristen kommen aus dem Lean-Modell; den Vergleich im Browser gleichen wir bei jeder Veröffentlichung an 6 336 Prüffällen mit Lean ab. Unsere Lesart ist noch nicht juristisch geprüft. Keine Rechtsberatung.</p>
+Die Fristen kommen aus dem Lean-Modell; der Vergleich im Browser ist an 6 336 Prüffällen mit Lean abgeglichen.</p>
 </div>
+</section>
 
+<section class="abschnitt">
 <h2 id="befunde">Was wir im Gesetz gefunden haben</h2>
-<p class="lede-text">Wir haben die inneren Verweise in 15 Gesetzen geprüft, vom Vergaberecht über das ABGB bis zu Mietrecht und dem Baurecht aller neun Länder: Gibt es die genannte Stelle noch? 10 Befunde halten wir für mutmaßliche Fehler. Drei Beispiele:</p>
-<ul>
-<li><b>BVergGVS 2012 § 112 Abs. 4</b> spricht von Rahmenvereinbarungen „gemäß § 30 Abs. 3 oder 4 Z 1“. § 30 Abs. 4 hat keine Z 1. Vermutlich ist § 130 gemeint, der genau das regelt.</li>
-<li><b>BVergG 2018 § 151 Abs. 8</b> erklärt § 64 Abs. 6 für anwendbar. Diesen Absatz hat die Novelle 2026 mit 1. Oktober aufgehoben.</li>
-<li><b>ABGB § 870</b> verweist auf § 55, der seit 1938 außer Kraft ist.</li>
-</ul>
-<details class="fold"><summary><span class="fold-title">Alle 18 Befunde mit Grundlage</span><span class="fold-hint">Tabelle aufklappen</span></summary><div class="scroll"><table><thead><tr><th>Befund</th><th>Grundlage</th><th>Woher</th></tr></thead><tbody><tr><td>ABGB § 870 verweist auf § 55, der 1938 außer Kraft getreten ist.</td><td><span class="tag">bewiesen</span></td><td>Querverweisprüfung in Lean</td></tr><tr><td>ABGB § 904 verweist auf die §§ 704 bis 706; § 704 ist außer Kraft getreten.</td><td><span class="tag">bewiesen</span></td><td>Querverweisprüfung in Lean; §§ 705 und 706 gelten</td></tr><tr><td>ABGB § 953 verweist auf § 952, der seit 1.1.2017 außer Kraft ist. Laut Anmerkung im RIS ist die Anfechtung durch Gläubiger nach § 953 selbst durch § 29 IO und § 3 der Anfechtungsordnung überholt.</td><td><span class="tag">bewiesen</span></td><td>Querverweisprüfung in Lean; die Anmerkung ist gelesen</td></tr><tr><td>BVergG 2018 § 64 Abs. 4, § 131 Abs. 3 und § 143 Abs. 2 Z 2 verweisen auf § 44 Abs. 2 Z 2. Seit 1.3.2026 hat § 44 Abs. 2 keine Ziffern mehr; der Inhalt der früheren Z 2 steht jetzt im Absatz selbst.</td><td><span class="tag">bewiesen</span></td><td>Querverweisprüfung auf Absatz- und Ziffernebene in Lean; frühere Fassung NOR40206745. Zuerst verzeichnet in austrian-law-lean (13.12.2026)</td></tr><tr><td>BVergG 2018 § 151 Abs. 8 erklärt § 64 Abs. 6 für sinngemäß anwendbar; dieser Absatz ist seit 1.10.2026 aufgehoben.</td><td><span class="tag">bewiesen</span></td><td>Querverweisprüfung auf Absatz- und Ziffernebene in Lean; frühere Fassung NOR40207189</td></tr><tr><td>BVergG 2018 § 312 Abs. 8 erklärt § 234 Abs. 6 für sinngemäß anwendbar; dieser Absatz ist seit 1.10.2026 aufgehoben.</td><td><span class="tag">bewiesen</span></td><td>Querverweisprüfung auf Absatz- und Ziffernebene in Lean; frühere Fassung NOR40207195</td></tr><tr><td>Die Vollzugsklausel BVergG 2018 § 380 Abs. 1 Z 7 nennt § 340 Abs. 1 Z 2. § 340 ist seit 1.3.2026 neu gefasst, sein Abs. 1 hat keine Ziffern mehr.</td><td><span class="tag">bewiesen</span></td><td>Querverweisprüfung auf Absatz- und Ziffernebene in Lean; frühere Fassung NOR40207041</td></tr><tr><td>BVergGVS 2012 § 30 Abs. 2 nennt die Vorschriften der Abs. 3 bis 9. Seit 1.10.2026 endet § 30 mit Abs. 8; der frühere Abs. 9 (Vergabevermerk) ist jetzt Abs. 8.</td><td><span class="tag">bewiesen</span></td><td>Querverweisprüfung auf Absatz- und Ziffernebene in Lean; frühere Fassung NOR40275255</td></tr><tr><td>BVergGVS 2012 § 112 Abs. 4 spricht von Rahmenvereinbarungen gemäß § 30 Abs. 3 oder 4 Z 1. § 30 Abs. 4 hat keine Ziffern und hatte in keiner Fassung welche. Gemeint ist vermutlich § 130: Er regelt die Vergabe auf Grund von Rahmenvereinbarungen und hat Abs. 3 und Abs. 4 Z 1.</td><td><span class="tag">bewiesen</span></td><td>Querverweisprüfung auf Absatz- und Ziffernebene in Lean; dass § 130 gemeint ist, ist gelesen</td></tr><tr><td>BVergGVS 2012 § 95 Abs. 3 nennt § 31 Abs. 1 Z 3 und 4; § 31 Abs. 1 hat nur Z 1 und 2, in jeder Fassung seit 2012. Ebenso nennt er § 25 Abs. 1 Z 3, 4, 9 und 10, obwohl § 25 keine Absätze hat.</td><td><span class="tag">bewiesen</span></td><td>Querverweisprüfung auf Absatz- und Ziffernebene in Lean; alle Fassungen der §§ 25 und 31 im Archiv</td></tr><tr><td>Drei Verweise im BVergGVS 2012 bezeichnen den Absatz falsch, die gemeinte Ziffer ist erkennbar: § 3 Z 45 nennt § 1 Abs. 1 Z 1 (§ 1 hat seit 2013 keine Absätze), § 25 Z 6 nennt § 9 Z 15 (richtig: Abs. 1 Z 15), § 57 Abs. 2 nennt § 25 Abs. 1 Z 10 (§ 25 hat keine Absätze).</td><td><span class="tag">bewiesen</span></td><td>Querverweisprüfung auf Absatz- und Ziffernebene in Lean; welche Ziffer gemeint ist, ist gelesen</td></tr><tr><td>Die Vollzugsklausel MRG § 59 weist den Landesregierungen den § 29a zu. § 29a ist seit der Novelle BGBl. I Nr. 36/2000 außer Kraft.</td><td><span class="tag">bewiesen</span></td><td>Querverweisprüfung in Lean; letzte Fassung des § 29a im Verlauf: NOR12037222, bis 30.6.2000</td></tr><tr><td>MRG § 37 zählt bei der Angemessenheit des Hauptmietzinses auch § 44 auf. § 44 ist seit der Novelle BGBl. I Nr. 36/2000 außer Kraft, § 37 wurde zuletzt mit 1.1.2026 geändert. Die Nennung kann Altfällen dienen; ob sie überholt ist, ist nicht geprüft.</td><td><span class="tag">bewiesen</span></td><td>Querverweisprüfung in Lean; letzte Fassung des § 44 im Verlauf: NOR12040723, bis 30.6.2000</td></tr><tr><td>K-BO 1996 § 7 Abs. 3 spricht von einem überörtlichen Entwicklungsprogramm im Sinne von § 7b. Die Kärntner Bauordnung hat keinen § 7b, auch nicht im Fassungsverlauf des RIS. Gemeint ist vermutlich das K-ROG 2021, das der Satz erst danach nennt; dieses Gesetz ist hier nicht archiviert.</td><td><span class="tag">bewiesen</span></td><td>Querverweisprüfung in Lean; dass das K-ROG 2021 gemeint ist, ist gelesen</td></tr><tr><td>Die 20-%-Grenze bei Losen (§ 14 Abs. 3, § 15 Abs. 4, § 16 Abs. 5) lässt zwei Lesarten zu: ob ein ausgewähltes Los ab der Losgrenze mitzählt. Sie führen an einem Grenzfall zu verschiedenen Ergebnissen.</td><td><span class="tag read">gelesen</span></td><td>Dass der Text beide Lesarten zulässt, ist gelesen; dass sie abweichen, beweist lot_readings_differ</td></tr><tr><td>BGBl. II Nr. 215/2026 führt im RIS nur § 3; §§ 1 und 2 kommen dort nicht vor.</td><td><span class="tag mech">mechanisch</span></td><td>Inventarprüfung lehnt die Nummernfolge erwartungsgemäß ab</td></tr><tr><td>§ 12 Abs. 1 BVergG 2018 nennt im Gesetzestext die Beträge von 2018; die geltenden stehen nur in den Fußnoten.</td><td><span class="tag mech">mechanisch</span></td><td>Fußnoten Anm. 1 bis 3 des RIS; das Skript vergleicht die Beträge</td></tr><tr><td>BGBl. II Nr. 214/2026 ist am 21.7.2026 kundgemacht und ab 1.1.2026 anzuwenden; der Schwellenwert der Z 1 sinkt dabei von 143 000 auf 140 000 Euro.</td><td><span class="tag mech">mechanisch</span></td><td>Inkrafttretensdatum im RIS gegen den Wortlaut der Kundmachung; das Modell rechnet ab 1.1.2026</td></tr></tbody></table></div></details>
-<p class="reason">Ob eine Stelle wirklich ein Fehler ist, entscheidet die fachjuristische Prüfung; die steht noch aus. Die Verweise auf § 44 Abs. 2 Z 2 BVergG 2018 hatte
+<div>
+<p>Wir haben die inneren Verweise in 15 Gesetzen geprüft, vom Vergaberecht über das ABGB bis zu Mietrecht und dem Baurecht aller neun Länder: Gibt es die genannte Stelle noch? 10 Befunde halten wir für mutmaßliche Fehler. Drei Beispiele:</p>
+<dl class="paare">
+<div><dt>BVergGVS 2012 § 112 Abs. 4</dt><dd>spricht von Rahmenvereinbarungen „gemäß § 30 Abs. 3 oder 4 Z 1“. § 30 Abs. 4 hat keine Z 1. Vermutlich ist § 130 gemeint, der genau das regelt.</dd></div>
+<div><dt>BVergG 2018 § 151 Abs. 8</dt><dd>erklärt § 64 Abs. 6 für anwendbar. Diesen Absatz hat die Novelle 2026 mit 1. Oktober aufgehoben.</dd></div>
+<div><dt>ABGB § 870</dt><dd>verweist auf § 55, der seit 1938 außer Kraft ist.</dd></div>
+</dl>
+<details class="fold"><summary><span class="fold-title">Alle 18 Befunde mit Grundlage</span></summary><div class="scroll"><table><thead><tr><th>Befund</th><th>Grundlage</th><th>Woher</th></tr></thead><tbody><tr><td>ABGB § 870 verweist auf § 55, der 1938 außer Kraft getreten ist.</td><td><span class="tag">bewiesen</span></td><td>Querverweisprüfung in Lean</td></tr><tr><td>ABGB § 904 verweist auf die §§ 704 bis 706; § 704 ist außer Kraft getreten.</td><td><span class="tag">bewiesen</span></td><td>Querverweisprüfung in Lean; §§ 705 und 706 gelten</td></tr><tr><td>ABGB § 953 verweist auf § 952, der seit 1.1.2017 außer Kraft ist. Laut Anmerkung im RIS ist die Anfechtung durch Gläubiger nach § 953 selbst durch § 29 IO und § 3 der Anfechtungsordnung überholt.</td><td><span class="tag">bewiesen</span></td><td>Querverweisprüfung in Lean; die Anmerkung ist gelesen</td></tr><tr><td>BVergG 2018 § 64 Abs. 4, § 131 Abs. 3 und § 143 Abs. 2 Z 2 verweisen auf § 44 Abs. 2 Z 2. Seit 1.3.2026 hat § 44 Abs. 2 keine Ziffern mehr; der Inhalt der früheren Z 2 steht jetzt im Absatz selbst.</td><td><span class="tag">bewiesen</span></td><td>Querverweisprüfung auf Absatz- und Ziffernebene in Lean; frühere Fassung NOR40206745. Zuerst verzeichnet in austrian-law-lean (13.12.2026)</td></tr><tr><td>BVergG 2018 § 151 Abs. 8 erklärt § 64 Abs. 6 für sinngemäß anwendbar; dieser Absatz ist seit 1.10.2026 aufgehoben.</td><td><span class="tag">bewiesen</span></td><td>Querverweisprüfung auf Absatz- und Ziffernebene in Lean; frühere Fassung NOR40207189</td></tr><tr><td>BVergG 2018 § 312 Abs. 8 erklärt § 234 Abs. 6 für sinngemäß anwendbar; dieser Absatz ist seit 1.10.2026 aufgehoben.</td><td><span class="tag">bewiesen</span></td><td>Querverweisprüfung auf Absatz- und Ziffernebene in Lean; frühere Fassung NOR40207195</td></tr><tr><td>Die Vollzugsklausel BVergG 2018 § 380 Abs. 1 Z 7 nennt § 340 Abs. 1 Z 2. § 340 ist seit 1.3.2026 neu gefasst, sein Abs. 1 hat keine Ziffern mehr.</td><td><span class="tag">bewiesen</span></td><td>Querverweisprüfung auf Absatz- und Ziffernebene in Lean; frühere Fassung NOR40207041</td></tr><tr><td>BVergGVS 2012 § 30 Abs. 2 nennt die Vorschriften der Abs. 3 bis 9. Seit 1.10.2026 endet § 30 mit Abs. 8; der frühere Abs. 9 (Vergabevermerk) ist jetzt Abs. 8.</td><td><span class="tag">bewiesen</span></td><td>Querverweisprüfung auf Absatz- und Ziffernebene in Lean; frühere Fassung NOR40275255</td></tr><tr><td>BVergGVS 2012 § 112 Abs. 4 spricht von Rahmenvereinbarungen gemäß § 30 Abs. 3 oder 4 Z 1. § 30 Abs. 4 hat keine Ziffern und hatte in keiner Fassung welche. Gemeint ist vermutlich § 130: Er regelt die Vergabe auf Grund von Rahmenvereinbarungen und hat Abs. 3 und Abs. 4 Z 1.</td><td><span class="tag">bewiesen</span></td><td>Querverweisprüfung auf Absatz- und Ziffernebene in Lean; dass § 130 gemeint ist, ist gelesen</td></tr><tr><td>BVergGVS 2012 § 95 Abs. 3 nennt § 31 Abs. 1 Z 3 und 4; § 31 Abs. 1 hat nur Z 1 und 2, in jeder Fassung seit 2012. Ebenso nennt er § 25 Abs. 1 Z 3, 4, 9 und 10, obwohl § 25 keine Absätze hat.</td><td><span class="tag">bewiesen</span></td><td>Querverweisprüfung auf Absatz- und Ziffernebene in Lean; alle Fassungen der §§ 25 und 31 im Archiv</td></tr><tr><td>Drei Verweise im BVergGVS 2012 bezeichnen den Absatz falsch, die gemeinte Ziffer ist erkennbar: § 3 Z 45 nennt § 1 Abs. 1 Z 1 (§ 1 hat seit 2013 keine Absätze), § 25 Z 6 nennt § 9 Z 15 (richtig: Abs. 1 Z 15), § 57 Abs. 2 nennt § 25 Abs. 1 Z 10 (§ 25 hat keine Absätze).</td><td><span class="tag">bewiesen</span></td><td>Querverweisprüfung auf Absatz- und Ziffernebene in Lean; welche Ziffer gemeint ist, ist gelesen</td></tr><tr><td>Die Vollzugsklausel MRG § 59 weist den Landesregierungen den § 29a zu. § 29a ist seit der Novelle BGBl. I Nr. 36/2000 außer Kraft.</td><td><span class="tag">bewiesen</span></td><td>Querverweisprüfung in Lean; letzte Fassung des § 29a im Verlauf: NOR12037222, bis 30.6.2000</td></tr><tr><td>MRG § 37 zählt bei der Angemessenheit des Hauptmietzinses auch § 44 auf. § 44 ist seit der Novelle BGBl. I Nr. 36/2000 außer Kraft, § 37 wurde zuletzt mit 1.1.2026 geändert. Die Nennung kann Altfällen dienen; ob sie überholt ist, ist nicht geprüft.</td><td><span class="tag">bewiesen</span></td><td>Querverweisprüfung in Lean; letzte Fassung des § 44 im Verlauf: NOR12040723, bis 30.6.2000</td></tr><tr><td>K-BO 1996 § 7 Abs. 3 spricht von einem überörtlichen Entwicklungsprogramm im Sinne von § 7b. Die Kärntner Bauordnung hat keinen § 7b, auch nicht im Fassungsverlauf des RIS. Gemeint ist vermutlich das K-ROG 2021, das der Satz erst danach nennt; dieses Gesetz ist hier nicht archiviert.</td><td><span class="tag">bewiesen</span></td><td>Querverweisprüfung in Lean; dass das K-ROG 2021 gemeint ist, ist gelesen</td></tr><tr><td>Die 20-%-Grenze bei Losen (§ 14 Abs. 3, § 15 Abs. 4, § 16 Abs. 5) lässt zwei Lesarten zu: ob ein ausgewähltes Los ab der Losgrenze mitzählt. Sie führen an einem Grenzfall zu verschiedenen Ergebnissen.</td><td><span class="tag read">gelesen</span></td><td>Dass der Text beide Lesarten zulässt, ist gelesen; dass sie abweichen, beweist lot_readings_differ</td></tr><tr><td>BGBl. II Nr. 215/2026 führt im RIS nur § 3; §§ 1 und 2 kommen dort nicht vor.</td><td><span class="tag mech">mechanisch</span></td><td>Inventarprüfung lehnt die Nummernfolge erwartungsgemäß ab</td></tr><tr><td>§ 12 Abs. 1 BVergG 2018 nennt im Gesetzestext die Beträge von 2018; die geltenden stehen nur in den Fußnoten.</td><td><span class="tag mech">mechanisch</span></td><td>Fußnoten Anm. 1 bis 3 des RIS; das Skript vergleicht die Beträge</td></tr><tr><td>BGBl. II Nr. 214/2026 ist am 21.7.2026 kundgemacht und ab 1.1.2026 anzuwenden; der Schwellenwert der Z 1 sinkt dabei von 143 000 auf 140 000 Euro.</td><td><span class="tag mech">mechanisch</span></td><td>Inkrafttretensdatum im RIS gegen den Wortlaut der Kundmachung; das Modell rechnet ab 1.1.2026</td></tr></tbody></table></div></details>
+<p class="reason">Ob eine Stelle wirklich ein Fehler ist, entscheidet die fachjuristische Prüfung; die steht noch aus. Die Verweise auf § 44 Abs. 2 Z 2 BVergG 2018 hatte
 <a href="https://github.com/haraldschilly/austrian-law-lean">austrian-law-lean</a> schon vor uns verzeichnet; dort sind über 600 Gesetze auf solche Verweise durchsucht.
 Wie wir prüfen: <a href="belege.html#querverweise">Querverweise</a>.</p>
-
-<h2 id="beweis">Was heißt hier „bewiesen“?</h2>
-<p class="lede-text">Die Regeln stehen in <a href="https://lean-lang.org/">Lean 4</a>, einer Sprache mit eingebautem Beweisprüfer. Bei jedem Ergebnis steht, worauf es beruht:</p>
-<div class="cards">
-<div class="card"><h3><span class="tag">bewiesen</span></h3>Gilt für jede mögliche Eingabe, geprüft vom Lean-Kernel. Beispiel: Sagt das Modell „Oberschwellenbereich“, stimmt das für jeden in Betracht kommenden Schwellenwert und jeden Wert in der angegebenen Spanne.</div>
-<div class="card"><h3><span class="tag mech">mechanisch</span></h3>Von einem Skript nachgerechnet. Beispiel: Jedes Zitat steht wörtlich an der genannten Stelle im RIS.</div>
-<div class="card"><h3><span class="tag read">gelesen</span></h3>Eine Auslegung durch Menschen oder KI. Beispiel: was als „Los“ zählt. Hier können wir irren.</div>
 </div>
+</section>
+
+<section class="abschnitt">
+<h2 id="beweis">Was heißt hier „bewiesen“?</h2>
+<div>
+<p>Die Regeln stehen in <a href="https://lean-lang.org/">Lean 4</a>, einer Sprache mit eingebautem Beweisprüfer. Bei jedem Ergebnis steht, worauf es beruht:</p>
+<dl class="paare">
+<div><dt><span class="tag">bewiesen</span></dt><dd>Gilt für jede mögliche Eingabe, geprüft vom Lean-Kernel. Beispiel: Sagt das Modell „Oberschwellenbereich“, stimmt das für jeden in Betracht kommenden Schwellenwert und jeden Wert in der angegebenen Spanne.</dd></div>
+<div><dt><span class="tag mech">mechanisch</span></dt><dd>Von einem Skript nachgerechnet. Beispiel: Jedes Zitat steht wörtlich an der genannten Stelle im RIS.</dd></div>
+<div><dt><span class="tag read">gelesen</span></dt><dd>Eine Auslegung durch Menschen oder KI. Beispiel: was als „Los“ zählt. Hier können wir irren.</dd></div>
+</dl>
 <p class="reason">Der Beweis zeigt, dass das Modell richtig rechnet. Er zeigt nicht, dass wir das Gesetz richtig gelesen haben. Alle Lesarten stehen im <a href="review-bogen.html">Review-Bogen</a>.</p>
+</div>
+</section>
 
+<section class="abschnitt">
 <h2 id="daten">Weiterverwenden</h2>
-<div class="scroll"><table><thead><tr><th>Was</th><th>Format</th><th>Wofür</th></tr></thead><tbody><tr><td>Schwellenwerte je Zeitraum und Auftragslage</td><td><a href="../../reports/rechner.json">JSON</a></td><td>eigene Werkzeuge; jeder Betrag mit Kennung seiner Quelle</td></tr><tr><td>Mindestbefristung nach § 29 MRG je Zeitraum</td><td><a href="../../reports/mietrechner.json">JSON</a></td><td>eigene Werkzeuge; mit Kennung der Quellen</td></tr><tr><td>36 Fälle und 33 Lose mit Ergebnis</td><td><a href="../../reports/demo.json">JSON</a></td><td>Vergleich mit eigenen Ergebnissen, auch von KI-Systemen</td></tr><tr><td>18 Befunde</td><td><a href="../../results/faults.csv">CSV</a>, <a href="../../results/faults.jsonl">JSONL</a></td><td>gemeinsames Format von awesome-formal-law</td></tr><tr><td>Regeln und Beweise</td><td><a href="https://github.com/devskale/lean4austrianlaw">Lean 4 auf GitHub</a></td><td>prüfen, übernehmen, erweitern</td></tr></tbody></table></div>
+<div>
+<div class="scroll"><table><thead><tr><th>Was</th><th>Format</th><th>Wofür</th></tr></thead><tbody><tr><td>Schwellenwerte je Zeitraum und Auftragslage</td><td><a href="../../reports/rechner.json">JSON</a></td><td>eigene Werkzeuge; jeder Betrag mit Kennung seiner Quelle</td></tr><tr><td>Mindestbefristung nach § 29 MRG je Zeitraum</td><td><a href="../../reports/mietrechner.json">JSON</a></td><td>eigene Werkzeuge; mit Kennung der Quellen</td></tr><tr><td>36 Fälle und 33 Lose mit Ergebnis</td><td><a href="../../reports/demo.json">JSON</a></td><td>Vergleich mit eigenen Ergebnissen, auch von KI-Systemen</td></tr><tr><td>18 Befunde</td><td><a href="../../results/faults.csv">CSV</a>, <a href="../../results/faults.jsonl">JSONL</a></td><td>gemeinsames Format von awesome-formal-law</td></tr><tr><td>Regeln und Beweise</td><td><a href="https://github.com/devskale/lean4austrianlaw">Lean 4 auf GitHub</a></td><td>prüfen, übernehmen, erweitern</td></tr></tbody></table></div>
 <p class="reason">Code unter Apache-2.0; einzelne Teile stammen aus einem Projekt ohne Lizenz und sind davon ausgenommen (<a href="https://github.com/devskale/lean4austrianlaw/blob/main/NOTICE">NOTICE</a>). Rechtstexte aus dem RIS (CC BY 4.0).</p>
+</div>
+</section>
 
+<section class="abschnitt">
 <h2 id="umfang">Was das Projekt kann und was nicht</h2>
+<div>
 <ul>
-<li>Inhaltlich bearbeitet sind 5 von 382 Paragraphen des BVergG 2018: die Schwellenwerte, der geschätzte Auftragswert und die Lose (§§ 12 bis 16). Auf Verweise geprüft sind 15 Gesetze.</li>
-<li>Mietrecht (MRG) und Baurecht (zehn Gesetze der neun Länder) sind archiviert und auf ihre Struktur geprüft. Codiert ist daraus eine Regel: die <a href="belege.html#befristung">Mindestbefristung von Mietverträgen</a> (§ 29 MRG).</li>
+<li>Inhaltlich bearbeitet sind 5 von 382 Paragraphen des BVergG 2018: die Schwellenwerte, der geschätzte Auftragswert und die Lose (§§ 12 bis 16). Auf Verweise geprüft sind 15 Gesetze.</li>
+<li>Mietrecht (MRG) und Baurecht (zehn Gesetze der neun Länder) sind archiviert und auf ihre Struktur geprüft. Codiert ist daraus eine Regel: die <a href="belege.html#befristung">Mindestbefristung von Mietverträgen</a> (§ 29 MRG).</li>
 <li>Nicht erfasst sind Sektorenauftraggeber, Konzessionen, Aufträge im Verteidigungsbereich, Wettbewerbe und die Wahl des Vergabeverfahrens.</li>
 <li>Die juristische Durchsicht der Lesarten durch eine zweite Person steht aus. Wer das tun möchte: Der <a href="review-bogen.html">Review-Bogen</a> liegt bereit, Rückmeldungen gern als <a href="https://github.com/devskale/lean4austrianlaw/issues">Issue</a>.</li>
 </ul>
-<p>Alle Fälle, Nachweise, Quellen und Grenzen im Einzelnen: <a class="more" href="belege.html">Belege und Einzelheiten</a>.</p>
+<p>Alle Fälle, Nachweise, Quellen und Grenzen im Einzelnen: <a href="belege.html">Belege und Einzelheiten</a>. Ohne Vorwissen: das <a href="intro.html">Intro</a>.</p>
+</div>
+</section>
 
 </main>
+</div>
 <footer><div class="wrap">
-Rechtsstand 10.12.2026. Erzeugt durch <code>scripts/render_site.py</code> aus den Berichten im Repository. Keine Rechtsberatung, keine amtliche Auskunft.
-Ohne Fremdressourcen; Eingaben in den Rechnern bleiben im Browser. Fehler melden: <a href="https://github.com/devskale/lean4austrianlaw/issues">Issues</a>. Quellcode: <a href="https://github.com/devskale/lean4austrianlaw">github.com/devskale/lean4austrianlaw</a>, Apache-2.0 mit Ausnahmen laut <a href="https://github.com/devskale/lean4austrianlaw/blob/main/NOTICE">NOTICE</a>; Rechtstexte aus dem RIS (CC BY 4.0).
+Rechtsstand 10.12.2026. Keine Rechtsberatung, keine amtliche Auskunft. Eingaben in den Rechnern bleiben im Browser.<br>
+<a href="https://github.com/devskale/lean4austrianlaw/issues">Fehler melden</a> · Code unter Apache-2.0 mit Ausnahmen laut <a href="https://github.com/devskale/lean4austrianlaw/blob/main/NOTICE">NOTICE</a> · Rechtstexte aus dem RIS (CC BY 4.0) · erzeugt durch <code>scripts/render_site.py</code>
 </div></footer>
 <script type="application/json" id="rechner-daten">{"fassungVom":"2026-12-10","periods":[{"from":"2018-08-21","situations":[{"kind":"works","annexXVI":"no","annexIII":"no","candidates":[{"ziffer":4,"amount":5548000,"sources":["bvergg2018.12.1.z4.works-threshold"]}]},{"kind":"supplies","annexXVI":"no","annexIII":"yes","candidates":[{"ziffer":1,"amount":144000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold"]}]},{"kind":"supplies","annexXVI":"no","annexIII":"no","candidates":[{"ziffer":3,"amount":221000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold"]}]},{"kind":"supplies","annexXVI":"no","annexIII":"unknown","candidates":[{"ziffer":1,"amount":144000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold"]},{"ziffer":3,"amount":221000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold"]}]},{"kind":"supplies","annexXVI":"no","annexIII":"disputed","candidates":[{"ziffer":1,"amount":144000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold"]},{"ziffer":3,"amount":221000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold"]}]},{"kind":"services","annexXVI":"yes","annexIII":"yes","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]}]},{"kind":"services","annexXVI":"yes","annexIII":"no","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]}]},{"kind":"services","annexXVI":"yes","annexIII":"unknown","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]}]},{"kind":"services","annexXVI":"yes","annexIII":"disputed","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]}]},{"kind":"services","annexXVI":"no","annexIII":"yes","candidates":[{"ziffer":1,"amount":144000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold"]}]},{"kind":"services","annexXVI":"no","annexIII":"no","candidates":[{"ziffer":3,"amount":221000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold"]}]},{"kind":"services","annexXVI":"no","annexIII":"unknown","candidates":[{"ziffer":1,"amount":144000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold"]},{"ziffer":3,"amount":221000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold"]}]},{"kind":"services","annexXVI":"no","annexIII":"disputed","candidates":[{"ziffer":1,"amount":144000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold"]},{"ziffer":3,"amount":221000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold"]}]},{"kind":"services","annexXVI":"unknown","annexIII":"yes","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]},{"ziffer":1,"amount":144000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold"]}]},{"kind":"services","annexXVI":"unknown","annexIII":"no","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]},{"ziffer":3,"amount":221000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold"]}]},{"kind":"services","annexXVI":"unknown","annexIII":"unknown","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]},{"ziffer":1,"amount":144000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold"]},{"ziffer":3,"amount":221000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold"]}]},{"kind":"services","annexXVI":"unknown","annexIII":"disputed","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]},{"ziffer":1,"amount":144000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold"]},{"ziffer":3,"amount":221000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold"]}]},{"kind":"services","annexXVI":"disputed","annexIII":"yes","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]},{"ziffer":1,"amount":144000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold"]}]},{"kind":"services","annexXVI":"disputed","annexIII":"no","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]},{"ziffer":3,"amount":221000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold"]}]},{"kind":"services","annexXVI":"disputed","annexIII":"unknown","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]},{"ziffer":1,"amount":144000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold"]},{"ziffer":3,"amount":221000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold"]}]},{"kind":"services","annexXVI":"disputed","annexIII":"disputed","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]},{"ziffer":1,"amount":144000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold"]},{"ziffer":3,"amount":221000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold"]}]}]},{"from":"2020-01-01","situations":[{"kind":"works","annexXVI":"no","annexIII":"no","candidates":[{"ziffer":4,"amount":5350000,"sources":["bvergg2018.12.1.z4.works-threshold","bvergg2018.12.fn.anm3-2020","kschw2019.1.1.z4-amount","kschw2019.1.2.applicable-from"]}]},{"kind":"supplies","annexXVI":"no","annexIII":"yes","candidates":[{"ziffer":1,"amount":139000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2020","kschw2019.1.1.z1-amount","kschw2019.1.2.applicable-from"]}]},{"kind":"supplies","annexXVI":"no","annexIII":"no","candidates":[{"ziffer":3,"amount":214000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2020","kschw2019.1.1.z3-amount","kschw2019.1.2.applicable-from"]}]},{"kind":"supplies","annexXVI":"no","annexIII":"unknown","candidates":[{"ziffer":1,"amount":139000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2020","kschw2019.1.1.z1-amount","kschw2019.1.2.applicable-from"]},{"ziffer":3,"amount":214000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2020","kschw2019.1.1.z3-amount","kschw2019.1.2.applicable-from"]}]},{"kind":"supplies","annexXVI":"no","annexIII":"disputed","candidates":[{"ziffer":1,"amount":139000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2020","kschw2019.1.1.z1-amount","kschw2019.1.2.applicable-from"]},{"ziffer":3,"amount":214000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2020","kschw2019.1.1.z3-amount","kschw2019.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"yes","annexIII":"yes","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]}]},{"kind":"services","annexXVI":"yes","annexIII":"no","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]}]},{"kind":"services","annexXVI":"yes","annexIII":"unknown","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]}]},{"kind":"services","annexXVI":"yes","annexIII":"disputed","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]}]},{"kind":"services","annexXVI":"no","annexIII":"yes","candidates":[{"ziffer":1,"amount":139000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2020","kschw2019.1.1.z1-amount","kschw2019.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"no","annexIII":"no","candidates":[{"ziffer":3,"amount":214000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2020","kschw2019.1.1.z3-amount","kschw2019.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"no","annexIII":"unknown","candidates":[{"ziffer":1,"amount":139000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2020","kschw2019.1.1.z1-amount","kschw2019.1.2.applicable-from"]},{"ziffer":3,"amount":214000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2020","kschw2019.1.1.z3-amount","kschw2019.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"no","annexIII":"disputed","candidates":[{"ziffer":1,"amount":139000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2020","kschw2019.1.1.z1-amount","kschw2019.1.2.applicable-from"]},{"ziffer":3,"amount":214000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2020","kschw2019.1.1.z3-amount","kschw2019.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"unknown","annexIII":"yes","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]},{"ziffer":1,"amount":139000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2020","kschw2019.1.1.z1-amount","kschw2019.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"unknown","annexIII":"no","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]},{"ziffer":3,"amount":214000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2020","kschw2019.1.1.z3-amount","kschw2019.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"unknown","annexIII":"unknown","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]},{"ziffer":1,"amount":139000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2020","kschw2019.1.1.z1-amount","kschw2019.1.2.applicable-from"]},{"ziffer":3,"amount":214000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2020","kschw2019.1.1.z3-amount","kschw2019.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"unknown","annexIII":"disputed","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]},{"ziffer":1,"amount":139000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2020","kschw2019.1.1.z1-amount","kschw2019.1.2.applicable-from"]},{"ziffer":3,"amount":214000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2020","kschw2019.1.1.z3-amount","kschw2019.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"disputed","annexIII":"yes","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]},{"ziffer":1,"amount":139000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2020","kschw2019.1.1.z1-amount","kschw2019.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"disputed","annexIII":"no","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]},{"ziffer":3,"amount":214000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2020","kschw2019.1.1.z3-amount","kschw2019.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"disputed","annexIII":"unknown","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]},{"ziffer":1,"amount":139000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2020","kschw2019.1.1.z1-amount","kschw2019.1.2.applicable-from"]},{"ziffer":3,"amount":214000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2020","kschw2019.1.1.z3-amount","kschw2019.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"disputed","annexIII":"disputed","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]},{"ziffer":1,"amount":139000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2020","kschw2019.1.1.z1-amount","kschw2019.1.2.applicable-from"]},{"ziffer":3,"amount":214000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2020","kschw2019.1.1.z3-amount","kschw2019.1.2.applicable-from"]}]}]},{"from":"2022-01-01","situations":[{"kind":"works","annexXVI":"no","annexIII":"no","candidates":[{"ziffer":4,"amount":5382000,"sources":["bvergg2018.12.1.z4.works-threshold","bvergg2018.12.fn.anm3-2022","kschw2021.1.1.z4-amount","kschw2021.1.2.applicable-from"]}]},{"kind":"supplies","annexXVI":"no","annexIII":"yes","candidates":[{"ziffer":1,"amount":140000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2022","kschw2021.1.1.z1-amount","kschw2021.1.2.applicable-from"]}]},{"kind":"supplies","annexXVI":"no","annexIII":"no","candidates":[{"ziffer":3,"amount":215000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2022","kschw2021.1.1.z3-amount","kschw2021.1.2.applicable-from"]}]},{"kind":"supplies","annexXVI":"no","annexIII":"unknown","candidates":[{"ziffer":1,"amount":140000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2022","kschw2021.1.1.z1-amount","kschw2021.1.2.applicable-from"]},{"ziffer":3,"amount":215000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2022","kschw2021.1.1.z3-amount","kschw2021.1.2.applicable-from"]}]},{"kind":"supplies","annexXVI":"no","annexIII":"disputed","candidates":[{"ziffer":1,"amount":140000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2022","kschw2021.1.1.z1-amount","kschw2021.1.2.applicable-from"]},{"ziffer":3,"amount":215000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2022","kschw2021.1.1.z3-amount","kschw2021.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"yes","annexIII":"yes","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]}]},{"kind":"services","annexXVI":"yes","annexIII":"no","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]}]},{"kind":"services","annexXVI":"yes","annexIII":"unknown","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]}]},{"kind":"services","annexXVI":"yes","annexIII":"disputed","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]}]},{"kind":"services","annexXVI":"no","annexIII":"yes","candidates":[{"ziffer":1,"amount":140000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2022","kschw2021.1.1.z1-amount","kschw2021.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"no","annexIII":"no","candidates":[{"ziffer":3,"amount":215000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2022","kschw2021.1.1.z3-amount","kschw2021.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"no","annexIII":"unknown","candidates":[{"ziffer":1,"amount":140000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2022","kschw2021.1.1.z1-amount","kschw2021.1.2.applicable-from"]},{"ziffer":3,"amount":215000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2022","kschw2021.1.1.z3-amount","kschw2021.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"no","annexIII":"disputed","candidates":[{"ziffer":1,"amount":140000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2022","kschw2021.1.1.z1-amount","kschw2021.1.2.applicable-from"]},{"ziffer":3,"amount":215000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2022","kschw2021.1.1.z3-amount","kschw2021.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"unknown","annexIII":"yes","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]},{"ziffer":1,"amount":140000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2022","kschw2021.1.1.z1-amount","kschw2021.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"unknown","annexIII":"no","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]},{"ziffer":3,"amount":215000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2022","kschw2021.1.1.z3-amount","kschw2021.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"unknown","annexIII":"unknown","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]},{"ziffer":1,"amount":140000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2022","kschw2021.1.1.z1-amount","kschw2021.1.2.applicable-from"]},{"ziffer":3,"amount":215000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2022","kschw2021.1.1.z3-amount","kschw2021.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"unknown","annexIII":"disputed","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]},{"ziffer":1,"amount":140000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2022","kschw2021.1.1.z1-amount","kschw2021.1.2.applicable-from"]},{"ziffer":3,"amount":215000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2022","kschw2021.1.1.z3-amount","kschw2021.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"disputed","annexIII":"yes","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]},{"ziffer":1,"amount":140000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2022","kschw2021.1.1.z1-amount","kschw2021.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"disputed","annexIII":"no","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]},{"ziffer":3,"amount":215000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2022","kschw2021.1.1.z3-amount","kschw2021.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"disputed","annexIII":"unknown","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]},{"ziffer":1,"amount":140000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2022","kschw2021.1.1.z1-amount","kschw2021.1.2.applicable-from"]},{"ziffer":3,"amount":215000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2022","kschw2021.1.1.z3-amount","kschw2021.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"disputed","annexIII":"disputed","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]},{"ziffer":1,"amount":140000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2022","kschw2021.1.1.z1-amount","kschw2021.1.2.applicable-from"]},{"ziffer":3,"amount":215000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2022","kschw2021.1.1.z3-amount","kschw2021.1.2.applicable-from"]}]}]},{"from":"2024-01-01","situations":[{"kind":"works","annexXVI":"no","annexIII":"no","candidates":[{"ziffer":4,"amount":5538000,"sources":["bvergg2018.12.1.z4.works-threshold","bvergg2018.12.fn.anm3-2024","kschw2023.1.1.z4-amount","kschw2023.1.2.applicable-from"]}]},{"kind":"supplies","annexXVI":"no","annexIII":"yes","candidates":[{"ziffer":1,"amount":143000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2024","kschw2023.1.1.z1-amount","kschw2023.1.2.applicable-from"]}]},{"kind":"supplies","annexXVI":"no","annexIII":"no","candidates":[{"ziffer":3,"amount":221000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2024","kschw2023.1.1.z3-amount","kschw2023.1.2.applicable-from"]}]},{"kind":"supplies","annexXVI":"no","annexIII":"unknown","candidates":[{"ziffer":1,"amount":143000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2024","kschw2023.1.1.z1-amount","kschw2023.1.2.applicable-from"]},{"ziffer":3,"amount":221000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2024","kschw2023.1.1.z3-amount","kschw2023.1.2.applicable-from"]}]},{"kind":"supplies","annexXVI":"no","annexIII":"disputed","candidates":[{"ziffer":1,"amount":143000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2024","kschw2023.1.1.z1-amount","kschw2023.1.2.applicable-from"]},{"ziffer":3,"amount":221000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2024","kschw2023.1.1.z3-amount","kschw2023.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"yes","annexIII":"yes","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]}]},{"kind":"services","annexXVI":"yes","annexIII":"no","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]}]},{"kind":"services","annexXVI":"yes","annexIII":"unknown","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]}]},{"kind":"services","annexXVI":"yes","annexIII":"disputed","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]}]},{"kind":"services","annexXVI":"no","annexIII":"yes","candidates":[{"ziffer":1,"amount":143000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2024","kschw2023.1.1.z1-amount","kschw2023.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"no","annexIII":"no","candidates":[{"ziffer":3,"amount":221000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2024","kschw2023.1.1.z3-amount","kschw2023.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"no","annexIII":"unknown","candidates":[{"ziffer":1,"amount":143000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2024","kschw2023.1.1.z1-amount","kschw2023.1.2.applicable-from"]},{"ziffer":3,"amount":221000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2024","kschw2023.1.1.z3-amount","kschw2023.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"no","annexIII":"disputed","candidates":[{"ziffer":1,"amount":143000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2024","kschw2023.1.1.z1-amount","kschw2023.1.2.applicable-from"]},{"ziffer":3,"amount":221000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2024","kschw2023.1.1.z3-amount","kschw2023.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"unknown","annexIII":"yes","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]},{"ziffer":1,"amount":143000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2024","kschw2023.1.1.z1-amount","kschw2023.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"unknown","annexIII":"no","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]},{"ziffer":3,"amount":221000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2024","kschw2023.1.1.z3-amount","kschw2023.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"unknown","annexIII":"unknown","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]},{"ziffer":1,"amount":143000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2024","kschw2023.1.1.z1-amount","kschw2023.1.2.applicable-from"]},{"ziffer":3,"amount":221000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2024","kschw2023.1.1.z3-amount","kschw2023.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"unknown","annexIII":"disputed","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]},{"ziffer":1,"amount":143000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2024","kschw2023.1.1.z1-amount","kschw2023.1.2.applicable-from"]},{"ziffer":3,"amount":221000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2024","kschw2023.1.1.z3-amount","kschw2023.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"disputed","annexIII":"yes","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]},{"ziffer":1,"amount":143000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2024","kschw2023.1.1.z1-amount","kschw2023.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"disputed","annexIII":"no","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]},{"ziffer":3,"amount":221000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2024","kschw2023.1.1.z3-amount","kschw2023.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"disputed","annexIII":"unknown","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]},{"ziffer":1,"amount":143000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2024","kschw2023.1.1.z1-amount","kschw2023.1.2.applicable-from"]},{"ziffer":3,"amount":221000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2024","kschw2023.1.1.z3-amount","kschw2023.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"disputed","annexIII":"disputed","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]},{"ziffer":1,"amount":143000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2024","kschw2023.1.1.z1-amount","kschw2023.1.2.applicable-from"]},{"ziffer":3,"amount":221000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2024","kschw2023.1.1.z3-amount","kschw2023.1.2.applicable-from"]}]}]},{"from":"2026-01-01","situations":[{"kind":"works","annexXVI":"no","annexIII":"no","candidates":[{"ziffer":4,"amount":5404000,"sources":["bvergg2018.12.1.z4.works-threshold","bvergg2018.12.fn.anm3-2026","kschw2026.1.1.z4-amount","kschw2026.1.2.applicable-from"]}]},{"kind":"supplies","annexXVI":"no","annexIII":"yes","candidates":[{"ziffer":1,"amount":140000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2026","kschw2026.1.1.z1-amount","kschw2026.1.2.applicable-from"]}]},{"kind":"supplies","annexXVI":"no","annexIII":"no","candidates":[{"ziffer":3,"amount":216000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2026","kschw2026.1.1.z3-amount","kschw2026.1.2.applicable-from"]}]},{"kind":"supplies","annexXVI":"no","annexIII":"unknown","candidates":[{"ziffer":1,"amount":140000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2026","kschw2026.1.1.z1-amount","kschw2026.1.2.applicable-from"]},{"ziffer":3,"amount":216000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2026","kschw2026.1.1.z3-amount","kschw2026.1.2.applicable-from"]}]},{"kind":"supplies","annexXVI":"no","annexIII":"disputed","candidates":[{"ziffer":1,"amount":140000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2026","kschw2026.1.1.z1-amount","kschw2026.1.2.applicable-from"]},{"ziffer":3,"amount":216000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2026","kschw2026.1.1.z3-amount","kschw2026.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"yes","annexIII":"yes","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]}]},{"kind":"services","annexXVI":"yes","annexIII":"no","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]}]},{"kind":"services","annexXVI":"yes","annexIII":"unknown","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]}]},{"kind":"services","annexXVI":"yes","annexIII":"disputed","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]}]},{"kind":"services","annexXVI":"no","annexIII":"yes","candidates":[{"ziffer":1,"amount":140000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2026","kschw2026.1.1.z1-amount","kschw2026.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"no","annexIII":"no","candidates":[{"ziffer":3,"amount":216000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2026","kschw2026.1.1.z3-amount","kschw2026.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"no","annexIII":"unknown","candidates":[{"ziffer":1,"amount":140000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2026","kschw2026.1.1.z1-amount","kschw2026.1.2.applicable-from"]},{"ziffer":3,"amount":216000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2026","kschw2026.1.1.z3-amount","kschw2026.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"no","annexIII":"disputed","candidates":[{"ziffer":1,"amount":140000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2026","kschw2026.1.1.z1-amount","kschw2026.1.2.applicable-from"]},{"ziffer":3,"amount":216000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2026","kschw2026.1.1.z3-amount","kschw2026.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"unknown","annexIII":"yes","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]},{"ziffer":1,"amount":140000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2026","kschw2026.1.1.z1-amount","kschw2026.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"unknown","annexIII":"no","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]},{"ziffer":3,"amount":216000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2026","kschw2026.1.1.z3-amount","kschw2026.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"unknown","annexIII":"unknown","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]},{"ziffer":1,"amount":140000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2026","kschw2026.1.1.z1-amount","kschw2026.1.2.applicable-from"]},{"ziffer":3,"amount":216000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2026","kschw2026.1.1.z3-amount","kschw2026.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"unknown","annexIII":"disputed","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]},{"ziffer":1,"amount":140000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2026","kschw2026.1.1.z1-amount","kschw2026.1.2.applicable-from"]},{"ziffer":3,"amount":216000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2026","kschw2026.1.1.z3-amount","kschw2026.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"disputed","annexIII":"yes","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]},{"ziffer":1,"amount":140000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2026","kschw2026.1.1.z1-amount","kschw2026.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"disputed","annexIII":"no","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]},{"ziffer":3,"amount":216000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2026","kschw2026.1.1.z3-amount","kschw2026.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"disputed","annexIII":"unknown","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]},{"ziffer":1,"amount":140000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2026","kschw2026.1.1.z1-amount","kschw2026.1.2.applicable-from"]},{"ziffer":3,"amount":216000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2026","kschw2026.1.1.z3-amount","kschw2026.1.2.applicable-from"]}]},{"kind":"services","annexXVI":"disputed","annexIII":"disputed","candidates":[{"ziffer":2,"amount":750000,"sources":["bvergg2018.12.1.z2.social-services-threshold"]},{"ziffer":1,"amount":140000,"sources":["bvergg2018.12.1.z1.central-supply-and-service-threshold","bvergg2018.12.fn.anm1-2026","kschw2026.1.1.z1-amount","kschw2026.1.2.applicable-from"]},{"ziffer":3,"amount":216000,"sources":["bvergg2018.12.1.z3.other-supply-and-service-threshold","bvergg2018.12.fn.anm2-2026","kschw2026.1.1.z3-amount","kschw2026.1.2.applicable-from"]}]}]}],"checkedProbes":6468,"quellen":{"kschw2019.1.1.z1-amount":{"zitat":"139 000 Euro","stelle":"BGBl. II Nr. 358/2019 § 1 Abs. 1","url":"https://ogd.ris.bka.gv.at/eli/bgbl/ii/2019/358/P1/NOR40219489"},"kschw2019.1.1.z3-amount":{"zitat":"214 000 Euro","stelle":"BGBl. II Nr. 358/2019 § 1 Abs. 1","url":"https://ogd.ris.bka.gv.at/eli/bgbl/ii/2019/358/P1/NOR40219489"},"kschw2019.1.1.z4-amount":{"zitat":"5 350 000 Euro","stelle":"BGBl. II Nr. 358/2019 § 1 Abs. 1","url":"https://ogd.ris.bka.gv.at/eli/bgbl/ii/2019/358/P1/NOR40219489"},"kschw2019.1.2.applicable-from":{"zitat":"ab 1. Jänner 2020 anzuwenden","stelle":"BGBl. II Nr. 358/2019 § 1 Abs. 2","url":"https://ogd.ris.bka.gv.at/eli/bgbl/ii/2019/358/P1/NOR40219489"},"kschw2021.1.1.z1-amount":{"zitat":"140 000 Euro","stelle":"BGBl. II Nr. 560/2021 § 1 Abs. 1","url":"https://ogd.ris.bka.gv.at/eli/bgbl/ii/2021/560/P1/NOR40240115"},"kschw2021.1.1.z3-amount":{"zitat":"215 000 Euro","stelle":"BGBl. II Nr. 560/2021 § 1 Abs. 1","url":"https://ogd.ris.bka.gv.at/eli/bgbl/ii/2021/560/P1/NOR40240115"},"kschw2021.1.1.z4-amount":{"zitat":"5 382 000 Euro","stelle":"BGBl. II Nr. 560/2021 § 1 Abs. 1","url":"https://ogd.ris.bka.gv.at/eli/bgbl/ii/2021/560/P1/NOR40240115"},"kschw2021.1.2.applicable-from":{"zitat":"ab 1. Jänner 2022 anzuwenden","stelle":"BGBl. II Nr. 560/2021 § 1 Abs. 2","url":"https://ogd.ris.bka.gv.at/eli/bgbl/ii/2021/560/P1/NOR40240115"},"kschw2023.1.1.z1-amount":{"zitat":"143 000 Euro","stelle":"BGBl. II Nr. 374/2023 § 1 Abs. 1","url":"https://ogd.ris.bka.gv.at/eli/bgbl/ii/2023/374/P1/NOR40257662"},"kschw2023.1.1.z3-amount":{"zitat":"221 000 Euro","stelle":"BGBl. II Nr. 374/2023 § 1 Abs. 1","url":"https://ogd.ris.bka.gv.at/eli/bgbl/ii/2023/374/P1/NOR40257662"},"kschw2023.1.1.z4-amount":{"zitat":"5 538 000 Euro","stelle":"BGBl. II Nr. 374/2023 § 1 Abs. 1","url":"https://ogd.ris.bka.gv.at/eli/bgbl/ii/2023/374/P1/NOR40257662"},"kschw2023.1.2.applicable-from":{"zitat":"ab 1. Jänner 2024 anzuwenden","stelle":"BGBl. II Nr. 374/2023 § 1 Abs. 2","url":"https://ogd.ris.bka.gv.at/eli/bgbl/ii/2023/374/P1/NOR40257662"},"kschw2026.1.1.z1-amount":{"zitat":"140 000 Euro","stelle":"BGBl. II Nr. 214/2026 § 1 Abs. 1","url":"https://ogd.ris.bka.gv.at/eli/bgbl/ii/2026/214/P1/NOR40279933"},"kschw2026.1.1.z3-amount":{"zitat":"216 000 Euro","stelle":"BGBl. II Nr. 214/2026 § 1 Abs. 1","url":"https://ogd.ris.bka.gv.at/eli/bgbl/ii/2026/214/P1/NOR40279933"},"kschw2026.1.1.z4-amount":{"zitat":"5 404 000 Euro","stelle":"BGBl. II Nr. 214/2026 § 1 Abs. 1","url":"https://ogd.ris.bka.gv.at/eli/bgbl/ii/2026/214/P1/NOR40279933"},"kschw2026.1.2.applicable-from":{"zitat":"ab 1. Jänner 2026 anzuwenden","stelle":"BGBl. II Nr. 214/2026 § 1 Abs. 2","url":"https://ogd.ris.bka.gv.at/eli/bgbl/ii/2026/214/P1/NOR40279933"},"bvergg2018.12.1.1.above-threshold-is-ober":{"zitat":"Verfahren von öffentlichen Auftraggebern zur Vergabe von Aufträgen erfolgen im Oberschwellenbereich, wenn der geschätzte Auftragswert","stelle":"BVergG 2018 § 12 Abs. 1","url":"https://ogd.ris.bka.gv.at/eli/bgbl/i/2018/65/P12/NOR40206713"},"bvergg2018.12.1.z1.central-supply-and-service-threshold":{"zitat":"bei Liefer- und Dienstleistungsaufträgen, die von in Anhang III genannten öffentlichen Auftraggebern vergeben werden, mindestens 144 000 Euro","stelle":"BVergG 2018 § 12 Abs. 1 Z 1","url":"https://ogd.ris.bka.gv.at/eli/bgbl/i/2018/65/P12/NOR40206713"},"bvergg2018.12.1.z2.social-services-threshold":{"zitat":"bei Dienstleistungsaufträgen gemäß Anhang XVI mindestens 750 000 Euro beträgt","stelle":"BVergG 2018 § 12 Abs. 1 Z 2","url":"https://ogd.ris.bka.gv.at/eli/bgbl/i/2018/65/P12/NOR40206713"},"bvergg2018.12.1.z3.other-supply-and-service-threshold":{"zitat":"bei allen übrigen Liefer- und Dienstleistungsaufträgen mindestens 221 000 Euro","stelle":"BVergG 2018 § 12 Abs. 1 Z 3","url":"https://ogd.ris.bka.gv.at/eli/bgbl/i/2018/65/P12/NOR40206713"},"bvergg2018.12.1.z4.works-threshold":{"zitat":"bei Bauaufträgen mindestens 5 548 000 Euro","stelle":"BVergG 2018 § 12 Abs. 1 Z 4","url":"https://ogd.ris.bka.gv.at/eli/bgbl/i/2018/65/P12/NOR40206713"},"bvergg2018.12.3.below-threshold-is-unter":{"zitat":"Verfahren von öffentlichen Auftraggebern zur Vergabe von Aufträgen erfolgen im Unterschwellenbereich, wenn der geschätzte Auftragswert die in Abs. 1 genannten Beträge nicht erreicht.","stelle":"BVergG 2018 § 12 Abs. 3","url":"https://ogd.ris.bka.gv.at/eli/bgbl/i/2018/65/P12/NOR40206713"},"bvergg2018.12.fn.anm1-2020":{"zitat":"Anm. 1: gemäß K, BGBl. II Nr. 358/2019, ab 1.1.2020: 139 000 Euro","stelle":"BVergG 2018 § 12 Fußnote Anm. 1","url":"https://ogd.ris.bka.gv.at/eli/bgbl/i/2018/65/P12/NOR40206713"},"bvergg2018.12.fn.anm1-2022":{"zitat":"gemäß K, BGBl. II Nr. 560/2021, ab 1.1.2022: 140 000 Euro","stelle":"BVergG 2018 § 12 Fußnote Anm. 1","url":"https://ogd.ris.bka.gv.at/eli/bgbl/i/2018/65/P12/NOR40206713"},"bvergg2018.12.fn.anm1-2024":{"zitat":"gemäß K, BGBl. II Nr. 374/2023, ab 1.1.2024: 143 000 Euro","stelle":"BVergG 2018 § 12 Fußnote Anm. 1","url":"https://ogd.ris.bka.gv.at/eli/bgbl/i/2018/65/P12/NOR40206713"},"bvergg2018.12.fn.anm1-2026":{"zitat":"gemäß K, BGBl. II Nr. 214/2026, ab 1.1.2026: 140 000 Euro","stelle":"BVergG 2018 § 12 Fußnote Anm. 1","url":"https://ogd.ris.bka.gv.at/eli/bgbl/i/2018/65/P12/NOR40206713"},"bvergg2018.12.fn.anm2-2020":{"zitat":"Anm. 2: ab 1.1.2020: 214 000 Euro","stelle":"BVergG 2018 § 12 Fußnote Anm. 2","url":"https://ogd.ris.bka.gv.at/eli/bgbl/i/2018/65/P12/NOR40206713"},"bvergg2018.12.fn.anm2-2022":{"zitat":"ab 1.1.2022: 215 000 Euro","stelle":"BVergG 2018 § 12 Fußnote Anm. 2","url":"https://ogd.ris.bka.gv.at/eli/bgbl/i/2018/65/P12/NOR40206713"},"bvergg2018.12.fn.anm2-2024":{"zitat":"ab 1.1.2024: 221 000 Euro","stelle":"BVergG 2018 § 12 Fußnote Anm. 2","url":"https://ogd.ris.bka.gv.at/eli/bgbl/i/2018/65/P12/NOR40206713"},"bvergg2018.12.fn.anm2-2026":{"zitat":"ab 1.1.2026: 216 000 Euro","stelle":"BVergG 2018 § 12 Fußnote Anm. 2","url":"https://ogd.ris.bka.gv.at/eli/bgbl/i/2018/65/P12/NOR40206713"},"bvergg2018.12.fn.anm3-2020":{"zitat":"Anm. 3: ab 1.1.2020: 5 350 000 Euro","stelle":"BVergG 2018 § 12 Fußnote Anm. 3","url":"https://ogd.ris.bka.gv.at/eli/bgbl/i/2018/65/P12/NOR40206713"},"bvergg2018.12.fn.anm3-2022":{"zitat":"ab 1.1.2022: 5 382 000 Euro","stelle":"BVergG 2018 § 12 Fußnote Anm. 3","url":"https://ogd.ris.bka.gv.at/eli/bgbl/i/2018/65/P12/NOR40206713"},"bvergg2018.12.fn.anm3-2024":{"zitat":"ab 1.1.2024: 5 538 000 Euro","stelle":"BVergG 2018 § 12 Fußnote Anm. 3","url":"https://ogd.ris.bka.gv.at/eli/bgbl/i/2018/65/P12/NOR40206713"},"bvergg2018.12.fn.anm3-2026":{"zitat":"ab 1.1.2026: 5 404 000 Euro","stelle":"BVergG 2018 § 12 Fußnote Anm. 3","url":"https://ogd.ris.bka.gv.at/eli/bgbl/i/2018/65/P12/NOR40206713"}},"regel":["bvergg2018.12.1.1.above-threshold-is-ober","bvergg2018.12.3.below-threshold-is-unter"]}</script>
 <script type="application/json" id="mietrechner-daten">{"fassungVom":"2026-12-10","periods":[{"from":"2009-04-01","minimumMonths":{"entrepreneur":36,"other":36},"sources":["mrg.29.1.z3.expiry","mrg.29.1.z3.a.written","mrg.29.3.a.indefinite","mrg2009.29.1.z3.b.minimum","mrg.49k.4.old-law"]},{"from":"2026-01-01","minimumMonths":{"entrepreneur":60,"other":36},"sources":["mrg.29.1.z3.expiry","mrg.29.1.z3.a.written","mrg.29.3.a.indefinite","mrg.29.1.z3.b.minimum","mrg.29.4.renewal","mrg.49k.4.new-law"]}],"checkedProbes":6336,"quellen":{"mrg.29.1.z3.expiry":{"zitat":"durch Ablauf der vereinbarten Vertragsdauer, jedoch nur wenn","stelle":"MRG § 29 Abs. 1 Z 3","url":"https://ogd.ris.bka.gv.at/eli/bgbl/1981/520/P29/NOR40273695"},"mrg.29.1.z3.a.written":{"zitat":"im Haupt- oder Untermietvertrag schriftlich vereinbart wurde, dass er durch den Ablauf der bedungenen Zeit erlischt","stelle":"MRG § 29 Abs. 1 Z 3 lit. a","url":"https://ogd.ris.bka.gv.at/eli/bgbl/1981/520/P29/NOR40273695"},"mrg.29.1.z3.b.minimum":{"zitat":"bei Wohnungen die ursprünglich vereinbarte Vertragsdauer oder die Verlängerung der Vertragsdauer (Abs. 4) jeweils mindestens fünf Jahre oder, sofern der Vermieter zum Zeitpunkt der Befristung kein Unternehmer im Sinn des Konsumentenschutzgesetzes, BGBl. Nr. 140/1979, in der jeweils geltenden Fassung war, mindestens drei Jahre beträgt","stelle":"MRG § 29 Abs. 1 Z 3 lit. b","url":"https://ogd.ris.bka.gv.at/eli/bgbl/1981/520/P29/NOR40273695"},"mrg.29.3.a.indefinite":{"zitat":"Mietverträge auf bestimmte Zeit, deren Ablauf wegen eines Verstoßes gegen die Regelungen des Abs. 1 Z 3 oder des Abs. 4 nicht durchgesetzt werden kann, gelten als auf unbestimmte Zeit abgeschlossen oder erneuert.","stelle":"MRG § 29 Abs. 3","url":"https://ogd.ris.bka.gv.at/eli/bgbl/1981/520/P29/NOR40273695"},"mrg.29.4.renewal":{"zitat":"Nach Abs. 1 Z 3 befristete Mietverträge können schriftlich beliebig oft um jede – bei Wohnungen jedoch fünf Jahre oder, sofern der Vermieter kein Unternehmer im Sinn des Konsumentenschutzgesetzes ist, drei Jahre jeweils nicht unterschreitende – Vertragsdauer erneuert werden.","stelle":"MRG § 29 Abs. 4","url":"https://ogd.ris.bka.gv.at/eli/bgbl/1981/520/P29/NOR40273695"},"mrg2009.29.1.z3.b.minimum":{"zitat":"bei Wohnungen die ursprünglich vereinbarte Vertragsdauer oder die Verlängerung der Vertragsdauer (Abs. 4) jeweils mindestens drei Jahre beträgt","stelle":"MRG § 29 Abs. 1 Z 3 lit. b (Fassung bis 31.12.2025)","url":"https://ogd.ris.bka.gv.at/eli/bgbl/1981/520/P29/NOR40105102"},"mrg.49k.4.new-law":{"zitat":"ist auf Mietverträge anzuwenden, die nach dem 31. Dezember 2025 geschlossen oder vertraglich oder gesetzlich erneuert werden","stelle":"MRG § 49k Abs. 4","url":"https://ogd.ris.bka.gv.at/eli/bgbl/1981/520/P49k/NOR40273697"},"mrg.49k.4.old-law":{"zitat":"für vor dem 1. Jänner 2026 vereinbarte Befristungen bleibt die bisherige Rechtslage weiter anwendbar","stelle":"MRG § 49k Abs. 4","url":"https://ogd.ris.bka.gv.at/eli/bgbl/1981/520/P49k/NOR40273697"}}}</script>
@@ -358,10 +390,40 @@ function el(name, text, klasse) {
   return knoten;
 }
 
+/** Zahlenstrahl: die angegebene Spanne über den Schwellen. Nur Bild, der Text daneben sagt dasselbe. */
+function skala(marken, low, high, text) {
+  const ende = Math.max(...marken.map((m) => m.wert)) * 1.35;
+  const ort = (wert) => Math.min(wert / ende, 1) * 100;
+  const bild = el("div", undefined, "skala");
+  bild.setAttribute("aria-hidden", "true");
+  // Beschriftungen rücken am Rand nach innen: bei 0 % linksbündig, bei 100 % rechtsbündig.
+  const setze = (knoten, stelle, schrift) => {
+    knoten.style.left = stelle + "%";
+    if (schrift) knoten.style.transform = "translateX(-" + stelle + "%)";
+    bild.append(knoten);
+    return knoten;
+  };
+  bild.append(el("div", undefined, "achse"));
+  let davor = -100, tief = false;
+  for (const m of [...marken].sort((a, b) => a.wert - b.wert)) {
+    const stelle = ort(m.wert);
+    tief = !tief && stelle - davor < 40;
+    davor = stelle;
+    setze(el("div", undefined, "marke-wert" + (tief ? " tief" : "")), stelle);
+    setze(el("span", m.name, "name" + (tief ? " tief" : "")), stelle, true);
+  }
+  if (bild.querySelector(".tief")) bild.classList.add("zweizeilig");
+  const von = ort(low), bis = ort(high);
+  const balken = setze(el("div", undefined, low === high ? "spanne punkt" : "spanne"), Math.min(von, 99));
+  balken.style.width = Math.min(bis, 100) - von + "%";
+  setze(el("span", text + (low > ende ? " →" : ""), "wert"), (von + bis) / 2, true);
+  return bild;
+}
+
 function quelle(q) {
   const punkt = el("li");
   punkt.append("„" + q.zitat + "“ – ");
-  const verweis = el("a", q.stelle);
+  const verweis = el("a", q.stelle.replace(/(§|Abs\.|Z|Nr\.) (?=\d)/g, "$1\u00a0"));
   verweis.href = q.url;
   punkt.append(verweis);
   return punkt;
@@ -375,7 +437,7 @@ if (typeof document !== "undefined") (function () {
   const ausgabe = document.getElementById("rechner-ergebnis");
   const feld = (name) => form.elements[name];
   const euro = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, " ") + " Euro";
-  const NAMEN = { ober: "Oberschwellenbereich", unter: "Unterschwellenbereich", open: "offen", invalid: "nicht auswertbar" };
+  const NAMEN = { ober: "Oberschwellenbereich", unter: "Unterschwellenbereich", open: "Offen", invalid: "nicht auswertbar" };
 
   /** Bedingungen, unter denen eine von mehreren in Betracht kommenden Ziffern gilt. */
   function wann(ziffer, fall) {
@@ -412,7 +474,8 @@ if (typeof document !== "undefined") (function () {
     const ergebnis = bewerte(daten, fall);
     const kopf = el("p", undefined, "rechner-kopf");
     kopf.append(el("span", NAMEN[ergebnis.status], "badge " + ergebnis.status));
-    ausgabe.append(kopf);
+    ausgabe.append(kopf, skala(ergebnis.candidates.map((c) => ({ wert: c.amount, name: "Z " + c.ziffer + ": " + euro(c.amount) })),
+      low, high, low === high ? euro(low) : euro(low).replace(/\s*Euro$/, "") + " bis " + euro(high)));
     const viele = ergebnis.candidates.length > 1;
     if (ergebnis.status === "open") {
       ausgabe.append(el("p", "Mit diesen Angaben steht der Bereich nicht fest. Es kommt darauf an:"));
@@ -494,7 +557,7 @@ if (typeof document !== "undefined") (function () {
   const form = document.getElementById("mietrechner-form");
   const ausgabe = document.getElementById("mietrechner-ergebnis");
   const wert = (name) => form.elements[name].value;
-  const NAMEN = { expires: "endet mit Ablauf der Zeit", indefinite: "gilt als unbefristet", open: "offen" };
+  const NAMEN = { expires: "endet mit Ablauf der Zeit", indefinite: "gilt als unbefristet", open: "Offen" };
   const FARBEN = { expires: "unter", indefinite: "ober", open: "open" };
   const dauer = (monate) => {
     const jahre = Math.floor(monate / 12), rest = monate % 12;
@@ -541,6 +604,13 @@ if (typeof document !== "undefined") (function () {
     const kopf = el("p", ergebnis.status === "open" ? "" : "Der Mietvertrag ", "rechner-kopf");
     kopf.append(el("span", NAMEN[ergebnis.status], "badge " + FARBEN[ergebnis.status]));
     ausgabe.append(kopf);
+    if (fall.dwelling !== "no" && fall.written !== "no") {
+      const { entrepreneur: gewerblich, other: privat } = ergebnis.zeitraum.minimumMonths;
+      const marken = gewerblich === privat ? [{ wert: privat, name: "mindestens " + dauer(privat) }]
+        : [["no", privat, "sonst: "], ["yes", gewerblich, "Unternehmer: "]].filter(([angabe]) => ["unknown", angabe].includes(fall.entrepreneur))
+          .map(([, wert, wer]) => ({ wert, name: wer + "mindestens " + dauer(wert) }));
+      ausgabe.append(skala(marken, fall.months, fall.months, dauer(fall.months)));
+    }
     if (ergebnis.status === "open") {
       ausgabe.append(el("p", "Mit diesen Angaben steht das Ergebnis nicht fest. Es kommt darauf an: " + ergebnis.offen.join("; ") + "."));
     } else if ([fall.written, fall.dwelling, fall.dwelling === "no" ? "no" : fall.entrepreneur].includes("unknown")) {
