@@ -11,15 +11,19 @@ fi
 
 lean --version
 lake --version
-lake build 2>&1 | tee reports/build.txt | grep -v "^info:" || test "${PIPESTATUS[0]}" -eq 0
 mkdir -p reports
+lake build 2>&1 | tee reports/build.txt | grep -v "^info:" || test "${PIPESTATUS[0]}" -eq 0
 scratch_dir="$(mktemp -d reports/.verify.XXXXXX)"
+# Alle Berichte entstehen hier und kommen erst nach bestandener Prüfung gemeinsam nach reports/.
+staged="$scratch_dir/reports"
+mkdir "$staged"
 trap 'rm -rf -- "$scratch_dir"' EXIT
 
 # Keine verbotenen Konstrukte: sie könnten den Kernel-Aussagen die Basis entziehen oder das
 # kompilierte Programm vom bewiesenen Term trennen.
-if grep -rnE '\bsorry\b|native_decide|^[[:space:]]*axiom[[:space:]]|implemented_by|@\[extern|^[[:space:]]*(unsafe|partial)[[:space:]]+def|#eval|#reduce|run_cmd' \
-    --include='*.lean' AustrianLegalLean Main.lean; then
+# Die Wörter sind überall gesperrt, auch in Kommentaren: So gibt es keine Lücke durch Modifizierer wie `private`.
+if grep -rnE '\b(sorry|native_decide|axiom|implemented_by|extern|unsafe[A-Za-z]*|partial|run_cmd|run_meta|run_elab|skipKernelTC)\b|#eval|#reduce' \
+    --include='*.lean' AustrianLegalLean AustrianLegalLean.lean Main.lean; then
   printf '%s\n' 'Verbotenes Konstrukt in einer Lean-Datei.' >&2
   exit 1
 fi
@@ -34,7 +38,7 @@ import json, re, sys
 
 log = Path(sys.argv[1]).read_text()
 demo = json.loads(Path(sys.argv[2]).read_text())
-if "error" in log:
+if re.search(r"^(?:.*:\d+:\d+: )?error\b", log, re.M):
     raise SystemExit("Das Axiomaudit enthält Fehler.")
 names = set(re.findall(r"'([^']+)' (?:does not depend on any axioms|depends on axioms:)", log))
 expected = {name for rule in demo["rules"] for name in rule["theorems"]}
@@ -73,7 +77,7 @@ python3 scripts/check_wortlaut.py
 python3 scripts/gegenprobe.py "$scratch_dir/demo.json"
 
 # Inventare aller Normenstände in Lean.
-bash scripts/check_normsets.sh
+bash scripts/check_normsets.sh "$staged"
 
 # Erzeugte Querverweis-Dateien stimmen mit dem Archiv überein (Skript läuft am Quellenarchiv).
 for generated in AustrianLegalLean/Statutes/Generated/*References.lean; do
@@ -82,7 +86,7 @@ for generated in AustrianLegalLean/Statutes/Generated/*References.lean; do
         printf 'Keine Quellen-ID in %s\n' "$generated" >&2
         exit 1
     fi
-    python3 scripts/references.py "$source_id" "$scratch_dir/$(basename "$generated")"
+    python3 scripts/references.py "$source_id" "$scratch_dir/$(basename "$generated")" --reports "$staged"
     if ! cmp -s "$generated" "$scratch_dir/$(basename "$generated")"; then
         printf '%s\n' "Erzeugte Datei veraltet: $generated (python3 scripts/references.py $source_id $generated)" >&2
         exit 1
@@ -92,7 +96,7 @@ printf '%s\n' "Querverweis-Dateien: mit dem Quellenarchiv im Einklang."
 
 # Querverweise auf Absatz-, Ziffern- und Buchstabenebene, mit Gegenprobe an den fremden Befunden.
 mkdir "$scratch_dir/fine"
-python3 scripts/fine_references.py "$scratch_dir/fine"
+python3 scripts/fine_references.py "$scratch_dir/fine" --reports "$staged"
 for generated in AustrianLegalLean/Statutes/Generated/*Fine.lean; do
     if ! cmp -s "$generated" "$scratch_dir/fine/$(basename "$generated")"; then
         printf '%s\n' "Erzeugte Datei veraltet: $generated (python3 scripts/fine_references.py AustrianLegalLean/Statutes/Generated)" >&2
@@ -101,7 +105,7 @@ for generated in AustrianLegalLean/Statutes/Generated/*Fine.lean; do
 done
 
 # Kalenderdaten: erzeugte Lean-Datei stimmt mit dem Archiv überein.
-python3 scripts/check_dates.py "$scratch_dir/Dates.lean"
+python3 scripts/check_dates.py "$scratch_dir/Dates.lean" --reports "$staged"
 if ! cmp -s AustrianLegalLean/Statutes/Generated/Dates.lean "$scratch_dir/Dates.lean"; then
     printf '%s\n' 'Erzeugte Datei veraltet: python3 scripts/check_dates.py AustrianLegalLean/Statutes/Generated/Dates.lean' >&2
     exit 1
@@ -112,25 +116,24 @@ lake exe legal-demo --rechner > "$scratch_dir/rechner.json"
 node scripts/check_rechner.js "$scratch_dir/rechner.json"
 lake exe legal-demo --mietrechner > "$scratch_dir/mietrechner.json"
 node scripts/check_mietrechner.js "$scratch_dir/mietrechner.json"
-python3 - "$scratch_dir/rechner.json" "$scratch_dir/mietrechner.json" <<'PY'
+python3 - "$staged" "$scratch_dir/rechner.json" "$scratch_dir/mietrechner.json" <<'PY'
 from pathlib import Path
 import json, sys
 
-for path in map(Path, sys.argv[1:]):
+for path in map(Path, sys.argv[2:]):
     report = json.loads(path.read_text())
     data = {**report["data"], "checkedProbes": len(report["probes"])}
-    Path("reports", path.name).write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
+    Path(sys.argv[1], path.name).write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
 PY
 
 # Verweisbefunde aus austrian-law-lean am eigenen RIS-Abruf nachgerechnet.
-python3 scripts/fremdbefunde.py check
+python3 scripts/fremdbefunde.py check --reports "$staged"
 
 # Berichte.
 lake exe legal-demo > "$scratch_dir/demo.md"
 python3 scripts/render_report.py "$scratch_dir/demo.json" "$scratch_dir/demo.md"
-mv "$scratch_dir/axioms.txt" reports/axioms.txt
-mv "$scratch_dir/demo.json" reports/demo.json
-mv "$scratch_dir/demo.md" reports/demo.md
+mv "$scratch_dir"/{axioms.txt,demo.json,demo.md} "$staged"/
+mv "$staged"/* reports/
 
 # Befunde im gemeinsamen Format (results/) und Selbstausweis (formalisation.json).
 python3 scripts/write_results.py

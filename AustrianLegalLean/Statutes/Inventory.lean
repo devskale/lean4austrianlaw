@@ -1,4 +1,5 @@
 import Std
+import AustrianLegalLean.Core
 
 namespace AustrianLegalLean.Inventory
 
@@ -75,11 +76,16 @@ def documentPrefixes : List String :=
 private def hex64 (s : String) : Bool :=
   s.length == 64 && s.toList.all fun c => c.isDigit || ('a' ≤ c && c ≤ 'f')
 
-/-- Ein Datum der Form JJJJ-MM-TT. -/
+/-- Dezimalwert einer Liste von Ziffern. -/
+def decimal (digits : List Char) : Nat :=
+  digits.foldl (fun value digit => value * 10 + (digit.toNat - '0'.toNat)) 0
+
+/-- Ein Kalendertag der Form JJJJ-MM-TT; Monatslängen und Schaltjahre prüft `Date.calendar`. -/
 def isoDate (s : String) : Bool :=
   match s.toList with
   | [a, b, c, d, '-', e, f, '-', g, h] =>
-    [a, b, c, d, e, f, g, h].all Char.isDigit && (e == '0' || e == '1')
+    [a, b, c, d, e, f, g, h].all Char.isDigit &&
+      Date.calendar ⟨decimal [a, b, c, d], decimal [e, f], decimal [g, h]⟩
   | _ => false
 
 private def parseKind : String → Option Kind
@@ -152,7 +158,7 @@ def paragraphKey (key : String) : Option (Nat × String) :=
   | '0' :: _ => none
   | _ :: _ =>
     if suffix.all fun c => 'a' ≤ c && c ≤ 'z' then
-      some (digits.foldl (fun value digit => value * 10 + (digit.toNat - '0'.toNat)) 0, String.mk suffix)
+      some (decimal digits, String.mk suffix)
     else none
 
 /-- Zerlegt eine Zeichenfolge an einem Zeichen. -/
@@ -166,8 +172,9 @@ def splitChars (sep : Char) : List Char → List (List Char)
 
 /-- Wert einer Ziffernfolge ohne führende Null und mit mindestens einer Ziffer. -/
 def digitsValue (digits : List Char) : Option Nat :=
-  if digits.isEmpty || digits.any (fun c => not c.isDigit) then none
-  else some (digits.foldl (fun value digit => value * 10 + (digit.toNat - '0'.toNat)) 0)
+  match digits with
+  | [] | '0' :: _ => none
+  | _ => if digits.all Char.isDigit then some (decimal digits) else none
 
 /-- Artikelnummer mit höchstens einem Buchstabenzusatz, etwa `5a`. -/
 def articleNumber (text : List Char) : Option String :=
@@ -187,8 +194,8 @@ def provisionName (article : String) (paragraph : Option Nat) : String :=
 /-- Bezeichnung einer angefügten Bestimmung zu ihrem Schlüssel, etwa
     `bgbl/i/2000/135/A18P3` zu `Art. 18 § 3`. -/
 def provisionLabel (key : String) : Option String :=
-  match splitChars 'P' (splitChars '/' key.toList).getLast! with
-  | ('A' :: digits) :: tail =>
+  match (splitChars '/' key.toList).getLast?.map (splitChars 'P') with
+  | some (('A' :: digits) :: tail) =>
     match articleNumber digits with
     | some article =>
       match tail with
@@ -417,6 +424,15 @@ private def fixtureSummary : String :=
 #guard accepted fixture == some fixtureSummary
 #guard provisionLabel "lgbl/WI/1930/11/A5a" == some "Art. 5a"
 #guard provisionLabel "lgbl/WI/1930/11/A5ab" == none
+#guard provisionLabel "lgbl/WI/1930/11/A05" == none
+#guard annexNumber "Anl. 1" == some 1
+#guard annexNumber "Anl. 01" == none
+#guard digitsValue ['1', '0'] == some 10
+#guard digitsValue ['0'] == none
+#guard isoDate "2028-02-29"
+#guard !isoDate "2026-02-29"
+#guard !isoDate "2026-19-99"
+#guard !isoDate "2026-00-00"
 #guard rejected (fixture.replace "NOR00000002" "LXX00000002") == some "Datensatz 2 · Ungültige RIS-Dokumentnummer"
 #guard (accepted (fixture.replace "NOR00000002" "LWI00000002")).isSome
 #guard rejected (fixture.replace "paragraph\t2a\t§ 2a" "paragraph\t1\t§ 1") ==

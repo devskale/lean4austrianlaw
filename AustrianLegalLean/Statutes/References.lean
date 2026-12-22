@@ -33,9 +33,8 @@ structure Ref where
 /-! ### Schlüssel als Zahlen -/
 
 /-- Buchstabensuffix eines Schlüssels als Zahl (a = 1, …, z = 26), erste Stelle am höchsten. -/
-def suffixCode : List Char → Nat
-  | [] => 0
-  | c :: rest => suffixCode rest * 27 + (c.toNat - 'a'.toNat + 1)
+def suffixCode (suffix : List Char) : Nat :=
+  suffix.foldl (fun code c => code * 27 + (c.toNat - 'a'.toNat + 1)) 0
 
 /-- Ein Paragraphenschlüssel als Zahl: Stamm mal 2^20 plus Buchstabencode.
     Bis zu vier Buchstaben bleiben eindeutig (27^4 < 2^20). -/
@@ -43,11 +42,11 @@ def keyOf (key : String) : Nat :=
   let split := key.toList.span Char.isDigit
   (digitsValue split.1).getD 0 * 1048576 + suffixCode split.2
 
-theorem suffixCode_examples : suffixCode [] = 0 ∧ suffixCode ['a'] = 1 ∧ suffixCode ['a', 'b'] = 55 := by
+theorem suffixCode_examples : suffixCode [] = 0 ∧ suffixCode ['a'] = 1 ∧ suffixCode ['a', 'b'] = 29 := by
   decide
 
 theorem keyOf_examples :
-    keyOf "55" = 55 * 1048576 ∧ keyOf "17a" = 17 * 1048576 + 1 ∧ keyOf "2ab" = 2 * 1048576 + 55 ∧
+    keyOf "55" = 55 * 1048576 ∧ keyOf "17a" = 17 * 1048576 + 1 ∧ keyOf "2ab" = 2 * 1048576 + 29 ∧
     keyOf "1503" > keyOf "1502" := by decide
 
 /-- Die Ziffern und die Buchstaben als Listen: der Kernel wählt daraus schneller,
@@ -67,17 +66,17 @@ def digitsRepr (n : Nat) : String :=
   if n = 0 then "0" else String.mk ((digitsAux n n).reverse)
 
 /-- Buchstaben eines Suffixcodes von hinten; der Code dient als Brennstoff der Rekursion. -/
-def lettersAux : Nat → Nat → String
-  | 0, _ => ""
-  | _ + 1, 0 => ""
+def lettersAux : Nat → Nat → List Char
+  | 0, _ => []
+  | _ + 1, 0 => []
   | fuel + 1, code + 1 =>
     let digit := (code + 1) % 27
-    if digit = 0 then "" else
-      String.mk [letterChars[digit - 1]!] ++ lettersAux fuel ((code + 1) / 27)
+    if digit = 0 then [] else
+      letterChars[digit - 1]! :: lettersAux fuel ((code + 1) / 27)
 
 /-- Der Schlüssel zu einer Zahl aus `keyOf`. -/
 def nameOf (n : Nat) : String :=
-  digitsRepr (n / 1048576) ++ lettersAux (n % 1048576) (n % 1048576)
+  digitsRepr (n / 1048576) ++ String.mk (lettersAux (n % 1048576) (n % 1048576)).reverse
 
 #guard digitsRepr 0 == "0"
 #guard digitsRepr 1503 == "1503"
@@ -85,6 +84,9 @@ def nameOf (n : Nat) : String :=
 #guard nameOf (keyOf "55") == "55"
 #guard nameOf (keyOf "17a") == "17a"
 #guard nameOf (keyOf "2ab") == "2ab"
+#guard nameOf (keyOf "1ab") == "1ab"
+#guard nameOf (keyOf "1ba") == "1ba"
+#guard keyOf "1ab" < keyOf "1ba"
 #guard nameOf (keyOf "1295b") == "1295b"
 #guard nameOf (keyOf "1234abcd") == "1234abcd"
 

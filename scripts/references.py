@@ -187,6 +187,11 @@ def key_number(key):
     return int(stem) * 1048576 + code
 
 
+# Dieselben Beispiele wie `keyOf_examples` in References.lean: beide Kodierungen müssen übereinstimmen.
+if [key_number(key) for key in ("55", "17a", "2ab")] != [55 * 1048576, 17 * 1048576 + 1, 2 * 1048576 + 29]:
+    raise ValueError("key_number weicht von keyOf in References.lean ab.")
+
+
 def balanced_tree(numbers):
     """Aus aufsteigenden Zahlen einen möglichst ausgeglichenen Suchbaum als Lean-Literal.
     Der Kernel geht Listen nur langsam durch; im Baum braucht jede Suche einen Weg von der Wurzel."""
@@ -203,7 +208,7 @@ def write_lean(source, references, in_force, target):
     Schlüssel der Fassung, die Zahlen unterscheiden die Schlüssel, und jeder Verweis findet
     sein Ziel im Baum oder steht in der Liste ohne Ziel."""
     plain = [reference for reference in references if reference["kind"] == "plain"]
-    keys = sorted(in_force, key=lambda key: (int(re.sub(r"\D", "", key)), key))
+    keys = sorted(in_force, key=key_number)
     numbers = sorted({key_number(key) for key in keys})
     dangling_refs = [reference for reference in plain if reference["target"] not in in_force]
     namespace = "AustrianLegalLean.Refs." + lean_name(source["abbreviation"])
@@ -276,6 +281,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", help="Quellen-ID im Manifest")
     parser.add_argument("lean", type=Path, help="zu schreibende Lean-Datei")
+    parser.add_argument("--reports", type=Path, default=Path("reports"), help="Verzeichnis für den Bericht")
     args = parser.parse_args()
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     source = next(item for item in manifest["sources"] if item["id"] == args.source)
@@ -285,7 +291,7 @@ def main():
                     "note": "Sammlung und Einordnung der Verweise trifft das Skript; die Auflösung der inneren "
                             "Verweise prüft Lean (siehe die erzeugte Datei)."})
     dangling = [reference["target"] for reference in summary["danglingReferences"]]
-    report = Path("reports") / f"verweise-{slug(source['abbreviation'])}.json"
+    report = args.reports / f"verweise-{slug(source['abbreviation'])}.json"
     report.write_text(json.dumps(summary, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     kinds = summary["kinds"]
     print(f"{source['abbreviation']}: {summary['total']} Einzelverweise, davon {kinds.get('external', 0)} äußere, "

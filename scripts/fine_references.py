@@ -10,11 +10,11 @@ Nicht erkannt wird ein Verweis, dessen Ziel noch besteht, aber einen anderen Inh
 Nicht geprüft werden: Verweise auf andere Vorschriften, Inkrafttretens- und Änderungsbestimmungen
 (sie nennen auch frühere Fassungen), Verweise auf einzelne Sätze, sublit. und Anlagen.
 
-  python3 scripts/fine_references.py <Verzeichnis für die Lean-Dateien>
+  python3 scripts/fine_references.py <Verzeichnis für die Lean-Dateien> [--reports VERZEICHNIS] [-v]
 """
+import argparse
 import json
 import re
-import sys
 from collections import Counter
 from pathlib import Path
 
@@ -23,7 +23,6 @@ from fetch_sources import load_capture
 from references import HISTORIC, INSTRUCTION, balanced_tree, external, key_number, law_token, lean_string
 
 ROOT = Path(__file__).resolve().parents[1]
-REPORT = ROOT / "reports/verweise-fein.json"
 LAWS = {"ABGB": "ABGB", "BVergG 2018": "BVergG2018", "BVergGKonz 2018": "BVergGKonz2018",
         "BVergGVS 2012": "BVergGVS2012", "MRG": "MRG"}
 # Schluss- und Übergangsbestimmungen: Sie zählen geänderte Stellen auf, oft in früheren Fassungen.
@@ -295,7 +294,11 @@ end AustrianLegalLean.FineRefs.{LAWS[law]}
 
 
 def main():
-    directory = Path(sys.argv[1])
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("directory", type=Path, help="Verzeichnis für die Lean-Dateien")
+    parser.add_argument("--reports", type=Path, default=ROOT / "reports", help="Verzeichnis für den Bericht")
+    parser.add_argument("-v", "--verbose", action="store_true", help="einzelne Verweise ausgeben")
+    args = parser.parse_args()
     confirmed = selftest()
     laws = []
     for source in json.loads((ROOT / "sources/manifest.json").read_text(encoding="utf-8"))["sources"]:
@@ -305,20 +308,20 @@ def main():
         records = load_capture(source)["records"]
         references, units, reread = collect(records, law.split(" ")[0])
         plain = [r for r in references if r["kind"] == "plain"]
-        places, dangling = write_lean(law, plain, units, directory / f"{LAWS[law]}Fine.lean")
+        places, dangling = write_lean(law, plain, units, args.directory / f"{LAWS[law]}Fine.lean")
         laws.append({"law": law, "sourceId": source["id"], "total": len(references), "plain": len(plain), "units": places,
                      "kinds": dict(Counter(r["kind"] for r in references)),
                      "readAsParagraph": len(reread),
                      "dangling": [{"source": show(r["source"]), "document": r["document"], "target": show(r["target"]),
                                    "quote": r["quote"], **history(records, r["target"])} for r in dangling]})
         print(f"{law}: {len(references)} feine Verweise, davon {len(plain)} innere geprüft; ohne Ziel: {len(dangling)}.")
-        if "-v" in sys.argv:
+        if args.verbose:
             for d in laws[-1]["dangling"]:
                 print("  ", json.dumps(d, ensure_ascii=False))
             for r in reread:
                 if number(r["read"][2:]) <= 30:
                     print("   umgedeutet", r)
-    REPORT.write_text(json.dumps({"basis": "mechanical", "selftestForeignFindings": confirmed, "laws": laws},
+    (args.reports / "verweise-fein.json").write_text(json.dumps({"basis": "mechanical", "selftestForeignFindings": confirmed, "laws": laws},
                                  ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 

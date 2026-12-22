@@ -21,7 +21,6 @@ import ris_xml
 
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "sources/fremdbefunde"
-REPORT = ROOT / "reports/fremdbefunde.json"
 PROJECT = "https://github.com/haraldschilly/austrian-law-lean"
 PROJECT_COMMIT = "88aa046"
 
@@ -105,7 +104,7 @@ def missing(found, absatz, numbers):
     return [f"Abs. {absatz} Z {n}" for n in (numbers or []) if n not in found[absatz]["items"]]
 
 
-def check():
+def check(reports):
     capture = json.loads((ARCHIVE / "capture.json").read_text(encoding="utf-8"))
     records = capture["records"]
     for record in records:
@@ -153,7 +152,7 @@ def check():
             "currentUnits": {f"Abs. {a}" if a else "ohne Absatz": sorted(u["items"]) for a, u in now.items()}})
     report = {"project": PROJECT, "projectCommit": PROJECT_COMMIT, "basis": "mechanical",
               "fassungVom": capture["fassungVom"], "documents": len(records), "results": results}
-    REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    (reports / "fremdbefunde.json").write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     failed = [r["id"] for r in results if not r["confirmed"]]
     print(f"Fremde Befunde: {len(results) - len(failed)} von {len(results)} Verweisstellen am eigenen RIS-Abruf "
           f"vom {capture['fassungVom']} bestätigt.")
@@ -165,10 +164,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("command", choices=["fetch", "check"])
     parser.add_argument("--stichtag", default=date.today().isoformat())
+    parser.add_argument("--reports", type=Path, default=ROOT / "reports", help="Verzeichnis für den Bericht")
     args = parser.parse_args()
     if args.command == "fetch":
         fetch(args.stichtag)
-    check()
+    check(args.reports)
 
 
 if __name__ == "__main__":

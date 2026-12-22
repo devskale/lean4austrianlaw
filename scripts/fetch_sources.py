@@ -659,7 +659,7 @@ def main():
             register_evidence(args)
         elif args.command == "refresh":
             manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
-            stichtag = args.stichtag or datetime.now(timezone.utc).date().isoformat()
+            stichtag = args.stichtag or datetime.now(ZoneInfo("Europe/Vienna")).date().isoformat()
             if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", stichtag):
                 raise ValueError("Der Stichtag hat die Form JJJJ-MM-TT.")
             return refresh(manifest, stichtag, args.only, args.report, args.feiertag)

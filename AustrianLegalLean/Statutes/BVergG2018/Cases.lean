@@ -134,16 +134,23 @@ def allBelow (thresholds : List Nat) (value : Interval) : Bool :=
 def allAbove (thresholds : List Nat) (value : Interval) : Bool :=
   thresholds.all fun t => value.high < t
 
+/-- Die Auftraggeberkategorie ist von Belang, wenn sie die in Betracht kommenden Schwellenwerte
+    ändert: nicht bei Bauaufträgen und nicht bei Dienstleistungen gemäß Anhang XVI. -/
+def annexIIIMatters (c : Case) : Bool :=
+  candidateThresholds { c with listedInAnnexIII := .yes } != candidateThresholds { c with listedInAnnexIII := .no }
+
 /-- Benennung der Lücken eines offenen Ergebnisses. -/
 def openReason (c : Case) : List String :=
   ((candidateThresholds c).filter fun t => c.value.low < t).map
     (fun t => s!"Schwellenwert {t} Euro von der Untergrenze {c.value.low} Euro nicht sicher erreicht") ++
   (if c.value.low < c.value.high then
     [s!"Geschätzter Auftragswert nur zwischen {c.value.low} und {c.value.high} Euro belegt"] else []) ++
-  (match c.listedInAnnexIII with
+  (if annexIIIMatters c then
+    match c.listedInAnnexIII with
     | .unknown => ["Auftraggeberkategorie nach Anhang III ungeklärt"]
     | .disputed => ["Auftraggeberkategorie nach Anhang III strittig"]
-    | _ => []) ++
+    | _ => []
+  else []) ++
   (if c.kind == .services then
     match c.socialServices with
     | .unknown => ["Einstufung als Dienstleistung gemäß Anhang XVI ungeklärt"]
@@ -473,5 +480,20 @@ theorem cases_mixed : outcomes.length = 36 ∧ (outcomes.filter Finding.isOpen).
 theorem cases_wellFormed : cases.all Case.wellFormed = true := by decide
 
 theorem cases_ids_unique : (cases.map (·.id)).eraseDups.length = cases.length := by decide
+
+/-! Die Auftraggeberkategorie steht nur dann unter den Gründen, wenn es auf sie ankommt. -/
+
+private def openAnnexIII (kind : ContractKind) (social : Evidence) : Case :=
+  ⟨"", "", kind, social, .unknown, ⟨2026, 3, 1⟩, between 100000 6000000⟩
+
+private def namesAnnexIII (c : Case) : Bool :=
+  (openReason c).contains "Auftraggeberkategorie nach Anhang III ungeklärt"
+
+#guard (assess (openAnnexIII .works .no)).isOpen
+#guard !namesAnnexIII (openAnnexIII .works .no)
+#guard !namesAnnexIII (openAnnexIII .services .yes)
+#guard namesAnnexIII (openAnnexIII .services .no)
+#guard namesAnnexIII (openAnnexIII .services .unknown)
+#guard namesAnnexIII (openAnnexIII .supplies .no)
 
 end AustrianLegalLean.BVergG2018

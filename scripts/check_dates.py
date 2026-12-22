@@ -6,18 +6,17 @@ Das Skript prüft die geltende Fassung und den Fassungsverlauf. Die verschiedene
 der geltenden Fassung schreibt es in eine Lean-Datei; dort prüft der Kernel sie mit `Date.calendar`.
 Das Sammeln bleibt Sache des Skripts: Andere Schreibweisen findet es nicht.
 
-  python3 scripts/check_dates.py <Lean-Datei>
+  python3 scripts/check_dates.py <Lean-Datei> [--reports VERZEICHNIS]
 """
+import argparse
 import json
 import re
-import sys
 from pathlib import Path
 
 import ris_xml
 from fetch_sources import load_capture
 
 ROOT = Path(__file__).resolve().parents[1]
-REPORT = ROOT / "reports/kalenderdaten.json"
 MONTHS = {"Jänner": 1, "Januar": 1, "Februar": 2, "Feber": 2, "März": 3, "April": 4, "Mai": 5, "Juni": 6, "Juli": 7,
           "August": 8, "September": 9, "Oktober": 10, "November": 11, "Dezember": 12}
 WORDS = re.compile(r"(?<![\d.])(\d{1,2})\. ?(" + "|".join(MONTHS) + r")(?: (\d{4}))?(?!\w)")
@@ -52,6 +51,10 @@ def selftest():
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("lean", type=Path, help="zu schreibende Lean-Datei")
+    parser.add_argument("--reports", type=Path, default=ROOT / "reports", help="Verzeichnis für den Bericht")
+    args = parser.parse_args()
     selftest()
     manifest = json.loads((ROOT / "sources/manifest.json").read_text(encoding="utf-8"))
     laws, invalid, current = [], [], set()
@@ -72,7 +75,7 @@ def main():
         laws.append({"sourceId": source["id"], "law": source["abbreviation"], **counts})
     ordered = sorted(current)
     listed = ",\n    ".join(", ".join(f"⟨{y}, {m}, {d}⟩" for y, m, d in ordered[i:i + 6]) for i in range(0, len(ordered), 6))
-    Path(sys.argv[1]).write_text(f"""import AustrianLegalLean.Core
+    args.lean.write_text(f"""import AustrianLegalLean.Core
 
 /-!
 ERZEUGT durch scripts/check_dates.py – nicht von Hand ändern.
@@ -96,7 +99,7 @@ theorem september31_rejected : Date.calendar ⟨2026, 9, 31⟩ = false := by dec
 end AustrianLegalLean.Dates
 """, encoding="utf-8")
     total = {key: sum(law[key] for law in laws) for key in ("fassung", "verlauf")}
-    REPORT.write_text(json.dumps({"laws": laws, "total": total, "distinctInForce": len(ordered), "invalid": invalid},
+    (args.reports / "kalenderdaten.json").write_text(json.dumps({"laws": laws, "total": total, "distinctInForce": len(ordered), "invalid": invalid},
                                  ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"Kalenderdaten: {total['fassung']} Nennungen in den geltenden Fassungen, {total['verlauf']} im "
           f"Fassungsverlauf; unmögliche Tage: {len(invalid)}.")
