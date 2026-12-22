@@ -13,16 +13,6 @@ anzuwenden ist (§ 1 MRG), ist eine Fallfeststellung.
 
 namespace AustrianLegalLean
 
-/-- Wahrheitswerte, die nach der Beleglage in Betracht kommen. -/
-def Evidence.options : Evidence → List Bool
-  | .yes => [true]
-  | .no => [false]
-  | .unknown | .disputed => [true, false]
-
-def Evidence.settled : Evidence → Bool
-  | .yes | .no => true
-  | .unknown | .disputed => false
-
 namespace MRG
 
 /-- § 49k Abs. 4: erster Tag, für dessen Vereinbarungen die neue Fassung des § 29 gilt.

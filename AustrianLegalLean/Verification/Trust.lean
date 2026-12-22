@@ -248,6 +248,30 @@ open AustrianLegalLean AustrianLegalLean.BVergG2018
 #print axioms AustrianLegalLean.MRG.assessLease_open_witness
 #print axioms AustrianLegalLean.MRG.lease_cases_checked
 #print axioms AustrianLegalLean.MRG.lease_cases_ids_unique
+-- Monatsrechnung und Datum von Eignungsnachweisen (§§ 79, 81, 82 BVergG 2018).
+#print axioms AustrianLegalLean.Date.daysInMonth_bounds
+#print axioms AustrianLegalLean.Date.ordinal_inMonth
+#print axioms AustrianLegalLean.Date.inMonth_calendar
+#print axioms AustrianLegalLean.Date.plusMonths_mono
+#print axioms AustrianLegalLean.Date.minusMonths_le_of_le_plusMonths
+#print axioms AustrianLegalLean.Date.le_plusMonths_iff
+#print axioms AustrianLegalLean.BVergG2018.Certificates.authorization_never_deferred
+#print axioms AustrianLegalLean.BVergG2018.Certificates.old_law_never_deferred
+#print axioms AustrianLegalLean.BVergG2018.Certificates.deferred_day
+#print axioms AustrianLegalLean.BVergG2018.Certificates.statutory_limit_iff
+#print axioms AustrianLegalLean.BVergG2018.Certificates.younger_never_worse
+#print axioms AustrianLegalLean.BVergG2018.Certificates.counting_irrelevant
+#print axioms AustrianLegalLean.BVergG2018.Certificates.readings_complete
+#print axioms AustrianLegalLean.BVergG2018.Certificates.no_limit_never_too_old
+#print axioms AustrianLegalLean.BVergG2018.Certificates.timely_never_too_late
+#print axioms AustrianLegalLean.BVergG2018.Certificates.late_without_content_fails
+#print axioms AustrianLegalLean.BVergG2018.Certificates.mem_situations
+#print axioms AustrianLegalLean.BVergG2018.Certificates.assess_sound
+#print axioms AustrianLegalLean.BVergG2018.Certificates.assess_usable
+#print axioms AustrianLegalLean.BVergG2018.Certificates.assess_open_witness
+#print axioms AustrianLegalLean.BVergG2018.Certificates.certificate_cases_checked
+#print axioms AustrianLegalLean.BVergG2018.Certificates.certificate_cases_ids_unique
+#print axioms AustrianLegalLean.BVergG2018.Certificates.counting_differs
 -- Daten der Rechner auf der Website.
 #print axioms AustrianLegalLean.Rechner.thresholds_constant
 #print axioms AustrianLegalLean.Rechner.candidates_constant

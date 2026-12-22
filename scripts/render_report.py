@@ -13,7 +13,7 @@ def render(demo, text_output):
     lot_open = [lot for lot in lots if lot["finding"]["status"] == "open"]
     source = demo["source"]
     lines = [
-        "# Schwellenwerte nach §§ 12 bis 16 BVergG 2018 und Mindestbefristung nach § 29 MRG",
+        "# Schwellenwerte nach §§ 12 bis 16 BVergG 2018, Datum von Eignungsnachweisen und Mindestbefristung nach § 29 MRG",
         "",
         f"Quelle: `{source['sourceId']}`, Fassung vom {source['fassungVom']}, "
         f"Sammelhash `{source['fassungAggregateSha256']}`.",
@@ -26,13 +26,15 @@ def render(demo, text_output):
         f"- {len(demo['lotCases'])} Losfälle mit {len(lots)} Losen, davon {len(lot_open)} offen.",
         f"- {len(demo['leaseCases'])} Mietfälle zur Mindestbefristung nach § 29 MRG, davon "
         f"{sum(case['finding']['status'] == 'open' for case in demo['leaseCases'])} offen. {demo['leaseScope']}",
+        f"- {len(demo['certificateCases'])} Fälle zum Datum von Eignungsnachweisen, davon "
+        f"{sum(case['finding']['status'] == 'open' for case in demo['certificateCases'])} offen. {demo['certificateScope']}",
         f"- {len(demo['thresholds'])} Einträge der Schwellenwert-Tabelle, jeder gestützt auf Fußnote, Betrag und Anwendungstag der Kundmachung.",
         f"- {len(demo['rules'])} Regeln mit {sum(len(rule['theorems']) for rule in demo['rules'])} geprüften Nachweisen.",
         "",
         "## Offene Ergebnisse",
         "",
     ]
-    lines += [f"- **{case['id']}**: {'; '.join(case['finding']['reasons'])}." for case in open_cases + [c for c in demo["leaseCases"] if c["finding"]["status"] == "open"]]
+    lines += [f"- **{case['id']}**: {'; '.join(case['finding']['reasons'])}." for case in open_cases + [c for c in demo["leaseCases"] + demo["certificateCases"] if c["finding"]["status"] == "open"]]
     lines += [
         "",
         "## Schwellenwerte nach Stichtag",

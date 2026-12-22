@@ -54,6 +54,8 @@ lake exe legal-demo                       # alle Fälle als Text
 lake exe legal-demo --case Z?-2026-150k   # ein Fall
 lake exe legal-demo --los L-L?-2026-mid   # ein Losfall
 lake exe legal-demo --miete M-U?-2026-48  # ein Mietfall
+lake exe legal-demo --nachweis N-SR-Monatsende  # Datum eines Eignungsnachweises
+lake exe legal-demo --nachweisregeln  # Regeln dazu als JSON, auch in reports/nachweisregeln.json
 lake exe legal-demo --json                # Bericht als JSON
 bash scripts/verify.sh                    # Gesamtlauf: Build, verbotene Konstrukte, Axiome, Quellen, Inventare, Berichte, Website
 bash scripts/check_normsets.sh            # nur Inventare
@@ -66,15 +68,16 @@ python3 scripts/fetch_sources.py verify --demo reports/demo.json   # nur Quellen
 |---|---|
 | Quellen | ABGB, BVergG 2018, BVergGKonz 2018, BVergGVS 2012, MRG, zehn Baugesetze der neun Länder und die fünf Schwellenwert-Kundmachungen: Fassung vom 10.12.2026 und Fassungsverlauf, 6.722 RIS-XML-Dokumente, Sammelhash je Normenstand |
 | Inventare | Alle 15 Gesetze in Lean geprüft: Schlüssel, Reihenfolge, lückenlose Paragraphennummern, Status |
-| Aussagen | 88 Aussagen in §§ 12–16 BVergG 2018, in den Schwellenwert-Kundmachungen und in §§ 29 und 49k MRG, davon 65 modelliert und 23 nur dokumentiert; jeder Quellausschnitt am XML geprüft |
+| Aussagen | 129 Aussagen in §§ 12–16, 46, 47, 67, 79–82 und 376 BVergG 2018, in den Schwellenwert-Kundmachungen und in §§ 29 und 49k MRG, davon 97 modelliert und 32 nur dokumentiert; jeder Quellausschnitt am XML geprüft |
 | Schwellenwerte | § 12 Abs. 1 mit den Fußnoten Anm. 1 bis 3: 16 Einträge, jeder gestützt auf Fußnote, Betrag und Anwendungstag der Kundmachung, Stichtagsabhängigkeit bewiesen |
 | Bereich | § 12 Abs. 1 und 3: Ober- und Unterschwellenbereich, erschöpfend und ausschließend, Grenzfälle "mindestens" und "nicht erreicht" |
 | Schätzung | § 13 Abs. 1 und 3, § 15 Abs. 1, § 16 Abs. 2: Wert ohne Umsatzsteuer, Stichtag der Schätzung, 12- und 48-Monats-Grenzen |
 | Lose | §§ 14 Abs. 3–4, 15 Abs. 4–5, 16 Abs. 5–6: Kumulierung, Losgrenzen, 20-%-Grenze ohne Rundung |
 | Fälle | 36 Fälle (31 sicher, 5 offen) und 10 Losfälle mit 33 Losen (31 sicher, 2 offen), Ergebnisse per `decide` geprüft; jeder Tabelleneintrag der Schwellenwerte hat einen Grenzfall am Stichtag seiner Kundmachung |
 | Mindestbefristung | § 29 MRG mit Übergangsrecht: 17 Fälle (12 sicher, 5 offen); bewiesen ist unter anderem, wann es darauf ankommt, ob der Vermieter Unternehmer ist |
-| Nachweise | 241 Theoreme im Axiomaudit, nur `propext`, `Quot.sound` und `Classical.choice` |
-| Gegenprobe | Schwellenwert-Tabelle in Lean aus dem Wortlaut von Fußnoten und Kundmachungen gelesen und mit der Tabelle verglichen; zweite Schwellenwert-Funktion mit Übereinstimmungssatz; 16 Tabellenzeilen, 36 Fälle und 33 Lose in Python unabhängig nachgerechnet |
+| Datum von Eignungsnachweisen | §§ 79, 81 und 82 BVergG 2018 mit Übergangsrecht: 20 Fälle (12 sicher, 8 offen). Ein gesetzliches Höchstalter gibt es nur für Auskünfte, die der Auftraggeber selbst einholt; vier offene Lesarten sind nebeneinander codiert |
+| Nachweise | 264 Theoreme im Axiomaudit, nur `propext`, `Quot.sound` und `Classical.choice` |
+| Gegenprobe | Schwellenwert-Tabelle in Lean aus dem Wortlaut von Fußnoten und Kundmachungen gelesen und mit der Tabelle verglichen; zweite Schwellenwert-Funktion mit Übereinstimmungssatz; 16 Tabellenzeilen, 36 Fälle, 33 Lose, 17 Mietfälle und 20 Nachweisfälle in Python unabhängig nachgerechnet |
 | Querverweise | 4.518 innere Verweise in 15 Gesetzen geprüft; ohne geltendes Ziel sind sechs: im ABGB § 870 → § 55, § 904 → § 704, § 953 → § 952, im MRG § 37 → § 44 und § 59 → § 29a, in der K-BO 1996 § 7 → § 7b, bewiesen |
 | Absätze und Ziffern | 2.839 innere Verweise auf Absätze, Ziffern und Buchstaben geprüft (Vergabegesetze, ABGB, MRG; nicht die Bauordnungen); 17 ohne geltendes Ziel (6 im BVergG 2018, 11 im BVergGVS 2012), in Lean geprüft ([Bericht](reports/verweise-fein.json)) |
 | Kalenderdaten | 1.450 Nennungen in den geltenden Fassungen und 6.305 im Fassungsverlauf geprüft, kein unmöglicher Tag; die 473 verschiedenen geltenden Daten prüft Lean |

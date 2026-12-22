@@ -1,4 +1,4 @@
-# Schwellenwerte nach §§ 12 bis 16 BVergG 2018 und Mindestbefristung nach § 29 MRG
+# Schwellenwerte nach §§ 12 bis 16 BVergG 2018, Datum von Eignungsnachweisen und Mindestbefristung nach § 29 MRG
 
 Quelle: `ris-brkons-bvergg2018-20261210`, Fassung vom 2026-12-10, Sammelhash `760c6bf9b93559b172119ae06d4596765c8ebd0bf15a7cd05ff61c340fffac29`.
 
@@ -9,8 +9,9 @@ Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach §§ 12 bis 1
 - 36 Fälle, davon 31 sicher entschieden und 5 offen.
 - 10 Losfälle mit 33 Losen, davon 2 offen.
 - 17 Mietfälle zur Mindestbefristung nach § 29 MRG, davon 5 offen. Geprüft wird, ob eine Befristung nach § 29 Abs. 1 Z 3 MRG durchsetzbar ist (Schriftform, Mindestdauer bei Wohnungen, Übergangsrecht des § 49k Abs. 4). Dass § 29 MRG gilt (§ 1 MRG), die Schriftform, die Eigenschaft als Wohnung und die Unternehmereigenschaft des Vermieters sind Fallfeststellungen. Nicht modelliert sind Vereinbarungen vor dem 1.4.2009, das Kündigungsrecht des Mieters, Mietzins und Wertsicherung.
+- 20 Fälle zum Datum von Eignungsnachweisen, davon 8 offen. Geprüft wird nur, ob ein Eignungsnachweis nach seinem Datum verwendbar ist (§§ 46, 47, 79, 81, 82 BVergG 2018, für öffentliche Auftraggeber nach dem 2. Teil). Das Gesetz nennt ein Höchstalter nur für Auskünfte, die der Auftraggeber selbst einholt; für Nachweise der Bieter kommt es aus der Ausschreibung und ist Angabe des Falls. Verfahrensart, Tage und Inhalt des Nachweises sind Fallfeststellungen. Nicht modelliert sind Rahmenvereinbarungen und dynamische Beschaffungssysteme, der spätere Verlust der Eignung, die Nachforderung fehlender Nachweise, Form und Unterschrift, Verfahren vor 2020.
 - 16 Einträge der Schwellenwert-Tabelle, jeder gestützt auf Fußnote, Betrag und Anwendungstag der Kundmachung.
-- 10 Regeln mit 217 geprüften Nachweisen.
+- 11 Regeln mit 240 geprüften Nachweisen.
 
 ## Offene Ergebnisse
 
@@ -24,6 +25,14 @@ Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach §§ 12 bis 1
 - **M-W?-2026-24**: Mietgegenstand eine Wohnung oder nicht.
 - **M-A?-2026-24**: Anwendbarkeit des § 29 MRG (§ 1 MRG) nicht festgestellt.
 - **M-U-2008-36**: Vereinbarungen vor dem 1.4.2009 sind nicht codiert.
+- **N-SR-Monatsende**: Zählweise am Monatsende (rückwärts oder vorwärts gerechnet).
+- **N-SR-undatiert**: Nachweis ist nicht datiert.
+- **N-SR-spät-alt**: ob ein nach dem maßgeblichen Tag ausgestellter Nachweis genügt, der diesen Tag inhaltlich abdeckt.
+- **N-BF-spät-Inhalt**: ob ein nach dem maßgeblichen Tag ausgestellter Nachweis genügt, der diesen Tag inhaltlich abdeckt.
+- **N-SV-überholt**: Bedeutung von „letztgültig“.
+- **N-RB-ungeklärt**: Bedeutung von „letztgültig“; ob der Inhalt am maßgeblichen Tag noch zutrifft.
+- **N-VS-Bezugstag**: Bezugstag der sechs Monate (Eignungszeitpunkt, Prüfung oder Zuschlag).
+- **N-VS-offen**: Tag des Zuschlags fehlt.
 
 ## Schwellenwerte nach Stichtag
 
@@ -392,5 +401,85 @@ M-U-2008-36 · 1.5.2008 · 36 Monate
   Befristung aus 2008: Diese Fassung ist nicht codiert.
   → offen · Vereinbarungen vor dem 1.4.2009 sind nicht codiert
 
-Verwendung: lake exe legal-demo [--json | --rechner | --mietrechner | --case FALL-ID [--json] | --los LOSFALL-ID [--json] | --miete MIETFALL-ID [--json] | --inventory QUELL-ID DATEI]
+N-SR-alt · Strafregisterbescheinigung oder Registerauskunft für Verbände · ausgestellt 15.10.2024 · maßgeblich 15.10.2026
+  Strafregisterbescheinigung, zwei Jahre alt; die Ausschreibung nennt kein Höchstalter.
+  → nach Datum verwendbar
+
+N-SR-3M · Strafregisterbescheinigung oder Registerauskunft für Verbände · ausgestellt 15.7.2026 · maßgeblich 15.10.2026
+  Strafregisterbescheinigung, laut Ausschreibung bei Angebotsöffnung nicht älter als drei Monate: genau drei Monate alt.
+  → nach Datum verwendbar
+
+N-SR-3M+1 · Strafregisterbescheinigung oder Registerauskunft für Verbände · ausgestellt 14.7.2026 · maßgeblich 15.10.2026
+  Wie zuvor, einen Tag älter.
+  → nicht verwendbar · zu alt
+
+N-SR-Monatsende · Strafregisterbescheinigung oder Registerauskunft für Verbände · ausgestellt 28.2.2026 · maßgeblich 31.8.2026
+  Höchstalter sechs Monate, Angebotsöffnung am 31.8.2026, ausgestellt am 28.2.2026.
+  → offen · Zählweise am Monatsende (rückwärts oder vorwärts gerechnet)
+
+N-SR-Schaltjahr · Strafregisterbescheinigung oder Registerauskunft für Verbände · ausgestellt 29.2.2024 · maßgeblich 29.8.2024
+  Höchstalter sechs Monate, Angebotsöffnung am 29.8.2024, ausgestellt am 29.2.2024: Den Tag gibt es in beiden Monaten.
+  → nach Datum verwendbar
+
+N-SR-undatiert · Strafregisterbescheinigung oder Registerauskunft für Verbände · undatiert · maßgeblich 15.10.2026
+  Strafregisterbescheinigung ohne lesbares Datum.
+  → offen · Nachweis ist nicht datiert
+
+N-SR-spät-alt · Strafregisterbescheinigung oder Registerauskunft für Verbände · ausgestellt 28.4.2026 · maßgeblich 15.4.2026
+  Verfahren vor dem 1.3.2026 eingeleitet; Bescheinigung nach der Angebotsöffnung ausgestellt, ihr Inhalt deckt den Tag der Öffnung ab.
+  → offen · ob ein nach dem maßgeblichen Tag ausgestellter Nachweis genügt, der diesen Tag inhaltlich abdeckt
+
+N-SR-spät-neu · Strafregisterbescheinigung oder Registerauskunft für Verbände · ausgestellt 28.4.2026 · maßgeblich 4.5.2026
+  Derselbe Ablauf, einen Tag später eingeleitet; ausgestellt innerhalb der Frist nach § 80 Abs. 3.
+  → nach Datum verwendbar
+
+N-SR-spät-Frist · Strafregisterbescheinigung oder Registerauskunft für Verbände · ausgestellt 5.5.2026 · maßgeblich 4.5.2026
+  Wie zuvor, erst nach Ablauf der Frist ausgestellt; der Inhalt sagt nichts über den Fristtag.
+  → nicht verwendbar · nach dem maßgeblichen Tag ausgestellt
+
+N-BF-spät · Nachweis der Befugnis (Berufs- oder Handelsregister) · ausgestellt 28.4.2026 · maßgeblich 15.4.2026
+  Nachweis der Befugnis, nach der Angebotsöffnung ausgestellt, für den Tag der Öffnung ohne Aussage: Die Frist nach § 80 Abs. 3 hilft hier nicht.
+  → nicht verwendbar · nach dem maßgeblichen Tag ausgestellt
+
+N-BF-spät-Inhalt · Nachweis der Befugnis (Berufs- oder Handelsregister) · ausgestellt 28.4.2026 · maßgeblich 15.4.2026
+  Wie zuvor, der Registerauszug weist aber den Stand am Tag der Öffnung aus.
+  → offen · ob ein nach dem maßgeblichen Tag ausgestellter Nachweis genügt, der diesen Tag inhaltlich abdeckt
+
+N-SV-neueste · Kontobestätigung oder Unbedenklichkeitsbescheinigung der Sozialversicherung · ausgestellt 20.9.2026 · maßgeblich 15.10.2026
+  Kontobestätigung, zuletzt ausgestellte, Inhalt am Tag der Öffnung zutreffend.
+  → nach Datum verwendbar
+
+N-SV-überholt · Kontobestätigung oder Unbedenklichkeitsbescheinigung der Sozialversicherung · ausgestellt 20.9.2026 · maßgeblich 15.10.2026
+  Kontobestätigung; es gibt eine neuere, der Inhalt trifft am Tag der Öffnung aber noch zu.
+  → offen · Bedeutung von „letztgültig“
+
+N-RB-ungeklärt · Rückstandsbescheinigung nach § 229a BAO · ausgestellt 1.9.2026 · maßgeblich 15.10.2026
+  Rückstandsbescheinigung, zuletzt ausgestellte; ob seither ein Rückstand entstanden ist, ist ungeklärt.
+  → offen · Bedeutung von „letztgültig“; ob der Inhalt am maßgeblichen Tag noch zutrifft
+
+N-VS-frisch · Auskünfte aus den Verwaltungsstrafevidenzen nach § 28b AuslBG und § 35 LSD-BG · ausgestellt 2.11.2026 · maßgeblich 15.10.2026
+  Auskunft aus der Verwaltungsstrafevidenz, vom Auftraggeber bei der Prüfung eingeholt.
+  → nach Datum verwendbar
+
+N-VS-Bezugstag · Auskünfte aus den Verwaltungsstrafevidenzen nach § 28b AuslBG und § 35 LSD-BG · ausgestellt 20.5.2026 · maßgeblich 15.10.2026
+  Dieselbe Auskunft vom 20.5.2026: bei Öffnung und Prüfung unter, beim Zuschlag über sechs Monate alt.
+  → offen · Bezugstag der sechs Monate (Eignungszeitpunkt, Prüfung oder Zuschlag)
+
+N-VS-alt · Auskunft aus der Verwaltungsstrafevidenz nach § 35 LSD-BG · ausgestellt 14.4.2026 · maßgeblich 15.10.2026
+  Auskunft nach § 35 LSD-BG, schon bei der Angebotsöffnung älter als sechs Monate.
+  → nicht verwendbar · zu alt
+
+N-VS-offen · Auskünfte aus den Verwaltungsstrafevidenzen nach § 28b AuslBG und § 35 LSD-BG · ausgestellt 2.11.2026 · maßgeblich 15.10.2026
+  Auskunft aus der Verwaltungsstrafevidenz; der Zuschlag steht noch aus.
+  → offen · Tag des Zuschlags fehlt
+
+N-DV-alt · Auskünfte aus den Verwaltungsstrafevidenzen nach § 28b AuslBG und § 35 LSD-BG · ausgestellt 15.10.2025 · maßgeblich 15.10.2026
+  Dieselbe Art Auskunft bei einer Direktvergabe, ein Jahr alt: § 82 gilt dort nicht.
+  → nach Datum verwendbar
+
+N-NO-Teilnahme · Nachweis der Leistungsfähigkeit · ausgestellt 2.10.2025 · maßgeblich 1.10.2025
+  Nicht offenes Verfahren mit Bekanntmachung aus 2025: Nachweis der Leistungsfähigkeit, einen Tag nach Ablauf der Teilnahmeantragsfrist ausgestellt.
+  → nicht verwendbar · nach dem maßgeblichen Tag ausgestellt
+
+Verwendung: lake exe legal-demo [--json | --rechner | --mietrechner | --case FALL-ID [--json] | --los LOSFALL-ID [--json] | --miete MIETFALL-ID [--json] | --nachweis NACHWEISFALL-ID [--json] | --nachweisregeln | --inventory QUELL-ID DATEI]
 ```

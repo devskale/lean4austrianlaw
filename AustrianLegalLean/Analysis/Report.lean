@@ -1,5 +1,6 @@
 import AustrianLegalLean.Statutes.BVergG2018.LotCases
 import AustrianLegalLean.Statutes.MRG.Lease
+import AustrianLegalLean.Statutes.BVergG2018.Certificates
 import AustrianLegalLean.Statutes.Generated.BVergG2018References
 import AustrianLegalLean.Statutes.Generated.BVergGKonz2018References
 import AustrianLegalLean.Statutes.Generated.BVergGVS2012References
@@ -38,7 +39,8 @@ def pinnedAggregate := "760c6bf9b93559b172119ae06d4596765c8ebd0bf15a7cd05ff61c34
 /-- RIS-Dokumentnummern der herangezogenen Paragraphen. -/
 def documents : List (String × String) :=
   [("12", "NOR40206713"), ("13", "NOR40206714"), ("14", "NOR40206715"), ("15", "NOR40276039"),
-    ("16", "NOR40276040")]
+    ("16", "NOR40276040"), ("46", "NOR40276048"), ("47", "NOR40276049"), ("79", "NOR40276064"),
+    ("81", "NOR40215340"), ("82", "NOR40276066"), ("376", "NOR40276156")]
 
 namespace Json
 
@@ -354,6 +356,30 @@ def rules : List Rule :=
     { ruleId := "leaseStatutoryRenewal", sources := [MRG.Statement.statutoryRenewal,
         MRG.Statement.oldStatutoryRenewal, MRG.Statement.newLaw],
       theorems := ["AustrianLegalLean.MRG.statutory_renewal_eq_minimum"] },
+    { ruleId := "certificateDate", sources := Certificates.allStatements,
+      theorems := ["AustrianLegalLean.BVergG2018.Certificates.authorization_never_deferred",
+        "AustrianLegalLean.BVergG2018.Certificates.old_law_never_deferred",
+        "AustrianLegalLean.BVergG2018.Certificates.deferred_day",
+        "AustrianLegalLean.BVergG2018.Certificates.statutory_limit_iff",
+        "AustrianLegalLean.BVergG2018.Certificates.younger_never_worse",
+        "AustrianLegalLean.BVergG2018.Certificates.counting_irrelevant",
+        "AustrianLegalLean.BVergG2018.Certificates.readings_complete",
+        "AustrianLegalLean.BVergG2018.Certificates.no_limit_never_too_old",
+        "AustrianLegalLean.BVergG2018.Certificates.timely_never_too_late",
+        "AustrianLegalLean.BVergG2018.Certificates.late_without_content_fails",
+        "AustrianLegalLean.BVergG2018.Certificates.mem_situations",
+        "AustrianLegalLean.BVergG2018.Certificates.assess_sound",
+        "AustrianLegalLean.BVergG2018.Certificates.assess_usable",
+        "AustrianLegalLean.BVergG2018.Certificates.assess_open_witness",
+        "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_checked",
+        "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_ids_unique",
+        "AustrianLegalLean.BVergG2018.Certificates.counting_differs",
+        "AustrianLegalLean.Date.daysInMonth_bounds",
+        "AustrianLegalLean.Date.ordinal_inMonth",
+        "AustrianLegalLean.Date.inMonth_calendar",
+        "AustrianLegalLean.Date.plusMonths_mono",
+        "AustrianLegalLean.Date.minusMonths_le_of_le_plusMonths",
+        "AustrianLegalLean.Date.le_plusMonths_iff"] },
     { ruleId := "dates", sources := [],
       theorems := ["AustrianLegalLean.Dates.citedDates_calendar", "AustrianLegalLean.Dates.september31_rejected"] },
     { ruleId := "fineReferences", sources := [],
@@ -805,6 +831,143 @@ def leaseCaseText (c : MRG.LeaseCase) : String :=
     | .certain outcome => termEffectText outcome
     | .open reason => "offen · " ++ reason
 
+def tagKindOfCertificate : Certificates.Kind → String
+  | .authorization => "authorization"
+  | .wageRecord => "wageRecord"
+  | .penaltyRecord => "penaltyRecord"
+  | .criminalRecord => "criminalRecord"
+  | .insolvencyFile => "insolvencyFile"
+  | .companyRegister => "companyRegister"
+  | .socialInsurance => "socialInsurance"
+  | .taxArrears => "taxArrears"
+  | .capacity => "capacity"
+
+/-- Bezeichnung und Fundstelle im BVergG 2018. -/
+def certificateLabel : Certificates.Kind → String × String
+  | .authorization => ("Nachweis der Befugnis (Berufs- oder Handelsregister)", "§ 81 Abs. 1")
+  | .wageRecord => ("Auskunft aus der Verwaltungsstrafevidenz nach § 35 LSD-BG", "§ 81 Abs. 2")
+  | .penaltyRecord => ("Auskünfte aus den Verwaltungsstrafevidenzen nach § 28b AuslBG und § 35 LSD-BG", "§ 82 Abs. 3")
+  | .criminalRecord => ("Strafregisterbescheinigung oder Registerauskunft für Verbände", "§ 82 Abs. 2 Z 1")
+  | .insolvencyFile => ("Insolvenzdatei", "§ 82 Abs. 2 Z 2")
+  | .companyRegister => ("Firmenbuchauszug und GISA-Auskunft", "§ 82 Abs. 2 Z 3")
+  | .socialInsurance => ("Kontobestätigung oder Unbedenklichkeitsbescheinigung der Sozialversicherung", "§ 82 Abs. 2 Z 4")
+  | .taxArrears => ("Rückstandsbescheinigung nach § 229a BAO", "§ 82 Abs. 2 Z 4")
+  | .capacity => ("Nachweis der Leistungsfähigkeit", "§ 80 Abs. 1 Z 3 und 4")
+
+def tagProcedure : Certificates.Procedure → String
+  | .openProcedure => "open"
+  | .restrictedWithNotice => "restrictedWithNotice"
+  | .restrictedWithoutNotice => "restrictedWithoutNotice"
+  | .negotiatedWithNotice => "negotiatedWithNotice"
+  | .negotiatedWithoutNotice => "negotiatedWithoutNotice"
+  | .openContest => "openContest"
+  | .restrictedContest => "restrictedContest"
+  | .invitedContest => "invitedContest"
+  | .directAward => "directAward"
+  | .directAwardWithNotice => "directAwardWithNotice"
+
+def procedureLabel : Certificates.Procedure → String
+  | .openProcedure => "offenes Verfahren"
+  | .restrictedWithNotice => "nicht offenes Verfahren mit vorheriger Bekanntmachung"
+  | .restrictedWithoutNotice => "nicht offenes Verfahren ohne vorherige Bekanntmachung"
+  | .negotiatedWithNotice => "Verhandlungsverfahren mit vorheriger Bekanntmachung, wettbewerblicher Dialog, Innovationspartnerschaft"
+  | .negotiatedWithoutNotice => "Verhandlungsverfahren ohne vorherige Bekanntmachung"
+  | .openContest => "offener Wettbewerb"
+  | .restrictedContest => "nicht offener Wettbewerb"
+  | .invitedContest => "geladener Wettbewerb"
+  | .directAward => "Direktvergabe"
+  | .directAwardWithNotice => "Direktvergabe mit vorheriger Bekanntmachung"
+
+def eventLabel : Certificates.Event → String
+  | .opening => "Angebotsöffnung"
+  | .requestDeadline => "Ablauf der Teilnahmeantragsfrist"
+  | .invitation => "Aufforderung zur Angebotsabgabe"
+  | .contestSubmission => "Vorlage der Wettbewerbsarbeiten"
+  | .contestInvitation => "Aufforderung zur Vorlage von Wettbewerbsarbeiten"
+  | .award => "Zuschlag"
+
+def groundText : Certificates.Ground → String
+  | .tooOld => "zu alt"
+  | .tooLate => "nach dem maßgeblichen Tag ausgestellt"
+  | .notLatest => "nicht letztgültig"
+
+def tagGround : Certificates.Ground → String
+  | .tooOld => "tooOld"
+  | .tooLate => "tooLate"
+  | .notLatest => "notLatest"
+
+def certificateScope := "Geprüft wird nur, ob ein Eignungsnachweis nach seinem Datum verwendbar ist (§§ 46, 47, 79, 81, 82 " ++
+  "BVergG 2018, für öffentliche Auftraggeber nach dem 2. Teil). Das Gesetz nennt ein Höchstalter nur für Auskünfte, die der " ++
+  "Auftraggeber selbst einholt; für Nachweise der Bieter kommt es aus der Ausschreibung und ist Angabe des Falls. " ++
+  "Verfahrensart, Tage und Inhalt des Nachweises sind Fallfeststellungen. Nicht modelliert sind Rahmenvereinbarungen und " ++
+  "dynamische Beschaffungssysteme, der spätere Verlust der Eignung, die Nachforderung fehlender Nachweise, Form und Unterschrift, Verfahren vor 2020."
+
+def optional (encode : α → String) : Option α → String
+  | some value => encode value
+  | none => "null"
+
+def dateJson (day : Option Date) : String := optional (fun d => str d.render) day
+
+def certificateText (fits : Bool) : String := if fits then "nach Datum verwendbar" else "nicht verwendbar"
+
+def certificateCaseJson (c : Certificates.CertificateCase) : String :=
+  let finding := Certificates.assess c
+  obj [
+    ("id", str c.id), ("description", str c.description), ("kind", str (tagKindOfCertificate c.kind)),
+    ("kindText", str (certificateLabel c.kind).1), ("procedure", str (tagProcedure c.procedure)),
+    ("event", str (eventLabel c.procedure.event)),
+    ("initiatedOn", str c.initiatedOn.render), ("eventOn", str c.eventOn.render), ("laterOn", dateJson c.laterOn),
+    ("checkedOn", dateJson c.checkedOn), ("awardOn", dateJson c.awardOn), ("issued", dateJson c.issued),
+    ("limitMonths", optional num c.limit), ("limitOn", dateJson c.limitOn),
+    ("covers", str (tagEvidence c.covers)), ("newest", str (tagEvidence c.newest)),
+    ("accurate", str (tagEvidence c.accurate)),
+    ("decisiveDay", str c.decisive.render),
+    ("statutoryMonths", optional num (Certificates.statutoryMonths c.kind c.procedure)),
+    ("sources", strings (Certificates.certificateSources c)),
+    ("finding", match finding with
+      | .certain fits => obj [("status", str "certain"), ("fits", flag fits), ("text", str (certificateText fits)),
+          ("grounds", strings ((Certificates.possibleGrounds c).map tagGround)),
+          ("reasons", strings ((Certificates.possibleGrounds c).map groundText))]
+      | .open reason => obj [("status", str "open"), ("fits", "null"), ("text", str "offen"),
+          ("grounds", strings ((Certificates.possibleGrounds c).map tagGround)),
+          ("reasons", strings (reason.splitOn "; "))])]
+
+def certificateCaseText (c : Certificates.CertificateCase) : String :=
+  s!"{c.id} · {(certificateLabel c.kind).1} · " ++
+    (match c.issued with | some day => s!"ausgestellt {day.short}" | none => "undatiert") ++
+    s!" · maßgeblich {c.decisive.short}\n  {c.description}\n  → " ++
+    match Certificates.assess c with
+    | .certain fits => certificateText fits ++
+        (if fits then "" else " · " ++ String.intercalate ", " ((Certificates.possibleGrounds c).map groundText))
+    | .open reason => "offen · " ++ reason
+
+/-- Regeltabelle für andere Programme: was das Gesetz je Nachweis und Verfahrensart sagt. -/
+def certificateRulesJson : String :=
+  obj [
+    ("schemaVersion", num 1), ("sourceId", str pinnedNormSet), ("fassungVom", str pinnedFassungVom),
+    ("fassungAggregateSha256", str pinnedAggregate), ("scope", str certificateScope),
+    ("newLawFrom", str Certificates.amendmentDate.render), ("coveredFrom", str Certificates.coveredFrom.render),
+    ("evidence", arrayOf (fun kind => obj [
+      ("kind", str (tagKindOfCertificate kind)), ("text", str (certificateLabel kind).1),
+      ("citation", str ("BVergG 2018 " ++ (certificateLabel kind).2)),
+      ("statutoryMaxAgeMonths", optional num (Certificates.statutoryMonths kind .openProcedure)),
+      ("obtainedBy", str (if (Certificates.statutoryMonths kind .openProcedure).isSome then "authority" else "bidder")),
+      ("maxAgeFromTender", flag (Certificates.statutoryMonths kind .openProcedure).isNone),
+      ("mustBeLatest", flag (Certificates.requiresLatest kind .openProcedure)),
+      ("laterDayPossible", flag (Certificates.deferrable kind)),
+      ("sources", strings (Certificates.kindSources kind .openProcedure true)),
+      ("sourcesBeforeNewLaw", strings (Certificates.kindSources kind .openProcedure false))]) Certificates.allKinds),
+    ("procedures", arrayOf (fun p : Certificates.Procedure => obj [
+      ("procedure", str (tagProcedure p)), ("text", str (procedureLabel p)), ("decisiveEvent", str (eventLabel p.event)),
+      ("evidenceRulesApply", flag !p.direct), ("source", str p.statements.2),
+      ("sourceBeforeNewLaw", str p.statements.1)]) Certificates.allProcedures),
+    ("openReadings", arrayOf (fun (id, text, sheet) => obj [("id", str id), ("text", str text), ("review", str sheet)])
+      [("counting", "Zählweise am Monatsende: rückwärts vom Bezugstag oder vorwärts vom Ausstellungstag", "L17"),
+       ("ageDay", "Bezugstag der sechs Monate: Eignungszeitpunkt, Prüfung oder Zuschlag", "L18"),
+       ("laterDated", "Nachweis nach dem maßgeblichen Tag ausgestellt: schadet das Datum oder entscheidet der Inhalt", "L19"),
+       ("latest", "„letztgültig“: zuletzt ausgestellt oder am maßgeblichen Tag noch zutreffend", "L20")]),
+    ("cases", arrayOf certificateCaseJson Certificates.certificateCases)]
+
 def demoJson : String :=
   obj [
     ("schemaVersion", num 1),
@@ -815,6 +978,8 @@ def demoJson : String :=
     ("lotCases", arrayOf lotCaseJson lotCases),
     ("leaseScope", str leaseScope),
     ("leaseCases", arrayOf leaseCaseJson MRG.leaseCases),
+    ("certificateScope", str certificateScope),
+    ("certificateCases", arrayOf certificateCaseJson Certificates.certificateCases),
     ("estimations", arrayOf estimationJson estimations),
     ("references", arrayOf referenceAuditJson referenceAudits),
     ("fineReferences", arrayOf fineAuditJson fineAudits),

@@ -1,0 +1,539 @@
+{
+  "schemaVersion": 1,
+  "sourceId": "ris-brkons-bvergg2018-20261210",
+  "sections": [
+    {
+      "paragraph": "46",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.46.1.exclusive",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "gelten ausschließlich der 1. Teil, die §§ 4 Abs. 1, 5 bis 10, 13 bis 16, 19 Abs. 1, 20 Abs. 1 bis 4 und 9, 26, 27, 30, 31 Abs. 11, 66, 100, 111, der 4. Teil, die §§ 358, 360 Abs. 1 und 5, 361, 362, 364, 366 Z 2, 369, 370, 372, 373 und der 6. Teil sowie die Vorschriften der Abs. 2 bis 4",
+          "status": "modeled",
+          "premises": [
+            "Dass die §§ 78 bis 87 fehlen, ergibt sich aus der Aufzählung."
+          ]
+        },
+        {
+          "id": "bvergg2018.46.3.award",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Eignung des erfolgreichen Bieters muss spätestens zum Zeitpunkt des Zuschlages vorliegen.",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Ereignisses ist eine Fallfeststellung.",
+            "Die bis 28.2.2026 geltende Fassung lautet in diesem Satz gleich."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "47",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.47.1.exclusive",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "gelten ausschließlich der 1. Teil mit Ausnahme des § 2 Z 22, die §§ 4 Abs. 1, 5 bis 10, 13 bis 16, 19 Abs. 1, 20 Abs. 1 bis 4 und 9, 26, 27, 30, 31 Abs. 12, 66, 100, 111, 146 Abs. 1, 150 Abs. 9, der 4. Teil, die §§ 358, 360 Abs. 1 und 5, 361, 362, 364, 365 Abs. 1, 366 Z 2, 369, 370, 372, 373 und der 6. Teil sowie die Vorschriften der Abs. 2 bis 8",
+          "status": "modeled",
+          "premises": [
+            "Dass die §§ 78 bis 87 fehlen, ergibt sich aus der Aufzählung."
+          ]
+        },
+        {
+          "id": "bvergg2018.47.6.award",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Eignung des erfolgreichen Bieters muss spätestens zum Zeitpunkt des Zuschlages vorliegen.",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Ereignisses ist eine Fallfeststellung.",
+            "Die bis 28.2.2026 geltende Fassung lautet in diesem Satz gleich."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "67",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.67.regulation-1182-71",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "findet auf Fristen die Verordnung (EWG, EURATOM) Nr. 1182/71 zur Festlegung der Regeln für die Fristen, Daten und Termine, ABl. Nr. L 124 vom 08.06.1971 S. 1, Anwendung",
+          "status": "documented",
+          "premises": [
+            "Ob ein Höchstalter eine „Frist“ ist, ist Auslegung (Review-Bogen L17)."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "79",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.79.1.z1.open",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": "1",
+          "excerpt": "beim offenen Verfahren zum Zeitpunkt der Angebotsöffnung",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Ereignisses ist eine Fallfeststellung."
+          ]
+        },
+        {
+          "id": "bvergg2018.79.1.z2.restricted-notice",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": "2",
+          "excerpt": "beim nicht offenen Verfahren mit vorheriger Bekanntmachung zum Zeitpunkt des Ablaufes der Teilnahmeantragsfrist",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Ereignisses ist eine Fallfeststellung."
+          ]
+        },
+        {
+          "id": "bvergg2018.79.1.z3.restricted-no-notice",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": "3",
+          "excerpt": "beim nicht offenen Verfahren ohne vorherige Bekanntmachung zum Zeitpunkt der Aufforderung zur Angebotsabgabe",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Ereignisses ist eine Fallfeststellung."
+          ]
+        },
+        {
+          "id": "bvergg2018.79.1.z4.negotiated-notice",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": "4",
+          "excerpt": "beim Verhandlungsverfahren mit vorheriger Bekanntmachung, beim wettbewerblichen Dialog und bei der Innovationspartnerschaft grundsätzlich zum Zeitpunkt des Ablaufes der Teilnahmeantragsfrist",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Ereignisses ist eine Fallfeststellung.",
+            "„Grundsätzlich“ lässt Ausnahmen offen; das Modell rechnet mit der Regel."
+          ]
+        },
+        {
+          "id": "bvergg2018.79.1.z5.negotiated-no-notice",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": "5",
+          "excerpt": "beim Verhandlungsverfahren ohne vorherige Bekanntmachung grundsätzlich zum Zeitpunkt der Aufforderung zur Angebotsabgabe",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Ereignisses ist eine Fallfeststellung.",
+            "„Grundsätzlich“ lässt Ausnahmen offen; das Modell rechnet mit der Regel."
+          ]
+        },
+        {
+          "id": "bvergg2018.79.1.z6.open-contest",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": "6",
+          "excerpt": "beim offenen Wettbewerb zum Zeitpunkt der Vorlage der Wettbewerbsarbeiten",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Ereignisses ist eine Fallfeststellung."
+          ]
+        },
+        {
+          "id": "bvergg2018.79.1.z7.restricted-contest",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": "7",
+          "excerpt": "beim nicht offenen Wettbewerb zum Zeitpunkt des Ablaufes der Teilnahmeantragsfrist",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Ereignisses ist eine Fallfeststellung."
+          ]
+        },
+        {
+          "id": "bvergg2018.79.1.z8.invited-contest",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": "8",
+          "excerpt": "beim geladenen Wettbewerb zum Zeitpunkt der Aufforderung zur Vorlage von Wettbewerbsarbeiten",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Ereignisses ist eine Fallfeststellung."
+          ]
+        },
+        {
+          "id": "bvergg2018.79.1.z9.framework",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": "9",
+          "excerpt": "bei der Rahmenvereinbarung zum jeweils relevanten Zeitpunkt gemäß der gewählten Verfahrensart zum Abschluss der Rahmenvereinbarung gemäß Z 1 bis 5 sowie zum Zeitpunkt der Zuschlagserteilung",
+          "status": "documented",
+          "premises": [
+            "Nicht modelliert: Hier gelten mehrere Zeitpunkte."
+          ]
+        },
+        {
+          "id": "bvergg2018.79.1.z10.dynamic-purchasing",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": "10",
+          "excerpt": "beim dynamischen Beschaffungssystem zum Zeitpunkt der Zulassung zum dynamischen Beschaffungssystem sowie zum Zeitpunkt jeder gesonderten Aufforderung zur Angebotsabgabe gemäß § 162",
+          "status": "documented",
+          "premises": [
+            "Nicht modelliert: Hier gelten mehrere Zeitpunkte."
+          ]
+        },
+        {
+          "id": "bvergg2018.79.2.reliability-and-capacity",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Abweichend von Abs. 1 muss die Eignung hinsichtlich der Zuverlässigkeit und Leistungsfähigkeit gemäß § 80 Abs. 1 Z 2 bis 4",
+          "status": "modeled",
+          "premises": [
+            "Die Befugnis (§ 80 Abs. 1 Z 1) ist nicht genannt."
+          ]
+        },
+        {
+          "id": "bvergg2018.79.2.z1.submission-period",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": "1",
+          "excerpt": "spätestens zum Zeitpunkt des Ablaufes der für die Vorlage oder Vervollständigung von Nachweisen gemäß § 80 Abs. 3 gesetzten Frist",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Ereignisses ist eine Fallfeststellung."
+          ]
+        },
+        {
+          "id": "bvergg2018.79.2.z2.database-access",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": "2",
+          "excerpt": "spätestens zum Zeitpunkt des Zugriffes des öffentlichen Auftraggebers auf eine Datenbank gemäß § 80 Abs. 5",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Ereignisses ist eine Fallfeststellung."
+          ]
+        },
+        {
+          "id": "bvergg2018.79.2.z3.defect-period",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": "3",
+          "excerpt": "spätestens zum Zeitpunkt des Ablaufes der für die Mängelbehebung betreffend die Eignung gesetzten Frist",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Ereignisses ist eine Fallfeststellung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "79",
+      "documentId": "NOR40206780",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018alt.79.z1.open",
+          "absatz": null,
+          "satz": 1,
+          "nummer": "1",
+          "excerpt": "beim offenen Verfahren zum Zeitpunkt der Angebotsöffnung",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Ereignisses ist eine Fallfeststellung.",
+            "Frühere Fassung, in Kraft bis 28.2.2026; für vorher eingeleitete Verfahren weiter anzuwenden."
+          ]
+        },
+        {
+          "id": "bvergg2018alt.79.z2.restricted-notice",
+          "absatz": null,
+          "satz": 1,
+          "nummer": "2",
+          "excerpt": "beim nicht offenen Verfahren mit vorheriger Bekanntmachung zum Zeitpunkt des Ablaufes der Teilnahmeantragsfrist",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Ereignisses ist eine Fallfeststellung.",
+            "Frühere Fassung, in Kraft bis 28.2.2026; für vorher eingeleitete Verfahren weiter anzuwenden."
+          ]
+        },
+        {
+          "id": "bvergg2018alt.79.z3.restricted-no-notice",
+          "absatz": null,
+          "satz": 1,
+          "nummer": "3",
+          "excerpt": "beim nicht offenen Verfahren ohne vorherige Bekanntmachung zum Zeitpunkt der Aufforderung zur Angebotsabgabe",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Ereignisses ist eine Fallfeststellung.",
+            "Frühere Fassung, in Kraft bis 28.2.2026; für vorher eingeleitete Verfahren weiter anzuwenden."
+          ]
+        },
+        {
+          "id": "bvergg2018alt.79.z4.negotiated-notice",
+          "absatz": null,
+          "satz": 1,
+          "nummer": "4",
+          "excerpt": "beim Verhandlungsverfahren mit vorheriger Bekanntmachung, beim wettbewerblichen Dialog und bei der Innovationspartnerschaft grundsätzlich zum Zeitpunkt des Ablaufes der Teilnahmeantragsfrist",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Ereignisses ist eine Fallfeststellung.",
+            "„Grundsätzlich“ lässt Ausnahmen offen; das Modell rechnet mit der Regel.",
+            "Frühere Fassung, in Kraft bis 28.2.2026; für vorher eingeleitete Verfahren weiter anzuwenden."
+          ]
+        },
+        {
+          "id": "bvergg2018alt.79.z5.negotiated-no-notice",
+          "absatz": null,
+          "satz": 1,
+          "nummer": "5",
+          "excerpt": "beim Verhandlungsverfahren ohne vorherige Bekanntmachung grundsätzlich zum Zeitpunkt der Aufforderung zur Angebotsabgabe",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Ereignisses ist eine Fallfeststellung.",
+            "„Grundsätzlich“ lässt Ausnahmen offen; das Modell rechnet mit der Regel.",
+            "Frühere Fassung, in Kraft bis 28.2.2026; für vorher eingeleitete Verfahren weiter anzuwenden."
+          ]
+        },
+        {
+          "id": "bvergg2018alt.79.z6.open-contest",
+          "absatz": null,
+          "satz": 1,
+          "nummer": "6",
+          "excerpt": "beim offenen Wettbewerb zum Zeitpunkt der Vorlage der Wettbewerbsarbeiten",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Ereignisses ist eine Fallfeststellung.",
+            "Frühere Fassung, in Kraft bis 28.2.2026; für vorher eingeleitete Verfahren weiter anzuwenden."
+          ]
+        },
+        {
+          "id": "bvergg2018alt.79.z7.restricted-contest",
+          "absatz": null,
+          "satz": 1,
+          "nummer": "7",
+          "excerpt": "beim nicht offenen Wettbewerb zum Zeitpunkt des Ablaufes der Teilnahmeantragsfrist",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Ereignisses ist eine Fallfeststellung.",
+            "Frühere Fassung, in Kraft bis 28.2.2026; für vorher eingeleitete Verfahren weiter anzuwenden."
+          ]
+        },
+        {
+          "id": "bvergg2018alt.79.z8.invited-contest",
+          "absatz": null,
+          "satz": 1,
+          "nummer": "8",
+          "excerpt": "beim geladenen Wettbewerb zum Zeitpunkt der Aufforderung zur Vorlage von Wettbewerbsarbeiten",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Ereignisses ist eine Fallfeststellung.",
+            "Frühere Fassung, in Kraft bis 28.2.2026; für vorher eingeleitete Verfahren weiter anzuwenden."
+          ]
+        },
+        {
+          "id": "bvergg2018alt.79.z9.framework",
+          "absatz": null,
+          "satz": 1,
+          "nummer": "9",
+          "excerpt": "bei der Rahmenvereinbarung zum jeweils relevanten Zeitpunkt gemäß der gewählten Verfahrensart zum Abschluss der Rahmenvereinbarung gemäß Z 1 bis 5 sowie zum Zeitpunkt der Zuschlagserteilung",
+          "status": "documented",
+          "premises": [
+            "Nicht modelliert: Hier gelten mehrere Zeitpunkte.",
+            "Frühere Fassung, in Kraft bis 28.2.2026; für vorher eingeleitete Verfahren weiter anzuwenden."
+          ]
+        },
+        {
+          "id": "bvergg2018alt.79.z10.dynamic-purchasing",
+          "absatz": null,
+          "satz": 1,
+          "nummer": "10",
+          "excerpt": "beim dynamischen Beschaffungssystem zum Zeitpunkt der Zulassung zum dynamischen Beschaffungssystem sowie zum Zeitpunkt jeder gesonderten Aufforderung zur Angebotsabgabe gemäß § 162",
+          "status": "documented",
+          "premises": [
+            "Nicht modelliert: Hier gelten mehrere Zeitpunkte.",
+            "Frühere Fassung, in Kraft bis 28.2.2026; für vorher eingeleitete Verfahren weiter anzuwenden."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "80",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.80.1.authority-determines-evidence",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der öffentliche Auftraggeber hat festzulegen, mit welchen Nachweisen gemäß den §§ 81 bis 87 ein Unternehmer, der an einem Vergabeverfahren teilnimmt, seine",
+          "status": "documented",
+          "premises": [
+            "Das Gesetz nennt für diese Nachweise kein Höchstalter; ein Höchstalter der Ausschreibung ist Angabe des Falls."
+          ]
+        },
+        {
+          "id": "bvergg2018.80.3.evidence-before-award",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "hat der öffentliche Auftraggeber vor Zuschlagserteilung die Vorlage der festgelegten Nachweise vom Zuschlagsempfänger bzw. von der bzw. den Parteien der Rahmenvereinbarung jedenfalls zu verlangen",
+          "status": "documented",
+          "premises": [
+            "Nicht modelliert: Pflicht zur Nachforderung im Oberschwellenbereich."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "81",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.81.1.register",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die Vorlage einer Urkunde über die Eintragung des Unternehmers im betreffenden in Anhang IX angeführten Berufs- oder Handelsregister des Sitzstaates",
+          "status": "documented",
+          "premises": [
+            "Das Gesetz nennt kein Höchstalter."
+          ]
+        },
+        {
+          "id": "bvergg2018.81.2.six-months",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Diese Auskunft darf nicht älter als sechs Monate sein.",
+          "status": "modeled",
+          "premises": [
+            "Der Bezugstag der sechs Monate ist nicht genannt; drei Lesarten sind codiert (Review-Bogen L18)."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "82",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.82.2.z4.latest-social-insurance",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": "4",
+          "excerpt": "die letztgültige Kontobestätigung bzw. Unbedenklichkeitsbescheinigung des zuständigen Sozialversicherungsträgers",
+          "status": "modeled",
+          "premises": [
+            "Was „letztgültig“ bedeutet, sagt das Gesetz nicht; beide Lesarten sind codiert (Review-Bogen L20)."
+          ]
+        },
+        {
+          "id": "bvergg2018.82.2.z4.latest-tax-arrears",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": "4",
+          "excerpt": "die letztgültige Rückstandsbescheinigung gemäß § 229a der Bundesabgabenordnung",
+          "status": "modeled",
+          "premises": [
+            "Was „letztgültig“ bedeutet, sagt das Gesetz nicht; beide Lesarten sind codiert (Review-Bogen L20)."
+          ]
+        },
+        {
+          "id": "bvergg2018.82.3.six-months",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Diese Auskünfte dürfen nicht älter als sechs Monate sein.",
+          "status": "modeled",
+          "premises": [
+            "Der Bezugstag der sechs Monate ist nicht genannt; drei Lesarten sind codiert (Review-Bogen L18)."
+          ]
+        },
+        {
+          "id": "bvergg2018.82.4.declaration-before-authority",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "eine Bescheinigung über eine eidesstattliche Erklärung oder eine entsprechende, vor einer dafür zuständigen Gerichts- oder Verwaltungsbehörde, vor einem Notar oder vor einer dafür zuständigen Berufsorganisation des Herkunftslandes des Unternehmers abgegebene Erklärung",
+          "status": "documented",
+          "premises": [
+            "Nicht modelliert: Ersatz, wenn der Herkunftsstaat die Nachweise nicht ausstellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "82",
+      "documentId": "NOR40206783",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018alt.82.2.z4.latest-social-insurance",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": "4",
+          "excerpt": "die letztgültige Kontobestätigung bzw. Unbedenklichkeitsbescheinigung des zuständigen Sozialversicherungsträgers",
+          "status": "modeled",
+          "premises": [
+            "Was „letztgültig“ bedeutet, sagt das Gesetz nicht; beide Lesarten sind codiert (Review-Bogen L20).",
+            "Frühere Fassung, in Kraft bis 28.2.2026; für vorher eingeleitete Verfahren weiter anzuwenden."
+          ]
+        },
+        {
+          "id": "bvergg2018alt.82.2.z4.latest-tax-arrears",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": "4",
+          "excerpt": "die letztgültige Rückstandsbescheinigung gemäß § 229a der Bundesabgabenordnung",
+          "status": "modeled",
+          "premises": [
+            "Was „letztgültig“ bedeutet, sagt das Gesetz nicht; beide Lesarten sind codiert (Review-Bogen L20).",
+            "Frühere Fassung, in Kraft bis 28.2.2026; für vorher eingeleitete Verfahren weiter anzuwenden."
+          ]
+        },
+        {
+          "id": "bvergg2018alt.82.3.six-months",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Diese Auskünfte dürfen nicht älter als sechs Monate sein.",
+          "status": "modeled",
+          "premises": [
+            "Der Bezugstag der sechs Monate ist nicht genannt; drei Lesarten sind codiert (Review-Bogen L18).",
+            "Frühere Fassung, in Kraft bis 28.2.2026; für vorher eingeleitete Verfahren weiter anzuwenden."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "376",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.376.6.z5.a.initiated",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": "5",
+          "buchstabe": "a",
+          "excerpt": "Bereits eingeleitete Vergabeverfahren sind nach der zum Zeitpunkt der Einleitung des jeweiligen Vergabeverfahrens geltenden Rechtslage zu Ende zu führen.",
+          "status": "modeled",
+          "premises": [
+            "Die neuen Fassungen der §§ 46, 47, 79, 80 und 82 gelten seit 1.3.2026 (RIS). Der Tag der Einleitung ist eine Fallfeststellung."
+          ]
+        }
+      ]
+    }
+  ]
+}

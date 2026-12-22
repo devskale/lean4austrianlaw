@@ -35,6 +35,18 @@ Je Abruf liegen gespeichert:
 - die Dokumentliste der Fassung vom Stichtag (`fassung/list-NN.json`) und des gesamten Verlaufs (`historie/list-NN.json`),
 - `capture.json` mit Abrufzeit, HTTP-Antwort, Prüfsumme und Zeitgrenzen (Inkrafttreten, Außerkrafttreten) jedes Dokuments.
 
+## Materialien und Unionsrecht
+
+Für die Lesarten zum Datum von Eignungsnachweisen, archiviert am 22.12.2026 mit Prüfsumme im Manifest (`origin_evidence`):
+
+| Kennung | Inhalt |
+|---|---|
+| `erlrv-69-xxvi-gp` | Erläuterungen zur Regierungsvorlage 69 BlgNR 26. GP (Vergaberechtsreformgesetz 2018) |
+| `erlrv-302-xxviii-gp` | Erläuterungen zur Regierungsvorlage 302 BlgNR 28. GP (Novelle BGBl. I Nr. 8/2026) |
+| `vo-1182-71-de` | Verordnung (EWG, Euratom) Nr. 1182/71 über Fristen, deutsche Fassung |
+
+Sie stützen Lesarten, nicht Aussagen des Modells. Gerichtsentscheidungen sind im Review-Bogen zitiert und nicht archiviert.
+
 ## Zugang zu Rechtsdokumenten
 
 Im Web geprüft am 21.12.2026.

@@ -1,0 +1,948 @@
+{
+ "schemaVersion": 1,
+ "sourceId": "ris-brkons-bvergg2018-20261210",
+ "fassungVom": "2026-12-10",
+ "fassungAggregateSha256": "760c6bf9b93559b172119ae06d4596765c8ebd0bf15a7cd05ff61c340fffac29",
+ "scope": "Geprüft wird nur, ob ein Eignungsnachweis nach seinem Datum verwendbar ist (§§ 46, 47, 79, 81, 82 BVergG 2018, für öffentliche Auftraggeber nach dem 2. Teil). Das Gesetz nennt ein Höchstalter nur für Auskünfte, die der Auftraggeber selbst einholt; für Nachweise der Bieter kommt es aus der Ausschreibung und ist Angabe des Falls. Verfahrensart, Tage und Inhalt des Nachweises sind Fallfeststellungen. Nicht modelliert sind Rahmenvereinbarungen und dynamische Beschaffungssysteme, der spätere Verlust der Eignung, die Nachforderung fehlender Nachweise, Form und Unterschrift, Verfahren vor 2020.",
+ "newLawFrom": "2026-03-01",
+ "coveredFrom": "2020-01-01",
+ "evidence": [
+  {
+   "kind": "authorization",
+   "text": "Nachweis der Befugnis (Berufs- oder Handelsregister)",
+   "citation": "BVergG 2018 § 81 Abs. 1",
+   "statutoryMaxAgeMonths": null,
+   "obtainedBy": "bidder",
+   "maxAgeFromTender": true,
+   "mustBeLatest": false,
+   "laterDayPossible": false,
+   "sources": [],
+   "sourcesBeforeNewLaw": []
+  },
+  {
+   "kind": "wageRecord",
+   "text": "Auskunft aus der Verwaltungsstrafevidenz nach § 35 LSD-BG",
+   "citation": "BVergG 2018 § 81 Abs. 2",
+   "statutoryMaxAgeMonths": 6,
+   "obtainedBy": "authority",
+   "maxAgeFromTender": false,
+   "mustBeLatest": false,
+   "laterDayPossible": false,
+   "sources": [
+    "bvergg2018.81.2.six-months"
+   ],
+   "sourcesBeforeNewLaw": [
+    "bvergg2018.81.2.six-months"
+   ]
+  },
+  {
+   "kind": "penaltyRecord",
+   "text": "Auskünfte aus den Verwaltungsstrafevidenzen nach § 28b AuslBG und § 35 LSD-BG",
+   "citation": "BVergG 2018 § 82 Abs. 3",
+   "statutoryMaxAgeMonths": 6,
+   "obtainedBy": "authority",
+   "maxAgeFromTender": false,
+   "mustBeLatest": false,
+   "laterDayPossible": true,
+   "sources": [
+    "bvergg2018.82.3.six-months"
+   ],
+   "sourcesBeforeNewLaw": [
+    "bvergg2018alt.82.3.six-months"
+   ]
+  },
+  {
+   "kind": "criminalRecord",
+   "text": "Strafregisterbescheinigung oder Registerauskunft für Verbände",
+   "citation": "BVergG 2018 § 82 Abs. 2 Z 1",
+   "statutoryMaxAgeMonths": null,
+   "obtainedBy": "bidder",
+   "maxAgeFromTender": true,
+   "mustBeLatest": false,
+   "laterDayPossible": true,
+   "sources": [],
+   "sourcesBeforeNewLaw": []
+  },
+  {
+   "kind": "insolvencyFile",
+   "text": "Insolvenzdatei",
+   "citation": "BVergG 2018 § 82 Abs. 2 Z 2",
+   "statutoryMaxAgeMonths": null,
+   "obtainedBy": "bidder",
+   "maxAgeFromTender": true,
+   "mustBeLatest": false,
+   "laterDayPossible": true,
+   "sources": [],
+   "sourcesBeforeNewLaw": []
+  },
+  {
+   "kind": "companyRegister",
+   "text": "Firmenbuchauszug und GISA-Auskunft",
+   "citation": "BVergG 2018 § 82 Abs. 2 Z 3",
+   "statutoryMaxAgeMonths": null,
+   "obtainedBy": "bidder",
+   "maxAgeFromTender": true,
+   "mustBeLatest": false,
+   "laterDayPossible": true,
+   "sources": [],
+   "sourcesBeforeNewLaw": []
+  },
+  {
+   "kind": "socialInsurance",
+   "text": "Kontobestätigung oder Unbedenklichkeitsbescheinigung der Sozialversicherung",
+   "citation": "BVergG 2018 § 82 Abs. 2 Z 4",
+   "statutoryMaxAgeMonths": null,
+   "obtainedBy": "bidder",
+   "maxAgeFromTender": true,
+   "mustBeLatest": true,
+   "laterDayPossible": true,
+   "sources": [
+    "bvergg2018.82.2.z4.latest-social-insurance"
+   ],
+   "sourcesBeforeNewLaw": [
+    "bvergg2018alt.82.2.z4.latest-social-insurance"
+   ]
+  },
+  {
+   "kind": "taxArrears",
+   "text": "Rückstandsbescheinigung nach § 229a BAO",
+   "citation": "BVergG 2018 § 82 Abs. 2 Z 4",
+   "statutoryMaxAgeMonths": null,
+   "obtainedBy": "bidder",
+   "maxAgeFromTender": true,
+   "mustBeLatest": true,
+   "laterDayPossible": true,
+   "sources": [
+    "bvergg2018.82.2.z4.latest-tax-arrears"
+   ],
+   "sourcesBeforeNewLaw": [
+    "bvergg2018alt.82.2.z4.latest-tax-arrears"
+   ]
+  },
+  {
+   "kind": "capacity",
+   "text": "Nachweis der Leistungsfähigkeit",
+   "citation": "BVergG 2018 § 80 Abs. 1 Z 3 und 4",
+   "statutoryMaxAgeMonths": null,
+   "obtainedBy": "bidder",
+   "maxAgeFromTender": true,
+   "mustBeLatest": false,
+   "laterDayPossible": true,
+   "sources": [],
+   "sourcesBeforeNewLaw": []
+  }
+ ],
+ "procedures": [
+  {
+   "procedure": "open",
+   "text": "offenes Verfahren",
+   "decisiveEvent": "Angebotsöffnung",
+   "evidenceRulesApply": true,
+   "source": "bvergg2018.79.1.z1.open",
+   "sourceBeforeNewLaw": "bvergg2018alt.79.z1.open"
+  },
+  {
+   "procedure": "restrictedWithNotice",
+   "text": "nicht offenes Verfahren mit vorheriger Bekanntmachung",
+   "decisiveEvent": "Ablauf der Teilnahmeantragsfrist",
+   "evidenceRulesApply": true,
+   "source": "bvergg2018.79.1.z2.restricted-notice",
+   "sourceBeforeNewLaw": "bvergg2018alt.79.z2.restricted-notice"
+  },
+  {
+   "procedure": "restrictedWithoutNotice",
+   "text": "nicht offenes Verfahren ohne vorherige Bekanntmachung",
+   "decisiveEvent": "Aufforderung zur Angebotsabgabe",
+   "evidenceRulesApply": true,
+   "source": "bvergg2018.79.1.z3.restricted-no-notice",
+   "sourceBeforeNewLaw": "bvergg2018alt.79.z3.restricted-no-notice"
+  },
+  {
+   "procedure": "negotiatedWithNotice",
+   "text": "Verhandlungsverfahren mit vorheriger Bekanntmachung, wettbewerblicher Dialog, Innovationspartnerschaft",
+   "decisiveEvent": "Ablauf der Teilnahmeantragsfrist",
+   "evidenceRulesApply": true,
+   "source": "bvergg2018.79.1.z4.negotiated-notice",
+   "sourceBeforeNewLaw": "bvergg2018alt.79.z4.negotiated-notice"
+  },
+  {
+   "procedure": "negotiatedWithoutNotice",
+   "text": "Verhandlungsverfahren ohne vorherige Bekanntmachung",
+   "decisiveEvent": "Aufforderung zur Angebotsabgabe",
+   "evidenceRulesApply": true,
+   "source": "bvergg2018.79.1.z5.negotiated-no-notice",
+   "sourceBeforeNewLaw": "bvergg2018alt.79.z5.negotiated-no-notice"
+  },
+  {
+   "procedure": "openContest",
+   "text": "offener Wettbewerb",
+   "decisiveEvent": "Vorlage der Wettbewerbsarbeiten",
+   "evidenceRulesApply": true,
+   "source": "bvergg2018.79.1.z6.open-contest",
+   "sourceBeforeNewLaw": "bvergg2018alt.79.z6.open-contest"
+  },
+  {
+   "procedure": "restrictedContest",
+   "text": "nicht offener Wettbewerb",
+   "decisiveEvent": "Ablauf der Teilnahmeantragsfrist",
+   "evidenceRulesApply": true,
+   "source": "bvergg2018.79.1.z7.restricted-contest",
+   "sourceBeforeNewLaw": "bvergg2018alt.79.z7.restricted-contest"
+  },
+  {
+   "procedure": "invitedContest",
+   "text": "geladener Wettbewerb",
+   "decisiveEvent": "Aufforderung zur Vorlage von Wettbewerbsarbeiten",
+   "evidenceRulesApply": true,
+   "source": "bvergg2018.79.1.z8.invited-contest",
+   "sourceBeforeNewLaw": "bvergg2018alt.79.z8.invited-contest"
+  },
+  {
+   "procedure": "directAward",
+   "text": "Direktvergabe",
+   "decisiveEvent": "Zuschlag",
+   "evidenceRulesApply": false,
+   "source": "bvergg2018.46.3.award",
+   "sourceBeforeNewLaw": "bvergg2018.46.3.award"
+  },
+  {
+   "procedure": "directAwardWithNotice",
+   "text": "Direktvergabe mit vorheriger Bekanntmachung",
+   "decisiveEvent": "Zuschlag",
+   "evidenceRulesApply": false,
+   "source": "bvergg2018.47.6.award",
+   "sourceBeforeNewLaw": "bvergg2018.47.6.award"
+  }
+ ],
+ "openReadings": [
+  {
+   "id": "counting",
+   "text": "Zählweise am Monatsende: rückwärts vom Bezugstag oder vorwärts vom Ausstellungstag",
+   "review": "L17"
+  },
+  {
+   "id": "ageDay",
+   "text": "Bezugstag der sechs Monate: Eignungszeitpunkt, Prüfung oder Zuschlag",
+   "review": "L18"
+  },
+  {
+   "id": "laterDated",
+   "text": "Nachweis nach dem maßgeblichen Tag ausgestellt: schadet das Datum oder entscheidet der Inhalt",
+   "review": "L19"
+  },
+  {
+   "id": "latest",
+   "text": "„letztgültig“: zuletzt ausgestellt oder am maßgeblichen Tag noch zutreffend",
+   "review": "L20"
+  }
+ ],
+ "cases": [
+  {
+   "id": "N-SR-alt",
+   "description": "Strafregisterbescheinigung, zwei Jahre alt; die Ausschreibung nennt kein Höchstalter.",
+   "kind": "criminalRecord",
+   "kindText": "Strafregisterbescheinigung oder Registerauskunft für Verbände",
+   "procedure": "open",
+   "event": "Angebotsöffnung",
+   "initiatedOn": "2026-09-01",
+   "eventOn": "2026-10-15",
+   "laterOn": null,
+   "checkedOn": null,
+   "awardOn": null,
+   "issued": "2024-10-15",
+   "limitMonths": null,
+   "limitOn": null,
+   "covers": "unknown",
+   "newest": "yes",
+   "accurate": "yes",
+   "decisiveDay": "2026-10-15",
+   "statutoryMonths": null,
+   "sources": [
+    "bvergg2018.79.1.z1.open",
+    "bvergg2018.376.6.z5.a.initiated"
+   ],
+   "finding": {
+    "status": "certain",
+    "fits": true,
+    "text": "nach Datum verwendbar",
+    "grounds": [],
+    "reasons": []
+   }
+  },
+  {
+   "id": "N-SR-3M",
+   "description": "Strafregisterbescheinigung, laut Ausschreibung bei Angebotsöffnung nicht älter als drei Monate: genau drei Monate alt.",
+   "kind": "criminalRecord",
+   "kindText": "Strafregisterbescheinigung oder Registerauskunft für Verbände",
+   "procedure": "open",
+   "event": "Angebotsöffnung",
+   "initiatedOn": "2026-09-01",
+   "eventOn": "2026-10-15",
+   "laterOn": null,
+   "checkedOn": null,
+   "awardOn": null,
+   "issued": "2026-07-15",
+   "limitMonths": 3,
+   "limitOn": null,
+   "covers": "unknown",
+   "newest": "yes",
+   "accurate": "yes",
+   "decisiveDay": "2026-10-15",
+   "statutoryMonths": null,
+   "sources": [
+    "bvergg2018.79.1.z1.open",
+    "bvergg2018.376.6.z5.a.initiated"
+   ],
+   "finding": {
+    "status": "certain",
+    "fits": true,
+    "text": "nach Datum verwendbar",
+    "grounds": [],
+    "reasons": []
+   }
+  },
+  {
+   "id": "N-SR-3M+1",
+   "description": "Wie zuvor, einen Tag älter.",
+   "kind": "criminalRecord",
+   "kindText": "Strafregisterbescheinigung oder Registerauskunft für Verbände",
+   "procedure": "open",
+   "event": "Angebotsöffnung",
+   "initiatedOn": "2026-09-01",
+   "eventOn": "2026-10-15",
+   "laterOn": null,
+   "checkedOn": null,
+   "awardOn": null,
+   "issued": "2026-07-14",
+   "limitMonths": 3,
+   "limitOn": null,
+   "covers": "unknown",
+   "newest": "yes",
+   "accurate": "yes",
+   "decisiveDay": "2026-10-15",
+   "statutoryMonths": null,
+   "sources": [
+    "bvergg2018.79.1.z1.open",
+    "bvergg2018.376.6.z5.a.initiated"
+   ],
+   "finding": {
+    "status": "certain",
+    "fits": false,
+    "text": "nicht verwendbar",
+    "grounds": [
+     "tooOld"
+    ],
+    "reasons": [
+     "zu alt"
+    ]
+   }
+  },
+  {
+   "id": "N-SR-Monatsende",
+   "description": "Höchstalter sechs Monate, Angebotsöffnung am 31.8.2026, ausgestellt am 28.2.2026.",
+   "kind": "criminalRecord",
+   "kindText": "Strafregisterbescheinigung oder Registerauskunft für Verbände",
+   "procedure": "open",
+   "event": "Angebotsöffnung",
+   "initiatedOn": "2026-07-01",
+   "eventOn": "2026-08-31",
+   "laterOn": null,
+   "checkedOn": null,
+   "awardOn": null,
+   "issued": "2026-02-28",
+   "limitMonths": 6,
+   "limitOn": null,
+   "covers": "unknown",
+   "newest": "yes",
+   "accurate": "yes",
+   "decisiveDay": "2026-08-31",
+   "statutoryMonths": null,
+   "sources": [
+    "bvergg2018.79.1.z1.open",
+    "bvergg2018.376.6.z5.a.initiated"
+   ],
+   "finding": {
+    "status": "open",
+    "fits": null,
+    "text": "offen",
+    "grounds": [
+     "tooOld"
+    ],
+    "reasons": [
+     "Zählweise am Monatsende (rückwärts oder vorwärts gerechnet)"
+    ]
+   }
+  },
+  {
+   "id": "N-SR-Schaltjahr",
+   "description": "Höchstalter sechs Monate, Angebotsöffnung am 29.8.2024, ausgestellt am 29.2.2024: Den Tag gibt es in beiden Monaten.",
+   "kind": "criminalRecord",
+   "kindText": "Strafregisterbescheinigung oder Registerauskunft für Verbände",
+   "procedure": "open",
+   "event": "Angebotsöffnung",
+   "initiatedOn": "2024-07-01",
+   "eventOn": "2024-08-29",
+   "laterOn": null,
+   "checkedOn": null,
+   "awardOn": null,
+   "issued": "2024-02-29",
+   "limitMonths": 6,
+   "limitOn": null,
+   "covers": "unknown",
+   "newest": "yes",
+   "accurate": "yes",
+   "decisiveDay": "2024-08-29",
+   "statutoryMonths": null,
+   "sources": [
+    "bvergg2018alt.79.z1.open",
+    "bvergg2018.376.6.z5.a.initiated"
+   ],
+   "finding": {
+    "status": "certain",
+    "fits": true,
+    "text": "nach Datum verwendbar",
+    "grounds": [],
+    "reasons": []
+   }
+  },
+  {
+   "id": "N-SR-undatiert",
+   "description": "Strafregisterbescheinigung ohne lesbares Datum.",
+   "kind": "criminalRecord",
+   "kindText": "Strafregisterbescheinigung oder Registerauskunft für Verbände",
+   "procedure": "open",
+   "event": "Angebotsöffnung",
+   "initiatedOn": "2026-09-01",
+   "eventOn": "2026-10-15",
+   "laterOn": null,
+   "checkedOn": null,
+   "awardOn": null,
+   "issued": null,
+   "limitMonths": 3,
+   "limitOn": null,
+   "covers": "unknown",
+   "newest": "yes",
+   "accurate": "yes",
+   "decisiveDay": "2026-10-15",
+   "statutoryMonths": null,
+   "sources": [
+    "bvergg2018.79.1.z1.open",
+    "bvergg2018.376.6.z5.a.initiated"
+   ],
+   "finding": {
+    "status": "open",
+    "fits": null,
+    "text": "offen",
+    "grounds": [],
+    "reasons": [
+     "Nachweis ist nicht datiert"
+    ]
+   }
+  },
+  {
+   "id": "N-SR-spät-alt",
+   "description": "Verfahren vor dem 1.3.2026 eingeleitet; Bescheinigung nach der Angebotsöffnung ausgestellt, ihr Inhalt deckt den Tag der Öffnung ab.",
+   "kind": "criminalRecord",
+   "kindText": "Strafregisterbescheinigung oder Registerauskunft für Verbände",
+   "procedure": "open",
+   "event": "Angebotsöffnung",
+   "initiatedOn": "2026-02-28",
+   "eventOn": "2026-04-15",
+   "laterOn": "2026-05-04",
+   "checkedOn": null,
+   "awardOn": null,
+   "issued": "2026-04-28",
+   "limitMonths": null,
+   "limitOn": null,
+   "covers": "yes",
+   "newest": "yes",
+   "accurate": "yes",
+   "decisiveDay": "2026-04-15",
+   "statutoryMonths": null,
+   "sources": [
+    "bvergg2018alt.79.z1.open",
+    "bvergg2018.376.6.z5.a.initiated"
+   ],
+   "finding": {
+    "status": "open",
+    "fits": null,
+    "text": "offen",
+    "grounds": [
+     "tooLate"
+    ],
+    "reasons": [
+     "ob ein nach dem maßgeblichen Tag ausgestellter Nachweis genügt, der diesen Tag inhaltlich abdeckt"
+    ]
+   }
+  },
+  {
+   "id": "N-SR-spät-neu",
+   "description": "Derselbe Ablauf, einen Tag später eingeleitet; ausgestellt innerhalb der Frist nach § 80 Abs. 3.",
+   "kind": "criminalRecord",
+   "kindText": "Strafregisterbescheinigung oder Registerauskunft für Verbände",
+   "procedure": "open",
+   "event": "Angebotsöffnung",
+   "initiatedOn": "2026-03-01",
+   "eventOn": "2026-04-15",
+   "laterOn": "2026-05-04",
+   "checkedOn": null,
+   "awardOn": null,
+   "issued": "2026-04-28",
+   "limitMonths": null,
+   "limitOn": null,
+   "covers": "unknown",
+   "newest": "yes",
+   "accurate": "yes",
+   "decisiveDay": "2026-05-04",
+   "statutoryMonths": null,
+   "sources": [
+    "bvergg2018.79.1.z1.open",
+    "bvergg2018.376.6.z5.a.initiated",
+    "bvergg2018.79.2.reliability-and-capacity",
+    "bvergg2018.79.2.z1.submission-period"
+   ],
+   "finding": {
+    "status": "certain",
+    "fits": true,
+    "text": "nach Datum verwendbar",
+    "grounds": [],
+    "reasons": []
+   }
+  },
+  {
+   "id": "N-SR-spät-Frist",
+   "description": "Wie zuvor, erst nach Ablauf der Frist ausgestellt; der Inhalt sagt nichts über den Fristtag.",
+   "kind": "criminalRecord",
+   "kindText": "Strafregisterbescheinigung oder Registerauskunft für Verbände",
+   "procedure": "open",
+   "event": "Angebotsöffnung",
+   "initiatedOn": "2026-03-01",
+   "eventOn": "2026-04-15",
+   "laterOn": "2026-05-04",
+   "checkedOn": null,
+   "awardOn": null,
+   "issued": "2026-05-05",
+   "limitMonths": null,
+   "limitOn": null,
+   "covers": "no",
+   "newest": "yes",
+   "accurate": "yes",
+   "decisiveDay": "2026-05-04",
+   "statutoryMonths": null,
+   "sources": [
+    "bvergg2018.79.1.z1.open",
+    "bvergg2018.376.6.z5.a.initiated",
+    "bvergg2018.79.2.reliability-and-capacity",
+    "bvergg2018.79.2.z1.submission-period"
+   ],
+   "finding": {
+    "status": "certain",
+    "fits": false,
+    "text": "nicht verwendbar",
+    "grounds": [
+     "tooLate"
+    ],
+    "reasons": [
+     "nach dem maßgeblichen Tag ausgestellt"
+    ]
+   }
+  },
+  {
+   "id": "N-BF-spät",
+   "description": "Nachweis der Befugnis, nach der Angebotsöffnung ausgestellt, für den Tag der Öffnung ohne Aussage: Die Frist nach § 80 Abs. 3 hilft hier nicht.",
+   "kind": "authorization",
+   "kindText": "Nachweis der Befugnis (Berufs- oder Handelsregister)",
+   "procedure": "open",
+   "event": "Angebotsöffnung",
+   "initiatedOn": "2026-03-01",
+   "eventOn": "2026-04-15",
+   "laterOn": "2026-05-04",
+   "checkedOn": null,
+   "awardOn": null,
+   "issued": "2026-04-28",
+   "limitMonths": null,
+   "limitOn": null,
+   "covers": "no",
+   "newest": "yes",
+   "accurate": "yes",
+   "decisiveDay": "2026-04-15",
+   "statutoryMonths": null,
+   "sources": [
+    "bvergg2018.79.1.z1.open",
+    "bvergg2018.376.6.z5.a.initiated",
+    "bvergg2018.79.2.reliability-and-capacity",
+    "bvergg2018.79.2.z1.submission-period"
+   ],
+   "finding": {
+    "status": "certain",
+    "fits": false,
+    "text": "nicht verwendbar",
+    "grounds": [
+     "tooLate"
+    ],
+    "reasons": [
+     "nach dem maßgeblichen Tag ausgestellt"
+    ]
+   }
+  },
+  {
+   "id": "N-BF-spät-Inhalt",
+   "description": "Wie zuvor, der Registerauszug weist aber den Stand am Tag der Öffnung aus.",
+   "kind": "authorization",
+   "kindText": "Nachweis der Befugnis (Berufs- oder Handelsregister)",
+   "procedure": "open",
+   "event": "Angebotsöffnung",
+   "initiatedOn": "2026-03-01",
+   "eventOn": "2026-04-15",
+   "laterOn": "2026-05-04",
+   "checkedOn": null,
+   "awardOn": null,
+   "issued": "2026-04-28",
+   "limitMonths": null,
+   "limitOn": null,
+   "covers": "yes",
+   "newest": "yes",
+   "accurate": "yes",
+   "decisiveDay": "2026-04-15",
+   "statutoryMonths": null,
+   "sources": [
+    "bvergg2018.79.1.z1.open",
+    "bvergg2018.376.6.z5.a.initiated",
+    "bvergg2018.79.2.reliability-and-capacity",
+    "bvergg2018.79.2.z1.submission-period"
+   ],
+   "finding": {
+    "status": "open",
+    "fits": null,
+    "text": "offen",
+    "grounds": [
+     "tooLate"
+    ],
+    "reasons": [
+     "ob ein nach dem maßgeblichen Tag ausgestellter Nachweis genügt, der diesen Tag inhaltlich abdeckt"
+    ]
+   }
+  },
+  {
+   "id": "N-SV-neueste",
+   "description": "Kontobestätigung, zuletzt ausgestellte, Inhalt am Tag der Öffnung zutreffend.",
+   "kind": "socialInsurance",
+   "kindText": "Kontobestätigung oder Unbedenklichkeitsbescheinigung der Sozialversicherung",
+   "procedure": "open",
+   "event": "Angebotsöffnung",
+   "initiatedOn": "2026-09-01",
+   "eventOn": "2026-10-15",
+   "laterOn": null,
+   "checkedOn": null,
+   "awardOn": null,
+   "issued": "2026-09-20",
+   "limitMonths": 3,
+   "limitOn": null,
+   "covers": "unknown",
+   "newest": "yes",
+   "accurate": "yes",
+   "decisiveDay": "2026-10-15",
+   "statutoryMonths": null,
+   "sources": [
+    "bvergg2018.79.1.z1.open",
+    "bvergg2018.376.6.z5.a.initiated",
+    "bvergg2018.82.2.z4.latest-social-insurance"
+   ],
+   "finding": {
+    "status": "certain",
+    "fits": true,
+    "text": "nach Datum verwendbar",
+    "grounds": [],
+    "reasons": []
+   }
+  },
+  {
+   "id": "N-SV-überholt",
+   "description": "Kontobestätigung; es gibt eine neuere, der Inhalt trifft am Tag der Öffnung aber noch zu.",
+   "kind": "socialInsurance",
+   "kindText": "Kontobestätigung oder Unbedenklichkeitsbescheinigung der Sozialversicherung",
+   "procedure": "open",
+   "event": "Angebotsöffnung",
+   "initiatedOn": "2026-09-01",
+   "eventOn": "2026-10-15",
+   "laterOn": null,
+   "checkedOn": null,
+   "awardOn": null,
+   "issued": "2026-09-20",
+   "limitMonths": 3,
+   "limitOn": null,
+   "covers": "unknown",
+   "newest": "no",
+   "accurate": "yes",
+   "decisiveDay": "2026-10-15",
+   "statutoryMonths": null,
+   "sources": [
+    "bvergg2018.79.1.z1.open",
+    "bvergg2018.376.6.z5.a.initiated",
+    "bvergg2018.82.2.z4.latest-social-insurance"
+   ],
+   "finding": {
+    "status": "open",
+    "fits": null,
+    "text": "offen",
+    "grounds": [
+     "notLatest"
+    ],
+    "reasons": [
+     "Bedeutung von „letztgültig“"
+    ]
+   }
+  },
+  {
+   "id": "N-RB-ungeklärt",
+   "description": "Rückstandsbescheinigung, zuletzt ausgestellte; ob seither ein Rückstand entstanden ist, ist ungeklärt.",
+   "kind": "taxArrears",
+   "kindText": "Rückstandsbescheinigung nach § 229a BAO",
+   "procedure": "open",
+   "event": "Angebotsöffnung",
+   "initiatedOn": "2026-09-01",
+   "eventOn": "2026-10-15",
+   "laterOn": null,
+   "checkedOn": null,
+   "awardOn": null,
+   "issued": "2026-09-01",
+   "limitMonths": 3,
+   "limitOn": null,
+   "covers": "unknown",
+   "newest": "yes",
+   "accurate": "unknown",
+   "decisiveDay": "2026-10-15",
+   "statutoryMonths": null,
+   "sources": [
+    "bvergg2018.79.1.z1.open",
+    "bvergg2018.376.6.z5.a.initiated",
+    "bvergg2018.82.2.z4.latest-tax-arrears"
+   ],
+   "finding": {
+    "status": "open",
+    "fits": null,
+    "text": "offen",
+    "grounds": [
+     "notLatest"
+    ],
+    "reasons": [
+     "Bedeutung von „letztgültig“",
+     "ob der Inhalt am maßgeblichen Tag noch zutrifft"
+    ]
+   }
+  },
+  {
+   "id": "N-VS-frisch",
+   "description": "Auskunft aus der Verwaltungsstrafevidenz, vom Auftraggeber bei der Prüfung eingeholt.",
+   "kind": "penaltyRecord",
+   "kindText": "Auskünfte aus den Verwaltungsstrafevidenzen nach § 28b AuslBG und § 35 LSD-BG",
+   "procedure": "open",
+   "event": "Angebotsöffnung",
+   "initiatedOn": "2026-09-01",
+   "eventOn": "2026-10-15",
+   "laterOn": null,
+   "checkedOn": "2026-11-02",
+   "awardOn": "2026-12-01",
+   "issued": "2026-11-02",
+   "limitMonths": null,
+   "limitOn": null,
+   "covers": "unknown",
+   "newest": "yes",
+   "accurate": "yes",
+   "decisiveDay": "2026-10-15",
+   "statutoryMonths": 6,
+   "sources": [
+    "bvergg2018.79.1.z1.open",
+    "bvergg2018.376.6.z5.a.initiated",
+    "bvergg2018.82.3.six-months"
+   ],
+   "finding": {
+    "status": "certain",
+    "fits": true,
+    "text": "nach Datum verwendbar",
+    "grounds": [],
+    "reasons": []
+   }
+  },
+  {
+   "id": "N-VS-Bezugstag",
+   "description": "Dieselbe Auskunft vom 20.5.2026: bei Öffnung und Prüfung unter, beim Zuschlag über sechs Monate alt.",
+   "kind": "penaltyRecord",
+   "kindText": "Auskünfte aus den Verwaltungsstrafevidenzen nach § 28b AuslBG und § 35 LSD-BG",
+   "procedure": "open",
+   "event": "Angebotsöffnung",
+   "initiatedOn": "2026-09-01",
+   "eventOn": "2026-10-15",
+   "laterOn": null,
+   "checkedOn": "2026-11-02",
+   "awardOn": "2026-12-01",
+   "issued": "2026-05-20",
+   "limitMonths": null,
+   "limitOn": null,
+   "covers": "unknown",
+   "newest": "yes",
+   "accurate": "yes",
+   "decisiveDay": "2026-10-15",
+   "statutoryMonths": 6,
+   "sources": [
+    "bvergg2018.79.1.z1.open",
+    "bvergg2018.376.6.z5.a.initiated",
+    "bvergg2018.82.3.six-months"
+   ],
+   "finding": {
+    "status": "open",
+    "fits": null,
+    "text": "offen",
+    "grounds": [
+     "tooOld"
+    ],
+    "reasons": [
+     "Bezugstag der sechs Monate (Eignungszeitpunkt, Prüfung oder Zuschlag)"
+    ]
+   }
+  },
+  {
+   "id": "N-VS-alt",
+   "description": "Auskunft nach § 35 LSD-BG, schon bei der Angebotsöffnung älter als sechs Monate.",
+   "kind": "wageRecord",
+   "kindText": "Auskunft aus der Verwaltungsstrafevidenz nach § 35 LSD-BG",
+   "procedure": "open",
+   "event": "Angebotsöffnung",
+   "initiatedOn": "2026-09-01",
+   "eventOn": "2026-10-15",
+   "laterOn": null,
+   "checkedOn": "2026-11-02",
+   "awardOn": "2026-12-01",
+   "issued": "2026-04-14",
+   "limitMonths": null,
+   "limitOn": null,
+   "covers": "unknown",
+   "newest": "yes",
+   "accurate": "yes",
+   "decisiveDay": "2026-10-15",
+   "statutoryMonths": 6,
+   "sources": [
+    "bvergg2018.79.1.z1.open",
+    "bvergg2018.376.6.z5.a.initiated",
+    "bvergg2018.81.2.six-months"
+   ],
+   "finding": {
+    "status": "certain",
+    "fits": false,
+    "text": "nicht verwendbar",
+    "grounds": [
+     "tooOld"
+    ],
+    "reasons": [
+     "zu alt"
+    ]
+   }
+  },
+  {
+   "id": "N-VS-offen",
+   "description": "Auskunft aus der Verwaltungsstrafevidenz; der Zuschlag steht noch aus.",
+   "kind": "penaltyRecord",
+   "kindText": "Auskünfte aus den Verwaltungsstrafevidenzen nach § 28b AuslBG und § 35 LSD-BG",
+   "procedure": "open",
+   "event": "Angebotsöffnung",
+   "initiatedOn": "2026-09-01",
+   "eventOn": "2026-10-15",
+   "laterOn": null,
+   "checkedOn": "2026-11-02",
+   "awardOn": null,
+   "issued": "2026-11-02",
+   "limitMonths": null,
+   "limitOn": null,
+   "covers": "unknown",
+   "newest": "yes",
+   "accurate": "yes",
+   "decisiveDay": "2026-10-15",
+   "statutoryMonths": 6,
+   "sources": [
+    "bvergg2018.79.1.z1.open",
+    "bvergg2018.376.6.z5.a.initiated",
+    "bvergg2018.82.3.six-months"
+   ],
+   "finding": {
+    "status": "open",
+    "fits": null,
+    "text": "offen",
+    "grounds": [
+     "tooLate"
+    ],
+    "reasons": [
+     "Tag des Zuschlags fehlt"
+    ]
+   }
+  },
+  {
+   "id": "N-DV-alt",
+   "description": "Dieselbe Art Auskunft bei einer Direktvergabe, ein Jahr alt: § 82 gilt dort nicht.",
+   "kind": "penaltyRecord",
+   "kindText": "Auskünfte aus den Verwaltungsstrafevidenzen nach § 28b AuslBG und § 35 LSD-BG",
+   "procedure": "directAward",
+   "event": "Zuschlag",
+   "initiatedOn": "2026-09-01",
+   "eventOn": "2026-10-15",
+   "laterOn": null,
+   "checkedOn": null,
+   "awardOn": null,
+   "issued": "2025-10-15",
+   "limitMonths": null,
+   "limitOn": null,
+   "covers": "unknown",
+   "newest": "yes",
+   "accurate": "yes",
+   "decisiveDay": "2026-10-15",
+   "statutoryMonths": null,
+   "sources": [
+    "bvergg2018.46.3.award",
+    "bvergg2018.376.6.z5.a.initiated",
+    "bvergg2018.46.1.exclusive"
+   ],
+   "finding": {
+    "status": "certain",
+    "fits": true,
+    "text": "nach Datum verwendbar",
+    "grounds": [],
+    "reasons": []
+   }
+  },
+  {
+   "id": "N-NO-Teilnahme",
+   "description": "Nicht offenes Verfahren mit Bekanntmachung aus 2025: Nachweis der Leistungsfähigkeit, einen Tag nach Ablauf der Teilnahmeantragsfrist ausgestellt.",
+   "kind": "capacity",
+   "kindText": "Nachweis der Leistungsfähigkeit",
+   "procedure": "restrictedWithNotice",
+   "event": "Ablauf der Teilnahmeantragsfrist",
+   "initiatedOn": "2025-09-01",
+   "eventOn": "2025-10-01",
+   "laterOn": null,
+   "checkedOn": null,
+   "awardOn": null,
+   "issued": "2025-10-02",
+   "limitMonths": null,
+   "limitOn": null,
+   "covers": "no",
+   "newest": "yes",
+   "accurate": "yes",
+   "decisiveDay": "2025-10-01",
+   "statutoryMonths": null,
+   "sources": [
+    "bvergg2018alt.79.z2.restricted-notice",
+    "bvergg2018.376.6.z5.a.initiated"
+   ],
+   "finding": {
+    "status": "certain",
+    "fits": false,
+    "text": "nicht verwendbar",
+    "grounds": [
+     "tooLate"
+    ],
+    "reasons": [
+     "nach dem maßgeblichen Tag ausgestellt"
+    ]
+   }
+  }
+ ]
+}

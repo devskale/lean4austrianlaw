@@ -231,6 +231,35 @@
 'AustrianLegalLean.MRG.assessLease_open_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AustrianLegalLean.MRG.lease_cases_checked' does not depend on any axioms
 'AustrianLegalLean.MRG.lease_cases_ids_unique' does not depend on any axioms
+'AustrianLegalLean.Date.daysInMonth_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AustrianLegalLean.Date.ordinal_inMonth' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.Date.inMonth_calendar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AustrianLegalLean.Date.plusMonths_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AustrianLegalLean.Date.minusMonths_le_of_le_plusMonths' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.Date.le_plusMonths_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AustrianLegalLean.BVergG2018.Certificates.authorization_never_deferred' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.Certificates.old_law_never_deferred' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.Certificates.deferred_day' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.Certificates.statutory_limit_iff' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.Certificates.younger_never_worse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AustrianLegalLean.BVergG2018.Certificates.counting_irrelevant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AustrianLegalLean.BVergG2018.Certificates.readings_complete' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.Certificates.no_limit_never_too_old' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.Certificates.timely_never_too_late' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.Certificates.late_without_content_fails' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.Certificates.mem_situations' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.Certificates.assess_sound' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.Certificates.assess_usable' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.Certificates.assess_open_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AustrianLegalLean.BVergG2018.Certificates.certificate_cases_checked' does not depend on any axioms
+'AustrianLegalLean.BVergG2018.Certificates.certificate_cases_ids_unique' does not depend on any axioms
+'AustrianLegalLean.BVergG2018.Certificates.counting_differs' does not depend on any axioms
 'AustrianLegalLean.Rechner.thresholds_constant' depends on axioms: [propext]
 'AustrianLegalLean.Rechner.candidates_constant' depends on axioms: [propext, Quot.sound]
 'AustrianLegalLean.Rechner.labelled_amounts' depends on axioms: [propext]

@@ -634,6 +634,42 @@
       "directory": "sources/originals/ris-lrkons-bgldbaug-20261210",
       "temporalApplicability": "Dokumente mit Inkrafttreten bis 2026-12-10 und ohne Außerkrafttreten bis dahin; Übergangsrecht bleibt Einzelfallfrage",
       "documentationSourceId": "ogd-ris-api-handbuch-v2_6"
+    },
+    {
+      "id": "erlrv-302-xxviii-gp",
+      "role": "origin_evidence",
+      "title": "Erläuterungen zur Regierungsvorlage 302 der Beilagen XXVIII. GP (Vergaberechtsgesetz 2026)",
+      "url": "https://www.parlament.gv.at/dokument/XXVIII/I/302/fname_1722593.pdf",
+      "path": "sources/originals/erlrv-302-xxviii-gp/erlaeuterungen.pdf",
+      "retrievedAt": "2026-12-22T15:43:41Z",
+      "sha256": "50e7477e96aa1627db2e374402e6a3a084aaea5cde9fa9cf5488ace07f52aa0d",
+      "bytes": 700670,
+      "mediaType": "application/pdf",
+      "purpose": "Gesetzesmaterialien zu § 79 Abs. 2 und § 376 Abs. 6 BVergG 2018 (Lesarten zum Alter von Eignungsnachweisen). Kein Normtext."
+    },
+    {
+      "id": "erlrv-69-xxvi-gp",
+      "role": "origin_evidence",
+      "title": "Erläuterungen zur Regierungsvorlage 69 der Beilagen XXVI. GP (Vergaberechtsreformgesetz 2018)",
+      "url": "https://www.parlament.gv.at/dokument/XXVI/I/69/fname_686570.pdf",
+      "path": "sources/originals/erlrv-69-xxvi-gp/erlaeuterungen.pdf",
+      "retrievedAt": "2026-12-22T15:43:41Z",
+      "sha256": "f4fd5354f9e4ee72617432684aa6d0ff6be71703745eb8dabc778e574da542c8",
+      "bytes": 2875786,
+      "mediaType": "application/pdf",
+      "purpose": "Gesetzesmaterialien zu §§ 13, 67 und 79 bis 82 BVergG 2018 (Lesarten zum Alter von Eignungsnachweisen). Kein Normtext."
+    },
+    {
+      "id": "vo-1182-71-de",
+      "role": "origin_evidence",
+      "title": "Verordnung (EWG, Euratom) Nr. 1182/71 zur Festlegung der Regeln für die Fristen, Daten und Termine, deutsche Fassung",
+      "url": "http://publications.europa.eu/resource/cellar/062fba91-9703-427a-8b77-f7fe0bcbd8b4.0004.02/DOC_1",
+      "path": "sources/originals/vo-1182-71-de/31971R1182.html",
+      "retrievedAt": "2026-12-22T15:43:41Z",
+      "sha256": "0ac52bb096839c7afe7b0def7337545fc7332c47a10146aebc3f3548bccd4bd6",
+      "bytes": 10212,
+      "mediaType": "text/html",
+      "purpose": "Regeln für Monatsfristen, auf die § 67 BVergG 2018 verweist (Rechenweg beim Alter von Eignungsnachweisen)."
     }
   ],
   "sections": [
@@ -4020,6 +4056,1672 @@
               "M-U-2008-36",
               "M-U-2025-36",
               "M-U?-2024-36"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "ris-brkons-bvergg2018-20261210",
+      "paragraph": "46",
+      "documentId": "NOR40276048",
+      "fileSha256": "4508bd1072bc062cfeb6e01743041c70f2037545d4fad68b5ea9202882c4fb7d",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.46.1.exclusive",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "gelten ausschließlich der 1. Teil, die §§ 4 Abs. 1, 5 bis 10, 13 bis 16, 19 Abs. 1, 20 Abs. 1 bis 4 und 9, 26, 27, 30, 31 Abs. 11, 66, 100, 111, der 4. Teil, die §§ 358, 360 Abs. 1 und 5, 361, 362, 364, 366 Z 2, 369, 370, 372, 373 und der 6. Teil sowie die Vorschriften der Abs. 2 bis 4",
+          "status": "modeled",
+          "premises": [
+            "Dass die §§ 78 bis 87 fehlen, ergibt sich aus der Aufzählung."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "certificateDate"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Certificates.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_sound",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_usable",
+              "AustrianLegalLean.BVergG2018.Certificates.authorization_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_checked",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_differs",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_irrelevant",
+              "AustrianLegalLean.BVergG2018.Certificates.deferred_day",
+              "AustrianLegalLean.BVergG2018.Certificates.late_without_content_fails",
+              "AustrianLegalLean.BVergG2018.Certificates.mem_situations",
+              "AustrianLegalLean.BVergG2018.Certificates.no_limit_never_too_old",
+              "AustrianLegalLean.BVergG2018.Certificates.old_law_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.readings_complete",
+              "AustrianLegalLean.BVergG2018.Certificates.statutory_limit_iff",
+              "AustrianLegalLean.BVergG2018.Certificates.timely_never_too_late",
+              "AustrianLegalLean.BVergG2018.Certificates.younger_never_worse",
+              "AustrianLegalLean.Date.daysInMonth_bounds",
+              "AustrianLegalLean.Date.inMonth_calendar",
+              "AustrianLegalLean.Date.le_plusMonths_iff",
+              "AustrianLegalLean.Date.minusMonths_le_of_le_plusMonths",
+              "AustrianLegalLean.Date.ordinal_inMonth",
+              "AustrianLegalLean.Date.plusMonths_mono"
+            ],
+            "caseIds": [
+              "N-DV-alt"
+            ]
+          }
+        },
+        {
+          "id": "bvergg2018.46.3.award",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Eignung des erfolgreichen Bieters muss spätestens zum Zeitpunkt des Zuschlages vorliegen.",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Ereignisses ist eine Fallfeststellung.",
+            "Die bis 28.2.2026 geltende Fassung lautet in diesem Satz gleich."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "certificateDate"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Certificates.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_sound",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_usable",
+              "AustrianLegalLean.BVergG2018.Certificates.authorization_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_checked",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_differs",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_irrelevant",
+              "AustrianLegalLean.BVergG2018.Certificates.deferred_day",
+              "AustrianLegalLean.BVergG2018.Certificates.late_without_content_fails",
+              "AustrianLegalLean.BVergG2018.Certificates.mem_situations",
+              "AustrianLegalLean.BVergG2018.Certificates.no_limit_never_too_old",
+              "AustrianLegalLean.BVergG2018.Certificates.old_law_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.readings_complete",
+              "AustrianLegalLean.BVergG2018.Certificates.statutory_limit_iff",
+              "AustrianLegalLean.BVergG2018.Certificates.timely_never_too_late",
+              "AustrianLegalLean.BVergG2018.Certificates.younger_never_worse",
+              "AustrianLegalLean.Date.daysInMonth_bounds",
+              "AustrianLegalLean.Date.inMonth_calendar",
+              "AustrianLegalLean.Date.le_plusMonths_iff",
+              "AustrianLegalLean.Date.minusMonths_le_of_le_plusMonths",
+              "AustrianLegalLean.Date.ordinal_inMonth",
+              "AustrianLegalLean.Date.plusMonths_mono"
+            ],
+            "caseIds": [
+              "N-DV-alt"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "ris-brkons-bvergg2018-20261210",
+      "paragraph": "47",
+      "documentId": "NOR40276049",
+      "fileSha256": "d458c8720aa2ab8fad94efad7a8b0a4b26e075d6dc2bbf8ed63d41352b008d19",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.47.1.exclusive",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "gelten ausschließlich der 1. Teil mit Ausnahme des § 2 Z 22, die §§ 4 Abs. 1, 5 bis 10, 13 bis 16, 19 Abs. 1, 20 Abs. 1 bis 4 und 9, 26, 27, 30, 31 Abs. 12, 66, 100, 111, 146 Abs. 1, 150 Abs. 9, der 4. Teil, die §§ 358, 360 Abs. 1 und 5, 361, 362, 364, 365 Abs. 1, 366 Z 2, 369, 370, 372, 373 und der 6. Teil sowie die Vorschriften der Abs. 2 bis 8",
+          "status": "modeled",
+          "premises": [
+            "Dass die §§ 78 bis 87 fehlen, ergibt sich aus der Aufzählung."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "certificateDate"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Certificates.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_sound",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_usable",
+              "AustrianLegalLean.BVergG2018.Certificates.authorization_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_checked",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_differs",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_irrelevant",
+              "AustrianLegalLean.BVergG2018.Certificates.deferred_day",
+              "AustrianLegalLean.BVergG2018.Certificates.late_without_content_fails",
+              "AustrianLegalLean.BVergG2018.Certificates.mem_situations",
+              "AustrianLegalLean.BVergG2018.Certificates.no_limit_never_too_old",
+              "AustrianLegalLean.BVergG2018.Certificates.old_law_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.readings_complete",
+              "AustrianLegalLean.BVergG2018.Certificates.statutory_limit_iff",
+              "AustrianLegalLean.BVergG2018.Certificates.timely_never_too_late",
+              "AustrianLegalLean.BVergG2018.Certificates.younger_never_worse",
+              "AustrianLegalLean.Date.daysInMonth_bounds",
+              "AustrianLegalLean.Date.inMonth_calendar",
+              "AustrianLegalLean.Date.le_plusMonths_iff",
+              "AustrianLegalLean.Date.minusMonths_le_of_le_plusMonths",
+              "AustrianLegalLean.Date.ordinal_inMonth",
+              "AustrianLegalLean.Date.plusMonths_mono"
+            ],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.47.6.award",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Eignung des erfolgreichen Bieters muss spätestens zum Zeitpunkt des Zuschlages vorliegen.",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Ereignisses ist eine Fallfeststellung.",
+            "Die bis 28.2.2026 geltende Fassung lautet in diesem Satz gleich."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "certificateDate"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Certificates.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_sound",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_usable",
+              "AustrianLegalLean.BVergG2018.Certificates.authorization_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_checked",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_differs",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_irrelevant",
+              "AustrianLegalLean.BVergG2018.Certificates.deferred_day",
+              "AustrianLegalLean.BVergG2018.Certificates.late_without_content_fails",
+              "AustrianLegalLean.BVergG2018.Certificates.mem_situations",
+              "AustrianLegalLean.BVergG2018.Certificates.no_limit_never_too_old",
+              "AustrianLegalLean.BVergG2018.Certificates.old_law_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.readings_complete",
+              "AustrianLegalLean.BVergG2018.Certificates.statutory_limit_iff",
+              "AustrianLegalLean.BVergG2018.Certificates.timely_never_too_late",
+              "AustrianLegalLean.BVergG2018.Certificates.younger_never_worse",
+              "AustrianLegalLean.Date.daysInMonth_bounds",
+              "AustrianLegalLean.Date.inMonth_calendar",
+              "AustrianLegalLean.Date.le_plusMonths_iff",
+              "AustrianLegalLean.Date.minusMonths_le_of_le_plusMonths",
+              "AustrianLegalLean.Date.ordinal_inMonth",
+              "AustrianLegalLean.Date.plusMonths_mono"
+            ],
+            "caseIds": []
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "ris-brkons-bvergg2018-20261210",
+      "paragraph": "67",
+      "documentId": "NOR40206768",
+      "fileSha256": "48e9df5d6b0e5d2d9c1cdfc8746349ab688b8c42e71d85395daf9a8ef00b1d34",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.67.regulation-1182-71",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "findet auf Fristen die Verordnung (EWG, EURATOM) Nr. 1182/71 zur Festlegung der Regeln für die Fristen, Daten und Termine, ABl. Nr. L 124 vom 08.06.1971 S. 1, Anwendung",
+          "status": "documented",
+          "premises": [
+            "Ob ein Höchstalter eine „Frist“ ist, ist Auslegung (Review-Bogen L17)."
+          ],
+          "formalizationLinks": {
+            "leanRules": [],
+            "leanTheorems": [],
+            "caseIds": []
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "ris-brkons-bvergg2018-20261210",
+      "paragraph": "79",
+      "documentId": "NOR40276064",
+      "fileSha256": "7ba630be02a239e5a96bb5974c4c2856d817f19f1081d2b4d3f4eaea2e93a1aa",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.79.1.z1.open",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": "1",
+          "excerpt": "beim offenen Verfahren zum Zeitpunkt der Angebotsöffnung",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Ereignisses ist eine Fallfeststellung."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "certificateDate"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Certificates.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_sound",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_usable",
+              "AustrianLegalLean.BVergG2018.Certificates.authorization_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_checked",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_differs",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_irrelevant",
+              "AustrianLegalLean.BVergG2018.Certificates.deferred_day",
+              "AustrianLegalLean.BVergG2018.Certificates.late_without_content_fails",
+              "AustrianLegalLean.BVergG2018.Certificates.mem_situations",
+              "AustrianLegalLean.BVergG2018.Certificates.no_limit_never_too_old",
+              "AustrianLegalLean.BVergG2018.Certificates.old_law_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.readings_complete",
+              "AustrianLegalLean.BVergG2018.Certificates.statutory_limit_iff",
+              "AustrianLegalLean.BVergG2018.Certificates.timely_never_too_late",
+              "AustrianLegalLean.BVergG2018.Certificates.younger_never_worse",
+              "AustrianLegalLean.Date.daysInMonth_bounds",
+              "AustrianLegalLean.Date.inMonth_calendar",
+              "AustrianLegalLean.Date.le_plusMonths_iff",
+              "AustrianLegalLean.Date.minusMonths_le_of_le_plusMonths",
+              "AustrianLegalLean.Date.ordinal_inMonth",
+              "AustrianLegalLean.Date.plusMonths_mono"
+            ],
+            "caseIds": [
+              "N-BF-spät",
+              "N-BF-spät-Inhalt",
+              "N-RB-ungeklärt",
+              "N-SR-3M",
+              "N-SR-3M+1",
+              "N-SR-Monatsende",
+              "N-SR-alt",
+              "N-SR-spät-Frist",
+              "N-SR-spät-neu",
+              "N-SR-undatiert",
+              "N-SV-neueste",
+              "N-SV-überholt",
+              "N-VS-Bezugstag",
+              "N-VS-alt",
+              "N-VS-frisch",
+              "N-VS-offen"
+            ]
+          }
+        },
+        {
+          "id": "bvergg2018.79.1.z2.restricted-notice",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": "2",
+          "excerpt": "beim nicht offenen Verfahren mit vorheriger Bekanntmachung zum Zeitpunkt des Ablaufes der Teilnahmeantragsfrist",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Ereignisses ist eine Fallfeststellung."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "certificateDate"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Certificates.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_sound",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_usable",
+              "AustrianLegalLean.BVergG2018.Certificates.authorization_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_checked",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_differs",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_irrelevant",
+              "AustrianLegalLean.BVergG2018.Certificates.deferred_day",
+              "AustrianLegalLean.BVergG2018.Certificates.late_without_content_fails",
+              "AustrianLegalLean.BVergG2018.Certificates.mem_situations",
+              "AustrianLegalLean.BVergG2018.Certificates.no_limit_never_too_old",
+              "AustrianLegalLean.BVergG2018.Certificates.old_law_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.readings_complete",
+              "AustrianLegalLean.BVergG2018.Certificates.statutory_limit_iff",
+              "AustrianLegalLean.BVergG2018.Certificates.timely_never_too_late",
+              "AustrianLegalLean.BVergG2018.Certificates.younger_never_worse",
+              "AustrianLegalLean.Date.daysInMonth_bounds",
+              "AustrianLegalLean.Date.inMonth_calendar",
+              "AustrianLegalLean.Date.le_plusMonths_iff",
+              "AustrianLegalLean.Date.minusMonths_le_of_le_plusMonths",
+              "AustrianLegalLean.Date.ordinal_inMonth",
+              "AustrianLegalLean.Date.plusMonths_mono"
+            ],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.79.1.z3.restricted-no-notice",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": "3",
+          "excerpt": "beim nicht offenen Verfahren ohne vorherige Bekanntmachung zum Zeitpunkt der Aufforderung zur Angebotsabgabe",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Ereignisses ist eine Fallfeststellung."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "certificateDate"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Certificates.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_sound",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_usable",
+              "AustrianLegalLean.BVergG2018.Certificates.authorization_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_checked",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_differs",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_irrelevant",
+              "AustrianLegalLean.BVergG2018.Certificates.deferred_day",
+              "AustrianLegalLean.BVergG2018.Certificates.late_without_content_fails",
+              "AustrianLegalLean.BVergG2018.Certificates.mem_situations",
+              "AustrianLegalLean.BVergG2018.Certificates.no_limit_never_too_old",
+              "AustrianLegalLean.BVergG2018.Certificates.old_law_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.readings_complete",
+              "AustrianLegalLean.BVergG2018.Certificates.statutory_limit_iff",
+              "AustrianLegalLean.BVergG2018.Certificates.timely_never_too_late",
+              "AustrianLegalLean.BVergG2018.Certificates.younger_never_worse",
+              "AustrianLegalLean.Date.daysInMonth_bounds",
+              "AustrianLegalLean.Date.inMonth_calendar",
+              "AustrianLegalLean.Date.le_plusMonths_iff",
+              "AustrianLegalLean.Date.minusMonths_le_of_le_plusMonths",
+              "AustrianLegalLean.Date.ordinal_inMonth",
+              "AustrianLegalLean.Date.plusMonths_mono"
+            ],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.79.1.z4.negotiated-notice",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": "4",
+          "excerpt": "beim Verhandlungsverfahren mit vorheriger Bekanntmachung, beim wettbewerblichen Dialog und bei der Innovationspartnerschaft grundsätzlich zum Zeitpunkt des Ablaufes der Teilnahmeantragsfrist",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Ereignisses ist eine Fallfeststellung.",
+            "„Grundsätzlich“ lässt Ausnahmen offen; das Modell rechnet mit der Regel."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "certificateDate"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Certificates.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_sound",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_usable",
+              "AustrianLegalLean.BVergG2018.Certificates.authorization_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_checked",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_differs",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_irrelevant",
+              "AustrianLegalLean.BVergG2018.Certificates.deferred_day",
+              "AustrianLegalLean.BVergG2018.Certificates.late_without_content_fails",
+              "AustrianLegalLean.BVergG2018.Certificates.mem_situations",
+              "AustrianLegalLean.BVergG2018.Certificates.no_limit_never_too_old",
+              "AustrianLegalLean.BVergG2018.Certificates.old_law_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.readings_complete",
+              "AustrianLegalLean.BVergG2018.Certificates.statutory_limit_iff",
+              "AustrianLegalLean.BVergG2018.Certificates.timely_never_too_late",
+              "AustrianLegalLean.BVergG2018.Certificates.younger_never_worse",
+              "AustrianLegalLean.Date.daysInMonth_bounds",
+              "AustrianLegalLean.Date.inMonth_calendar",
+              "AustrianLegalLean.Date.le_plusMonths_iff",
+              "AustrianLegalLean.Date.minusMonths_le_of_le_plusMonths",
+              "AustrianLegalLean.Date.ordinal_inMonth",
+              "AustrianLegalLean.Date.plusMonths_mono"
+            ],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.79.1.z5.negotiated-no-notice",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": "5",
+          "excerpt": "beim Verhandlungsverfahren ohne vorherige Bekanntmachung grundsätzlich zum Zeitpunkt der Aufforderung zur Angebotsabgabe",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Ereignisses ist eine Fallfeststellung.",
+            "„Grundsätzlich“ lässt Ausnahmen offen; das Modell rechnet mit der Regel."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "certificateDate"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Certificates.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_sound",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_usable",
+              "AustrianLegalLean.BVergG2018.Certificates.authorization_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_checked",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_differs",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_irrelevant",
+              "AustrianLegalLean.BVergG2018.Certificates.deferred_day",
+              "AustrianLegalLean.BVergG2018.Certificates.late_without_content_fails",
+              "AustrianLegalLean.BVergG2018.Certificates.mem_situations",
+              "AustrianLegalLean.BVergG2018.Certificates.no_limit_never_too_old",
+              "AustrianLegalLean.BVergG2018.Certificates.old_law_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.readings_complete",
+              "AustrianLegalLean.BVergG2018.Certificates.statutory_limit_iff",
+              "AustrianLegalLean.BVergG2018.Certificates.timely_never_too_late",
+              "AustrianLegalLean.BVergG2018.Certificates.younger_never_worse",
+              "AustrianLegalLean.Date.daysInMonth_bounds",
+              "AustrianLegalLean.Date.inMonth_calendar",
+              "AustrianLegalLean.Date.le_plusMonths_iff",
+              "AustrianLegalLean.Date.minusMonths_le_of_le_plusMonths",
+              "AustrianLegalLean.Date.ordinal_inMonth",
+              "AustrianLegalLean.Date.plusMonths_mono"
+            ],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.79.1.z6.open-contest",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": "6",
+          "excerpt": "beim offenen Wettbewerb zum Zeitpunkt der Vorlage der Wettbewerbsarbeiten",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Ereignisses ist eine Fallfeststellung."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "certificateDate"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Certificates.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_sound",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_usable",
+              "AustrianLegalLean.BVergG2018.Certificates.authorization_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_checked",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_differs",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_irrelevant",
+              "AustrianLegalLean.BVergG2018.Certificates.deferred_day",
+              "AustrianLegalLean.BVergG2018.Certificates.late_without_content_fails",
+              "AustrianLegalLean.BVergG2018.Certificates.mem_situations",
+              "AustrianLegalLean.BVergG2018.Certificates.no_limit_never_too_old",
+              "AustrianLegalLean.BVergG2018.Certificates.old_law_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.readings_complete",
+              "AustrianLegalLean.BVergG2018.Certificates.statutory_limit_iff",
+              "AustrianLegalLean.BVergG2018.Certificates.timely_never_too_late",
+              "AustrianLegalLean.BVergG2018.Certificates.younger_never_worse",
+              "AustrianLegalLean.Date.daysInMonth_bounds",
+              "AustrianLegalLean.Date.inMonth_calendar",
+              "AustrianLegalLean.Date.le_plusMonths_iff",
+              "AustrianLegalLean.Date.minusMonths_le_of_le_plusMonths",
+              "AustrianLegalLean.Date.ordinal_inMonth",
+              "AustrianLegalLean.Date.plusMonths_mono"
+            ],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.79.1.z7.restricted-contest",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": "7",
+          "excerpt": "beim nicht offenen Wettbewerb zum Zeitpunkt des Ablaufes der Teilnahmeantragsfrist",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Ereignisses ist eine Fallfeststellung."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "certificateDate"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Certificates.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_sound",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_usable",
+              "AustrianLegalLean.BVergG2018.Certificates.authorization_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_checked",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_differs",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_irrelevant",
+              "AustrianLegalLean.BVergG2018.Certificates.deferred_day",
+              "AustrianLegalLean.BVergG2018.Certificates.late_without_content_fails",
+              "AustrianLegalLean.BVergG2018.Certificates.mem_situations",
+              "AustrianLegalLean.BVergG2018.Certificates.no_limit_never_too_old",
+              "AustrianLegalLean.BVergG2018.Certificates.old_law_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.readings_complete",
+              "AustrianLegalLean.BVergG2018.Certificates.statutory_limit_iff",
+              "AustrianLegalLean.BVergG2018.Certificates.timely_never_too_late",
+              "AustrianLegalLean.BVergG2018.Certificates.younger_never_worse",
+              "AustrianLegalLean.Date.daysInMonth_bounds",
+              "AustrianLegalLean.Date.inMonth_calendar",
+              "AustrianLegalLean.Date.le_plusMonths_iff",
+              "AustrianLegalLean.Date.minusMonths_le_of_le_plusMonths",
+              "AustrianLegalLean.Date.ordinal_inMonth",
+              "AustrianLegalLean.Date.plusMonths_mono"
+            ],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.79.1.z8.invited-contest",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": "8",
+          "excerpt": "beim geladenen Wettbewerb zum Zeitpunkt der Aufforderung zur Vorlage von Wettbewerbsarbeiten",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Ereignisses ist eine Fallfeststellung."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "certificateDate"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Certificates.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_sound",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_usable",
+              "AustrianLegalLean.BVergG2018.Certificates.authorization_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_checked",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_differs",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_irrelevant",
+              "AustrianLegalLean.BVergG2018.Certificates.deferred_day",
+              "AustrianLegalLean.BVergG2018.Certificates.late_without_content_fails",
+              "AustrianLegalLean.BVergG2018.Certificates.mem_situations",
+              "AustrianLegalLean.BVergG2018.Certificates.no_limit_never_too_old",
+              "AustrianLegalLean.BVergG2018.Certificates.old_law_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.readings_complete",
+              "AustrianLegalLean.BVergG2018.Certificates.statutory_limit_iff",
+              "AustrianLegalLean.BVergG2018.Certificates.timely_never_too_late",
+              "AustrianLegalLean.BVergG2018.Certificates.younger_never_worse",
+              "AustrianLegalLean.Date.daysInMonth_bounds",
+              "AustrianLegalLean.Date.inMonth_calendar",
+              "AustrianLegalLean.Date.le_plusMonths_iff",
+              "AustrianLegalLean.Date.minusMonths_le_of_le_plusMonths",
+              "AustrianLegalLean.Date.ordinal_inMonth",
+              "AustrianLegalLean.Date.plusMonths_mono"
+            ],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.79.1.z9.framework",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": "9",
+          "excerpt": "bei der Rahmenvereinbarung zum jeweils relevanten Zeitpunkt gemäß der gewählten Verfahrensart zum Abschluss der Rahmenvereinbarung gemäß Z 1 bis 5 sowie zum Zeitpunkt der Zuschlagserteilung",
+          "status": "documented",
+          "premises": [
+            "Nicht modelliert: Hier gelten mehrere Zeitpunkte."
+          ],
+          "formalizationLinks": {
+            "leanRules": [],
+            "leanTheorems": [],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.79.1.z10.dynamic-purchasing",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": "10",
+          "excerpt": "beim dynamischen Beschaffungssystem zum Zeitpunkt der Zulassung zum dynamischen Beschaffungssystem sowie zum Zeitpunkt jeder gesonderten Aufforderung zur Angebotsabgabe gemäß § 162",
+          "status": "documented",
+          "premises": [
+            "Nicht modelliert: Hier gelten mehrere Zeitpunkte."
+          ],
+          "formalizationLinks": {
+            "leanRules": [],
+            "leanTheorems": [],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.79.2.reliability-and-capacity",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Abweichend von Abs. 1 muss die Eignung hinsichtlich der Zuverlässigkeit und Leistungsfähigkeit gemäß § 80 Abs. 1 Z 2 bis 4",
+          "status": "modeled",
+          "premises": [
+            "Die Befugnis (§ 80 Abs. 1 Z 1) ist nicht genannt."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "certificateDate"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Certificates.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_sound",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_usable",
+              "AustrianLegalLean.BVergG2018.Certificates.authorization_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_checked",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_differs",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_irrelevant",
+              "AustrianLegalLean.BVergG2018.Certificates.deferred_day",
+              "AustrianLegalLean.BVergG2018.Certificates.late_without_content_fails",
+              "AustrianLegalLean.BVergG2018.Certificates.mem_situations",
+              "AustrianLegalLean.BVergG2018.Certificates.no_limit_never_too_old",
+              "AustrianLegalLean.BVergG2018.Certificates.old_law_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.readings_complete",
+              "AustrianLegalLean.BVergG2018.Certificates.statutory_limit_iff",
+              "AustrianLegalLean.BVergG2018.Certificates.timely_never_too_late",
+              "AustrianLegalLean.BVergG2018.Certificates.younger_never_worse",
+              "AustrianLegalLean.Date.daysInMonth_bounds",
+              "AustrianLegalLean.Date.inMonth_calendar",
+              "AustrianLegalLean.Date.le_plusMonths_iff",
+              "AustrianLegalLean.Date.minusMonths_le_of_le_plusMonths",
+              "AustrianLegalLean.Date.ordinal_inMonth",
+              "AustrianLegalLean.Date.plusMonths_mono"
+            ],
+            "caseIds": [
+              "N-BF-spät",
+              "N-BF-spät-Inhalt",
+              "N-SR-spät-Frist",
+              "N-SR-spät-neu"
+            ]
+          }
+        },
+        {
+          "id": "bvergg2018.79.2.z1.submission-period",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": "1",
+          "excerpt": "spätestens zum Zeitpunkt des Ablaufes der für die Vorlage oder Vervollständigung von Nachweisen gemäß § 80 Abs. 3 gesetzten Frist",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Ereignisses ist eine Fallfeststellung."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "certificateDate"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Certificates.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_sound",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_usable",
+              "AustrianLegalLean.BVergG2018.Certificates.authorization_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_checked",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_differs",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_irrelevant",
+              "AustrianLegalLean.BVergG2018.Certificates.deferred_day",
+              "AustrianLegalLean.BVergG2018.Certificates.late_without_content_fails",
+              "AustrianLegalLean.BVergG2018.Certificates.mem_situations",
+              "AustrianLegalLean.BVergG2018.Certificates.no_limit_never_too_old",
+              "AustrianLegalLean.BVergG2018.Certificates.old_law_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.readings_complete",
+              "AustrianLegalLean.BVergG2018.Certificates.statutory_limit_iff",
+              "AustrianLegalLean.BVergG2018.Certificates.timely_never_too_late",
+              "AustrianLegalLean.BVergG2018.Certificates.younger_never_worse",
+              "AustrianLegalLean.Date.daysInMonth_bounds",
+              "AustrianLegalLean.Date.inMonth_calendar",
+              "AustrianLegalLean.Date.le_plusMonths_iff",
+              "AustrianLegalLean.Date.minusMonths_le_of_le_plusMonths",
+              "AustrianLegalLean.Date.ordinal_inMonth",
+              "AustrianLegalLean.Date.plusMonths_mono"
+            ],
+            "caseIds": [
+              "N-BF-spät",
+              "N-BF-spät-Inhalt",
+              "N-SR-spät-Frist",
+              "N-SR-spät-neu"
+            ]
+          }
+        },
+        {
+          "id": "bvergg2018.79.2.z2.database-access",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": "2",
+          "excerpt": "spätestens zum Zeitpunkt des Zugriffes des öffentlichen Auftraggebers auf eine Datenbank gemäß § 80 Abs. 5",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Ereignisses ist eine Fallfeststellung."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "certificateDate"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Certificates.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_sound",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_usable",
+              "AustrianLegalLean.BVergG2018.Certificates.authorization_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_checked",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_differs",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_irrelevant",
+              "AustrianLegalLean.BVergG2018.Certificates.deferred_day",
+              "AustrianLegalLean.BVergG2018.Certificates.late_without_content_fails",
+              "AustrianLegalLean.BVergG2018.Certificates.mem_situations",
+              "AustrianLegalLean.BVergG2018.Certificates.no_limit_never_too_old",
+              "AustrianLegalLean.BVergG2018.Certificates.old_law_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.readings_complete",
+              "AustrianLegalLean.BVergG2018.Certificates.statutory_limit_iff",
+              "AustrianLegalLean.BVergG2018.Certificates.timely_never_too_late",
+              "AustrianLegalLean.BVergG2018.Certificates.younger_never_worse",
+              "AustrianLegalLean.Date.daysInMonth_bounds",
+              "AustrianLegalLean.Date.inMonth_calendar",
+              "AustrianLegalLean.Date.le_plusMonths_iff",
+              "AustrianLegalLean.Date.minusMonths_le_of_le_plusMonths",
+              "AustrianLegalLean.Date.ordinal_inMonth",
+              "AustrianLegalLean.Date.plusMonths_mono"
+            ],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.79.2.z3.defect-period",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": "3",
+          "excerpt": "spätestens zum Zeitpunkt des Ablaufes der für die Mängelbehebung betreffend die Eignung gesetzten Frist",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Ereignisses ist eine Fallfeststellung."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "certificateDate"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Certificates.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_sound",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_usable",
+              "AustrianLegalLean.BVergG2018.Certificates.authorization_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_checked",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_differs",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_irrelevant",
+              "AustrianLegalLean.BVergG2018.Certificates.deferred_day",
+              "AustrianLegalLean.BVergG2018.Certificates.late_without_content_fails",
+              "AustrianLegalLean.BVergG2018.Certificates.mem_situations",
+              "AustrianLegalLean.BVergG2018.Certificates.no_limit_never_too_old",
+              "AustrianLegalLean.BVergG2018.Certificates.old_law_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.readings_complete",
+              "AustrianLegalLean.BVergG2018.Certificates.statutory_limit_iff",
+              "AustrianLegalLean.BVergG2018.Certificates.timely_never_too_late",
+              "AustrianLegalLean.BVergG2018.Certificates.younger_never_worse",
+              "AustrianLegalLean.Date.daysInMonth_bounds",
+              "AustrianLegalLean.Date.inMonth_calendar",
+              "AustrianLegalLean.Date.le_plusMonths_iff",
+              "AustrianLegalLean.Date.minusMonths_le_of_le_plusMonths",
+              "AustrianLegalLean.Date.ordinal_inMonth",
+              "AustrianLegalLean.Date.plusMonths_mono"
+            ],
+            "caseIds": []
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "ris-brkons-bvergg2018-20261210",
+      "paragraph": "79",
+      "documentId": "NOR40206780",
+      "fileSha256": "d09a0a819baf85a61d33afb93c11918ec4cd4f0bc7a959c677ceffd1b65c38ea",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018alt.79.z1.open",
+          "absatz": null,
+          "satz": 1,
+          "nummer": "1",
+          "excerpt": "beim offenen Verfahren zum Zeitpunkt der Angebotsöffnung",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Ereignisses ist eine Fallfeststellung.",
+            "Frühere Fassung, in Kraft bis 28.2.2026; für vorher eingeleitete Verfahren weiter anzuwenden."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "certificateDate"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Certificates.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_sound",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_usable",
+              "AustrianLegalLean.BVergG2018.Certificates.authorization_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_checked",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_differs",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_irrelevant",
+              "AustrianLegalLean.BVergG2018.Certificates.deferred_day",
+              "AustrianLegalLean.BVergG2018.Certificates.late_without_content_fails",
+              "AustrianLegalLean.BVergG2018.Certificates.mem_situations",
+              "AustrianLegalLean.BVergG2018.Certificates.no_limit_never_too_old",
+              "AustrianLegalLean.BVergG2018.Certificates.old_law_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.readings_complete",
+              "AustrianLegalLean.BVergG2018.Certificates.statutory_limit_iff",
+              "AustrianLegalLean.BVergG2018.Certificates.timely_never_too_late",
+              "AustrianLegalLean.BVergG2018.Certificates.younger_never_worse",
+              "AustrianLegalLean.Date.daysInMonth_bounds",
+              "AustrianLegalLean.Date.inMonth_calendar",
+              "AustrianLegalLean.Date.le_plusMonths_iff",
+              "AustrianLegalLean.Date.minusMonths_le_of_le_plusMonths",
+              "AustrianLegalLean.Date.ordinal_inMonth",
+              "AustrianLegalLean.Date.plusMonths_mono"
+            ],
+            "caseIds": [
+              "N-SR-Schaltjahr",
+              "N-SR-spät-alt"
+            ]
+          }
+        },
+        {
+          "id": "bvergg2018alt.79.z2.restricted-notice",
+          "absatz": null,
+          "satz": 1,
+          "nummer": "2",
+          "excerpt": "beim nicht offenen Verfahren mit vorheriger Bekanntmachung zum Zeitpunkt des Ablaufes der Teilnahmeantragsfrist",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Ereignisses ist eine Fallfeststellung.",
+            "Frühere Fassung, in Kraft bis 28.2.2026; für vorher eingeleitete Verfahren weiter anzuwenden."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "certificateDate"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Certificates.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_sound",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_usable",
+              "AustrianLegalLean.BVergG2018.Certificates.authorization_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_checked",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_differs",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_irrelevant",
+              "AustrianLegalLean.BVergG2018.Certificates.deferred_day",
+              "AustrianLegalLean.BVergG2018.Certificates.late_without_content_fails",
+              "AustrianLegalLean.BVergG2018.Certificates.mem_situations",
+              "AustrianLegalLean.BVergG2018.Certificates.no_limit_never_too_old",
+              "AustrianLegalLean.BVergG2018.Certificates.old_law_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.readings_complete",
+              "AustrianLegalLean.BVergG2018.Certificates.statutory_limit_iff",
+              "AustrianLegalLean.BVergG2018.Certificates.timely_never_too_late",
+              "AustrianLegalLean.BVergG2018.Certificates.younger_never_worse",
+              "AustrianLegalLean.Date.daysInMonth_bounds",
+              "AustrianLegalLean.Date.inMonth_calendar",
+              "AustrianLegalLean.Date.le_plusMonths_iff",
+              "AustrianLegalLean.Date.minusMonths_le_of_le_plusMonths",
+              "AustrianLegalLean.Date.ordinal_inMonth",
+              "AustrianLegalLean.Date.plusMonths_mono"
+            ],
+            "caseIds": [
+              "N-NO-Teilnahme"
+            ]
+          }
+        },
+        {
+          "id": "bvergg2018alt.79.z3.restricted-no-notice",
+          "absatz": null,
+          "satz": 1,
+          "nummer": "3",
+          "excerpt": "beim nicht offenen Verfahren ohne vorherige Bekanntmachung zum Zeitpunkt der Aufforderung zur Angebotsabgabe",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Ereignisses ist eine Fallfeststellung.",
+            "Frühere Fassung, in Kraft bis 28.2.2026; für vorher eingeleitete Verfahren weiter anzuwenden."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "certificateDate"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Certificates.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_sound",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_usable",
+              "AustrianLegalLean.BVergG2018.Certificates.authorization_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_checked",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_differs",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_irrelevant",
+              "AustrianLegalLean.BVergG2018.Certificates.deferred_day",
+              "AustrianLegalLean.BVergG2018.Certificates.late_without_content_fails",
+              "AustrianLegalLean.BVergG2018.Certificates.mem_situations",
+              "AustrianLegalLean.BVergG2018.Certificates.no_limit_never_too_old",
+              "AustrianLegalLean.BVergG2018.Certificates.old_law_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.readings_complete",
+              "AustrianLegalLean.BVergG2018.Certificates.statutory_limit_iff",
+              "AustrianLegalLean.BVergG2018.Certificates.timely_never_too_late",
+              "AustrianLegalLean.BVergG2018.Certificates.younger_never_worse",
+              "AustrianLegalLean.Date.daysInMonth_bounds",
+              "AustrianLegalLean.Date.inMonth_calendar",
+              "AustrianLegalLean.Date.le_plusMonths_iff",
+              "AustrianLegalLean.Date.minusMonths_le_of_le_plusMonths",
+              "AustrianLegalLean.Date.ordinal_inMonth",
+              "AustrianLegalLean.Date.plusMonths_mono"
+            ],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018alt.79.z4.negotiated-notice",
+          "absatz": null,
+          "satz": 1,
+          "nummer": "4",
+          "excerpt": "beim Verhandlungsverfahren mit vorheriger Bekanntmachung, beim wettbewerblichen Dialog und bei der Innovationspartnerschaft grundsätzlich zum Zeitpunkt des Ablaufes der Teilnahmeantragsfrist",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Ereignisses ist eine Fallfeststellung.",
+            "„Grundsätzlich“ lässt Ausnahmen offen; das Modell rechnet mit der Regel.",
+            "Frühere Fassung, in Kraft bis 28.2.2026; für vorher eingeleitete Verfahren weiter anzuwenden."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "certificateDate"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Certificates.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_sound",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_usable",
+              "AustrianLegalLean.BVergG2018.Certificates.authorization_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_checked",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_differs",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_irrelevant",
+              "AustrianLegalLean.BVergG2018.Certificates.deferred_day",
+              "AustrianLegalLean.BVergG2018.Certificates.late_without_content_fails",
+              "AustrianLegalLean.BVergG2018.Certificates.mem_situations",
+              "AustrianLegalLean.BVergG2018.Certificates.no_limit_never_too_old",
+              "AustrianLegalLean.BVergG2018.Certificates.old_law_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.readings_complete",
+              "AustrianLegalLean.BVergG2018.Certificates.statutory_limit_iff",
+              "AustrianLegalLean.BVergG2018.Certificates.timely_never_too_late",
+              "AustrianLegalLean.BVergG2018.Certificates.younger_never_worse",
+              "AustrianLegalLean.Date.daysInMonth_bounds",
+              "AustrianLegalLean.Date.inMonth_calendar",
+              "AustrianLegalLean.Date.le_plusMonths_iff",
+              "AustrianLegalLean.Date.minusMonths_le_of_le_plusMonths",
+              "AustrianLegalLean.Date.ordinal_inMonth",
+              "AustrianLegalLean.Date.plusMonths_mono"
+            ],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018alt.79.z5.negotiated-no-notice",
+          "absatz": null,
+          "satz": 1,
+          "nummer": "5",
+          "excerpt": "beim Verhandlungsverfahren ohne vorherige Bekanntmachung grundsätzlich zum Zeitpunkt der Aufforderung zur Angebotsabgabe",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Ereignisses ist eine Fallfeststellung.",
+            "„Grundsätzlich“ lässt Ausnahmen offen; das Modell rechnet mit der Regel.",
+            "Frühere Fassung, in Kraft bis 28.2.2026; für vorher eingeleitete Verfahren weiter anzuwenden."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "certificateDate"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Certificates.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_sound",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_usable",
+              "AustrianLegalLean.BVergG2018.Certificates.authorization_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_checked",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_differs",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_irrelevant",
+              "AustrianLegalLean.BVergG2018.Certificates.deferred_day",
+              "AustrianLegalLean.BVergG2018.Certificates.late_without_content_fails",
+              "AustrianLegalLean.BVergG2018.Certificates.mem_situations",
+              "AustrianLegalLean.BVergG2018.Certificates.no_limit_never_too_old",
+              "AustrianLegalLean.BVergG2018.Certificates.old_law_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.readings_complete",
+              "AustrianLegalLean.BVergG2018.Certificates.statutory_limit_iff",
+              "AustrianLegalLean.BVergG2018.Certificates.timely_never_too_late",
+              "AustrianLegalLean.BVergG2018.Certificates.younger_never_worse",
+              "AustrianLegalLean.Date.daysInMonth_bounds",
+              "AustrianLegalLean.Date.inMonth_calendar",
+              "AustrianLegalLean.Date.le_plusMonths_iff",
+              "AustrianLegalLean.Date.minusMonths_le_of_le_plusMonths",
+              "AustrianLegalLean.Date.ordinal_inMonth",
+              "AustrianLegalLean.Date.plusMonths_mono"
+            ],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018alt.79.z6.open-contest",
+          "absatz": null,
+          "satz": 1,
+          "nummer": "6",
+          "excerpt": "beim offenen Wettbewerb zum Zeitpunkt der Vorlage der Wettbewerbsarbeiten",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Ereignisses ist eine Fallfeststellung.",
+            "Frühere Fassung, in Kraft bis 28.2.2026; für vorher eingeleitete Verfahren weiter anzuwenden."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "certificateDate"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Certificates.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_sound",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_usable",
+              "AustrianLegalLean.BVergG2018.Certificates.authorization_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_checked",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_differs",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_irrelevant",
+              "AustrianLegalLean.BVergG2018.Certificates.deferred_day",
+              "AustrianLegalLean.BVergG2018.Certificates.late_without_content_fails",
+              "AustrianLegalLean.BVergG2018.Certificates.mem_situations",
+              "AustrianLegalLean.BVergG2018.Certificates.no_limit_never_too_old",
+              "AustrianLegalLean.BVergG2018.Certificates.old_law_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.readings_complete",
+              "AustrianLegalLean.BVergG2018.Certificates.statutory_limit_iff",
+              "AustrianLegalLean.BVergG2018.Certificates.timely_never_too_late",
+              "AustrianLegalLean.BVergG2018.Certificates.younger_never_worse",
+              "AustrianLegalLean.Date.daysInMonth_bounds",
+              "AustrianLegalLean.Date.inMonth_calendar",
+              "AustrianLegalLean.Date.le_plusMonths_iff",
+              "AustrianLegalLean.Date.minusMonths_le_of_le_plusMonths",
+              "AustrianLegalLean.Date.ordinal_inMonth",
+              "AustrianLegalLean.Date.plusMonths_mono"
+            ],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018alt.79.z7.restricted-contest",
+          "absatz": null,
+          "satz": 1,
+          "nummer": "7",
+          "excerpt": "beim nicht offenen Wettbewerb zum Zeitpunkt des Ablaufes der Teilnahmeantragsfrist",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Ereignisses ist eine Fallfeststellung.",
+            "Frühere Fassung, in Kraft bis 28.2.2026; für vorher eingeleitete Verfahren weiter anzuwenden."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "certificateDate"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Certificates.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_sound",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_usable",
+              "AustrianLegalLean.BVergG2018.Certificates.authorization_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_checked",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_differs",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_irrelevant",
+              "AustrianLegalLean.BVergG2018.Certificates.deferred_day",
+              "AustrianLegalLean.BVergG2018.Certificates.late_without_content_fails",
+              "AustrianLegalLean.BVergG2018.Certificates.mem_situations",
+              "AustrianLegalLean.BVergG2018.Certificates.no_limit_never_too_old",
+              "AustrianLegalLean.BVergG2018.Certificates.old_law_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.readings_complete",
+              "AustrianLegalLean.BVergG2018.Certificates.statutory_limit_iff",
+              "AustrianLegalLean.BVergG2018.Certificates.timely_never_too_late",
+              "AustrianLegalLean.BVergG2018.Certificates.younger_never_worse",
+              "AustrianLegalLean.Date.daysInMonth_bounds",
+              "AustrianLegalLean.Date.inMonth_calendar",
+              "AustrianLegalLean.Date.le_plusMonths_iff",
+              "AustrianLegalLean.Date.minusMonths_le_of_le_plusMonths",
+              "AustrianLegalLean.Date.ordinal_inMonth",
+              "AustrianLegalLean.Date.plusMonths_mono"
+            ],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018alt.79.z8.invited-contest",
+          "absatz": null,
+          "satz": 1,
+          "nummer": "8",
+          "excerpt": "beim geladenen Wettbewerb zum Zeitpunkt der Aufforderung zur Vorlage von Wettbewerbsarbeiten",
+          "status": "modeled",
+          "premises": [
+            "Der Tag des Ereignisses ist eine Fallfeststellung.",
+            "Frühere Fassung, in Kraft bis 28.2.2026; für vorher eingeleitete Verfahren weiter anzuwenden."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "certificateDate"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Certificates.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_sound",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_usable",
+              "AustrianLegalLean.BVergG2018.Certificates.authorization_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_checked",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_differs",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_irrelevant",
+              "AustrianLegalLean.BVergG2018.Certificates.deferred_day",
+              "AustrianLegalLean.BVergG2018.Certificates.late_without_content_fails",
+              "AustrianLegalLean.BVergG2018.Certificates.mem_situations",
+              "AustrianLegalLean.BVergG2018.Certificates.no_limit_never_too_old",
+              "AustrianLegalLean.BVergG2018.Certificates.old_law_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.readings_complete",
+              "AustrianLegalLean.BVergG2018.Certificates.statutory_limit_iff",
+              "AustrianLegalLean.BVergG2018.Certificates.timely_never_too_late",
+              "AustrianLegalLean.BVergG2018.Certificates.younger_never_worse",
+              "AustrianLegalLean.Date.daysInMonth_bounds",
+              "AustrianLegalLean.Date.inMonth_calendar",
+              "AustrianLegalLean.Date.le_plusMonths_iff",
+              "AustrianLegalLean.Date.minusMonths_le_of_le_plusMonths",
+              "AustrianLegalLean.Date.ordinal_inMonth",
+              "AustrianLegalLean.Date.plusMonths_mono"
+            ],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018alt.79.z9.framework",
+          "absatz": null,
+          "satz": 1,
+          "nummer": "9",
+          "excerpt": "bei der Rahmenvereinbarung zum jeweils relevanten Zeitpunkt gemäß der gewählten Verfahrensart zum Abschluss der Rahmenvereinbarung gemäß Z 1 bis 5 sowie zum Zeitpunkt der Zuschlagserteilung",
+          "status": "documented",
+          "premises": [
+            "Nicht modelliert: Hier gelten mehrere Zeitpunkte.",
+            "Frühere Fassung, in Kraft bis 28.2.2026; für vorher eingeleitete Verfahren weiter anzuwenden."
+          ],
+          "formalizationLinks": {
+            "leanRules": [],
+            "leanTheorems": [],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018alt.79.z10.dynamic-purchasing",
+          "absatz": null,
+          "satz": 1,
+          "nummer": "10",
+          "excerpt": "beim dynamischen Beschaffungssystem zum Zeitpunkt der Zulassung zum dynamischen Beschaffungssystem sowie zum Zeitpunkt jeder gesonderten Aufforderung zur Angebotsabgabe gemäß § 162",
+          "status": "documented",
+          "premises": [
+            "Nicht modelliert: Hier gelten mehrere Zeitpunkte.",
+            "Frühere Fassung, in Kraft bis 28.2.2026; für vorher eingeleitete Verfahren weiter anzuwenden."
+          ],
+          "formalizationLinks": {
+            "leanRules": [],
+            "leanTheorems": [],
+            "caseIds": []
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "ris-brkons-bvergg2018-20261210",
+      "paragraph": "80",
+      "documentId": "NOR40276065",
+      "fileSha256": "b9a942b6485544758f9568e6323dc85a8e7c3a2650ace2d6e76c5d26042499cb",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.80.1.authority-determines-evidence",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der öffentliche Auftraggeber hat festzulegen, mit welchen Nachweisen gemäß den §§ 81 bis 87 ein Unternehmer, der an einem Vergabeverfahren teilnimmt, seine",
+          "status": "documented",
+          "premises": [
+            "Das Gesetz nennt für diese Nachweise kein Höchstalter; ein Höchstalter der Ausschreibung ist Angabe des Falls."
+          ],
+          "formalizationLinks": {
+            "leanRules": [],
+            "leanTheorems": [],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.80.3.evidence-before-award",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "hat der öffentliche Auftraggeber vor Zuschlagserteilung die Vorlage der festgelegten Nachweise vom Zuschlagsempfänger bzw. von der bzw. den Parteien der Rahmenvereinbarung jedenfalls zu verlangen",
+          "status": "documented",
+          "premises": [
+            "Nicht modelliert: Pflicht zur Nachforderung im Oberschwellenbereich."
+          ],
+          "formalizationLinks": {
+            "leanRules": [],
+            "leanTheorems": [],
+            "caseIds": []
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "ris-brkons-bvergg2018-20261210",
+      "paragraph": "81",
+      "documentId": "NOR40215340",
+      "fileSha256": "75e11f68b20e819fbd075e14890482d95702a8bc1a380df3cdd28ad0c5efe1ef",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.81.1.register",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die Vorlage einer Urkunde über die Eintragung des Unternehmers im betreffenden in Anhang IX angeführten Berufs- oder Handelsregister des Sitzstaates",
+          "status": "documented",
+          "premises": [
+            "Das Gesetz nennt kein Höchstalter."
+          ],
+          "formalizationLinks": {
+            "leanRules": [],
+            "leanTheorems": [],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018.81.2.six-months",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Diese Auskunft darf nicht älter als sechs Monate sein.",
+          "status": "modeled",
+          "premises": [
+            "Der Bezugstag der sechs Monate ist nicht genannt; drei Lesarten sind codiert (Review-Bogen L18)."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "certificateDate"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Certificates.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_sound",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_usable",
+              "AustrianLegalLean.BVergG2018.Certificates.authorization_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_checked",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_differs",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_irrelevant",
+              "AustrianLegalLean.BVergG2018.Certificates.deferred_day",
+              "AustrianLegalLean.BVergG2018.Certificates.late_without_content_fails",
+              "AustrianLegalLean.BVergG2018.Certificates.mem_situations",
+              "AustrianLegalLean.BVergG2018.Certificates.no_limit_never_too_old",
+              "AustrianLegalLean.BVergG2018.Certificates.old_law_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.readings_complete",
+              "AustrianLegalLean.BVergG2018.Certificates.statutory_limit_iff",
+              "AustrianLegalLean.BVergG2018.Certificates.timely_never_too_late",
+              "AustrianLegalLean.BVergG2018.Certificates.younger_never_worse",
+              "AustrianLegalLean.Date.daysInMonth_bounds",
+              "AustrianLegalLean.Date.inMonth_calendar",
+              "AustrianLegalLean.Date.le_plusMonths_iff",
+              "AustrianLegalLean.Date.minusMonths_le_of_le_plusMonths",
+              "AustrianLegalLean.Date.ordinal_inMonth",
+              "AustrianLegalLean.Date.plusMonths_mono"
+            ],
+            "caseIds": [
+              "N-VS-alt"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "ris-brkons-bvergg2018-20261210",
+      "paragraph": "82",
+      "documentId": "NOR40276066",
+      "fileSha256": "b77949088262a3af94691eb06257c01510f38314f779637f71c820adbf4aa35d",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.82.2.z4.latest-social-insurance",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": "4",
+          "excerpt": "die letztgültige Kontobestätigung bzw. Unbedenklichkeitsbescheinigung des zuständigen Sozialversicherungsträgers",
+          "status": "modeled",
+          "premises": [
+            "Was „letztgültig“ bedeutet, sagt das Gesetz nicht; beide Lesarten sind codiert (Review-Bogen L20)."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "certificateDate"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Certificates.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_sound",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_usable",
+              "AustrianLegalLean.BVergG2018.Certificates.authorization_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_checked",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_differs",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_irrelevant",
+              "AustrianLegalLean.BVergG2018.Certificates.deferred_day",
+              "AustrianLegalLean.BVergG2018.Certificates.late_without_content_fails",
+              "AustrianLegalLean.BVergG2018.Certificates.mem_situations",
+              "AustrianLegalLean.BVergG2018.Certificates.no_limit_never_too_old",
+              "AustrianLegalLean.BVergG2018.Certificates.old_law_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.readings_complete",
+              "AustrianLegalLean.BVergG2018.Certificates.statutory_limit_iff",
+              "AustrianLegalLean.BVergG2018.Certificates.timely_never_too_late",
+              "AustrianLegalLean.BVergG2018.Certificates.younger_never_worse",
+              "AustrianLegalLean.Date.daysInMonth_bounds",
+              "AustrianLegalLean.Date.inMonth_calendar",
+              "AustrianLegalLean.Date.le_plusMonths_iff",
+              "AustrianLegalLean.Date.minusMonths_le_of_le_plusMonths",
+              "AustrianLegalLean.Date.ordinal_inMonth",
+              "AustrianLegalLean.Date.plusMonths_mono"
+            ],
+            "caseIds": [
+              "N-SV-neueste",
+              "N-SV-überholt"
+            ]
+          }
+        },
+        {
+          "id": "bvergg2018.82.2.z4.latest-tax-arrears",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": "4",
+          "excerpt": "die letztgültige Rückstandsbescheinigung gemäß § 229a der Bundesabgabenordnung",
+          "status": "modeled",
+          "premises": [
+            "Was „letztgültig“ bedeutet, sagt das Gesetz nicht; beide Lesarten sind codiert (Review-Bogen L20)."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "certificateDate"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Certificates.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_sound",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_usable",
+              "AustrianLegalLean.BVergG2018.Certificates.authorization_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_checked",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_differs",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_irrelevant",
+              "AustrianLegalLean.BVergG2018.Certificates.deferred_day",
+              "AustrianLegalLean.BVergG2018.Certificates.late_without_content_fails",
+              "AustrianLegalLean.BVergG2018.Certificates.mem_situations",
+              "AustrianLegalLean.BVergG2018.Certificates.no_limit_never_too_old",
+              "AustrianLegalLean.BVergG2018.Certificates.old_law_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.readings_complete",
+              "AustrianLegalLean.BVergG2018.Certificates.statutory_limit_iff",
+              "AustrianLegalLean.BVergG2018.Certificates.timely_never_too_late",
+              "AustrianLegalLean.BVergG2018.Certificates.younger_never_worse",
+              "AustrianLegalLean.Date.daysInMonth_bounds",
+              "AustrianLegalLean.Date.inMonth_calendar",
+              "AustrianLegalLean.Date.le_plusMonths_iff",
+              "AustrianLegalLean.Date.minusMonths_le_of_le_plusMonths",
+              "AustrianLegalLean.Date.ordinal_inMonth",
+              "AustrianLegalLean.Date.plusMonths_mono"
+            ],
+            "caseIds": [
+              "N-RB-ungeklärt"
+            ]
+          }
+        },
+        {
+          "id": "bvergg2018.82.3.six-months",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Diese Auskünfte dürfen nicht älter als sechs Monate sein.",
+          "status": "modeled",
+          "premises": [
+            "Der Bezugstag der sechs Monate ist nicht genannt; drei Lesarten sind codiert (Review-Bogen L18)."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "certificateDate"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Certificates.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_sound",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_usable",
+              "AustrianLegalLean.BVergG2018.Certificates.authorization_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_checked",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_differs",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_irrelevant",
+              "AustrianLegalLean.BVergG2018.Certificates.deferred_day",
+              "AustrianLegalLean.BVergG2018.Certificates.late_without_content_fails",
+              "AustrianLegalLean.BVergG2018.Certificates.mem_situations",
+              "AustrianLegalLean.BVergG2018.Certificates.no_limit_never_too_old",
+              "AustrianLegalLean.BVergG2018.Certificates.old_law_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.readings_complete",
+              "AustrianLegalLean.BVergG2018.Certificates.statutory_limit_iff",
+              "AustrianLegalLean.BVergG2018.Certificates.timely_never_too_late",
+              "AustrianLegalLean.BVergG2018.Certificates.younger_never_worse",
+              "AustrianLegalLean.Date.daysInMonth_bounds",
+              "AustrianLegalLean.Date.inMonth_calendar",
+              "AustrianLegalLean.Date.le_plusMonths_iff",
+              "AustrianLegalLean.Date.minusMonths_le_of_le_plusMonths",
+              "AustrianLegalLean.Date.ordinal_inMonth",
+              "AustrianLegalLean.Date.plusMonths_mono"
+            ],
+            "caseIds": [
+              "N-VS-Bezugstag",
+              "N-VS-frisch",
+              "N-VS-offen"
+            ]
+          }
+        },
+        {
+          "id": "bvergg2018.82.4.declaration-before-authority",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "eine Bescheinigung über eine eidesstattliche Erklärung oder eine entsprechende, vor einer dafür zuständigen Gerichts- oder Verwaltungsbehörde, vor einem Notar oder vor einer dafür zuständigen Berufsorganisation des Herkunftslandes des Unternehmers abgegebene Erklärung",
+          "status": "documented",
+          "premises": [
+            "Nicht modelliert: Ersatz, wenn der Herkunftsstaat die Nachweise nicht ausstellt."
+          ],
+          "formalizationLinks": {
+            "leanRules": [],
+            "leanTheorems": [],
+            "caseIds": []
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "ris-brkons-bvergg2018-20261210",
+      "paragraph": "82",
+      "documentId": "NOR40206783",
+      "fileSha256": "cf750d2dc8955260283b8045e13e1fc1ad70108db75498f6740857ef1e82ebad",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018alt.82.2.z4.latest-social-insurance",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": "4",
+          "excerpt": "die letztgültige Kontobestätigung bzw. Unbedenklichkeitsbescheinigung des zuständigen Sozialversicherungsträgers",
+          "status": "modeled",
+          "premises": [
+            "Was „letztgültig“ bedeutet, sagt das Gesetz nicht; beide Lesarten sind codiert (Review-Bogen L20).",
+            "Frühere Fassung, in Kraft bis 28.2.2026; für vorher eingeleitete Verfahren weiter anzuwenden."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "certificateDate"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Certificates.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_sound",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_usable",
+              "AustrianLegalLean.BVergG2018.Certificates.authorization_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_checked",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_differs",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_irrelevant",
+              "AustrianLegalLean.BVergG2018.Certificates.deferred_day",
+              "AustrianLegalLean.BVergG2018.Certificates.late_without_content_fails",
+              "AustrianLegalLean.BVergG2018.Certificates.mem_situations",
+              "AustrianLegalLean.BVergG2018.Certificates.no_limit_never_too_old",
+              "AustrianLegalLean.BVergG2018.Certificates.old_law_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.readings_complete",
+              "AustrianLegalLean.BVergG2018.Certificates.statutory_limit_iff",
+              "AustrianLegalLean.BVergG2018.Certificates.timely_never_too_late",
+              "AustrianLegalLean.BVergG2018.Certificates.younger_never_worse",
+              "AustrianLegalLean.Date.daysInMonth_bounds",
+              "AustrianLegalLean.Date.inMonth_calendar",
+              "AustrianLegalLean.Date.le_plusMonths_iff",
+              "AustrianLegalLean.Date.minusMonths_le_of_le_plusMonths",
+              "AustrianLegalLean.Date.ordinal_inMonth",
+              "AustrianLegalLean.Date.plusMonths_mono"
+            ],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018alt.82.2.z4.latest-tax-arrears",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": "4",
+          "excerpt": "die letztgültige Rückstandsbescheinigung gemäß § 229a der Bundesabgabenordnung",
+          "status": "modeled",
+          "premises": [
+            "Was „letztgültig“ bedeutet, sagt das Gesetz nicht; beide Lesarten sind codiert (Review-Bogen L20).",
+            "Frühere Fassung, in Kraft bis 28.2.2026; für vorher eingeleitete Verfahren weiter anzuwenden."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "certificateDate"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Certificates.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_sound",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_usable",
+              "AustrianLegalLean.BVergG2018.Certificates.authorization_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_checked",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_differs",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_irrelevant",
+              "AustrianLegalLean.BVergG2018.Certificates.deferred_day",
+              "AustrianLegalLean.BVergG2018.Certificates.late_without_content_fails",
+              "AustrianLegalLean.BVergG2018.Certificates.mem_situations",
+              "AustrianLegalLean.BVergG2018.Certificates.no_limit_never_too_old",
+              "AustrianLegalLean.BVergG2018.Certificates.old_law_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.readings_complete",
+              "AustrianLegalLean.BVergG2018.Certificates.statutory_limit_iff",
+              "AustrianLegalLean.BVergG2018.Certificates.timely_never_too_late",
+              "AustrianLegalLean.BVergG2018.Certificates.younger_never_worse",
+              "AustrianLegalLean.Date.daysInMonth_bounds",
+              "AustrianLegalLean.Date.inMonth_calendar",
+              "AustrianLegalLean.Date.le_plusMonths_iff",
+              "AustrianLegalLean.Date.minusMonths_le_of_le_plusMonths",
+              "AustrianLegalLean.Date.ordinal_inMonth",
+              "AustrianLegalLean.Date.plusMonths_mono"
+            ],
+            "caseIds": []
+          }
+        },
+        {
+          "id": "bvergg2018alt.82.3.six-months",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Diese Auskünfte dürfen nicht älter als sechs Monate sein.",
+          "status": "modeled",
+          "premises": [
+            "Der Bezugstag der sechs Monate ist nicht genannt; drei Lesarten sind codiert (Review-Bogen L18).",
+            "Frühere Fassung, in Kraft bis 28.2.2026; für vorher eingeleitete Verfahren weiter anzuwenden."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "certificateDate"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Certificates.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_sound",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_usable",
+              "AustrianLegalLean.BVergG2018.Certificates.authorization_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_checked",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_differs",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_irrelevant",
+              "AustrianLegalLean.BVergG2018.Certificates.deferred_day",
+              "AustrianLegalLean.BVergG2018.Certificates.late_without_content_fails",
+              "AustrianLegalLean.BVergG2018.Certificates.mem_situations",
+              "AustrianLegalLean.BVergG2018.Certificates.no_limit_never_too_old",
+              "AustrianLegalLean.BVergG2018.Certificates.old_law_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.readings_complete",
+              "AustrianLegalLean.BVergG2018.Certificates.statutory_limit_iff",
+              "AustrianLegalLean.BVergG2018.Certificates.timely_never_too_late",
+              "AustrianLegalLean.BVergG2018.Certificates.younger_never_worse",
+              "AustrianLegalLean.Date.daysInMonth_bounds",
+              "AustrianLegalLean.Date.inMonth_calendar",
+              "AustrianLegalLean.Date.le_plusMonths_iff",
+              "AustrianLegalLean.Date.minusMonths_le_of_le_plusMonths",
+              "AustrianLegalLean.Date.ordinal_inMonth",
+              "AustrianLegalLean.Date.plusMonths_mono"
+            ],
+            "caseIds": []
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "ris-brkons-bvergg2018-20261210",
+      "paragraph": "376",
+      "documentId": "NOR40276156",
+      "fileSha256": "45e9640817814b38c3b360ae7de71c80f7b8aa9876637f618ce34d2ebc026c84",
+      "role": "mvp",
+      "statements": [
+        {
+          "id": "bvergg2018.376.6.z5.a.initiated",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": "5",
+          "buchstabe": "a",
+          "excerpt": "Bereits eingeleitete Vergabeverfahren sind nach der zum Zeitpunkt der Einleitung des jeweiligen Vergabeverfahrens geltenden Rechtslage zu Ende zu führen.",
+          "status": "modeled",
+          "premises": [
+            "Die neuen Fassungen der §§ 46, 47, 79, 80 und 82 gelten seit 1.3.2026 (RIS). Der Tag der Einleitung ist eine Fallfeststellung."
+          ],
+          "formalizationLinks": {
+            "leanRules": [
+              "certificateDate"
+            ],
+            "leanTheorems": [
+              "AustrianLegalLean.BVergG2018.Certificates.assess_open_witness",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_sound",
+              "AustrianLegalLean.BVergG2018.Certificates.assess_usable",
+              "AustrianLegalLean.BVergG2018.Certificates.authorization_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_checked",
+              "AustrianLegalLean.BVergG2018.Certificates.certificate_cases_ids_unique",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_differs",
+              "AustrianLegalLean.BVergG2018.Certificates.counting_irrelevant",
+              "AustrianLegalLean.BVergG2018.Certificates.deferred_day",
+              "AustrianLegalLean.BVergG2018.Certificates.late_without_content_fails",
+              "AustrianLegalLean.BVergG2018.Certificates.mem_situations",
+              "AustrianLegalLean.BVergG2018.Certificates.no_limit_never_too_old",
+              "AustrianLegalLean.BVergG2018.Certificates.old_law_never_deferred",
+              "AustrianLegalLean.BVergG2018.Certificates.readings_complete",
+              "AustrianLegalLean.BVergG2018.Certificates.statutory_limit_iff",
+              "AustrianLegalLean.BVergG2018.Certificates.timely_never_too_late",
+              "AustrianLegalLean.BVergG2018.Certificates.younger_never_worse",
+              "AustrianLegalLean.Date.daysInMonth_bounds",
+              "AustrianLegalLean.Date.inMonth_calendar",
+              "AustrianLegalLean.Date.le_plusMonths_iff",
+              "AustrianLegalLean.Date.minusMonths_le_of_le_plusMonths",
+              "AustrianLegalLean.Date.ordinal_inMonth",
+              "AustrianLegalLean.Date.plusMonths_mono"
+            ],
+            "caseIds": [
+              "N-BF-spät",
+              "N-BF-spät-Inhalt",
+              "N-DV-alt",
+              "N-NO-Teilnahme",
+              "N-RB-ungeklärt",
+              "N-SR-3M",
+              "N-SR-3M+1",
+              "N-SR-Monatsende",
+              "N-SR-Schaltjahr",
+              "N-SR-alt",
+              "N-SR-spät-Frist",
+              "N-SR-spät-alt",
+              "N-SR-spät-neu",
+              "N-SR-undatiert",
+              "N-SV-neueste",
+              "N-SV-überholt",
+              "N-VS-Bezugstag",
+              "N-VS-alt",
+              "N-VS-frisch",
+              "N-VS-offen"
             ]
           }
         }

@@ -116,6 +116,8 @@ lake exe legal-demo --rechner > "$scratch_dir/rechner.json"
 node scripts/check_rechner.js "$scratch_dir/rechner.json"
 lake exe legal-demo --mietrechner > "$scratch_dir/mietrechner.json"
 node scripts/check_mietrechner.js "$scratch_dir/mietrechner.json"
+# Regeltabelle zum Datum von Eignungsnachweisen für andere Programme.
+lake exe legal-demo --nachweisregeln | python3 -m json.tool --no-ensure-ascii --indent 1 > "$staged/nachweisregeln.json"
 python3 - "$staged" "$scratch_dir/rechner.json" "$scratch_dir/mietrechner.json" <<'PY'
 from pathlib import Path
 import json, sys

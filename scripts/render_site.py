@@ -488,6 +488,15 @@ def render(demo, manifest, inventories, axioms, as_of):
                    + "".join(f'<div class="reason">{e(reason)}</div>' for reason in case["finding"]["reasons"]))
                   for case in leases]
 
+    certificates = demo["certificateCases"]
+    certificate_open = sum(case["finding"]["status"] == "open" for case in certificates)
+    certificate_badge = {True: "unter", False: "ober", None: "open"}
+    certificate_rows = [(f'<code>{e(case["id"])}</code>', e(case["description"]),
+                         e(day(case["issued"])) if case["issued"] else "–", e(day(case["decisiveDay"])),
+                         f'<span class="badge {certificate_badge[case["finding"]["fits"]]}">{e(case["finding"]["text"])}</span>'
+                         + "".join(f'<div class="reason">{e(reason)}</div>' for reason in case["finding"]["reasons"]))
+                        for case in certificates]
+
     source_rows = []
     for item in norm_sets:
         inventory = inventories.get(item["id"], {})
@@ -568,6 +577,7 @@ Wie wir prüfen: <a href="#querverweise">Querverweise</a>.</p>
 {table(["Was", "Format", "Wofür"], [
  ("Schwellenwerte je Zeitraum und Auftragslage", '<a href="../../reports/rechner.json">JSON</a>', "eigene Werkzeuge; jeder Betrag mit Kennung seiner Quelle"),
  ("Mindestbefristung nach § 29 MRG je Zeitraum", '<a href="../../reports/mietrechner.json">JSON</a>', "eigene Werkzeuge; mit Kennung der Quellen"),
+ ("Datum von Eignungsnachweisen: Regeln, offene Lesarten, Fälle", '<a href="../../reports/nachweisregeln.json">JSON</a>', "Prüfprogramme für Angebote; jede Regel mit Kennung der Quelle"),
  (f"{len(cases)} Fälle und {len(lots)} Lose mit Ergebnis", '<a href="../../reports/demo.json">JSON</a>', "Vergleich mit eigenen Ergebnissen, auch von KI-Systemen"),
  (f"{len(finding_rows)} Befunde", '<a href="../../results/faults.csv">CSV</a>, <a href="../../results/faults.jsonl">JSONL</a>', "gemeinsames Format von awesome-formal-law"),
  ("Regeln und Beweise", '<a href="https://github.com/devskale/lean4austrianlaw">Lean 4 auf GitHub</a>', "prüfen, übernehmen, erweitern"),
@@ -633,6 +643,14 @@ jeden in Betracht kommenden Schwellenwert und jeden Wert des Intervalls gleich l
 Losen unter der Losgrenze (Bauaufträge 1 000 000 Euro, sonst 80 000 Euro), sofern ihr Wert 20 % des Gesamtwerts nicht übersteigt.</p>
 <div class="lotgrid">{''.join(lot_sections)}</div>
 
+<h2 id="nachweisalter">Vergaberecht: Wie alt darf ein Nachweis sein?</h2>
+<p>Für Nachweise, die Bieter vorlegen (Strafregister, Firmenbuch, Kontobestätigung, Rückstandsbescheinigung), nennt das BVergG 2018 kein Höchstalter; es kommt aus der Ausschreibung.
+Sechs Monate gelten nur für Auskünfte aus den Verwaltungsstrafevidenzen, die der Auftraggeber selbst einholt (§ 81 Abs. 2, § 82 Abs. 3), und nicht bei Direktvergaben.
+Maßgeblich ist der Tag, an dem die Eignung vorliegen muss, im offenen Verfahren die Angebotsöffnung. Seit 1.3.2026 kann er für Zuverlässigkeit und Leistungsfähigkeit später liegen (§ 79 Abs. 2), für die Befugnis nicht.</p>
+<p>{len(certificates)} Fälle, davon {certificate_open} offen. Offen bleibt ein Fall, wenn vier vertretbare Lesarten oder ungeklärte Tatsachen zu verschiedenen Ergebnissen führen.</p>
+{table(["Fall", "Sachverhalt", "ausgestellt", "maßgeblicher Tag", "Ergebnis"], certificate_rows, numeric=(2, 3))}
+<p class="reason">{e(demo["certificateScope"])} Keine Rechtsberatung. Die Lesarten stehen im <a href="review-bogen.html">Review-Bogen</a> (L17 bis L20); Regeln und Fälle maschinenlesbar in {link("reports/nachweisregeln.json")}.</p>
+
 <h2 id="befristung">Mietrecht: Mindestbefristung</h2>
 <p>Endet ein befristeter Mietvertrag mit Ablauf der Zeit, oder gilt er als unbefristet? Bei Wohnungen verlangt § 29 MRG Schriftform und mindestens drei Jahre.
 Für Befristungen, die seit 1.1.2026 vereinbart werden, sind es fünf Jahre, wenn der Vermieter Unternehmer ist. {len(leases)} Fälle, davon {lease_open} offen.</p>
@@ -695,7 +713,7 @@ Bei Ehrlichkeit und Nachvollziehbarkeit sind wir gleichauf oder besser, bei Umfa
  ("Inventare", "Alle Gesetze in Lean geprüft: eindeutige Schlüssel, aufsteigende und lückenlose Paragraphennummern, Status."),
  ("Aussagen", f"{len(statements)} Aussagen in §§ {', '.join(paragraphs[:-1])} und {paragraphs[-1] if len(paragraphs) > 1 else paragraphs[0]} BVergG 2018, in den Schwellenwert-Kundmachungen und in §§ 29 und 49k MRG mit Fundstelle und Quellausschnitt; {len(modeled)} an Regeln gebunden, {len(statements) - len(modeled)} nur dokumentiert."),
  ("Schwellenwerte", f"§ 12 Abs. 1 mit den Fußnoten Anm. 1 bis 3: {checked_facts} Einträge, jeder Betrag im Wortlaut nachgewiesen; Stichtagsabhängigkeit bewiesen. Lean liest Stichtag und Betrag selbst aus dem Wortlaut der Fußnoten und der Kundmachungen; ein Satz zeigt, dass die Tabelle dem Gelesenen gleicht."),
- ("Gegenprobe", f"Zweite Schwellenwert-Funktion in Lean, für jeden gültigen Tag gleich der ersten (bewiesen). Ein Python-Skript liest die Beträge aus dem Quellenmanifest und rechnet {len(demo['thresholds'])} Tabellenzeilen, {len(cases)} Fälle, {len(lots)} Lose und {len(leases)} Mietfälle unabhängig von Lean nach; alle Ergebnisse stimmen überein. Beide Fassungen stammen von derselben Hand."),
+ ("Gegenprobe", f"Zweite Schwellenwert-Funktion in Lean, für jeden gültigen Tag gleich der ersten (bewiesen). Ein Python-Skript liest die Beträge aus dem Quellenmanifest und rechnet {len(demo['thresholds'])} Tabellenzeilen, {len(cases)} Fälle, {len(lots)} Lose, {len(leases)} Mietfälle und {len(certificates)} Nachweisfälle unabhängig von Lean nach; alle Ergebnisse stimmen überein. Beide Fassungen stammen von derselben Hand."),
  ("Bereich", "§ 12 Abs. 1 und 3: Ober- und Unterschwellenbereich, erschöpfend und gegenseitig ausschließend, Grenzfälle „mindestens“ und „nicht erreicht“."),
  ("Schätzung", "§ 13 Abs. 1 und 3, § 15 Abs. 1, § 16 Abs. 2: Wert ohne Umsatzsteuer, Stichtag der Schätzung, 12- und 48-Monats-Grenzen."),
  ("Lose", "§ 14 Abs. 3 und 4, § 15 Abs. 4 und 5, § 16 Abs. 5 und 6: Kumulierung, Losgrenzen, 20-%-Grenze ohne Rundung."),
@@ -780,7 +798,7 @@ Die Tabellen zeigen die gebundenen Paragraphen, die durch die Novelle BGBl. I Nr
         f"<p>{group}</p><ul>" + "".join(f'<li><a href="#{mark}">{e(label)}</a></li>' for mark, label in entries) + "</ul>"
         for group, entries in [
             ("Ergebnisse", [("stand", "Stand"), ("methodik-kurz", "Methodik in Kürze"), ("schwellenwerte", "Schwellenwerte"), ("faelle", "Fälle"),
-                            ("lose", "Lose"), ("befristung", "Mietrecht"), ("fremde-befunde", "Fremde Befunde"), ("grenzen", "Grenzen"),
+                            ("lose", "Lose"), ("nachweisalter", "Alter von Nachweisen"), ("befristung", "Mietrecht"), ("fremde-befunde", "Fremde Befunde"), ("grenzen", "Grenzen"),
                             ("vergleich", "Vergleich"), ("ausblick", "Ausblick")]),
             ("Nachweise", [("pruefung", "Was geprüft ist"), ("schaetzung", "Schätzung"), ("quellen", "Quellen"),
                            ("querverweise", "Querverweise"), ("aussagen", "Aussagen"), ("nachweise", "Sätze"),

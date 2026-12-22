@@ -6,7 +6,7 @@ import AustrianLegalLean.Statutes.Inventory
 open AustrianLegalLean AustrianLegalLean.Inventory
 
 private def usage : String :=
-  "Verwendung: lake exe legal-demo [--json | --rechner | --mietrechner | --case FALL-ID [--json] | --los LOSFALL-ID [--json] | --miete MIETFALL-ID [--json] | --inventory QUELL-ID DATEI]"
+  "Verwendung: lake exe legal-demo [--json | --rechner | --mietrechner | --case FALL-ID [--json] | --los LOSFALL-ID [--json] | --miete MIETFALL-ID [--json] | --nachweis NACHWEISFALL-ID [--json] | --nachweisregeln | --inventory QUELL-ID DATEI]"
 
 private def checkInventory (sourceId path : String) : IO UInt32 := do
   let data ← IO.FS.readFile path
@@ -29,6 +29,9 @@ def main (args : List String) : IO UInt32 := do
     return 0
   | ["--mietrechner"] =>
     IO.println Mietrechner.json
+    return 0
+  | ["--nachweisregeln"] =>
+    IO.println Report.certificateRulesJson
     return 0
   | ["--case", id] | ["--case", id, "--json"] =>
     match BVergG2018.cases.find? (·.id == id) with
@@ -63,12 +66,24 @@ def main (args : List String) : IO UInt32 := do
     | none =>
       IO.eprintln ("Unbekannte Mietfall-ID: " ++ id)
       return 2
+  | ["--nachweis", id] | ["--nachweis", id, "--json"] =>
+    match BVergG2018.Certificates.certificateCases.find? (·.id == id) with
+    | some c =>
+      if args.contains "--json" then
+        IO.println (Report.certificateCaseJson c)
+      else
+        IO.println (Report.certificateCaseText c)
+      return 0
+    | none =>
+      IO.eprintln ("Unbekannte Nachweisfall-ID: " ++ id)
+      return 2
   | [] =>
     IO.println Report.summary
     IO.println ""
     BVergG2018.cases.forM (fun c => do IO.println (Report.caseText c); IO.println "")
     BVergG2018.lotCases.forM (fun c => do IO.println (Report.lotCaseText c); IO.println "")
     MRG.leaseCases.forM (fun c => do IO.println (Report.leaseCaseText c); IO.println "")
+    BVergG2018.Certificates.certificateCases.forM (fun c => do IO.println (Report.certificateCaseText c); IO.println "")
     IO.println usage
     return 0
   | ["--help"] =>

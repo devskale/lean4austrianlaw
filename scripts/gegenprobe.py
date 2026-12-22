@@ -12,6 +12,7 @@ Fehler, den beide Fassungen teilen, etwa eine falsche Lesart des Gesetzes.
 
 Verwendung: python3 scripts/gegenprobe.py [demo.json]
 """
+import calendar
 import datetime
 import json
 import re
@@ -138,6 +139,72 @@ def expect_lease(rules, last_old_day, case):
     return results.pop() if len(results) == 1 else None
 
 
+def excerpt_index():
+    manifest = json.loads((ROOT / "sources/manifest.json").read_text())
+    return {s["id"]: s["excerpt"] for section in manifest["sections"] for s in section["statements"]}
+
+
+def shift(day, months):
+    """Monate verschieben; fehlt der Tag im Zielmonat, gilt dessen letzter Tag."""
+    index = day.year * 12 + day.month - 1 + months
+    year, month = index // 12, index % 12 + 1
+    return datetime.date(year, month, min(day.day, calendar.monthrange(year, month)[1]))
+
+
+def certificate_rules():
+    """Höchstalter und Verweise der §§ 81 und 82 BVergG 2018, aus dem Wortlaut gelesen."""
+    excerpts = excerpt_index()
+    months = {re.search(r"nicht älter als (\w+) Monate", excerpts[i])[1] for i in
+              ("bvergg2018.81.2.six-months", "bvergg2018.82.3.six-months", "bvergg2018alt.82.3.six-months")}
+    if months != {"sechs"}:
+        raise SystemExit("BVergG 2018 §§ 81 und 82 nennen verschiedene Höchstalter")
+    for i in ("bvergg2018.46.1.exclusive", "bvergg2018.47.1.exclusive"):
+        listed = excerpts[i].split("4. Teil")[0]
+        numbers = [int(n) for n in re.findall(r"(?<![\d.])\d+(?= Abs|, |$)", listed)]
+        if any(78 <= n <= 87 for n in numbers):
+            raise SystemExit(f"{i}: die §§ 78 bis 87 gelten auch für Direktvergaben")
+    if "Befugnis" in excerpts["bvergg2018.79.2.reliability-and-capacity"]:
+        raise SystemExit("§ 79 Abs. 2 nennt die Befugnis")
+    return 6
+
+
+def expect_certificate(statutory, case):
+    """Jede Beleglage in jeder Lesart durchspielen; ein Ergebnis gilt nur, wenn es einheitlich ist."""
+    try:
+        day = {key: datetime.date.fromisoformat(case[key]) if case[key] else None
+               for key in ("initiatedOn", "eventOn", "laterOn", "checkedOn", "awardOn", "issued", "limitOn")}
+    except ValueError:
+        return None
+    direct = case["procedure"].startswith("directAward")
+    obtained = not direct and case["kind"] in ("wageRecord", "penaltyRecord")
+    decisive = day["eventOn"]
+    if day["laterOn"] and day["initiatedOn"] >= datetime.date(2026, 3, 1) and not direct \
+            and case["kind"] not in ("authorization", "wageRecord"):
+        decisive = day["laterOn"]
+    if decisive.isoformat() != case["decisiveDay"]:
+        return "maßgeblicher Tag weicht ab"
+    issued = day["issued"]
+    if issued is None or day["initiatedOn"] < datetime.date(2020, 1, 1) or day["eventOn"] < day["initiatedOn"] \
+            or (day["laterOn"] and day["laterOn"] < day["eventOn"]) or (day["awardOn"] and day["awardOn"] < decisive) \
+            or (obtained and not (day["checkedOn"] and day["awardOn"])):
+        return None
+    def young(months, on):
+        return {shift(on, -months) <= issued, on <= shift(issued, months)}
+    if obtained:
+        results = {ok and issued <= day["awardOn"] for on in (decisive, day["checkedOn"], day["awardOn"])
+                   for ok in young(statutory, on)}
+        return results.pop() if len(results) == 1 else None
+    values = {"yes": {True}, "no": {False}}
+    either = {True, False}
+    age = young(case["limitMonths"], day["limitOn"] or decisive) if case["limitMonths"] is not None else {True}
+    timely = {True} if issued <= decisive else {False} | values.get(case["covers"], either)
+    latest = {True}
+    if not direct and case["kind"] in ("socialInsurance", "taxArrears"):
+        latest = values.get(case["newest"], either) | values.get(case["accurate"], either)
+    results = {a and t and n for a in age for t in timely for n in latest}
+    return results.pop() if len(results) == 1 else None
+
+
 def outcome(finding):
     return finding["range"] if finding["status"] == "certain" else None
 
@@ -187,10 +254,16 @@ def main():
             errors.append(f"Mietfall {case['id']}: {result or 'offen'} erwartet, "
                           f"Lean meldet {case['finding']['effect'] or 'offen'}")
 
+    statutory = certificate_rules()
+    for case in demo["certificateCases"]:
+        result = expect_certificate(statutory, case)
+        if result != case["finding"]["fits"]:
+            errors.append(f"Nachweisfall {case['id']}: {result} erwartet, Lean meldet {case['finding']['fits']}")
+
     if errors:
         print("\n".join(errors), file=sys.stderr)
         raise SystemExit(1)
-    print(f"Gegenprobe: {len(expected)} Tabellenzeilen, {len(demo['cases'])} Fälle, {lots_checked} Lose und {len(demo['leaseCases'])} Mietfälle "
+    print(f"Gegenprobe: {len(expected)} Tabellenzeilen, {len(demo['cases'])} Fälle, {lots_checked} Lose, {len(demo['leaseCases'])} Mietfälle und {len(demo['certificateCases'])} Nachweisfälle "
           "unabhängig nachgerechnet, alle Ergebnisse stimmen mit Lean überein.")
 
 

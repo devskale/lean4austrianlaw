@@ -1,12 +1,12 @@
 # Review-Bogen: Lesarten für die juristische Durchsicht
 
-Stand: 21. Dezember 2026. Dieser Bogen listet jede Stelle, an der das Modell den Gesetzestext auslegt oder eine Annahme trifft. Er ist die Vorlage für eine Durchsicht durch eine Juristin oder einen Juristen; eine solche Durchsicht hat bisher nicht stattgefunden.
+Stand: 22. Dezember 2026. Dieser Bogen listet jede Stelle, an der das Modell den Gesetzestext auslegt oder eine Annahme trifft. Er ist die Vorlage für eine Durchsicht durch eine Juristin oder einen Juristen; eine solche Durchsicht hat bisher nicht stattgefunden.
 
 **So ist der Bogen zu lesen:** Der Wortlaut ist wörtlich aus dem archivierten RIS-Dokument übernommen; ein Skript prüft bei jedem Gesamtlauf, dass er mit dem Quellenmanifest übereinstimmt. Unter jedem Punkt steht, was das Modell daraus macht, welche andere Lesart wir sehen, und was davon abhängt. Der Lean-Beweis sichert nur, dass das Modell unter der angegebenen Lesart richtig rechnet.
 
 **Was wir erbitten:** je Punkt ein Ergebnis (zutreffend, anders zu lesen, strittig), möglichst mit Beleg aus Kommentar oder Rechtsprechung. Rückmeldungen nimmt das [Issue-Verzeichnis](https://github.com/devskale/lean4austrianlaw/issues) entgegen.
 
-L1 bis L13 betreffen das Vergaberecht: L2, L3, L5 und L6 entscheiden Fälle, L9 bis L11 betreffen nur die Beispiele zur Schätzung. L14 bis L16 betreffen die Mindestbefristung im Mietrecht.
+L1 bis L13 betreffen die Schwellenwerte: L2, L3, L5 und L6 entscheiden Fälle, L9 bis L11 betreffen nur die Beispiele zur Schätzung. L14 bis L16 betreffen die Mindestbefristung im Mietrecht, L17 bis L20 das Datum von Eignungsnachweisen im Vergaberecht.
 
 ## L1. „mindestens“ und „nicht erreicht“
 
@@ -285,6 +285,82 @@ Wortlaut [mrg2009.29.3.b.statutory-renewal]: „gelten einmalig als auf drei Jah
 - **Auswirkung:** Alle vor 2026 befristeten Verträge mit Unternehmern, die ab 2026 stillschweigend weiterlaufen. Kein Fall rechnet damit, nur die Funktion.
 - **In Lean:** `statutoryRenewalMonths`, `statutory_renewal_eq_minimum`.
 - **Frage an die Durchsicht:** Gibt es dazu Entscheidungen? Nach dem Wortlaut gilt die gesetzliche Erneuerung auch für Geschäftsräume; trifft das zu?
+
+Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
+
+## L17. Höchstalter: Zählweise am Monatsende
+
+§ 67 BVergG 2018, RIS-Dokument `NOR40206768`:
+
+Wortlaut [bvergg2018.67.regulation-1182-71]: „findet auf Fristen die Verordnung (EWG, EURATOM) Nr. 1182/71 zur Festlegung der Regeln für die Fristen, Daten und Termine, ABl. Nr. L 124 vom 08.06.1971 S. 1, Anwendung“
+
+- **Unsere Lesart:** Beide Zählweisen sind codiert. Rückwärts: Der Ausstellungstag darf nicht vor dem Tag liegen, der die Monate vor dem Bezugstag liegt. Vorwärts: Die Monate ab dem Ausstellungstag dürfen am Bezugstag nicht abgelaufen sein. Genau sechs Monate sind nicht „älter als“ sechs Monate.
+- **Andere mögliche Lesart:** Die Verlängerung einer Frist, die an einem Samstag, Sonntag oder Feiertag endet (Art. 3 Abs. 4 der Verordnung), ist nicht codiert. Sie käme nur bei Vorwärtszählung in Betracht. Offen ist auch, ob ein Höchstalter überhaupt eine „Frist“ im Sinn des § 67 ist.
+- **Auswirkung:** Nur am Monatsende, etwa am 31.8.2026: Ein Nachweis vom 28.2.2026 ist rückwärts gezählt rechtzeitig, vorwärts nicht. Fall `N-SR-Monatsende` bleibt offen.
+- **In Lean:** `withinMonths`, `counting_irrelevant`, `counting_differs`, `Date.le_plusMonths_iff`.
+- **Frage an die Durchsicht:** Ist ein Höchstalter eine Frist nach der Verordnung 1182/71, und welche Zählweise folgt daraus?
+
+Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
+
+## L18. Bezugstag der sechs Monate
+
+§ 81 BVergG 2018 Abs. 2, RIS-Dokument `NOR40215340`:
+
+Wortlaut [bvergg2018.81.2.six-months]: „Diese Auskunft darf nicht älter als sechs Monate sein.“
+
+§ 82 BVergG 2018 Abs. 3, RIS-Dokument `NOR40276066`:
+
+Wortlaut [bvergg2018.82.3.six-months]: „Diese Auskünfte dürfen nicht älter als sechs Monate sein.“
+
+- **Unsere Lesart:** Das Gesetz sagt nicht, an welchem Tag die Auskunft höchstens sechs Monate alt sein darf. Codiert sind der Eignungszeitpunkt, der Tag der Prüfung und der Tag des Zuschlags. Die Frist trifft nur Auskünfte, die der Auftraggeber selbst einholt; für Nachweise der Bieter nennt das Gesetz kein Höchstalter. Das bestätigen die Erläuterungen (RV 69 BlgNR 26. GP zu §§ 81 und 82): Der Auftraggeber hat bekanntzugeben, wie alt Nachweise sein dürfen.
+- **Andere mögliche Lesart:** Die sechs Monate als allgemeiner Maßstab für alle Nachweise. Dafür sehen wir keinen Anhalt.
+- **Auswirkung:** Fall `N-VS-Bezugstag` bleibt offen. Bei Direktvergaben gelten die §§ 78 bis 87 nicht (§ 46 Abs. 1, § 47 Abs. 1), die sechs Monate daher auch nicht.
+- **In Lean:** `statutoryMonths`, `statutory_limit_iff`, `AgeDay`, `no_limit_never_too_old`.
+- **Frage an die Durchsicht:** Auf welchen Tag stellt die Praxis ab?
+
+Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
+
+## L19. Nachweis nach dem maßgeblichen Tag ausgestellt
+
+§ 79 BVergG 2018 Abs. 1 Z 1, RIS-Dokument `NOR40276064`:
+
+Wortlaut [bvergg2018.79.1.z1.open]: „beim offenen Verfahren zum Zeitpunkt der Angebotsöffnung“
+
+§ 79 BVergG 2018 Abs. 2, RIS-Dokument `NOR40276064`:
+
+Wortlaut [bvergg2018.79.2.reliability-and-capacity]: „Abweichend von Abs. 1 muss die Eignung hinsichtlich der Zuverlässigkeit und Leistungsfähigkeit gemäß § 80 Abs. 1 Z 2 bis 4“
+
+§ 79 BVergG 2018 Abs. 2 Z 1, RIS-Dokument `NOR40276064`:
+
+Wortlaut [bvergg2018.79.2.z1.submission-period]: „spätestens zum Zeitpunkt des Ablaufes der für die Vorlage oder Vervollständigung von Nachweisen gemäß § 80 Abs. 3 gesetzten Frist“
+
+§ 376 BVergG 2018 Abs. 6 (zu BGBl. I Nr. 8/2026) Z 5 lit. a, RIS-Dokument `NOR40276156`:
+
+Wortlaut [bvergg2018.376.6.z5.a.initiated]: „Bereits eingeleitete Vergabeverfahren sind nach der zum Zeitpunkt der Einleitung des jeweiligen Vergabeverfahrens geltenden Rechtslage zu Ende zu führen.“
+
+- **Unsere Lesart:** Zwei Lesarten sind codiert. Streng: Schon das spätere Datum schadet; so BVwG 19.2.2020, W187 2227326-2 (unter Berufung auf VwGH 24.2.2010, 2005/04/0253). Nach dem Inhalt: Der Nachweis genügt, wenn er den Zustand am maßgeblichen Tag belegt; so LVwG Steiermark 24.9.2014, LVwG 443.15-4395/2014, das dieselbe Entscheidung des VwGH anders liest. Beide Entscheidungen haben wir im RIS gelesen, die des VwGH nur in diesen Zitaten. Belegt der Nachweis den Tag nicht, scheidet er nach beiden Lesarten aus.
+- **Seit 1.3.2026:** Für Zuverlässigkeit und Leistungsfähigkeit kann der maßgebliche Tag nach § 79 Abs. 2 später liegen (Fristende nach § 80 Abs. 3, Datenbankabfrage, Ende der Frist zur Mängelbehebung). Das gilt nicht für die Befugnis und nicht für vorher eingeleitete Verfahren. Dass die Auskunft nach § 81 Abs. 2 wie die Befugnis behandelt wird, folgt aus ihrer Stellung in § 81.
+- **Auswirkung:** Fälle `N-SR-spät-alt`, `N-SR-spät-neu`, `N-SR-spät-Frist`, `N-BF-spät`, `N-BF-spät-Inhalt`. Das Modell prüft nicht, ob die Eignung später wieder verloren ging; nach den Erläuterungen darf sie das nicht.
+- **In Lean:** `decisiveDay`, `authorization_never_deferred`, `old_law_never_deferred`, `late_without_content_fails`.
+- **Frage an die Durchsicht:** Welche Ansicht hat sich durchgesetzt? Entfallen beim Fristende nach § 79 Abs. 2 die Bedenken gegen spätere Nachweise ganz?
+
+Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
+
+## L20. „letztgültig“
+
+§ 82 BVergG 2018 Abs. 2 Z 4, RIS-Dokument `NOR40276066`:
+
+Wortlaut [bvergg2018.82.2.z4.latest-social-insurance]: „die letztgültige Kontobestätigung bzw. Unbedenklichkeitsbescheinigung des zuständigen Sozialversicherungsträgers“
+
+§ 82 BVergG 2018 Abs. 2 Z 4, RIS-Dokument `NOR40276066`:
+
+Wortlaut [bvergg2018.82.2.z4.latest-tax-arrears]: „die letztgültige Rückstandsbescheinigung gemäß § 229a der Bundesabgabenordnung“
+
+- **Unsere Lesart:** Gesetz und Erläuterungen erklären den Begriff nicht. Codiert sind zwei Lesarten: die zuletzt ausgestellte Bescheinigung, oder eine, deren Inhalt am maßgeblichen Tag noch zutrifft.
+- **Andere mögliche Lesart:** „Letztgültig“ verlangt, dass die Bescheinigung selbst eine Erklärung des Trägers ist. Nach BVwG 27.1.2020, W273 2226338-2, ist ein Kontoauszug über einen vom Unternehmer gewählten Zeitraum keine „letztgültige Kontobestätigung“. Das betrifft den Inhalt und ist nicht modelliert.
+- **Auswirkung:** Fälle `N-SV-überholt` und `N-RB-ungeklärt` bleiben offen. Ein Alter in Monaten folgt aus dem Wort nicht, eine Geltung in die Zukunft auch nicht.
+- **In Lean:** `requiresLatest`, `Reading.newest`.
+- **Frage an die Durchsicht:** Gibt es eine Entscheidung zum zeitlichen Sinn des Begriffs?
 
 Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
 

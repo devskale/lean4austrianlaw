@@ -5,7 +5,7 @@ Quelle: `ris-brkons-bvergg2018-20261210`, 400 Dokumente der Fassung, Fassungsver
 | Datensatzart | Einträge | mit Text | ohne Text | aufgehoben | frühere Fassung | höchste Stammnummer | Quelle | MVP | Abhängigkeit | Schnittstelle | Struktur |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | document | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
-| paragraph | 380 | 380 | 0 | 0 | 0 | 382 | 375 | 5 | 0 | 0 | 0 |
+| paragraph | 380 | 380 | 0 | 0 | 0 | 382 | 367 | 13 | 0 | 0 | 0 |
 | annex | 19 | 18 | 1 | 0 | 0 | 0 | 19 | 0 | 0 | 0 | 0 |
 | provision | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | lapsed | 2 | 0 | 0 | 2 | 0 | 182 | 0 | 0 | 0 | 0 | 2 |
@@ -17,3 +17,13 @@ Gebundene Paragraphen mit Quellausschnitten im Manifest:
 - § 14 (`NOR40206715`, mvp, 6 Aussagen)
 - § 15 (`NOR40276039`, mvp, 9 Aussagen)
 - § 16 (`NOR40276040`, mvp, 7 Aussagen)
+- § 46 (`NOR40276048`, mvp, 2 Aussagen)
+- § 47 (`NOR40276049`, mvp, 2 Aussagen)
+- § 67 (`NOR40206768`, mvp, 1 Aussagen)
+- § 79 (`NOR40276064`, mvp, 14 Aussagen)
+- § 79 (`NOR40206780`, mvp, 10 Aussagen)
+- § 80 (`NOR40276065`, mvp, 2 Aussagen)
+- § 81 (`NOR40215340`, mvp, 2 Aussagen)
+- § 82 (`NOR40276066`, mvp, 4 Aussagen)
+- § 82 (`NOR40206783`, mvp, 3 Aussagen)
+- § 376 (`NOR40276156`, mvp, 1 Aussagen)

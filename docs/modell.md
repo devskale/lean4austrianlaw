@@ -49,6 +49,24 @@ Bei Losen einer Dienstleistung gemäß Anhang XVI kommt nur der Schwellenwert vo
 - Leasing, Miete, Pacht, Ratenkauf: bis zwölf Monate die Entgelte, darüber einschließlich Restwert, unbefristet oder unklar das 48-fache Monatsentgelt.
 - Dienstleistungen ohne Gesamtpreis: bis 48 Monaten der Laufzeitwert, sonst das 48-fache Monatsentgelt.
 
+## Datum von Eignungsnachweisen (§§ 46, 47, 79, 81, 82, 376 BVergG 2018)
+
+Frage: Ist ein Eignungsnachweis nach seinem Datum verwendbar?
+
+| Nachweis | Höchstalter | Woher |
+|---|---|---|
+| Auskünfte aus den Verwaltungsstrafevidenzen, vom Auftraggeber eingeholt | 6 Monate | § 81 Abs. 2, § 82 Abs. 3 |
+| Kontobestätigung, Rückstandsbescheinigung | keines im Gesetz, aber „letztgültig“ | § 82 Abs. 2 Z 4 |
+| Strafregister, Insolvenzdatei, Firmenbuch, GISA, Befugnis, Leistungsfähigkeit | keines im Gesetz | gegebenenfalls Ausschreibung |
+
+Bei Direktvergaben gelten die §§ 78 bis 87 nicht, also auch die sechs Monate nicht. Der maßgebliche Tag richtet sich nach der Verfahrensart (`Procedure.event`), im offenen Verfahren ist es die Angebotsöffnung. In Verfahren, die seit 1.3.2026 eingeleitet wurden, kann er nach § 79 Abs. 2 später liegen, für die Befugnis nie (`authorization_never_deferred`).
+
+Vier Fragen beantwortet das Gesetz nicht. Alle Lesarten sind codiert (`Reading`, Review-Bogen L17 bis L20): die Zählweise am Monatsende, der Bezugstag der sechs Monate, der Wert eines später ausgestellten Nachweises und die Bedeutung von „letztgültig“. Sicher ist ein Ergebnis nur, wenn es in jeder Lesart und für jeden vereinbaren Sachverhalt gleich lautet (`assess_sound`); offen nur, wenn beide Ergebnisse möglich sind (`assess_open_witness`).
+
+Nachgewiesen ist außerdem: Ohne Höchstalter in Gesetz oder Ausschreibung ist kein Nachweis zu alt (`no_limit_never_too_old`). Ein jüngerer Nachweis ist beim Alter nie schlechter (`younger_never_worse`). Die Zählweise ist nur von Belang, wenn es den Tag des Bezugstags im Zielmonat nicht gibt (`counting_irrelevant`).
+
+Nicht modelliert: Rahmenvereinbarungen und dynamische Beschaffungssysteme (mehrere Zeitpunkte), späterer Verlust der Eignung, Nachforderung fehlender Nachweise, Form und Unterschrift, Sektorenauftraggeber, Verfahren vor 2020.
+
 ## Mindestbefristung (§ 29 Abs. 1 Z 3, Abs. 3 und 4, § 49k Abs. 4 MRG)
 
 Frage: Endet ein befristeter Mietvertrag durch Zeitablauf, oder gilt er als unbefristet?
@@ -77,7 +95,7 @@ Nicht modelliert: ob § 29 MRG gilt (§ 1 MRG; Fallfeststellung), wer Unternehme
 
 ## Nachweise
 
-Die Ergebnisse aller Fälle und Lose sind durch `decide` geprüft (`cases_checked`, `lot_cases_checked`, `lease_cases_checked`). Die allgemeinen Sätze über Schwellenwerte, Bereich, Auswertung, Lose und Schätzung sind bewiesen; das Axiomprotokoll weist nur `propext`, `Quot.sound` und `Classical.choice` aus. Die Quellenbindung prüft ein Skript: Fundstelle jeder Aussage im XML, Betrag und Stichtag jedes Tabelleneintrags im Wortlaut, Regel- und Fallbezug jeder Aussagen gegen den Bericht.
+Die Ergebnisse aller Fälle und Lose sind durch `decide` geprüft (`cases_checked`, `lot_cases_checked`, `lease_cases_checked`, `certificate_cases_checked`). Die allgemeinen Sätze über Schwellenwerte, Bereich, Auswertung, Lose und Schätzung sind bewiesen; das Axiomprotokoll weist nur `propext`, `Quot.sound` und `Classical.choice` aus. Die Quellenbindung prüft ein Skript: Fundstelle jeder Aussage im XML, Betrag und Stichtag jedes Tabelleneintrags im Wortlaut, Regel- und Fallbezug jeder Aussagen gegen den Bericht.
 
 Die Schwellenwert-Tabelle ist zusätzlich in Lean selbst an den Wortlaut gebunden (`Wortlaut.lean`): Der Text der zwölf Fußnoten, der vier Kundmachungen und der vier Ziffern steht dort als Zeichenkette; Lean liest Stichtag und Betrag daraus, und die Sätze `kundmachungen_from_footnotes`, `kundmachungen_from_notices` und `statutory_from_text` zeigen, dass die gelesenen Zeilen der Tabelle gleichen. Ein Skript prüft, dass die Zeichenketten dem Manifest gleichen. Welche Fußnote zu welcher Ziffer gehört, steht nicht im Zitat und bleibt Lesart.
 
