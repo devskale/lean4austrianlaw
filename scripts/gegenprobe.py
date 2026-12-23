@@ -416,6 +416,36 @@ def expect_suitability(statutory, case):
     elif kind == "revision":
         results = set(options("deliverable")) if "deliverable" in facts else {
             "only": {True}, "newerSame": {True}, "newerChanged": {True, False}, "predecessorSheet": {False}}[facts["revision"]]
+    elif kind in ("route", "lastCall"):
+        routes = facts["routes"]
+        pick = lambda route, key: span.get(route[key], (True, False))
+        shown = [r for r in routes if r["way"] in ("document", "earlier") or (r["way"] == "register" and r["referred"])]
+        declared = [r for r in routes if r["way"] == "declaration"]
+        if kind == "lastCall":
+            results = {True} if shown or facts["asked"] or not declared else {False, facts["othersSubmitted"]}
+        else:
+            def outcomes(route):
+                way = route["way"]
+                if way == "document":
+                    return set(pick(route, "fitting"))
+                if way == "register":
+                    keys = ["reachable", "stored", "found"] + (["consent"] if route["personal"] else [])
+                    return {all(chosen) for chosen in itertools.product(*(pick(route, key) for key in keys))}
+                if way == "earlier":
+                    free = {route["aboveNow"] and route["aboveThen"] and all(chosen)
+                            for chosen in itertools.product(pick(route, "sameAuthority"), pick(route, "fitting"))}
+                    return free if route["named"] else free | {False}
+                simple = not route["european"]
+                allowed = pick(route, "admitted") if simple and route["aboveThreshold"] else (True,)
+                gap = simple and not route["licencesNamed"]
+                whole = (False,) if gap and route["forLicence"] else (True, False) if gap else (True,)
+                return {all(chosen) for chosen in itertools.product(allowed, pick(route, "specific"), whole)}
+            # Die Eigenerklärung zählt nur, solange kein Nachweis geführt, verlangt oder vor dem Zuschlag nötig ist.
+            counts = not (shown or facts["asked"] or facts["beforeAward"])
+            relevant = [r for r in routes if r["way"] != "declaration" or counts]
+            results = {any(chosen) for chosen in itertools.product(*map(outcomes, relevant))}
+            if counts and declared and facts["othersSubmitted"]:
+                results.add(False)
     else:
         raise SystemExit(f"Unbekannte Eignungsfrage {kind}")
     return results.pop() if len(results) == 1 else None

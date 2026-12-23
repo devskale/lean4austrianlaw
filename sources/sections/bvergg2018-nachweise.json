@@ -401,9 +401,9 @@
           "satz": 2,
           "nummer": null,
           "excerpt": "hat der öffentliche Auftraggeber vor Zuschlagserteilung die Vorlage der festgelegten Nachweise vom Zuschlagsempfänger bzw. von der bzw. den Parteien der Rahmenvereinbarung jedenfalls zu verlangen",
-          "status": "documented",
+          "status": "modeled",
           "premises": [
-            "Nicht modelliert: Pflicht zur Nachforderung im Oberschwellenbereich."
+            "Vor dem Zuschlag im Oberschwellenbereich genügt eine Eigenerklärung nicht mehr; die Ausnahmen für Lose und für § 155 Abs. 3 und 4 sind nicht codiert (Review-Bogen L38)."
           ]
         },
         {
@@ -438,6 +438,61 @@
           "status": "modeled",
           "premises": [
             "Die bis 28.2.2026 geltende Fassung lautet an dieser Stelle gleich."
+          ]
+        },
+        {
+          "id": "bvergg2018.80.2.european",
+          "absatz": "2",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "Der Bewerber oder Bieter kann seine Eignung sowie gegebenenfalls die Erfüllung der Auswahlkriterien auch durch die Vorlage einer Einheitlichen Europäischen Eigenerklärung",
+          "status": "modeled",
+          "premises": [
+            "Ob die Voraussetzungen vorliegen, ist eine Fallfeststellung (Review-Bogen L38). Gilt in diesem Wortlaut für ab dem 1.3.2026 eingeleitete Verfahren."
+          ]
+        },
+        {
+          "id": "bvergg2018.80.2.below",
+          "absatz": "2",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "Im Unterschwellenbereich ist der Bewerber oder Bieter jedenfalls auch zur Vorlage einer Erklärung darüber, dass er die vom öffentlichen Auftraggeber verlangten Eignungskriterien erfüllt und die festgelegten Nachweise auf Aufforderung unverzüglich beibringen kann (Eigenerklärung), berechtigt",
+          "status": "modeled",
+          "premises": [
+            "Ob die Voraussetzungen vorliegen, ist eine Fallfeststellung (Review-Bogen L38). Gilt in diesem Wortlaut für ab dem 1.3.2026 eingeleitete Verfahren."
+          ]
+        },
+        {
+          "id": "bvergg2018.80.2.above",
+          "absatz": "2",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "im Oberschwellenbereich bedarf es dazu einer Festlegung des öffentlichen Auftraggebers",
+          "status": "modeled",
+          "premises": [
+            "Ob die Voraussetzungen vorliegen, ist eine Fallfeststellung (Review-Bogen L38). Gilt in diesem Wortlaut für ab dem 1.3.2026 eingeleitete Verfahren."
+          ]
+        },
+        {
+          "id": "bvergg2018.80.2.licences",
+          "absatz": "2",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "In einer solchen Eigenerklärung sind die Befugnisse anzugeben, über die der Unternehmer konkret verfügt.",
+          "status": "modeled",
+          "premises": [
+            "Ob die Voraussetzungen vorliegen, ist eine Fallfeststellung (Review-Bogen L38). Gilt in diesem Wortlaut für ab dem 1.3.2026 eingeleitete Verfahren."
+          ]
+        },
+        {
+          "id": "bvergg2018.80.6.earlier",
+          "absatz": "6",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "Ein Unternehmer muss im Oberschwellenbereich jene Nachweise nicht vorlegen, die dem öffentlichen Auftraggeber bereits in einem früheren Vergabeverfahren im Oberschwellenbereich vorgelegt wurden und geeignet sind, die Eignung nachzuweisen.",
+          "status": "modeled",
+          "premises": [
+            "Ob die Voraussetzungen vorliegen, ist eine Fallfeststellung (Review-Bogen L38). Gilt in diesem Wortlaut für ab dem 1.3.2026 eingeleitete Verfahren."
           ]
         }
       ]

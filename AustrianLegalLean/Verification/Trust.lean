@@ -352,6 +352,17 @@ open AustrianLegalLean AustrianLegalLean.BVergG2018
 #print axioms AustrianLegalLean.BVergG2018.Suitability.german_always_allowed
 #print axioms AustrianLegalLean.BVergG2018.Suitability.changed_revision_open
 #print axioms AustrianLegalLean.BVergG2018.Suitability.predecessor_sheet_only_for_predecessor
+#print axioms AustrianLegalLean.BVergG2018.Suitability.anyOf_all_true
+#print axioms AustrianLegalLean.BVergG2018.Suitability.fitting_document_suffices
+#print axioms AustrianLegalLean.BVergG2018.Suitability.nothing_never_suffices
+#print axioms AustrianLegalLean.BVergG2018.Suitability.declaration_never_enough_before_award
+#print axioms AustrianLegalLean.BVergG2018.Suitability.declaration_beside_document_irrelevant
+#print axioms AustrianLegalLean.BVergG2018.Suitability.european_declaration_always_allowed
+#print axioms AustrianLegalLean.BVergG2018.Suitability.simple_declaration_needs_admission
+#print axioms AustrianLegalLean.BVergG2018.Suitability.earlier_proof_only_above
+#print axioms AustrianLegalLean.BVergG2018.Suitability.first_request_after_declaration
+#print axioms AustrianLegalLean.BVergG2018.Suitability.proof_leaves_one_call
+#print axioms AustrianLegalLean.BVergG2018.Suitability.bare_code_is_no_proof
 #print axioms AustrianLegalLean.BVergG2018.Suitability.assess_sound
 #print axioms AustrianLegalLean.BVergG2018.Suitability.assess_open_witness
 #print axioms AustrianLegalLean.BVergG2018.Suitability.not_certain_of_mem

@@ -350,6 +350,18 @@
 'AustrianLegalLean.BVergG2018.Suitability.german_always_allowed' does not depend on any axioms
 'AustrianLegalLean.BVergG2018.Suitability.changed_revision_open' does not depend on any axioms
 'AustrianLegalLean.BVergG2018.Suitability.predecessor_sheet_only_for_predecessor' does not depend on any axioms
+'AustrianLegalLean.BVergG2018.Suitability.anyOf_all_true' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.Suitability.fitting_document_suffices' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.Suitability.nothing_never_suffices' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.Suitability.declaration_never_enough_before_award' depends on axioms: [propext,
+ Quot.sound]
+'AustrianLegalLean.BVergG2018.Suitability.declaration_beside_document_irrelevant' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.Suitability.european_declaration_always_allowed' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.Suitability.simple_declaration_needs_admission' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.Suitability.earlier_proof_only_above' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.Suitability.first_request_after_declaration' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.Suitability.proof_leaves_one_call' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.Suitability.bare_code_is_no_proof' depends on axioms: [propext]
 'AustrianLegalLean.BVergG2018.Suitability.assess_sound' depends on axioms: [propext, Quot.sound]
 'AustrianLegalLean.BVergG2018.Suitability.assess_open_witness' depends on axioms: [propext,
  Classical.choice,

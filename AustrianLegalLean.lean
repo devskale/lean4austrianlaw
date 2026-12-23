@@ -12,6 +12,7 @@ import AustrianLegalLean.Statutes.BVergG2018.Signatures
 import AustrianLegalLean.Statutes.BVergG2018.Capacity
 import AustrianLegalLean.Statutes.BVergG2018.MunicipalTax
 import AustrianLegalLean.Statutes.BVergG2018.Products
+import AustrianLegalLean.Statutes.BVergG2018.ProofRoutes
 import AustrianLegalLean.Statutes.BVergG2018.Suitability
 import AustrianLegalLean.Statutes.MRG.Lease
 import AustrianLegalLean.Analysis.Report

@@ -1,16 +1,17 @@
 import AustrianLegalLean.Statutes.BVergG2018.Capacity
 import AustrianLegalLean.Statutes.BVergG2018.MunicipalTax
 import AustrianLegalLean.Statutes.BVergG2018.Products
+import AustrianLegalLean.Statutes.BVergG2018.ProofRoutes
 
 /-!
 §§ 2, 20, 78, 80, 85, 86, 87, 106, 109, 125, 135 und 141 sowie Anhänge X und XI BVergG 2018 – strittige Punkte der
 Eignungs- und Produktprüfung. Angemessenheit und Leistungsfähigkeit stehen in `Capacity.lean`,
-angebotene Produkte in `Products.lean`.
+angebotene Produkte in `Products.lean`, andere Nachweiswege in `ProofRoutes.lean`.
 
 Quelle: RIS, Bundesrecht konsolidiert, Fassung vom 10.12.2026. Die herangezogenen Stellen der
 §§ 78 und 80 lauteten bis 28.2.2026 gleich; die §§ 87 und 109 gelten seit 21.8.2018 unverändert.
 
-Zweiundzwanzig Fragen, die bei der Prüfung von Angeboten strittig sind, jede mit Ja oder Nein zu
+Vierundzwanzig Fragen, die bei der Prüfung von Angeboten strittig sind, jede mit Ja oder Nein zu
 beantworten. Zu jeder werden alle Antworten gesammelt, die nach Beleglage und Lesart möglich
 sind. Stimmen sie überein, ist das Ergebnis sicher, sonst offen.
 -/
@@ -583,6 +584,10 @@ inductive Question where
   | language (german : Bool) (permitted : Evidence)
   /-- Beschreibt das Datenblatt das angebotene Modell in der geltenden Fassung? -/
   | revision (r : Revision)
+  /-- Genügt derzeit einer der gewählten Nachweiswege? -/
+  | route (p : ProofFile)
+  /-- Ist die nächste Aufforderung schon die Mängelbehebung und damit die letzte? -/
+  | lastCall (p : ProofFile)
   deriving DecidableEq, Repr
 
 private def both : List Bool := [false, true]
@@ -615,12 +620,33 @@ def answers : Question → List Bool
   | .late l => lateAnswers l
   | .language german permitted => languageAnswers german permitted
   | .revision r => currentAnswers r
+  | .route p => routeAnswers p
+  | .lastCall p => lastCallAnswers p
 
 private def doubt (e : Evidence) (text : String) : List String := if e.settled then [] else [text]
 
 private def sumDoubts (d : SumDemand) : List String :=
   doubt d.related "ob das versicherte Risiko zur ausgeschriebenen Leistung gehört" ++
   (if sumJustified d true d.damageLow != sumJustified d true d.damageHigh then ["ob der denkbare Schaden die verlangte Summe erreicht"] else [])
+
+private def othersDoubt := "ob die Eigenerklärung noch zählt, wenn andere Nachweise schon vorgelegt sind"
+
+private def Route.doubts : Route → List String
+  | .document fitting => doubt fitting "ob der vorgelegte Nachweis der Ausschreibung entspricht"
+  | .declaration d =>
+    (if d.european || !d.aboveThreshold then [] else doubt d.admitted "ob die Ausschreibung die einfache Eigenerklärung zulässt") ++
+    doubt d.specific "ob sich die Eigenerklärung auf dieses Verfahren und seine Kriterien bezieht" ++
+    (if d.european || d.licencesNamed || d.forLicence then [] else
+      ["ob die Eigenerklärung ohne Angabe der Befugnisse für die übrigen Nachweise genügt"])
+  | .register r =>
+    doubt r.reachable "ob der Auftraggeber die Datenbank direkt und kostenlos abfragen kann" ++
+    doubt r.stored "ob der Nachweis dort mit verlangtem Inhalt und Alter liegt" ++
+    doubt r.found "ob der Eintrag eindeutig zu finden ist" ++
+    (if r.personal then doubt r.consent "ob der Verwendung personenbezogener Daten zugestimmt wurde" else [])
+  | .earlier e =>
+    (if e.named then [] else ["ob der Verweis ohne Angabe des früheren Verfahrens genügt"]) ++
+    doubt e.sameAuthority "ob der Nachweis demselben Auftraggeber vorgelegt wurde" ++
+    doubt e.fitting "ob der frühere Nachweis nach Inhalt und Alter noch passt"
 
 /-- Worauf es bei einem offenen Ergebnis ankommt. -/
 def openPoints : Question → List String
@@ -691,6 +717,9 @@ def openPoints : Question → List String
     (match r with
       | .olderModelOffered deliverable => doubt deliverable "ob das angebotene Modell noch lieferbar ist"
       | _ => ["welche Fassung die angebotene Ausführung beschreibt"])
+  | .route p =>
+    (if p.othersSubmitted && p.counted.any (·.declares) then [othersDoubt] else []) ++ p.counted.flatMap Route.doubts
+  | .lastCall _ => [othersDoubt]
 
 def assess (q : Question) : Finding Bool :=
   if (answers q).isEmpty then .open (String.intercalate "; " (openPoints q))
@@ -1190,7 +1219,63 @@ def suitabilityCases : List SuitabilityCase :=
     { id := "E-Z-Altmodell", description := "Angeboten ist das ältere, noch lieferbare Modell mit seinem Datenblatt.",
       question := .revision (.olderModelOffered .yes) },
     { id := "E-Z-ausgelaufen", description := "Das angebotene Modell wird nicht mehr hergestellt; ob es noch lieferbar ist, ist unklar.",
-      question := .revision (.olderModelOffered .unknown) } ]
+      question := .revision (.olderModelOffered .unknown) },
+    { id := "E-X-Nachweis", description := "Der verlangte Nachweis liegt dem Angebot bei; der Bieter nutzt keinen anderen Weg.",
+      question := .route { routes := [.document .yes] } },
+    { id := "E-X-nichts", description := "Der Nachweis fehlt, und der Bieter nutzt keinen anderen Weg.",
+      question := .route { routes := [] } },
+    { id := "E-X-EEE", description := "Oberschwellenbereich: Der Bieter legt eine Einheitliche Europäische Eigenerklärung vor.",
+      question := .route { routes := [.declaration { european := true, aboveThreshold := true }] } },
+    { id := "E-X-Erklärung-unter", description := "Unterschwellenbereich: Der Bieter legt eine einfache Eigenerklärung vor.",
+      question := .route { routes := [.declaration { aboveThreshold := false }] } },
+    { id := "E-X-Erklärung-über", description := "Oberschwellenbereich: einfache Eigenerklärung, die Ausschreibung lässt sie nicht zu.",
+      question := .route { routes := [.declaration { aboveThreshold := true }] } },
+    { id := "E-X-Erklärung-zugelassen", description := "Oberschwellenbereich: einfache Eigenerklärung, die Ausschreibung lässt sie zu.",
+      question := .route { routes := [.declaration { aboveThreshold := true, admitted := .yes }] } },
+    { id := "E-X-ohne-Befugnis", description := "Eigenerklärung ohne Angabe der Befugnisse; es geht um den Nachweis der Befugnis.",
+      question := .route { routes := [.declaration { aboveThreshold := false, forLicence := true, licencesNamed := false }] } },
+    { id := "E-X-ohne-Befugnis-übrige", description := "Dieselbe Erklärung; es geht um einen anderen Nachweis.",
+      question := .route { routes := [.declaration { aboveThreshold := false, licencesNamed := false }] } },
+    { id := "E-X-pauschal", description := "Der Bieter erklärt nur, „geeignet“ zu sein, ohne Bezug auf dieses Verfahren.",
+      question := .route { routes := [.declaration { aboveThreshold := false, specific := .no }] } },
+    { id := "E-X-vor-Zuschlag", description := "Oberschwellenbereich, der Bieter soll den Zuschlag erhalten; bisher liegt nur die Europäische Eigenerklärung vor.",
+      question := .route { routes := [.declaration { european := true, aboveThreshold := true }], beforeAward := true } },
+    { id := "E-X-zu-alt-mit-Erklärung", description := "Der vorgelegte Nachweis ist zu alt; daneben gibt es eine Eigenerklärung.",
+      question := .route { routes := [.document .no, .declaration { aboveThreshold := false }] } },
+    { id := "E-X-andere-Nachweise", description := "Eigenerklärung und einige Nachweise liegen vor, der hier geprüfte Nachweis fehlt.",
+      question := .route { routes := [.declaration { aboveThreshold := false }], othersSubmitted := true } },
+    { id := "E-X-Kataster", description := "Der Bieter verweist auf den Auftragnehmerkataster; der Nachweis liegt dort aktuell und ist kostenlos abrufbar.",
+      question := .route { routes := [.register {}] } },
+    { id := "E-X-Kataster-alt", description := "Der Nachweis im Auftragnehmerkataster ist älter als erlaubt.",
+      question := .route { routes := [.register { stored := .no }] } },
+    { id := "E-X-Kataster-Entgelt", description := "Der Auftraggeber ist beim Katasterdienst nicht Mitglied und kann nicht kostenlos abfragen.",
+      question := .route { routes := [.register { reachable := .no }] } },
+    { id := "E-X-Kataster-ohne-Code", description := "Der Firmencode fehlt; ob der Eintrag trotzdem eindeutig zu finden ist, ist unklar.",
+      question := .route { routes := [.register { found := .unknown }] } },
+    { id := "E-X-Kataster-Zustimmung", description := "Der Strafregisterauszug liegt im Kataster, der Verwendung wurde nicht zugestimmt.",
+      question := .route { routes := [.register { personal := true, consent := .no }] } },
+    { id := "E-X-früher", description := "Oberschwellenbereich: Der Bieter nennt das frühere Verfahren desselben Auftraggebers; der Nachweis passt noch.",
+      question := .route { routes := [.earlier {}] } },
+    { id := "E-X-früher-ohne-Angabe", description := "Wie zuvor, der Bieter sagt aber nicht, welcher Nachweis aus welchem Verfahren gemeint ist.",
+      question := .route { routes := [.earlier { named := false }] } },
+    { id := "E-X-früher-unter", description := "Unterschwellenbereich: Der Bieter verweist auf ein früheres Verfahren.",
+      question := .route { routes := [.earlier { aboveNow := false }] } },
+    { id := "E-X-früher-alt", description := "Der früher vorgelegte Nachweis ist inzwischen älter als erlaubt.",
+      question := .route { routes := [.earlier { fitting := .no }] } },
+    { id := "E-Y-Erklärung", description := "Bisher liegt nur eine Eigenerklärung vor; der Auftraggeber verlangt den Nachweis zum ersten Mal.",
+      question := .lastCall { routes := [.declaration { aboveThreshold := false }] } },
+    { id := "E-Y-Nachweis", description := "Der vorgelegte Nachweis ist zu alt.",
+      question := .lastCall { routes := [.document .no] } },
+    { id := "E-Y-Kataster", description := "Eigenerklärung und ausdrücklicher Verweis auf den Auftragnehmerkataster; der Nachweis dort ist zu alt.",
+      question := .lastCall { routes := [.declaration { aboveThreshold := false }, .register { stored := .no }] } },
+    { id := "E-Y-nur-Code", description := "Eigenerklärung, in deren Formular nur der Firmencode steht.",
+      question := .lastCall { routes := [.declaration { aboveThreshold := false }, .register { stored := .no, referred := false }] } },
+    { id := "E-Y-nichts", description := "Weder Nachweis noch Eigenerklärung noch Verweis.",
+      question := .lastCall { routes := [] } },
+    { id := "E-Y-schon-verlangt", description := "Nach der Eigenerklärung wurde der Nachweis verlangt; er kam unvollständig.",
+      question := .lastCall { routes := [.declaration { aboveThreshold := false }], asked := true } },
+    { id := "E-Y-andere-Nachweise", description := "Eigenerklärung und einige Nachweise liegen vor, der hier geprüfte Nachweis fehlt.",
+      question := .lastCall { routes := [.declaration { aboveThreshold := false }], othersSubmitted := true } } ]
 
 namespace Statement
   def equalTreatment := "bvergg2018.20.1.equal-treatment"
@@ -1215,6 +1300,13 @@ namespace Statement
   def equivalenceCriteria := "bvergg2018.106.6.criteria"
   def examination := "bvergg2018.135.1.criteria"
   def defects := "bvergg2018.141.1.z7.defects"
+  def european := "bvergg2018.80.2.european"
+  def declarationBelow := "bvergg2018.80.2.below"
+  def declarationAbove := "bvergg2018.80.2.above"
+  def licences := "bvergg2018.80.2.licences"
+  def earlierProof := "bvergg2018.80.6.earlier"
+  def completion := "bvergg2018.80.3.completion"
+  def beforeAward := "bvergg2018.80.3.evidence-before-award"
   def criteria := "bvergg2018.2.z22.c.criteria"
   def insuranceProof := "bvergg2018.anl10.1.z2.insurance"
   def turnoverCap := "bvergg2018.anl10.2.cap"
@@ -1232,7 +1324,8 @@ namespace Statement
 end Statement
 
 def allStatements : List String :=
-  [Statement.language, Statement.exampleOffered, Statement.equivalenceProof, Statement.equivalenceFallback, Statement.productDetails,
+  [Statement.european, Statement.declarationBelow, Statement.declarationAbove, Statement.licences, Statement.earlierProof,
+   Statement.completion, Statement.beforeAward, Statement.language, Statement.exampleOffered, Statement.equivalenceProof, Statement.equivalenceFallback, Statement.productDetails,
    Statement.equivalenceCriteria, Statement.examination, Statement.defects,
    Statement.equalTreatment, Statement.reasons, Statement.persons, Statement.arrears, Statement.refrain, Statement.settled, Statement.minor,
    Statement.disproportionate, Statement.justified, Statement.database, Statement.consent, Statement.quality, Statement.certificates, Statement.taxCertificate,
@@ -1260,6 +1353,9 @@ def Question.sources : Question → List String
   | .late _ => [Statement.defects, Statement.equalTreatment]
   | .language .. => [Statement.language]
   | .revision _ => [Statement.examination]
+  | .route _ => [Statement.european, Statement.declarationBelow, Statement.declarationAbove, Statement.licences, Statement.beforeAward,
+      Statement.database, Statement.consent, Statement.earlierProof]
+  | .lastCall _ => [Statement.completion, Statement.european, Statement.declarationBelow, Statement.database]
   | .municipal .. => [Statement.taxCertificate, Statement.arrears, Statement.justified]
   | .capacity _ => [Statement.othersCapacity, Statement.othersAvailable]
   | .references p => [Statement.referenceDetails, Statement.ownShare, Statement.othersExperience,
@@ -1294,12 +1390,18 @@ def suitabilityExpected : List (Finding Bool) :=
    .certain false, .open "", .open "", .certain false, .open "", .certain true, .certain false, .certain true,
    .certain true, .open "", .open "", .certain true, .certain false, .certain false, .certain true, .certain false,
    .certain false, .open "", .certain true, .certain false, .certain true, .open "", .certain true, .open "",
-   .certain false, .certain true, .open ""]
+   .certain false, .certain true, .open "",
+   .certain true, .certain false, .certain true, .certain true, .certain false, .certain true, .certain false, .open "",
+   .certain false, .certain false, .certain false, .open "", .certain true, .certain false, .certain false, .open "",
+   .certain false, .certain true, .open "", .certain false, .certain false, .certain false, .certain true, .certain true,
+   .certain false, .certain true, .certain true, .open ""]
 
+set_option maxRecDepth 4096 in
 theorem suitability_cases_checked :
     (suitabilityCases.map fun c => (assess c.question).replaceOpen) = suitabilityExpected := by
   decide
 
+set_option maxRecDepth 4096 in
 theorem suitability_cases_ids_unique :
     (suitabilityCases.map (·.id)).eraseDups = suitabilityCases.map (·.id) := by
   decide

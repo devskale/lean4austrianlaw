@@ -29,7 +29,7 @@ Gebundene Paragraphen mit Quellausschnitten im Manifest:
 - § 67 (`NOR40206768`, mvp, 1 Aussagen)
 - § 79 (`NOR40276064`, mvp, 14 Aussagen)
 - § 79 (`NOR40206780`, mvp, 10 Aussagen)
-- § 80 (`NOR40276065`, mvp, 6 Aussagen)
+- § 80 (`NOR40276065`, mvp, 11 Aussagen)
 - § 81 (`NOR40215340`, mvp, 2 Aussagen)
 - § 82 (`NOR40276066`, mvp, 4 Aussagen)
 - § 82 (`NOR40206783`, mvp, 3 Aussagen)

@@ -11,9 +11,9 @@ Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach §§ 12 bis 1
 - 17 Mietfälle zur Mindestbefristung nach § 29 MRG, davon 5 offen. Geprüft wird, ob eine Befristung nach § 29 Abs. 1 Z 3 MRG durchsetzbar ist (Schriftform, Mindestdauer bei Wohnungen, Übergangsrecht des § 49k Abs. 4). Dass § 29 MRG gilt (§ 1 MRG), die Schriftform, die Eigenschaft als Wohnung und die Unternehmereigenschaft des Vermieters sind Fallfeststellungen. Nicht modelliert sind Vereinbarungen vor dem 1.4.2009, das Kündigungsrecht des Mieters, Mietzins und Wertsicherung.
 - 20 Fälle zum Datum von Eignungsnachweisen, davon 8 offen. Geprüft wird nur, ob ein Eignungsnachweis nach seinem Datum verwendbar ist (§§ 46, 47, 79, 81, 82 BVergG 2018, für öffentliche Auftraggeber nach dem 2. Teil). Das Gesetz nennt ein Höchstalter nur für Auskünfte, die der Auftraggeber selbst einholt; für Nachweise der Bieter kommt es aus der Ausschreibung und ist Angabe des Falls. Verfahrensart, Tage und Inhalt des Nachweises sind Fallfeststellungen. Nicht modelliert sind Rahmenvereinbarungen und dynamische Beschaffungssysteme, der spätere Verlust der Eignung, die Nachforderung fehlender Nachweise, Form und Unterschrift, Verfahren vor 2020.
 - 20 Fälle zu Signatur und Unterschrift, davon 7 offen. Geprüft wird, ob eine Unterlage die Signatur oder Unterschrift trägt, die das BVergG 2018 oder die Ausschreibung verlangt (§§ 48, 80, 126, 127, 141, 165, für öffentliche Auftraggeber nach dem 2. Teil). Ob eine Signatur technisch gültig ist, wer unterschrieben hat und ob er das Unternehmen zivilrechtlich binden kann, sind Fallfeststellungen. Nicht modelliert sind die Prüfung von Zertifikaten, Vertretungsregeln im Einzelnen, Bietergemeinschaften, Subunternehmer, Vorgaben der Ausschreibung zur Form der Vollmacht, Papierangebote im Oberschwellenbereich und Sektorenauftraggeber.
-- 152 Fälle zu strittigen Punkten der Eignungsprüfung, davon 39 offen. Zweiundzwanzig Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 2, 20, 78, 79, 80, 82, 85, 86, 87, 106, 109, 125, 135 und 141 sowie Anhänge X und XI BVergG 2018). Für „geringfügig“ nennt das Gesetz keine Grenze; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander. Wie hoch ein denkbarer Schaden ist, ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden, nur E-G-BVwG hat Zahlen aus einer veröffentlichten Entscheidung.
+- 180 Fälle zu strittigen Punkten der Eignungsprüfung, davon 44 offen. Vierundzwanzig Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 2, 20, 78, 79, 80, 82, 85, 86, 87, 106, 109, 125, 135 und 141 sowie Anhänge X und XI BVergG 2018). Für „geringfügig“ nennt das Gesetz keine Grenze; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander. Wie hoch ein denkbarer Schaden ist, ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden, nur E-G-BVwG hat Zahlen aus einer veröffentlichten Entscheidung.
 - 16 Einträge der Schwellenwert-Tabelle, jeder gestützt auf Fußnote, Betrag und Anwendungstag der Kundmachung.
-- 13 Regeln mit 327 geprüften Nachweisen.
+- 13 Regeln mit 338 geprüften Nachweisen.
 
 ## Offene Ergebnisse
 
@@ -81,6 +81,11 @@ Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach §§ 12 bis 1
 - **E-S-englisch-unklar**: ob die Ausschreibung die andere Sprache zulässt.
 - **E-Z-Fassung-anders**: welche Fassung die angebotene Ausführung beschreibt.
 - **E-Z-ausgelaufen**: ob das angebotene Modell noch lieferbar ist.
+- **E-X-ohne-Befugnis-übrige**: ob die Eigenerklärung ohne Angabe der Befugnisse für die übrigen Nachweise genügt.
+- **E-X-andere-Nachweise**: ob die Eigenerklärung noch zählt, wenn andere Nachweise schon vorgelegt sind.
+- **E-X-Kataster-ohne-Code**: ob der Eintrag eindeutig zu finden ist.
+- **E-X-früher-ohne-Angabe**: ob der Verweis ohne Angabe des früheren Verfahrens genügt.
+- **E-Y-andere-Nachweise**: ob die Eigenerklärung noch zählt, wenn andere Nachweise schon vorgelegt sind.
 
 ## Schwellenwerte nach Stichtag
 
@@ -1216,6 +1221,118 @@ E-Z-Altmodell · Beschreibt das Datenblatt das angebotene Modell in der geltende
 E-Z-ausgelaufen · Beschreibt das Datenblatt das angebotene Modell in der geltenden Fassung?
   Das angebotene Modell wird nicht mehr hergestellt; ob es noch lieferbar ist, ist unklar.
   → offen · ob das angebotene Modell noch lieferbar ist
+
+E-X-Nachweis · Genügt derzeit einer der gewählten Nachweiswege?
+  Der verlangte Nachweis liegt dem Angebot bei; der Bieter nutzt keinen anderen Weg.
+  → genügt
+
+E-X-nichts · Genügt derzeit einer der gewählten Nachweiswege?
+  Der Nachweis fehlt, und der Bieter nutzt keinen anderen Weg.
+  → genügt nicht
+
+E-X-EEE · Genügt derzeit einer der gewählten Nachweiswege?
+  Oberschwellenbereich: Der Bieter legt eine Einheitliche Europäische Eigenerklärung vor.
+  → genügt
+
+E-X-Erklärung-unter · Genügt derzeit einer der gewählten Nachweiswege?
+  Unterschwellenbereich: Der Bieter legt eine einfache Eigenerklärung vor.
+  → genügt
+
+E-X-Erklärung-über · Genügt derzeit einer der gewählten Nachweiswege?
+  Oberschwellenbereich: einfache Eigenerklärung, die Ausschreibung lässt sie nicht zu.
+  → genügt nicht
+
+E-X-Erklärung-zugelassen · Genügt derzeit einer der gewählten Nachweiswege?
+  Oberschwellenbereich: einfache Eigenerklärung, die Ausschreibung lässt sie zu.
+  → genügt
+
+E-X-ohne-Befugnis · Genügt derzeit einer der gewählten Nachweiswege?
+  Eigenerklärung ohne Angabe der Befugnisse; es geht um den Nachweis der Befugnis.
+  → genügt nicht
+
+E-X-ohne-Befugnis-übrige · Genügt derzeit einer der gewählten Nachweiswege?
+  Dieselbe Erklärung; es geht um einen anderen Nachweis.
+  → offen · ob die Eigenerklärung ohne Angabe der Befugnisse für die übrigen Nachweise genügt
+
+E-X-pauschal · Genügt derzeit einer der gewählten Nachweiswege?
+  Der Bieter erklärt nur, „geeignet“ zu sein, ohne Bezug auf dieses Verfahren.
+  → genügt nicht
+
+E-X-vor-Zuschlag · Genügt derzeit einer der gewählten Nachweiswege?
+  Oberschwellenbereich, der Bieter soll den Zuschlag erhalten; bisher liegt nur die Europäische Eigenerklärung vor.
+  → genügt nicht
+
+E-X-zu-alt-mit-Erklärung · Genügt derzeit einer der gewählten Nachweiswege?
+  Der vorgelegte Nachweis ist zu alt; daneben gibt es eine Eigenerklärung.
+  → genügt nicht
+
+E-X-andere-Nachweise · Genügt derzeit einer der gewählten Nachweiswege?
+  Eigenerklärung und einige Nachweise liegen vor, der hier geprüfte Nachweis fehlt.
+  → offen · ob die Eigenerklärung noch zählt, wenn andere Nachweise schon vorgelegt sind
+
+E-X-Kataster · Genügt derzeit einer der gewählten Nachweiswege?
+  Der Bieter verweist auf den Auftragnehmerkataster; der Nachweis liegt dort aktuell und ist kostenlos abrufbar.
+  → genügt
+
+E-X-Kataster-alt · Genügt derzeit einer der gewählten Nachweiswege?
+  Der Nachweis im Auftragnehmerkataster ist älter als erlaubt.
+  → genügt nicht
+
+E-X-Kataster-Entgelt · Genügt derzeit einer der gewählten Nachweiswege?
+  Der Auftraggeber ist beim Katasterdienst nicht Mitglied und kann nicht kostenlos abfragen.
+  → genügt nicht
+
+E-X-Kataster-ohne-Code · Genügt derzeit einer der gewählten Nachweiswege?
+  Der Firmencode fehlt; ob der Eintrag trotzdem eindeutig zu finden ist, ist unklar.
+  → offen · ob der Eintrag eindeutig zu finden ist
+
+E-X-Kataster-Zustimmung · Genügt derzeit einer der gewählten Nachweiswege?
+  Der Strafregisterauszug liegt im Kataster, der Verwendung wurde nicht zugestimmt.
+  → genügt nicht
+
+E-X-früher · Genügt derzeit einer der gewählten Nachweiswege?
+  Oberschwellenbereich: Der Bieter nennt das frühere Verfahren desselben Auftraggebers; der Nachweis passt noch.
+  → genügt
+
+E-X-früher-ohne-Angabe · Genügt derzeit einer der gewählten Nachweiswege?
+  Wie zuvor, der Bieter sagt aber nicht, welcher Nachweis aus welchem Verfahren gemeint ist.
+  → offen · ob der Verweis ohne Angabe des früheren Verfahrens genügt
+
+E-X-früher-unter · Genügt derzeit einer der gewählten Nachweiswege?
+  Unterschwellenbereich: Der Bieter verweist auf ein früheres Verfahren.
+  → genügt nicht
+
+E-X-früher-alt · Genügt derzeit einer der gewählten Nachweiswege?
+  Der früher vorgelegte Nachweis ist inzwischen älter als erlaubt.
+  → genügt nicht
+
+E-Y-Erklärung · Ist die nächste Aufforderung schon die letzte?
+  Bisher liegt nur eine Eigenerklärung vor; der Auftraggeber verlangt den Nachweis zum ersten Mal.
+  → noch keine Mängelbehebung
+
+E-Y-Nachweis · Ist die nächste Aufforderung schon die letzte?
+  Der vorgelegte Nachweis ist zu alt.
+  → letzte Aufforderung
+
+E-Y-Kataster · Ist die nächste Aufforderung schon die letzte?
+  Eigenerklärung und ausdrücklicher Verweis auf den Auftragnehmerkataster; der Nachweis dort ist zu alt.
+  → letzte Aufforderung
+
+E-Y-nur-Code · Ist die nächste Aufforderung schon die letzte?
+  Eigenerklärung, in deren Formular nur der Firmencode steht.
+  → noch keine Mängelbehebung
+
+E-Y-nichts · Ist die nächste Aufforderung schon die letzte?
+  Weder Nachweis noch Eigenerklärung noch Verweis.
+  → letzte Aufforderung
+
+E-Y-schon-verlangt · Ist die nächste Aufforderung schon die letzte?
+  Nach der Eigenerklärung wurde der Nachweis verlangt; er kam unvollständig.
+  → letzte Aufforderung
+
+E-Y-andere-Nachweise · Ist die nächste Aufforderung schon die letzte?
+  Eigenerklärung und einige Nachweise liegen vor, der hier geprüfte Nachweis fehlt.
+  → offen · ob die Eigenerklärung noch zählt, wenn andere Nachweise schon vorgelegt sind
 
 Verwendung: lake exe legal-demo [--json | --rechner | --mietrechner | --case FALL-ID [--json] | --los LOSFALL-ID [--json] | --miete MIETFALL-ID [--json] | --nachweis NACHWEISFALL-ID [--json] | --nachweisregeln | --signatur SIGNATURFALL-ID [--json] | --signaturregeln | --eignung EIGNUNGSFALL-ID [--json] | --eignungsregeln | --inventory QUELL-ID DATEI]
 ```

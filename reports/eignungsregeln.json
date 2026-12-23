@@ -3,7 +3,7 @@
  "sourceId": "ris-brkons-bvergg2018-20261210",
  "fassungVom": "2026-12-10",
  "fassungAggregateSha256": "760c6bf9b93559b172119ae06d4596765c8ebd0bf15a7cd05ff61c340fffac29",
- "scope": "Zweiundzwanzig Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 2, 20, 78, 79, 80, 82, 85, 86, 87, 106, 109, 125, 135 und 141 sowie Anhänge X und XI BVergG 2018). Für „geringfügig“ nennt das Gesetz keine Grenze; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander. Wie hoch ein denkbarer Schaden ist, ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden, nur E-G-BVwG hat Zahlen aus einer veröffentlichten Entscheidung.",
+ "scope": "Vierundzwanzig Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 2, 20, 78, 79, 80, 82, 85, 86, 87, 106, 109, 125, 135 und 141 sowie Anhänge X und XI BVergG 2018). Für „geringfügig“ nennt das Gesetz keine Grenze; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander. Wie hoch ein denkbarer Schaden ist, ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden, nur E-G-BVwG hat Zahlen aus einer veröffentlichten Entscheidung.",
  "persons": [
   {
    "demand": "statutory",
@@ -246,6 +246,11 @@
    "id": "sheet",
    "text": "Werte, Sprache, Fassung und Nachreichung von Datenblättern",
    "review": "L37"
+  },
+  {
+   "id": "route",
+   "text": "Eigenerklärung, Datenbank und früheres Verfahren statt des Nachweises",
+   "review": "L38"
   },
   {
    "id": "minimum",
@@ -4447,6 +4452,1040 @@
     "text": "offen",
     "reasons": [
      "ob das angebotene Modell noch lieferbar ist"
+    ]
+   }
+  },
+  {
+   "id": "E-X-Nachweis",
+   "description": "Der verlangte Nachweis liegt dem Angebot bei; der Bieter nutzt keinen anderen Weg.",
+   "question": "route",
+   "questionText": "Genügt derzeit einer der gewählten Nachweiswege?",
+   "facts": {
+    "routes": [
+     {
+      "way": "document",
+      "fitting": "yes"
+     }
+    ],
+    "othersSubmitted": false,
+    "asked": false,
+    "beforeAward": false
+   },
+   "sources": [
+    "bvergg2018.80.2.european",
+    "bvergg2018.80.2.below",
+    "bvergg2018.80.2.above",
+    "bvergg2018.80.2.licences",
+    "bvergg2018.80.3.evidence-before-award",
+    "bvergg2018.80.5.database",
+    "bvergg2018.80.5.consent",
+    "bvergg2018.80.6.earlier"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "genügt",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-X-nichts",
+   "description": "Der Nachweis fehlt, und der Bieter nutzt keinen anderen Weg.",
+   "question": "route",
+   "questionText": "Genügt derzeit einer der gewählten Nachweiswege?",
+   "facts": {
+    "routes": [],
+    "othersSubmitted": false,
+    "asked": false,
+    "beforeAward": false
+   },
+   "sources": [
+    "bvergg2018.80.2.european",
+    "bvergg2018.80.2.below",
+    "bvergg2018.80.2.above",
+    "bvergg2018.80.2.licences",
+    "bvergg2018.80.3.evidence-before-award",
+    "bvergg2018.80.5.database",
+    "bvergg2018.80.5.consent",
+    "bvergg2018.80.6.earlier"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "genügt nicht",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-X-EEE",
+   "description": "Oberschwellenbereich: Der Bieter legt eine Einheitliche Europäische Eigenerklärung vor.",
+   "question": "route",
+   "questionText": "Genügt derzeit einer der gewählten Nachweiswege?",
+   "facts": {
+    "routes": [
+     {
+      "way": "declaration",
+      "european": true,
+      "aboveThreshold": true,
+      "admitted": "no",
+      "specific": "yes",
+      "forLicence": false,
+      "licencesNamed": true
+     }
+    ],
+    "othersSubmitted": false,
+    "asked": false,
+    "beforeAward": false
+   },
+   "sources": [
+    "bvergg2018.80.2.european",
+    "bvergg2018.80.2.below",
+    "bvergg2018.80.2.above",
+    "bvergg2018.80.2.licences",
+    "bvergg2018.80.3.evidence-before-award",
+    "bvergg2018.80.5.database",
+    "bvergg2018.80.5.consent",
+    "bvergg2018.80.6.earlier"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "genügt",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-X-Erklärung-unter",
+   "description": "Unterschwellenbereich: Der Bieter legt eine einfache Eigenerklärung vor.",
+   "question": "route",
+   "questionText": "Genügt derzeit einer der gewählten Nachweiswege?",
+   "facts": {
+    "routes": [
+     {
+      "way": "declaration",
+      "european": false,
+      "aboveThreshold": false,
+      "admitted": "no",
+      "specific": "yes",
+      "forLicence": false,
+      "licencesNamed": true
+     }
+    ],
+    "othersSubmitted": false,
+    "asked": false,
+    "beforeAward": false
+   },
+   "sources": [
+    "bvergg2018.80.2.european",
+    "bvergg2018.80.2.below",
+    "bvergg2018.80.2.above",
+    "bvergg2018.80.2.licences",
+    "bvergg2018.80.3.evidence-before-award",
+    "bvergg2018.80.5.database",
+    "bvergg2018.80.5.consent",
+    "bvergg2018.80.6.earlier"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "genügt",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-X-Erklärung-über",
+   "description": "Oberschwellenbereich: einfache Eigenerklärung, die Ausschreibung lässt sie nicht zu.",
+   "question": "route",
+   "questionText": "Genügt derzeit einer der gewählten Nachweiswege?",
+   "facts": {
+    "routes": [
+     {
+      "way": "declaration",
+      "european": false,
+      "aboveThreshold": true,
+      "admitted": "no",
+      "specific": "yes",
+      "forLicence": false,
+      "licencesNamed": true
+     }
+    ],
+    "othersSubmitted": false,
+    "asked": false,
+    "beforeAward": false
+   },
+   "sources": [
+    "bvergg2018.80.2.european",
+    "bvergg2018.80.2.below",
+    "bvergg2018.80.2.above",
+    "bvergg2018.80.2.licences",
+    "bvergg2018.80.3.evidence-before-award",
+    "bvergg2018.80.5.database",
+    "bvergg2018.80.5.consent",
+    "bvergg2018.80.6.earlier"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "genügt nicht",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-X-Erklärung-zugelassen",
+   "description": "Oberschwellenbereich: einfache Eigenerklärung, die Ausschreibung lässt sie zu.",
+   "question": "route",
+   "questionText": "Genügt derzeit einer der gewählten Nachweiswege?",
+   "facts": {
+    "routes": [
+     {
+      "way": "declaration",
+      "european": false,
+      "aboveThreshold": true,
+      "admitted": "yes",
+      "specific": "yes",
+      "forLicence": false,
+      "licencesNamed": true
+     }
+    ],
+    "othersSubmitted": false,
+    "asked": false,
+    "beforeAward": false
+   },
+   "sources": [
+    "bvergg2018.80.2.european",
+    "bvergg2018.80.2.below",
+    "bvergg2018.80.2.above",
+    "bvergg2018.80.2.licences",
+    "bvergg2018.80.3.evidence-before-award",
+    "bvergg2018.80.5.database",
+    "bvergg2018.80.5.consent",
+    "bvergg2018.80.6.earlier"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "genügt",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-X-ohne-Befugnis",
+   "description": "Eigenerklärung ohne Angabe der Befugnisse; es geht um den Nachweis der Befugnis.",
+   "question": "route",
+   "questionText": "Genügt derzeit einer der gewählten Nachweiswege?",
+   "facts": {
+    "routes": [
+     {
+      "way": "declaration",
+      "european": false,
+      "aboveThreshold": false,
+      "admitted": "no",
+      "specific": "yes",
+      "forLicence": true,
+      "licencesNamed": false
+     }
+    ],
+    "othersSubmitted": false,
+    "asked": false,
+    "beforeAward": false
+   },
+   "sources": [
+    "bvergg2018.80.2.european",
+    "bvergg2018.80.2.below",
+    "bvergg2018.80.2.above",
+    "bvergg2018.80.2.licences",
+    "bvergg2018.80.3.evidence-before-award",
+    "bvergg2018.80.5.database",
+    "bvergg2018.80.5.consent",
+    "bvergg2018.80.6.earlier"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "genügt nicht",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-X-ohne-Befugnis-übrige",
+   "description": "Dieselbe Erklärung; es geht um einen anderen Nachweis.",
+   "question": "route",
+   "questionText": "Genügt derzeit einer der gewählten Nachweiswege?",
+   "facts": {
+    "routes": [
+     {
+      "way": "declaration",
+      "european": false,
+      "aboveThreshold": false,
+      "admitted": "no",
+      "specific": "yes",
+      "forLicence": false,
+      "licencesNamed": false
+     }
+    ],
+    "othersSubmitted": false,
+    "asked": false,
+    "beforeAward": false
+   },
+   "sources": [
+    "bvergg2018.80.2.european",
+    "bvergg2018.80.2.below",
+    "bvergg2018.80.2.above",
+    "bvergg2018.80.2.licences",
+    "bvergg2018.80.3.evidence-before-award",
+    "bvergg2018.80.5.database",
+    "bvergg2018.80.5.consent",
+    "bvergg2018.80.6.earlier"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob die Eigenerklärung ohne Angabe der Befugnisse für die übrigen Nachweise genügt"
+    ]
+   }
+  },
+  {
+   "id": "E-X-pauschal",
+   "description": "Der Bieter erklärt nur, „geeignet“ zu sein, ohne Bezug auf dieses Verfahren.",
+   "question": "route",
+   "questionText": "Genügt derzeit einer der gewählten Nachweiswege?",
+   "facts": {
+    "routes": [
+     {
+      "way": "declaration",
+      "european": false,
+      "aboveThreshold": false,
+      "admitted": "no",
+      "specific": "no",
+      "forLicence": false,
+      "licencesNamed": true
+     }
+    ],
+    "othersSubmitted": false,
+    "asked": false,
+    "beforeAward": false
+   },
+   "sources": [
+    "bvergg2018.80.2.european",
+    "bvergg2018.80.2.below",
+    "bvergg2018.80.2.above",
+    "bvergg2018.80.2.licences",
+    "bvergg2018.80.3.evidence-before-award",
+    "bvergg2018.80.5.database",
+    "bvergg2018.80.5.consent",
+    "bvergg2018.80.6.earlier"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "genügt nicht",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-X-vor-Zuschlag",
+   "description": "Oberschwellenbereich, der Bieter soll den Zuschlag erhalten; bisher liegt nur die Europäische Eigenerklärung vor.",
+   "question": "route",
+   "questionText": "Genügt derzeit einer der gewählten Nachweiswege?",
+   "facts": {
+    "routes": [
+     {
+      "way": "declaration",
+      "european": true,
+      "aboveThreshold": true,
+      "admitted": "no",
+      "specific": "yes",
+      "forLicence": false,
+      "licencesNamed": true
+     }
+    ],
+    "othersSubmitted": false,
+    "asked": false,
+    "beforeAward": true
+   },
+   "sources": [
+    "bvergg2018.80.2.european",
+    "bvergg2018.80.2.below",
+    "bvergg2018.80.2.above",
+    "bvergg2018.80.2.licences",
+    "bvergg2018.80.3.evidence-before-award",
+    "bvergg2018.80.5.database",
+    "bvergg2018.80.5.consent",
+    "bvergg2018.80.6.earlier"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "genügt nicht",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-X-zu-alt-mit-Erklärung",
+   "description": "Der vorgelegte Nachweis ist zu alt; daneben gibt es eine Eigenerklärung.",
+   "question": "route",
+   "questionText": "Genügt derzeit einer der gewählten Nachweiswege?",
+   "facts": {
+    "routes": [
+     {
+      "way": "document",
+      "fitting": "no"
+     },
+     {
+      "way": "declaration",
+      "european": false,
+      "aboveThreshold": false,
+      "admitted": "no",
+      "specific": "yes",
+      "forLicence": false,
+      "licencesNamed": true
+     }
+    ],
+    "othersSubmitted": false,
+    "asked": false,
+    "beforeAward": false
+   },
+   "sources": [
+    "bvergg2018.80.2.european",
+    "bvergg2018.80.2.below",
+    "bvergg2018.80.2.above",
+    "bvergg2018.80.2.licences",
+    "bvergg2018.80.3.evidence-before-award",
+    "bvergg2018.80.5.database",
+    "bvergg2018.80.5.consent",
+    "bvergg2018.80.6.earlier"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "genügt nicht",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-X-andere-Nachweise",
+   "description": "Eigenerklärung und einige Nachweise liegen vor, der hier geprüfte Nachweis fehlt.",
+   "question": "route",
+   "questionText": "Genügt derzeit einer der gewählten Nachweiswege?",
+   "facts": {
+    "routes": [
+     {
+      "way": "declaration",
+      "european": false,
+      "aboveThreshold": false,
+      "admitted": "no",
+      "specific": "yes",
+      "forLicence": false,
+      "licencesNamed": true
+     }
+    ],
+    "othersSubmitted": true,
+    "asked": false,
+    "beforeAward": false
+   },
+   "sources": [
+    "bvergg2018.80.2.european",
+    "bvergg2018.80.2.below",
+    "bvergg2018.80.2.above",
+    "bvergg2018.80.2.licences",
+    "bvergg2018.80.3.evidence-before-award",
+    "bvergg2018.80.5.database",
+    "bvergg2018.80.5.consent",
+    "bvergg2018.80.6.earlier"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob die Eigenerklärung noch zählt, wenn andere Nachweise schon vorgelegt sind"
+    ]
+   }
+  },
+  {
+   "id": "E-X-Kataster",
+   "description": "Der Bieter verweist auf den Auftragnehmerkataster; der Nachweis liegt dort aktuell und ist kostenlos abrufbar.",
+   "question": "route",
+   "questionText": "Genügt derzeit einer der gewählten Nachweiswege?",
+   "facts": {
+    "routes": [
+     {
+      "way": "register",
+      "reachable": "yes",
+      "stored": "yes",
+      "personal": false,
+      "consent": "yes",
+      "found": "yes",
+      "referred": true
+     }
+    ],
+    "othersSubmitted": false,
+    "asked": false,
+    "beforeAward": false
+   },
+   "sources": [
+    "bvergg2018.80.2.european",
+    "bvergg2018.80.2.below",
+    "bvergg2018.80.2.above",
+    "bvergg2018.80.2.licences",
+    "bvergg2018.80.3.evidence-before-award",
+    "bvergg2018.80.5.database",
+    "bvergg2018.80.5.consent",
+    "bvergg2018.80.6.earlier"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "genügt",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-X-Kataster-alt",
+   "description": "Der Nachweis im Auftragnehmerkataster ist älter als erlaubt.",
+   "question": "route",
+   "questionText": "Genügt derzeit einer der gewählten Nachweiswege?",
+   "facts": {
+    "routes": [
+     {
+      "way": "register",
+      "reachable": "yes",
+      "stored": "no",
+      "personal": false,
+      "consent": "yes",
+      "found": "yes",
+      "referred": true
+     }
+    ],
+    "othersSubmitted": false,
+    "asked": false,
+    "beforeAward": false
+   },
+   "sources": [
+    "bvergg2018.80.2.european",
+    "bvergg2018.80.2.below",
+    "bvergg2018.80.2.above",
+    "bvergg2018.80.2.licences",
+    "bvergg2018.80.3.evidence-before-award",
+    "bvergg2018.80.5.database",
+    "bvergg2018.80.5.consent",
+    "bvergg2018.80.6.earlier"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "genügt nicht",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-X-Kataster-Entgelt",
+   "description": "Der Auftraggeber ist beim Katasterdienst nicht Mitglied und kann nicht kostenlos abfragen.",
+   "question": "route",
+   "questionText": "Genügt derzeit einer der gewählten Nachweiswege?",
+   "facts": {
+    "routes": [
+     {
+      "way": "register",
+      "reachable": "no",
+      "stored": "yes",
+      "personal": false,
+      "consent": "yes",
+      "found": "yes",
+      "referred": true
+     }
+    ],
+    "othersSubmitted": false,
+    "asked": false,
+    "beforeAward": false
+   },
+   "sources": [
+    "bvergg2018.80.2.european",
+    "bvergg2018.80.2.below",
+    "bvergg2018.80.2.above",
+    "bvergg2018.80.2.licences",
+    "bvergg2018.80.3.evidence-before-award",
+    "bvergg2018.80.5.database",
+    "bvergg2018.80.5.consent",
+    "bvergg2018.80.6.earlier"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "genügt nicht",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-X-Kataster-ohne-Code",
+   "description": "Der Firmencode fehlt; ob der Eintrag trotzdem eindeutig zu finden ist, ist unklar.",
+   "question": "route",
+   "questionText": "Genügt derzeit einer der gewählten Nachweiswege?",
+   "facts": {
+    "routes": [
+     {
+      "way": "register",
+      "reachable": "yes",
+      "stored": "yes",
+      "personal": false,
+      "consent": "yes",
+      "found": "unknown",
+      "referred": true
+     }
+    ],
+    "othersSubmitted": false,
+    "asked": false,
+    "beforeAward": false
+   },
+   "sources": [
+    "bvergg2018.80.2.european",
+    "bvergg2018.80.2.below",
+    "bvergg2018.80.2.above",
+    "bvergg2018.80.2.licences",
+    "bvergg2018.80.3.evidence-before-award",
+    "bvergg2018.80.5.database",
+    "bvergg2018.80.5.consent",
+    "bvergg2018.80.6.earlier"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob der Eintrag eindeutig zu finden ist"
+    ]
+   }
+  },
+  {
+   "id": "E-X-Kataster-Zustimmung",
+   "description": "Der Strafregisterauszug liegt im Kataster, der Verwendung wurde nicht zugestimmt.",
+   "question": "route",
+   "questionText": "Genügt derzeit einer der gewählten Nachweiswege?",
+   "facts": {
+    "routes": [
+     {
+      "way": "register",
+      "reachable": "yes",
+      "stored": "yes",
+      "personal": true,
+      "consent": "no",
+      "found": "yes",
+      "referred": true
+     }
+    ],
+    "othersSubmitted": false,
+    "asked": false,
+    "beforeAward": false
+   },
+   "sources": [
+    "bvergg2018.80.2.european",
+    "bvergg2018.80.2.below",
+    "bvergg2018.80.2.above",
+    "bvergg2018.80.2.licences",
+    "bvergg2018.80.3.evidence-before-award",
+    "bvergg2018.80.5.database",
+    "bvergg2018.80.5.consent",
+    "bvergg2018.80.6.earlier"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "genügt nicht",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-X-früher",
+   "description": "Oberschwellenbereich: Der Bieter nennt das frühere Verfahren desselben Auftraggebers; der Nachweis passt noch.",
+   "question": "route",
+   "questionText": "Genügt derzeit einer der gewählten Nachweiswege?",
+   "facts": {
+    "routes": [
+     {
+      "way": "earlier",
+      "aboveNow": true,
+      "aboveThen": true,
+      "sameAuthority": "yes",
+      "fitting": "yes",
+      "named": true
+     }
+    ],
+    "othersSubmitted": false,
+    "asked": false,
+    "beforeAward": false
+   },
+   "sources": [
+    "bvergg2018.80.2.european",
+    "bvergg2018.80.2.below",
+    "bvergg2018.80.2.above",
+    "bvergg2018.80.2.licences",
+    "bvergg2018.80.3.evidence-before-award",
+    "bvergg2018.80.5.database",
+    "bvergg2018.80.5.consent",
+    "bvergg2018.80.6.earlier"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "genügt",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-X-früher-ohne-Angabe",
+   "description": "Wie zuvor, der Bieter sagt aber nicht, welcher Nachweis aus welchem Verfahren gemeint ist.",
+   "question": "route",
+   "questionText": "Genügt derzeit einer der gewählten Nachweiswege?",
+   "facts": {
+    "routes": [
+     {
+      "way": "earlier",
+      "aboveNow": true,
+      "aboveThen": true,
+      "sameAuthority": "yes",
+      "fitting": "yes",
+      "named": false
+     }
+    ],
+    "othersSubmitted": false,
+    "asked": false,
+    "beforeAward": false
+   },
+   "sources": [
+    "bvergg2018.80.2.european",
+    "bvergg2018.80.2.below",
+    "bvergg2018.80.2.above",
+    "bvergg2018.80.2.licences",
+    "bvergg2018.80.3.evidence-before-award",
+    "bvergg2018.80.5.database",
+    "bvergg2018.80.5.consent",
+    "bvergg2018.80.6.earlier"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob der Verweis ohne Angabe des früheren Verfahrens genügt"
+    ]
+   }
+  },
+  {
+   "id": "E-X-früher-unter",
+   "description": "Unterschwellenbereich: Der Bieter verweist auf ein früheres Verfahren.",
+   "question": "route",
+   "questionText": "Genügt derzeit einer der gewählten Nachweiswege?",
+   "facts": {
+    "routes": [
+     {
+      "way": "earlier",
+      "aboveNow": false,
+      "aboveThen": true,
+      "sameAuthority": "yes",
+      "fitting": "yes",
+      "named": true
+     }
+    ],
+    "othersSubmitted": false,
+    "asked": false,
+    "beforeAward": false
+   },
+   "sources": [
+    "bvergg2018.80.2.european",
+    "bvergg2018.80.2.below",
+    "bvergg2018.80.2.above",
+    "bvergg2018.80.2.licences",
+    "bvergg2018.80.3.evidence-before-award",
+    "bvergg2018.80.5.database",
+    "bvergg2018.80.5.consent",
+    "bvergg2018.80.6.earlier"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "genügt nicht",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-X-früher-alt",
+   "description": "Der früher vorgelegte Nachweis ist inzwischen älter als erlaubt.",
+   "question": "route",
+   "questionText": "Genügt derzeit einer der gewählten Nachweiswege?",
+   "facts": {
+    "routes": [
+     {
+      "way": "earlier",
+      "aboveNow": true,
+      "aboveThen": true,
+      "sameAuthority": "yes",
+      "fitting": "no",
+      "named": true
+     }
+    ],
+    "othersSubmitted": false,
+    "asked": false,
+    "beforeAward": false
+   },
+   "sources": [
+    "bvergg2018.80.2.european",
+    "bvergg2018.80.2.below",
+    "bvergg2018.80.2.above",
+    "bvergg2018.80.2.licences",
+    "bvergg2018.80.3.evidence-before-award",
+    "bvergg2018.80.5.database",
+    "bvergg2018.80.5.consent",
+    "bvergg2018.80.6.earlier"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "genügt nicht",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-Y-Erklärung",
+   "description": "Bisher liegt nur eine Eigenerklärung vor; der Auftraggeber verlangt den Nachweis zum ersten Mal.",
+   "question": "lastCall",
+   "questionText": "Ist die nächste Aufforderung schon die letzte?",
+   "facts": {
+    "routes": [
+     {
+      "way": "declaration",
+      "european": false,
+      "aboveThreshold": false,
+      "admitted": "no",
+      "specific": "yes",
+      "forLicence": false,
+      "licencesNamed": true
+     }
+    ],
+    "othersSubmitted": false,
+    "asked": false,
+    "beforeAward": false
+   },
+   "sources": [
+    "bvergg2018.80.3.completion",
+    "bvergg2018.80.2.european",
+    "bvergg2018.80.2.below",
+    "bvergg2018.80.5.database"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "noch keine Mängelbehebung",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-Y-Nachweis",
+   "description": "Der vorgelegte Nachweis ist zu alt.",
+   "question": "lastCall",
+   "questionText": "Ist die nächste Aufforderung schon die letzte?",
+   "facts": {
+    "routes": [
+     {
+      "way": "document",
+      "fitting": "no"
+     }
+    ],
+    "othersSubmitted": false,
+    "asked": false,
+    "beforeAward": false
+   },
+   "sources": [
+    "bvergg2018.80.3.completion",
+    "bvergg2018.80.2.european",
+    "bvergg2018.80.2.below",
+    "bvergg2018.80.5.database"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "letzte Aufforderung",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-Y-Kataster",
+   "description": "Eigenerklärung und ausdrücklicher Verweis auf den Auftragnehmerkataster; der Nachweis dort ist zu alt.",
+   "question": "lastCall",
+   "questionText": "Ist die nächste Aufforderung schon die letzte?",
+   "facts": {
+    "routes": [
+     {
+      "way": "declaration",
+      "european": false,
+      "aboveThreshold": false,
+      "admitted": "no",
+      "specific": "yes",
+      "forLicence": false,
+      "licencesNamed": true
+     },
+     {
+      "way": "register",
+      "reachable": "yes",
+      "stored": "no",
+      "personal": false,
+      "consent": "yes",
+      "found": "yes",
+      "referred": true
+     }
+    ],
+    "othersSubmitted": false,
+    "asked": false,
+    "beforeAward": false
+   },
+   "sources": [
+    "bvergg2018.80.3.completion",
+    "bvergg2018.80.2.european",
+    "bvergg2018.80.2.below",
+    "bvergg2018.80.5.database"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "letzte Aufforderung",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-Y-nur-Code",
+   "description": "Eigenerklärung, in deren Formular nur der Firmencode steht.",
+   "question": "lastCall",
+   "questionText": "Ist die nächste Aufforderung schon die letzte?",
+   "facts": {
+    "routes": [
+     {
+      "way": "declaration",
+      "european": false,
+      "aboveThreshold": false,
+      "admitted": "no",
+      "specific": "yes",
+      "forLicence": false,
+      "licencesNamed": true
+     },
+     {
+      "way": "register",
+      "reachable": "yes",
+      "stored": "no",
+      "personal": false,
+      "consent": "yes",
+      "found": "yes",
+      "referred": false
+     }
+    ],
+    "othersSubmitted": false,
+    "asked": false,
+    "beforeAward": false
+   },
+   "sources": [
+    "bvergg2018.80.3.completion",
+    "bvergg2018.80.2.european",
+    "bvergg2018.80.2.below",
+    "bvergg2018.80.5.database"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "noch keine Mängelbehebung",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-Y-nichts",
+   "description": "Weder Nachweis noch Eigenerklärung noch Verweis.",
+   "question": "lastCall",
+   "questionText": "Ist die nächste Aufforderung schon die letzte?",
+   "facts": {
+    "routes": [],
+    "othersSubmitted": false,
+    "asked": false,
+    "beforeAward": false
+   },
+   "sources": [
+    "bvergg2018.80.3.completion",
+    "bvergg2018.80.2.european",
+    "bvergg2018.80.2.below",
+    "bvergg2018.80.5.database"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "letzte Aufforderung",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-Y-schon-verlangt",
+   "description": "Nach der Eigenerklärung wurde der Nachweis verlangt; er kam unvollständig.",
+   "question": "lastCall",
+   "questionText": "Ist die nächste Aufforderung schon die letzte?",
+   "facts": {
+    "routes": [
+     {
+      "way": "declaration",
+      "european": false,
+      "aboveThreshold": false,
+      "admitted": "no",
+      "specific": "yes",
+      "forLicence": false,
+      "licencesNamed": true
+     }
+    ],
+    "othersSubmitted": false,
+    "asked": true,
+    "beforeAward": false
+   },
+   "sources": [
+    "bvergg2018.80.3.completion",
+    "bvergg2018.80.2.european",
+    "bvergg2018.80.2.below",
+    "bvergg2018.80.5.database"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "letzte Aufforderung",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-Y-andere-Nachweise",
+   "description": "Eigenerklärung und einige Nachweise liegen vor, der hier geprüfte Nachweis fehlt.",
+   "question": "lastCall",
+   "questionText": "Ist die nächste Aufforderung schon die letzte?",
+   "facts": {
+    "routes": [
+     {
+      "way": "declaration",
+      "european": false,
+      "aboveThreshold": false,
+      "admitted": "no",
+      "specific": "yes",
+      "forLicence": false,
+      "licencesNamed": true
+     }
+    ],
+    "othersSubmitted": true,
+    "asked": false,
+    "beforeAward": false
+   },
+   "sources": [
+    "bvergg2018.80.3.completion",
+    "bvergg2018.80.2.european",
+    "bvergg2018.80.2.below",
+    "bvergg2018.80.5.database"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob die Eigenerklärung noch zählt, wenn andere Nachweise schon vorgelegt sind"
     ]
    }
   }

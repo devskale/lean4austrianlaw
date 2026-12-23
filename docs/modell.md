@@ -87,7 +87,7 @@ Offen ist, ob eine fehlende Form bei einem bindenden Angebot nachgeholt werden k
 
 ## Strittige Punkte der Eignungsprüfung (§§ 2, 20, 78, 80, 85, 86, 87, 106, 109, 125, 135, 141, Anhänge X und XI BVergG 2018)
 
-Zweiundzwanzig Fragen mit Ja oder Nein (`Question`). Zu jeder sammelt das Modell alle Antworten, die nach Beleglage und Lesart möglich sind (`answers`); sicher ist ein Ergebnis nur, wenn alle übereinstimmen (`assess_sound`).
+Vierundzwanzig Fragen mit Ja oder Nein (`Question`). Zu jeder sammelt das Modell alle Antworten, die nach Beleglage und Lesart möglich sind (`answers`); sicher ist ein Ergebnis nur, wenn alle übereinstimmen (`assess_sound`).
 
 | Frage | Ergebnis |
 |---|---|
@@ -114,8 +114,10 @@ Zweiundzwanzig Fragen mit Ja oder Nein (`Question`). Zu jeder sammelt das Modell
 | Nachreichung zum Produkt | andere Werte oder ein anderes Produkt nie, außer im Verhandlungsverfahren (`changed_offer_never_accepted`) |
 | Sprache | Deutsch, außer die Ausschreibung lässt anderes zu (`german_always_allowed`) |
 | Fassung und Modell | andere Werte in neuerer Fassung: offen (`changed_revision_open`); das Blatt des Vorgängers belegt nur den Vorgänger (`predecessor_sheet_only_for_predecessor`) |
+| Andere Nachweiswege | keine eigene Anforderung (`fitting_document_suffices`); Europäische Eigenerklärung immer zulässig (`european_declaration_always_allowed`), einfache im Oberschwellenbereich nur mit Festlegung (`simple_declaration_needs_admission`); vor dem Zuschlag dort nie genug (`declaration_never_enough_before_award`) |
+| Erste oder letzte Aufforderung | nach bloßer Eigenerklärung noch keine Mängelbehebung (`first_request_after_declaration`); wer den Nachweis führt, hat nur eine (`proof_leaves_one_call`); der Firmencode allein führt ihn nicht (`bare_code_is_no_proof`) |
 
-Nicht modelliert: die übrigen Ausschlussgründe, § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer, Produktrecht. Lesarten: Review-Bogen L19 und L23 bis L37.
+Nicht modelliert: die übrigen Ausschlussgründe, § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer, Produktrecht. Lesarten: Review-Bogen L19 und L23 bis L38.
 
 ## Mindestbefristung (§ 29 Abs. 1 Z 3, Abs. 3 und 4, § 49k Abs. 4 MRG)
 

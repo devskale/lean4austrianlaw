@@ -6,7 +6,7 @@ Stand: 22. Dezember 2026. Dieser Bogen listet jede Stelle, an der das Modell den
 
 **Was wir erbitten:** je Punkt ein Ergebnis (zutreffend, anders zu lesen, strittig), möglichst mit Beleg aus Kommentar oder Rechtsprechung. Rückmeldungen nimmt das [Issue-Verzeichnis](https://github.com/devskale/lean4austrianlaw/issues) entgegen.
 
-L1 bis L13 betreffen die Schwellenwerte: L2, L3, L5 und L6 entscheiden Fälle, L9 bis L11 betreffen nur die Beispiele zur Schätzung. L14 bis L16 betreffen die Mindestbefristung im Mietrecht, L17 bis L20 das Datum von Eignungsnachweisen im Vergaberecht, L21 und L22 Signatur und Unterschrift, L23 bis L35 strittige Punkte der Eignungsprüfung, L36 und L37 angebotene Produkte und Datenblätter.
+L1 bis L13 betreffen die Schwellenwerte: L2, L3, L5 und L6 entscheiden Fälle, L9 bis L11 betreffen nur die Beispiele zur Schätzung. L14 bis L16 betreffen die Mindestbefristung im Mietrecht, L17 bis L20 das Datum von Eignungsnachweisen im Vergaberecht, L21 und L22 Signatur und Unterschrift, L23 bis L35 strittige Punkte der Eignungsprüfung, L36 und L37 angebotene Produkte und Datenblätter, L38 andere Nachweiswege.
 
 ## L1. „mindestens“ und „nicht erreicht“
 
@@ -749,5 +749,41 @@ Wortlaut [bvergg2018.135.1.criteria]: „Die Prüfung der Angebote erfolgt in te
 - **Auswirkung:** Fälle `E-W-…`, `E-S-…`, `E-O-…` und die `E-Z-…` zu Fassung und Modell.
 - **In Lean:** `sheetAnswers`, `lateAnswers`, `languageAnswers`, `currentAnswers`, `one_failure_fails`, `missing_value_never_certain`, `assurance_irrelevant`, `changed_offer_never_accepted`, `threatened_sheet_never_accepted`, `german_always_allowed`, `changed_revision_open`, `predecessor_sheet_only_for_predecessor`.
 - **Frage an die Durchsicht:** Darf ein fehlendes Datenblatt nachgereicht werden, wenn erst das Blatt zeigt, ob das eindeutig bezeichnete Produkt die Anforderungen erfüllt?
+
+Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
+
+## L38. Andere Nachweiswege: Eigenerklärung, Datenbank, früheres Verfahren
+
+§ 80 BVergG 2018 Abs. 2, 3 und 6, RIS-Dokument `NOR40276065`:
+
+Wortlaut [bvergg2018.80.2.european]: „Der Bewerber oder Bieter kann seine Eignung sowie gegebenenfalls die Erfüllung der Auswahlkriterien auch durch die Vorlage einer Einheitlichen Europäischen Eigenerklärung“
+
+Wortlaut [bvergg2018.80.2.below]: „Im Unterschwellenbereich ist der Bewerber oder Bieter jedenfalls auch zur Vorlage einer Erklärung darüber, dass er die vom öffentlichen Auftraggeber verlangten Eignungskriterien erfüllt und die festgelegten Nachweise auf Aufforderung unverzüglich beibringen kann (Eigenerklärung), berechtigt“
+
+Wortlaut [bvergg2018.80.2.above]: „im Oberschwellenbereich bedarf es dazu einer Festlegung des öffentlichen Auftraggebers“
+
+Wortlaut [bvergg2018.80.2.licences]: „In einer solchen Eigenerklärung sind die Befugnisse anzugeben, über die der Unternehmer konkret verfügt.“
+
+Wortlaut [bvergg2018.80.3.evidence-before-award]: „hat der öffentliche Auftraggeber vor Zuschlagserteilung die Vorlage der festgelegten Nachweise vom Zuschlagsempfänger bzw. von der bzw. den Parteien der Rahmenvereinbarung jedenfalls zu verlangen“
+
+Wortlaut [bvergg2018.80.6.earlier]: „Ein Unternehmer muss im Oberschwellenbereich jene Nachweise nicht vorlegen, die dem öffentlichen Auftraggeber bereits in einem früheren Vergabeverfahren im Oberschwellenbereich vorgelegt wurden und geeignet sind, die Eignung nachzuweisen.“
+
+| Entscheidung | Was sie sagt |
+|---|---|
+| VwGH 12.9.2016, Ra 2015/04/0081 (BVergG 2006) | Bei bloßer Eigenerklärung ist der fehlende Nachweis kein Mangel, sondern „ein Wesenselement“ dieses Weges. Der Verweis auf ein Verzeichnis führt den Nachweis dagegen schon; fehlt dort etwas, folgt die Mängelbehebung, auch wenn daneben eine Eigenerklärung liegt. |
+| BVwG 12.10.2018, W139 2200549-1 (BVergG 2006) | Der Firmencode im Formular der Eigenerklärung allein ist noch kein Verweis auf das Verzeichnis. Wer daneben den Nachweis vorlegt, verlässt aber die bloße Eigenerklärung. |
+| BVwG 8.8.2022, W139 2253938-1 | Ein im Kataster liegender, zu alter Strafregisterauszug ist ein behebbarer Mangel; eine Aufforderung. |
+| BVwG 25.9.2026, W139 2338627-2 (Sektorenbereich) | Liegen für ein Unternehmen einige Nachweise vor, ist die Aufforderung zu den fehlenden schon die Mängelbehebung; eine Eigenerklärung kann nicht mehr nachkommen. |
+
+Die Erläuterungen zu § 80 (69 BlgNR XXVI. GP) sagen: Die Verwendung der Europäischen Eigenerklärung „ist ein Recht des Unternehmers, nicht aber eine Verpflichtung“. Die bloße Erklärung, „befugt“ zu sein, ist „keinesfalls ausreichend“. Bei einem Verweis auf frühere Nachweise hat der Unternehmer das Verfahren und die vergebende Stelle zu bezeichnen.
+
+- **Unsere Lesart:** Die anderen Wege sind keine eigene Anforderung. Für jeden verlangten Nachweis genügt ein Weg; wer keinen nutzt und den Nachweis vorlegt, hat nichts verfehlt.
+- **Offen:** ob eine Eigenerklärung ohne Befugnisse für die übrigen Nachweise genügt; ob ein Verweis auf ein früheres Verfahren ohne dessen Bezeichnung genügt (die Pflicht steht nur in den Erläuterungen, oft auch in der Ausschreibung); ob die Eigenerklärung für einen fehlenden Nachweis noch zählt, wenn andere schon vorliegen.
+- **Annahmen:** Ein Verweis auf ein früheres Verfahren führt den Nachweis wie der Verweis auf ein Verzeichnis. Fehlt der Firmencode, kommt es darauf an, ob der Eintrag trotzdem eindeutig zu finden ist. Entscheidungen dazu haben wir nicht gefunden.
+- **Übergang:** Bis 28.2.2026 sah Abs. 2 die einfache Eigenerklärung nur für den Unterschwellenbereich vor (`NOR40206781`). Für vorher eingeleitete Verfahren gilt die Regel über die Zulassung im Oberschwellenbereich nicht; das ist nicht codiert.
+- **Nicht modelliert:** Bewerber mit Subunternehmern oder Bietergemeinschaften (je Unternehmen einzeln zu prüfen), falsche Eigenerklärungen (§ 78 Abs. 1 Z 10), Ausschreibungen, die das Fehlen mit Ausscheiden bedrohen, § 155 Abs. 3 und 4.
+- **Auswirkung:** Fälle `E-X-…` und `E-Y-…`.
+- **In Lean:** `routeAnswers`, `lastCallAnswers`, `anyOf_all_true`, `fitting_document_suffices`, `nothing_never_suffices`, `declaration_never_enough_before_award`, `declaration_beside_document_irrelevant`, `european_declaration_always_allowed`, `simple_declaration_needs_admission`, `earlier_proof_only_above`, `first_request_after_declaration`, `proof_leaves_one_call`, `bare_code_is_no_proof`.
+- **Frage an die Durchsicht:** Gilt BVwG W139 2338627-2 auch außerhalb des Sektorenbereichs und dann, wenn wirklich eine Eigenerklärung vorliegt?
 
 Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
