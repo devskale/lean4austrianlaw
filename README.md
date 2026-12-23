@@ -103,6 +103,16 @@ python3 -m http.server 8000   # im Wurzelverzeichnis, dann http://localhost:8000
 
 Markdown-Verweise der Website öffnen auf GitHub, damit sie gerendert werden; Dateiverweise auf JSON, Text und Manifest zeigen die ausgelieferten Berichte.
 
+## Zusammenspiel mit klark.one
+
+[klark.one](https://klark.one) ist unsere Web-App für die Prüfung von Angeboten in Vergabeverfahren. Dort lesen Sprachmodelle die Unterlagen und schlagen je Anforderung ein Ergebnis vor; entscheiden muss ein Mensch. Die Regeln aus diesem Projekt sollen die rechtliche Seite dieser Vorschläge überprüfbar machen. Eine technische Verbindung gibt es noch nicht. Geplant sind drei Schritte:
+
+1. **Testfälle:** Die Fälle in [`eignungsregeln.json`](reports/eignungsregeln.json), [`nachweisregeln.json`](reports/nachweisregeln.json) und [`signaturregeln.json`](reports/signaturregeln.json) haben je eine Beschreibung und ein von Lean berechnetes Ergebnis. Das Sprachmodell beantwortet dieselben Fälle, ein Skript vergleicht.
+2. **Prompts abstimmen:** Bei Abweichungen schlägt ein Agent eine Änderung am Prompt vor. Übernommen wird sie nur, wenn kein vorher richtiger Fall schlechter wird und ein Mensch zustimmt. Die Regeln und Fälle in Lean darf der Agent nicht ändern.
+3. **Laufende Prüfung:** Das Sprachmodell liest nur noch die Tatsachen aus den Unterlagen, Lean berechnet die Rechtsfolge. Dafür muss das Programm beliebige Tatsachen annehmen; heute rechnet es nur die eingebauten Fälle.
+
+Ist die Rechtslage strittig, meldet Lean „offen“. Dann soll auch die App den Prüfer fragen und nicht selbst entscheiden. Eine Übereinstimmung mit Lean heißt nur, dass der Prompt unserer Lesart folgt; die juristische Durchsicht dieser Lesart steht noch aus.
+
 ## Aufbau
 
 - `AustrianLegalLean/Core.lean`: Belege, Kalenderdatum, Wertintervalle, Ergebnisse "sicher" oder "offen"
