@@ -602,6 +602,7 @@ Wie wir prüfen: <a href="#querverweise">Querverweise</a>.</p>
 <h2 id="daten">Weiterverwenden</h2>
 <div>
 {table(["Was", "Format", "Wofür"], [
+ ("Vergaberecht im Wortlaut: alle Fassungen mit Geltungszeitraum", '<a href="../../reports/gesetze/index.json">JSON, Markdown</a>', "Nachschlagen und Suche in eigenen Programmen; Quelle RIS, CC BY 4.0"),
  ("Schwellenwerte je Zeitraum und Auftragslage", '<a href="../../reports/rechner.json">JSON</a>', "eigene Werkzeuge; jeder Betrag mit Kennung seiner Quelle"),
  ("Mindestbefristung nach § 29 MRG je Zeitraum", '<a href="../../reports/mietrechner.json">JSON</a>', "eigene Werkzeuge; mit Kennung der Quellen"),
  ("Datum von Eignungsnachweisen: Regeln, offene Lesarten, Fälle", '<a href="../../reports/nachweisregeln.json">JSON</a>', "Prüfprogramme für Angebote; jede Regel mit Kennung der Quelle"),

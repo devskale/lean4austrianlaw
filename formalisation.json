@@ -125,6 +125,12 @@
    "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&Gesetzesnummer=10000504",
    "retrieved": "2026-12-21",
    "sha256": "acc4d75d6189f4fca1ef10685ed4b27d01f6fb5326569990457434bd8f6c1144"
+  },
+  {
+   "law": "SFBG",
+   "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20011618",
+   "retrieved": "2026-12-23",
+   "sha256": "227094b654897054d767342e60094ee59f4b28d2fa0fb7d921e0f26c5747f811"
   }
  ],
  "sources_note": "sha256 is the aggregate over the hashes of all archived RIS documents of that law; hashes per file are in the capture.json files listed in sources/manifest.json",

@@ -13,6 +13,7 @@ Die konsolidierte Fassung dient laut RIS der Information und ist rechtlich nicht
 | `ris-brkons-bvergg2018-20261210` | BVergG 2018 (Vergaberecht 2018), BGBl. I Nr. 65/2018 | 20010295 | 10.12.2026 | 400 | 563 |
 | `ris-brkons-bverggkonz2018-20261210` | BVergGKonz 2018, BGBl. I Nr. 65/2018 | 20010294 | 10.12.2026 | 134 | 207 |
 | `ris-brkons-bverggvs2012-20261210` | BVergGVS 2012, BGBl. I Nr. 10/2012 | 20007693 | 10.12.2026 | 166 | 287 |
+| `ris-brkons-sfbg-20261210` | SFBG (Straßenfahrzeug-Beschaffungsgesetz), BGBl. I Nr. 163/2021 | 20011618 | 10.12.2026 | 16 | 22 |
 | `ris-brkons-abgb-20261210` | ABGB, JGS Nr. 946/1811 | 10001622 | 10.12.2026 | 1.380 | 2.566 |
 
 | `ris-brkons-mrg-20261210` | MRG, BGBl. Nr. 520/1981 | 10002531 | 10.12.2026 | 94 | 220 |
@@ -34,6 +35,10 @@ Je Abruf liegen gespeichert:
 - die XML-Dokumente aller Fassungen (eine Datei je Dokumentationseinheit und Fassung),
 - die Dokumentliste der Fassung vom Stichtag (`fassung/list-NN.json`) und des gesamten Verlaufs (`historie/list-NN.json`),
 - `capture.json` mit Abrufzeit, HTTP-Antwort, Prüfsumme und Zeitgrenzen (Inkrafttreten, Außerkrafttreten) jedes Dokuments.
+
+## Ausgabe für andere Programme
+
+`scripts/export_texts.py` gibt das Vergaberecht aus dem Archiv nach [`reports/gesetze/`](../reports/gesetze/index.json) aus, je Vorschrift als JSON (alle Fassungen mit Geltungszeitraum) und Markdown (Fassung vom Stichtag). Der Gesamtlauf erzeugt die Dateien neu. Nicht aufgenommen: die Kerndatenverordnung und die Publikationsmedienverordnung Verteidigung und Sicherheit 2019, beide seit 1.10.2026 außer Kraft.
 
 ## Materialien und Unionsrecht
 
@@ -97,7 +102,7 @@ Am 10.12.2026 wurde der Abgleich für BVergGKonz 2018 ausgeführt: 134 Dokumente
 
 ## Vom XML zum Quellausschnitt
 
-`scripts/ris_xml.py` liest ein RIS-Dokument: nur Elemente mit `ct="text"` sind Normtext; Kopfdaten, Schlagworte und redaktionelle Anmerkungen sind getrennt. Aufzählungen tragen ihre Ebene im Attribut `ebene`, Fußnoten stehen als Erläuterungstexte nach den Absätzen. Die unterstützte Auszeichnung ist abschließend aufgezählt; eine unbekannte Form führt zu einem Fehler. Alle 6.722 archivierten Dokumente werden gelesen.
+`scripts/ris_xml.py` liest ein RIS-Dokument: nur Elemente mit `ct="text"` sind Normtext; Kopfdaten, Schlagworte und redaktionelle Anmerkungen sind getrennt. Aufzählungen tragen ihre Ebene im Attribut `ebene`, Fußnoten stehen als Erläuterungstexte nach den Absätzen. Die unterstützte Auszeichnung ist abschließend aufgezählt; eine unbekannte Form führt zu einem Fehler. Alle 6.744 archivierten Dokumente werden gelesen.
 
 Eine Aussage im Manifest ([sources/sections/](../sources/sections/)) nennt Absatz, Satz, Ziffer und Buchstabe sowie den Quellausschnitt. `scripts/statements.py` prüft, dass der Ausschnitt an dieser Stelle steht. Fußnoten werden mit `"absatz": "fn"` bezeichnet.
 

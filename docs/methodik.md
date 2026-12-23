@@ -28,8 +28,8 @@ Zwei Glieder sind Interpretation: die Aussage (was gehört zur Regel) und die De
 
 | Ebene | Was geprüft wird | Wovon | Wie | Grenze |
 |---|---|---|---|---|
-| 1 Archiv | Jede Datei ist der abgerufene Stand; die Stichtagsliste passt zu den Zeitangaben | 15 Gesetze und 5 Kundmachungen, 6.722 XML-Dateien | SHA-256 je Datei, Sammelhash, Dokumentlisten, Kopfdaten; offline | Prüft Integrität, nicht rechtliche Verbindlichkeit |
-| 2 Inventar | Schlüssel eindeutig, Nummern aufsteigend und lückenlos, Status stimmig | Die vier Gesetze des ersten Korpus: 2.080 geltende, 583 außer Kraft getretene Stellen; dazu MRG und zehn Baugesetze mit 973 geltenden Dokumenten | Skript liest das XML, Lean prüft die Struktur; der Prüfer hat eigene Sätze und Gegenproben | Struktur, nicht Inhalt |
+| 1 Archiv | Jede Datei ist der abgerufene Stand; die Stichtagsliste passt zu den Zeitangaben | 16 Gesetze und 5 Kundmachungen, 6.744 XML-Dateien | SHA-256 je Datei, Sammelhash, Dokumentlisten, Kopfdaten; offline | Prüft Integrität, nicht rechtliche Verbindlichkeit |
+| 2 Inventar | Schlüssel eindeutig, Nummern aufsteigend und lückenlos, Status stimmig | Die vier Gesetze des ersten Korpus: 2.080 geltende, 583 außer Kraft getretene Stellen; dazu SFBG (16 geltende), MRG und zehn Baugesetze mit 973 geltenden Dokumenten | Skript liest das XML, Lean prüft die Struktur; der Prüfer hat eigene Sätze und Gegenproben | Struktur, nicht Inhalt |
 | 3 Aussagen | Jede Aussage steht wörtlich an ihrer Stelle; Betrag und Stichtag jedes Tabelleneintrags stehen im Text | 180 Aussagen in §§ 2, 12–16, 20, 46–48, 67, 78–82, 85–87, 106, 109, 125–127, 135, 138, 141, 165 und 376 sowie Anhängen X und XI BVergG 2018, in den Schwellenwert-Kundmachungen und in §§ 29 und 49k MRG | Skript: Ausschnitt im XML; Regel-, Theorem- und Fallbezug gegen den Lean-Bericht | Die Auswahl der Aussagen ist Lesung |
 | 4 Modell | Fälle rechnen richtig; die Regeln haben bewiesene Eigenschaften | 36 Fälle, 33 Lose, 17 Mietfälle, 20 Nachweisfälle, 20 Signaturfälle, 180 Eignungsfälle, 362 Sätze im Axiomaudit | Kernel rechnet die Fälle; allgemeine Sätze sind bewiesen; Axiomaudit; verbotene Konstrukte werden abgewiesen | Gilt unter der Lesart |
 | 5 Querverweise | Jeder innerer Verweis nennt eine geltende Stelle desselben Gesetzes | 4.518 innere Verweise in 15 Gesetzen, bewiesen; sechs ohne Ziel (ABGB § 870 → § 55, § 904 → § 704, § 953 → § 952; MRG § 37 → § 44, § 59 → § 29a; K-BO 1996 § 7 → § 7b). Dazu 2.839 Verweise auf Absätze, Ziffern und Buchstaben ohne die Bauordnungen, 17 ohne Ziel | Skript sammelt und ordnet und setzt die Schlüssel der geltenden Stellen als Zahlen in einen Suchbaum; Lean beweist, dass der Baum sortiert ist und genau diese Stellen trägt, dass die Zahlen die Schlüssel unterscheiden und dass jeder Verweis sein Ziel findet oder in der bewiesenen Liste ohne Ziel steht | Die Einordnung als innerer Verweis ist Lesung; die äußeren, zeitlich bestimmten und Änderungsanweisungen zählt nur das Skript |
@@ -49,7 +49,7 @@ Für das Vergaberecht gibt es einen eigenen RIS-Index, "97 Öffentliches Auftrag
 | Bundesgesetz | BVergG 2018 | 400 | archiviert, inventarisiert, §§ 12–16 inhaltlich |
 | Bundesgesetz | BVergGVS 2012 (Verteidigung und Sicherheit) | 166 | archiviert, inventarisiert |
 | Bundesgesetz | BVergGKonz 2018 (Konzessionen) | 134 | archiviert, inventarisiert |
-| Bundesgesetz | SFBG (Straßenfahrzeug-Beschaffungsgesetz) | 16 | fehlt |
+| Bundesgesetz | SFBG (Straßenfahrzeug-Beschaffungsgesetz) | 16 | archiviert |
 | Verordnung | VergBmV 2026 (Metadaten, Kerndatenquellen, Standardformulare) | 5 | fehlt |
 | Verordnung | Sanktionsmaßnahmen-Verordnung 2022 | 6 | fehlt |
 | Verordnung | SFBG-Statistik-Verordnung 2025 | 3 | fehlt |
@@ -57,7 +57,7 @@ Für das Vergaberecht gibt es einen eigenen RIS-Index, "97 Öffentliches Auftrag
 | Kundmachung | Bekanntmachungsverfahren, BGBl. II Nr. 105/2012 und 36/2006 | 4 | fehlt |
 | Kundmachung | Durchführungsbeschluss Nichtwirtschaftlichkeit, BGBl. II Nr. 163/2022 | 2 | fehlt |
 
-Von den vier Bundesgesetzen des Vergaberechts haben wir drei, von den fünf Schwellenwert-Kundmachungen alle, von den übrigen Verordnungen und Kundmachungen keine. Nach Dokumenten sind es 717 von 753. Ein "Vergabekontrollgesetz 2018" gibt es auf Bundesebene nicht; nur Länder haben eines. Das Nachprüfungsverfahren steht im vierten Teil des BVergG 2018. Eine "Vergabeverordnung 2018" steht heute nicht im Index und wird im Gesetz nicht erwähnt.
+Von den vier Bundesgesetzen des Vergaberechts haben wir alle, von den fünf Schwellenwert-Kundmachungen alle, von den übrigen Verordnungen und Kundmachungen keine. Nach Dokumenten sind es 733 von 753. Ein "Vergabekontrollgesetz 2018" gibt es auf Bundesebene nicht; nur Länder haben eines. Das Nachprüfungsverfahren steht im vierten Teil des BVergG 2018. Eine "Vergabeverordnung 2018" steht heute nicht im Index und wird im Gesetz nicht erwähnt.
 
 ### Auswahlkriterien
 
@@ -101,7 +101,7 @@ Den ganzen Korpus zu archivieren wäre technisch möglich, brächte aber ohne Fr
 |---|---|---|
 | Die fünf Schwellenwert-Kundmachungen | Rechtsgrundlage der Beträge in den Fußnoten zu § 12; seit 10.12.2026 archiviert und an die Tabelle gebunden | erledigt |
 | Übrige Paragraphen des BVergG 2018 (375) | Ausschlussgründe, Fristen, Zuschlag, Nachprüfungsverfahren | Vor weiteren Gesetzen |
-| SFBG | Beschaffung sauberer Straßenfahrzeuge; verweist auf die Vergabevorschriften | Bei der Frage "Gilt das SFBG für diesen Auftrag?" |
+| SFBG | Beschaffung sauberer Straßenfahrzeuge; verweist auf die Vergabevorschriften | Text seit 23.12.2026 archiviert; inhaltlich erst bei der Frage "Gilt das SFBG für diesen Auftrag?" |
 | Verordnungen des Index | VergBmV regelt Metadaten und Standardformulare, die in den Anlagen des BVergG 2018 vorausgesetzt werden | Wenn eine Frage sie braucht |
 
 ## 5. Auswahl der Paragraphen

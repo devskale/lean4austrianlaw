@@ -1,0 +1,109 @@
+{
+ "schemaVersion": 1,
+ "sourceId": "ris-brkons-sfbg-20261210",
+ "law": "Straßenfahrzeug-Beschaffungsgesetz",
+ "abbreviation": "SFBG",
+ "gesetzesnummer": "20011618",
+ "fassungVom": "2026-12-10",
+ "fassungAggregateSha256": "4ba3b400845a1477e78cdcdc8871b21a4dea8896da7128ff29a802e6c36cfdd7",
+ "documents": 16,
+ "inventoryStatus": "checked",
+ "inventoryMessage": "",
+ "inventoryNote": "",
+ "checked": {
+  "document": {
+   "records": 1,
+   "text": 0,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 0,
+   "coverage": {
+    "source": 0,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 1
+   }
+  },
+  "paragraph": {
+   "records": 12,
+   "text": 12,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 12,
+   "coverage": {
+    "source": 12,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 0
+   }
+  },
+  "annex": {
+   "records": 3,
+   "text": 3,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 0,
+   "coverage": {
+    "source": 3,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 0
+   }
+  },
+  "provision": {
+   "records": 0,
+   "text": 0,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 0,
+   "coverage": {
+    "source": 0,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 0
+   }
+  },
+  "lapsed": {
+   "records": 0,
+   "text": 0,
+   "empty": 0,
+   "repealed": 0,
+   "historic": 0,
+   "maxStem": 0,
+   "coverage": {
+    "source": 0,
+    "mvp": 0,
+    "dependency": 0,
+    "interface": 0,
+    "structure": 0
+   }
+  }
+ },
+ "statementCount": 0,
+ "boundSections": [],
+ "verlauf": {
+  "documents": 22,
+  "versions": {
+   "§ 2": 2,
+   "§ 4": 2,
+   "§ 6": 2,
+   "§ 7": 2,
+   "§ 8": 2,
+   "§ 12": 2,
+   "§ 0": 1,
+   "§ 1": 1,
+   "§ 3": 1,
+   "§ 5": 1,
+   "§ 9": 1,
+   "§ 10": 1
+  }
+ }
+}

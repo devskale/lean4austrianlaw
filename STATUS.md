@@ -8,6 +8,8 @@ Neun Vorschriften aus dem RIS (Bundesrecht konsolidiert, OGD-RIS API v2.6), Fass
 
 Seit 21.12.2026 dazu das MRG (94) und sechs Bauordnungen aus dem Landesrecht: Wien (196), Niederösterreich (88), Oberösterreich (71), Steiermark (147), Tirol (83), Kärnten (61). Am Abend desselben Tages, nach Ankündigung beim RIS, die übrigen drei Länder: Salzburg mit Baupolizeigesetz (40) und Bautechnikgesetz (67), Vorarlberg (79), Burgenland (47); zusammen 20 Vorschriften und 6.722 XML-Dokumente.
 
+Am 23.12.2026 dazu das SFBG (16 Dokumente in der Fassung, 22 im Verlauf); zusammen 21 Vorschriften und 6.744 XML-Dokumente. Das Vergaberecht liegt seither auch als JSON und Markdown in `reports/gesetze/` (`scripts/export_texts.py`).
+
 ## Inventare
 
 `bash scripts/check_normsets.sh` prüft jedes Gesetz in Lean: eindeutige Dokument- und Paragraphenschlüssel, aufsteigende Nummerierung, lückenlose Stammnummern (ABGB 1 bis 1503 mit 313 außer Kraft getretenen Nummern aus dem Verlauf; BVergG 2018 1 bis 382 ohne §§ 94 und 182), konsistente Status und Prüfsummenformate. Der Prüfer ist an einer Beispieldatei mit abgelehnten Gegenproben getestet.

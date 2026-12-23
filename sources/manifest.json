@@ -670,6 +670,34 @@
       "bytes": 10212,
       "mediaType": "text/html",
       "purpose": "Regeln für Monatsfristen, auf die § 67 BVergG 2018 verweist (Rechenweg beim Alter von Eignungsnachweisen)."
+    },
+    {
+      "id": "ris-brkons-sfbg-20261210",
+      "role": "normative_source",
+      "provider": "RIS – Rechtsinformationssystem des Bundes, OGD-RIS API",
+      "application": "Bundesrecht konsolidiert (BrKons)",
+      "apiVersion": "2.6",
+      "lawType": "BG",
+      "lawTypeText": "Bundesgesetz",
+      "law": "Straßenfahrzeug-Beschaffungsgesetz",
+      "abbreviation": "SFBG",
+      "gesetzesnummer": "20011618",
+      "stammfassung": "BGBl. I Nr. 163/2021",
+      "kundmachungsorganeDerFassung": {
+        "BGBl. I Nr. 163/2021": 16
+      },
+      "fassungVom": "2026-12-10",
+      "consolidation": "rechtlich unverbindliche konsolidierte Fassung; Information, nicht rechtlich verbindlich",
+      "documents": 22,
+      "fassungDocuments": 16,
+      "aggregateSha256": "227094b654897054d767342e60094ee59f4b28d2fa0fb7d921e0f26c5747f811",
+      "fassungAggregateSha256": "4ba3b400845a1477e78cdcdc8871b21a4dea8896da7128ff29a802e6c36cfdd7",
+      "path": "sources/originals/ris-brkons-sfbg-20261210/capture.json",
+      "sha256": "18c9914fea0979e167375789de8d2943f2c9e6daddc631a0d58ffc53cf7f46e1",
+      "retrievedAt": "2026-12-23T10:53:59+00:00",
+      "directory": "sources/originals/ris-brkons-sfbg-20261210",
+      "temporalApplicability": "Dokumente mit Inkrafttreten bis 2026-12-10 und ohne Außerkrafttreten bis dahin; Übergangsrecht bleibt Einzelfallfrage",
+      "documentationSourceId": "ogd-ris-api-handbuch-v2_6"
     }
   ],
   "sections": [

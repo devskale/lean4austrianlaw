@@ -1,0 +1,115 @@
+{
+ "schemaVersion": 1,
+ "hinweis": "Konsolidierte Fassung des RIS; rechtlich nicht verbindlich. Verbindlich ist das Bundesgesetzblatt.",
+ "quelle": "Quelle: Rechtsinformationssystem des Bundes (RIS), Bundeskanzleramt, CC BY 4.0",
+ "gesetze": [
+  {
+   "kennung": "bvergg2018",
+   "titel": "Bundesvergabegesetz 2018",
+   "abkuerzung": "BVergG 2018",
+   "gesetzesnummer": "20010295",
+   "stand": "2026-12-10",
+   "archiv": "ris-brkons-bvergg2018-20261210",
+   "einheitenAmStichtag": 400,
+   "alleFassungen": 563,
+   "json": "https://devskale.github.io/lean4austrianlaw/reports/gesetze/bvergg2018.json",
+   "markdown": "https://devskale.github.io/lean4austrianlaw/reports/gesetze/bvergg2018.md"
+  },
+  {
+   "kennung": "bverggkonz2018",
+   "titel": "Bundesvergabegesetz Konzessionen 2018",
+   "abkuerzung": "BVergGKonz 2018",
+   "gesetzesnummer": "20010294",
+   "stand": "2026-12-10",
+   "archiv": "ris-brkons-bverggkonz2018-20261210",
+   "einheitenAmStichtag": 134,
+   "alleFassungen": 207,
+   "json": "https://devskale.github.io/lean4austrianlaw/reports/gesetze/bverggkonz2018.json",
+   "markdown": "https://devskale.github.io/lean4austrianlaw/reports/gesetze/bverggkonz2018.md"
+  },
+  {
+   "kennung": "bverggvs2012",
+   "titel": "Bundesvergabegesetz Verteidigung und Sicherheit 2012",
+   "abkuerzung": "BVergGVS 2012",
+   "gesetzesnummer": "20007693",
+   "stand": "2026-12-10",
+   "archiv": "ris-brkons-bverggvs2012-20261210",
+   "einheitenAmStichtag": 166,
+   "alleFassungen": 287,
+   "json": "https://devskale.github.io/lean4austrianlaw/reports/gesetze/bverggvs2012.json",
+   "markdown": "https://devskale.github.io/lean4austrianlaw/reports/gesetze/bverggvs2012.md"
+  },
+  {
+   "kennung": "kschw2019",
+   "titel": "Kundmachung betreffend die von der Europäischen Kommission festgesetzten Schwellenwerte für Auftragsvergabeverfahren ab 1. Jänner 2020",
+   "abkuerzung": "KSchw 2019",
+   "gesetzesnummer": "20010829",
+   "stand": "2026-12-10",
+   "archiv": "ris-brkons-kschw2019-20261210",
+   "einheitenAmStichtag": 4,
+   "alleFassungen": 4,
+   "json": "https://devskale.github.io/lean4austrianlaw/reports/gesetze/kschw2019.json",
+   "markdown": "https://devskale.github.io/lean4austrianlaw/reports/gesetze/kschw2019.md"
+  },
+  {
+   "kennung": "kschw2021",
+   "titel": "Kundmachung betreffend die von der Europäischen Kommission festgesetzten Schwellenwerte für Auftragsvergabeverfahren ab 1. Jänner 2022",
+   "abkuerzung": "KSchw 2021",
+   "gesetzesnummer": "20011760",
+   "stand": "2026-12-10",
+   "archiv": "ris-brkons-kschw2021-20261210",
+   "einheitenAmStichtag": 4,
+   "alleFassungen": 4,
+   "json": "https://devskale.github.io/lean4austrianlaw/reports/gesetze/kschw2021.json",
+   "markdown": "https://devskale.github.io/lean4austrianlaw/reports/gesetze/kschw2021.md"
+  },
+  {
+   "kennung": "kschw2023",
+   "titel": "Kundmachung betreffend die von der Europäischen Kommission festgesetzten Schwellenwerte für Auftragsvergabeverfahren ab 1. Jänner 2024",
+   "abkuerzung": "KSchw 2023",
+   "gesetzesnummer": "20012435",
+   "stand": "2026-12-10",
+   "archiv": "ris-brkons-kschw2023-20261210",
+   "einheitenAmStichtag": 4,
+   "alleFassungen": 4,
+   "json": "https://devskale.github.io/lean4austrianlaw/reports/gesetze/kschw2023.json",
+   "markdown": "https://devskale.github.io/lean4austrianlaw/reports/gesetze/kschw2023.md"
+  },
+  {
+   "kennung": "kschw2026",
+   "titel": "Kundmachung betreffend die von der Europäischen Kommission festgesetzten Schwellenwerte für Auftragsvergabeverfahren ab 1. Jänner 2026",
+   "abkuerzung": "KSchw 2026",
+   "gesetzesnummer": "20013245",
+   "stand": "2026-12-10",
+   "archiv": "ris-brkons-kschw2026-20261210",
+   "einheitenAmStichtag": 3,
+   "alleFassungen": 3,
+   "json": "https://devskale.github.io/lean4austrianlaw/reports/gesetze/kschw2026.json",
+   "markdown": "https://devskale.github.io/lean4austrianlaw/reports/gesetze/kschw2026.md"
+  },
+  {
+   "kennung": "kschw2026b",
+   "titel": "Kundmachung betreffend die von der Europäischen Kommission festgesetzten Schwellenwerte für Auftragsvergabeverfahren ab 1. Jänner 2026",
+   "abkuerzung": "KSchw 2026b",
+   "gesetzesnummer": "20013246",
+   "stand": "2026-12-10",
+   "archiv": "ris-brkons-kschw2026b-20261210",
+   "einheitenAmStichtag": 2,
+   "alleFassungen": 2,
+   "json": "https://devskale.github.io/lean4austrianlaw/reports/gesetze/kschw2026b.json",
+   "markdown": "https://devskale.github.io/lean4austrianlaw/reports/gesetze/kschw2026b.md"
+  },
+  {
+   "kennung": "sfbg",
+   "titel": "Straßenfahrzeug-Beschaffungsgesetz",
+   "abkuerzung": "SFBG",
+   "gesetzesnummer": "20011618",
+   "stand": "2026-12-10",
+   "archiv": "ris-brkons-sfbg-20261210",
+   "einheitenAmStichtag": 16,
+   "alleFassungen": 22,
+   "json": "https://devskale.github.io/lean4austrianlaw/reports/gesetze/sfbg.json",
+   "markdown": "https://devskale.github.io/lean4austrianlaw/reports/gesetze/sfbg.md"
+  }
+ ]
+}

@@ -119,12 +119,18 @@
    "law": "Bgld. BauG",
    "fassung": 46,
    "verlauf": 160
+  },
+  {
+   "sourceId": "ris-brkons-sfbg-20261210",
+   "law": "SFBG",
+   "fassung": 29,
+   "verlauf": 16
   }
  ],
  "total": {
-  "fassung": 1450,
-  "verlauf": 6305
+  "fassung": 1479,
+  "verlauf": 6321
  },
- "distinctInForce": 473,
+ "distinctInForce": 485,
  "invalid": []
 }

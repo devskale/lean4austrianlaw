@@ -141,6 +141,9 @@ python3 scripts/render_report.py "$scratch_dir/demo.json" "$scratch_dir/demo.md"
 mv "$scratch_dir"/{axioms.txt,demo.json,demo.md} "$staged"/
 mv "$staged"/* reports/
 
+# Vergaberecht als JSON und Markdown für andere Programme, allein aus dem Archiv erzeugt.
+python3 scripts/export_texts.py
+
 # Befunde im gemeinsamen Format (results/) und Selbstausweis (formalisation.json).
 python3 scripts/write_results.py
 

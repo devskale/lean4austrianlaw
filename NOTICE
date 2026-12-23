@@ -3,7 +3,7 @@ Copyright 2026 devskale
 
 Code und Dokumentation: Apache License 2.0 (siehe LICENSE), mit folgenden Ausnahmen.
 
-1. Rechtstexte und Metadaten (sources/originals, sources/fremdbefunde, Zitate in Code und Berichten)
+1. Rechtstexte und Metadaten (sources/originals, sources/fremdbefunde, reports/gesetze, Zitate in Code und Berichten)
    Quelle: Rechtsinformationssystem des Bundes (RIS), Bundeskanzleramt, über die OGD-RIS API,
    https://www.data.gv.at/katalog/dataset/0fb9ae1a-92cb-4ab8-a589-470c16d4fe21
    Datenlizenz laut data.gv.at: Creative Commons Namensnennung 4.0 (CC BY 4.0),

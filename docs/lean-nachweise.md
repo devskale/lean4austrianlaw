@@ -44,7 +44,7 @@ Stand: 11. Dezember 2026, Angaben zu diesem Projekt vom 22. Dezember 2026. Vergl
 | Website für Laien | ja, mit Intro und Diagrammen | nur README und Berichte | README und Fehler-Explorer | Web-App |
 | Grenzen ausdrücklich genannt | ja | ja | ja | im Leitfaden für Bots |
 | Weg vom Ergebnis zur Quelle | je Fall und je Aussage | Quellenakte je Paragraph | wörtliches Zitat je Befund | Schlüssel je Stelle |
-| Umfang | 7 Paragraphen inhaltlich, 15 Gesetze strukturell | BGB §§ 1–2385 inventarisiert, 631 Normpakete | 3 235 128 Vorschriften | 114 geprüfte Paragraphen |
+| Umfang | 7 Paragraphen inhaltlich, 16 Gesetze strukturell | BGB §§ 1–2385 inventarisiert, 631 Normpakete | 3 235 128 Vorschriften | 114 geprüfte Paragraphen |
 | Befundverzeichnis | 18 Einträge mit Grundlage | eigene Berichte | 65 233 Befunde in fünf Familien | Befundarten mit Schweregrad |
 | Suche, API, Datenformate | nein; JSON-Bericht | JSON-Berichte | CSV, JSON, SQLite, MCP | API und MCP |
 | Unabhängige Gegenprüfung | zweite Umsetzung, dieselbe Hand | dokumentiert | zweites Lesen | Prüf-Bot |
