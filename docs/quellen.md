@@ -38,7 +38,23 @@ Je Abruf liegen gespeichert:
 
 ## Ausgabe für andere Programme
 
-`scripts/export_texts.py` gibt das Vergaberecht aus dem Archiv nach [`reports/gesetze/`](../reports/gesetze/index.json) aus, je Vorschrift als JSON (alle Fassungen mit Geltungszeitraum) und Markdown (Fassung vom Stichtag). Der Gesamtlauf erzeugt die Dateien neu. Nicht aufgenommen: die Kerndatenverordnung und die Publikationsmedienverordnung Verteidigung und Sicherheit 2019, beide seit 1.10.2026 außer Kraft.
+`scripts/export_texts.py` gibt das Vergaberecht aus dem Archiv nach [`reports/gesetze/`](../reports/gesetze/index.json) aus, je Vorschrift als JSON (alle Fassungen mit Geltungszeitraum) und Markdown (Fassung vom Stichtag). Der Gesamtlauf erzeugt die Dateien neu und bricht ab, wenn ein Text leer ist oder die Absätze nicht den ganzen Text ergeben.
+
+Felder je Einheit (Paragraph, Anlage oder Dokumentkopf § 0):
+
+| Feld | Inhalt |
+|---|---|
+| `bezeichnung`, `titel`, `dokument` | z. B. "§ 12", Überschrift, Dokumentnummer im RIS |
+| `gliederung` | Teil, Hauptstück, Abschnitt und Unterabschnitt, soweit vorhanden. Sie unterscheidet gleichlautende Regeln, etwa § 144 (öffentliche Auftraggeber) und § 306 (Sektorenauftraggeber) |
+| `ab`, `bis`, `amStichtag` | Geltungszeitraum; `bis` ist leer, wenn kein Ende feststeht |
+| `text` | ganzer Wortlaut ohne die Nummern der Aufzählungen |
+| `textMitNummern` | ganzer Wortlaut mit Nummern, z. B. "1.", "a)" |
+| `absaetze[]` | `nr`, `text` und `punkte[]`; bei Anlagen auch `ueberschrift` |
+| `absaetze[].punkte[]` | Aufzählung zum Absatz: `ebene`, `zeichen` ("1.", "a)"), `text` |
+
+**Der Text eines Absatzes ist nur zusammen mit `punkte` vollständig.** Ein Punkt ohne `zeichen` ist eine Tabelle oder ein Schlusssatz nach der Aufzählung. `nr` ist "fn" bei Fußnoten und leer bei Absätzen ohne Nummer.
+
+Nicht aufgenommen: die Kerndatenverordnung und die Publikationsmedienverordnung Verteidigung und Sicherheit 2019, beide seit 1.10.2026 außer Kraft.
 
 ## Materialien und Unionsrecht
 

@@ -2,7 +2,9 @@
 
 Fassung vom 2026-12-10. Konsolidierte Fassung des RIS; rechtlich nicht verbindlich. Verbindlich ist das Bundesgesetzblatt. Quelle: Rechtsinformationssystem des Bundes (RIS), Bundeskanzleramt, CC BY 4.0.
 
-## § 0
+## § 0 Kundmachung des Bundesministers für Verfassung, Reformen, Deregulierung und Justiz betreffend die von der Europäischen Kommission festgesetzten Schwellenwerte für Auftragsvergabeverfahren ab 1. Jänner 2020
+
+Auf Grund des § 19 Abs. 2 und des § 192 Abs. 2 des Bundesvergabegesetzes 2018, BGBl. I Nr. 65/2018, in der Fassung des Bundesgesetzes BGBl. I Nr. 100/2018, des § 11 Abs. 3 des Bundesvergabegesetzes Konzessionen 2018, BGBl. I Nr. 65/2018, in der Fassung des Bundesgesetzes BGBl. I Nr. 100/2018, sowie des § 16 Abs. 2 des Bundesvergabegesetzes Verteidigung und Sicherheit 2012, BGBl. I Nr. 10/2012, zuletzt geändert durch das Bundesgesetz BGBl. I Nr. 100/2018, wird kundgemacht:
 
 ## § 1 Schwellenwerte im Bundesvergabegesetz 2018
 

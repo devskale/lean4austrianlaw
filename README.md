@@ -107,7 +107,7 @@ Markdown-Verweise der Website öffnen auf GitHub, damit sie gerendert werden; Da
 
 Dieses Repository ist die eine Quelle für den Text des Vergaberechts. Andere Programme lesen ihn von hier und führen keine eigene Kopie. Je Vorschrift gibt es zwei Dateien, aus dem Archiv erzeugt mit `scripts/export_texts.py`:
 
-- **JSON:** alle Fassungen jedes Paragraphen mit Geltungszeitraum (`ab`, `bis`), gegliedert nach Absätzen. Für eine Prüfung die Fassung wählen, die am maßgeblichen Tag gilt.
+- **JSON:** alle Fassungen jedes Paragraphen mit Geltungszeitraum (`ab`, `bis`), gegliedert nach Absätzen und Aufzählungspunkten ([Felder](docs/quellen.md#ausgabe-für-andere-programme)). Für eine Prüfung die Fassung wählen, die am maßgeblichen Tag gilt.
 - **Markdown:** die Fassung vom Stichtag zum Lesen.
 
 Das Verzeichnis mit allen Adressen: [`index.json`](https://devskale.github.io/lean4austrianlaw/reports/gesetze/index.json). Beispiel:
@@ -116,7 +116,7 @@ Das Verzeichnis mit allen Adressen: [`index.json`](https://devskale.github.io/le
 curl -s https://devskale.github.io/lean4austrianlaw/reports/gesetze/bvergg2018.json
 ```
 
-Enthalten sind BVergG 2018, BVergGKonz 2018, BVergGVS 2012, SFBG und die fünf Schwellenwert-Kundmachungen. Der Stand steht in jeder Datei; er wird nicht automatisch erneuert. Bei Anlagen, die nur aus einer Tabelle oder einem Bild bestehen, kann der Text fehlen oder unvollständig sein. Maßgeblich bleibt das Bundesgesetzblatt. Quellenangabe: RIS, Bundeskanzleramt, CC BY 4.0.
+Enthalten sind BVergG 2018, BVergGKonz 2018, BVergGVS 2012, SFBG und die fünf Schwellenwert-Kundmachungen. Der Stand steht in jeder Datei; er wird nicht automatisch erneuert. Abbildungen sind nicht enthalten, Tabellen stehen als Text. Maßgeblich bleibt das Bundesgesetzblatt. Quellenangabe: RIS, Bundeskanzleramt, CC BY 4.0.
 
 ## Zusammenspiel mit klark.one
 

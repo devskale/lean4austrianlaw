@@ -2,9 +2,11 @@
 
 Fassung vom 2026-12-10. Konsolidierte Fassung des RIS; rechtlich nicht verbindlich. Verbindlich ist das Bundesgesetzblatt. Quelle: Rechtsinformationssystem des Bundes (RIS), Bundeskanzleramt, CC BY 4.0.
 
-## § 0
+## § 0 Bundesgesetz über die Beschaffung und den Einsatz sauberer Straßenfahrzeuge (Straßenfahrzeug-Beschaffungsgesetz)
 
-Inhaltsverzeichnis ; § 1. | Regelungsgegenstand ; § 2. | Begriffsbestimmungen ; § 3. | Geltungsbereich ; § 4. | Ausnahmen vom Geltungsbereich ; § 5. | Mindestanteile und Bezugszeiträume ; § 6. | Zurechnung zu einem Bezugszeitraum ; § 7. | Berichterstattung ; § 8. | Strafbestimmung ; § 9. | Geldbuße ; § 10. | Verweisungen, personenbezogene Bezeichnungen ; § 11. | Vollziehung ; § 12. | Inkrafttretensvorschriften und Umsetzungshinweis ; Anhang I | Emissionsgrenzwerte für saubere leichte Straßenfahrzeuge gemäß § 2 Z 4 lit. a ; Anhang II | Dienstleistungsaufträge gemäß § 3 Z 3 ; Anhang III | Bericht gemäß § 7 ; |
+
+Inhaltsverzeichnis ; § 1. | Regelungsgegenstand ; § 2. | Begriffsbestimmungen ; § 3. | Geltungsbereich ; § 4. | Ausnahmen vom Geltungsbereich ; § 5. | Mindestanteile und Bezugszeiträume ; § 6. | Zurechnung zu einem Bezugszeitraum ; § 7. | Berichterstattung ; § 8. | Strafbestimmung ; § 9. | Geldbuße ; § 10. | Verweisungen, personenbezogene Bezeichnungen ; § 11. | Vollziehung ; § 12. | Inkrafttretensvorschriften und Umsetzungshinweis ; Anhang I | Emissionsgrenzwerte für saubere leichte Straßenfahrzeuge gemäß § 2 Z 4 lit. a ; Anhang II | Dienstleistungsaufträge gemäß § 3 Z 3 ; Anhang III | Bericht gemäß § 7 ;  | 
+
 
 ## § 1 Regelungsgegenstand
 
@@ -138,17 +140,25 @@ Mit der Vollziehung dieses Bundesgesetzes sind hinsichtlich des § 9 Abs. 6 die 
 
 (6) Die §§ 2 Z 4 lit. b sublit. aa und sublit. bb, 4 Z 2, 6 Abs. 1, 7, 8 Z 2 und 12 Abs. 5 in der Fassung des Bundesgesetzes BGBl. I Nr. 8/2026 treten mit Ablauf des Tages der Kundmachung dieses Bundesgesetzes in Kraft.
 
-## Anl. 1
+## Anl. 1 Emissionsgrenzwerte für saubere leichte Straßenfahrzeuge gemäß § 2 Z 4 lit. a
+
+
+Fahrzeugklasse | Bis zum 31. Dezember 2025 | Ab dem 1. Jänner 2026 ;  | CO2 g/km | Luftschadstoffemissionen im praktischen Fahrbetrieb1 als Prozentsatz der Emissionsgrenzwerte2 | CO2 g/km | Luftschadstoffemissionen im praktischen Fahrbetrieb1 als Prozentsatz der Emissionsgrenzwerte2 ; M1, M2 oder N1 | 50 | 80% | 0 | Keine Angabe ;  |  |  |  | 
+
 
 1) Angegebene maximale Emissionswerte für die Anzahl ultrafeiner Partikel (PN) in #/km und Stickoxide (NOx) im mg/km im praktischen Fahrbetrieb (RDE), wie in Nr. 48 der Übereinstimmungsbescheinigung gemäß der Durchführungsverordnung (EU) 2020/683 zur Durchführung der Verordnung (EU) 2018/858 hinsichtlich der administrativen Anforderungen für die Genehmigung und Marktüberwachung von Kraftfahrzeugen und Kraftfahrzeuganhängern sowie von Systemen, Bauteilen und selbstständigen technischen Einheiten für diese Fahrzeuge, ABl. Nr. L 163 vom 26.5.2020 S. 1, angegeben, sowohl für vollständige als auch für innerstädtische RDEFahrten.
 
 2) Die geltenden Emissionsgrenzwerte gemäß Anhang I der Verordnung (EG) Nr. 715/2007.
 
-## Anl. 2
+## Anl. 2 Dienstleistungsaufträge gemäß § 3 Z 3
+
+
+CPVCode1) | Beschreibung ; 601120006 | Öffentlicher Verkehr (Straße) ; 601300008 | Personensonderbeförderung (Straße) ; 601400001 | Bedarfspersonenbeförderung ; 905110002 | Abholung von Siedlungsabfällen ; 601600007 | Postbeförderung auf der Straße ; 601610004 | Paketbeförderung ; 641211001 | Postzustellung ; 641212002 | Paketzustellung ;  | 
+
 
 1) Gemäß der Verordnung (EG) Nr. 2195/2002 über das Gemeinsame Vokabular für öffentliche Aufträge (CPV), ABl. Nr. L 340 vom 16.12.2002 S. 1, zuletzt geändert durch die Verordnung (EG) Nr. 569/2009, ABl. Nr. L 188 vom 18.07.2009 S. 14.
 
-## Anl. 3
+## Anl. 3 Bericht gemäß § 7
 
 Der Bericht gemäß § 7 hat folgende Daten zu enthalten:
 

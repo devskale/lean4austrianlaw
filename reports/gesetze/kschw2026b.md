@@ -2,7 +2,9 @@
 
 Fassung vom 2026-12-10. Konsolidierte Fassung des RIS; rechtlich nicht verbindlich. Verbindlich ist das Bundesgesetzblatt. Quelle: Rechtsinformationssystem des Bundes (RIS), Bundeskanzleramt, CC BY 4.0.
 
-## § 0
+## § 0 Kundmachung der Bundesministerin für Justiz betreffend die von der Europäischen Kommission festgesetzten Schwellenwerte für Auftragsvergabeverfahren ab 1. Jänner 2026
+
+Auf Grund des § 16 Abs. 2 des Bundesvergabegesetzes Verteidigung und Sicherheit 2012, BGBl. I Nr. 10/2012, zuletzt geändert durch die Kundmachung BGBl. II Nr. 108/2024, wird kundgemacht:
 
 ## § 3 Schwellenwerte im Bundesvergabegesetz Verteidigung und Sicherheit 2012
 

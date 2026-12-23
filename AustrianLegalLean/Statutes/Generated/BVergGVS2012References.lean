@@ -333,7 +333,7 @@ def references : List Ref :=
 ⟨"§ 148", "36", "ng im Einvernehmen mit der Bundesministerin für Justiz, der §§ 16, 36 Abs. 1 und 3, 37, 42, 44 Abs. 1, 110 Ab"⟩,
 ⟨"§ 148", "41a", "2 und 148 Abs. 2 und 3 die Bundesministerin für Justiz, des § 41a Abs. 1 und Abs. 2 letzter Satz die Bund"⟩,
 ⟨"§ 148", "41a", "terin für Justiz im Einvernehmen mit dem Bundeskanzler, des § 41a Abs. 2 erster bis dritter Satz der Bund"⟩,
-⟨"Anl. 3", "9", "__1 Ohne Forschungs- und Entwicklungsdienstleistungen gemäß § 9 Abs. 1 Z 15.2 Ohne Schiedsgerichts- und"⟩,
+⟨"Anl. 3", "9", "_ 1 Ohne Forschungs- und Entwicklungsdienstleistungen gemäß § 9 Abs. 1 Z 15. 2 Ohne Schiedsgerichts- un"⟩,
 ⟨"Anl. 8", "33", "rmular verwendet werden: bei einer Bekanntmachung gemäß den §§ 33 Abs. 3 und 47 das Standardformular E3 g"⟩,
 ⟨"Anl. 8", "33", "sverordnung (EU) 2019/1780; bei einer Bekanntgabe gemäß den §§ 33 Abs. 3 und 47a das Standardformular E4 "⟩,
 ⟨"Anl. 8", "46", "T-161 Bekanntmachung – Wert“. Bei Kerndaten, die aus den in §§ 46 Abs. 3 bzw. 47a Abs. 3 angeführten Grün"⟩]

@@ -122,10 +122,26 @@ class Block:
         return f"Block({self.kind}, {self.typ}, {self.text[:40]!r}, {len(self.items)} Items)"
 
 
+def _cell_text(cell):
+    """Text einer Tabellenzelle; Zeilenumbruch und neuer Absatz trennen Wörter ("1. Teil", "Regelungsgegenstand")."""
+    parts = []
+
+    def collect(element):
+        if local(element.tag) in {"br", "absatz", "ueberschrift"}:
+            parts.append(" ")
+        parts.append(element.text or "")
+        for child in element:
+            collect(child)
+            parts.append(child.tail or "")
+
+    collect(cell)
+    return normalized("".join(parts))
+
+
 def _table_text(table):
     rows = []
     for row in table.iter(f"{NAMESPACE}tr"):
-        cells = [element_text(cell) for cell in row.iter(f"{NAMESPACE}td")]
+        cells = [_cell_text(cell) for cell in row.iter(f"{NAMESPACE}td")]
         rows.append(" | ".join(cells))
     return " ; ".join(rows)
 
