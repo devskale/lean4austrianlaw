@@ -476,6 +476,19 @@ def rules : List Rule :=
         "AustrianLegalLean.BVergG2018.Suitability.first_request_after_declaration",
         "AustrianLegalLean.BVergG2018.Suitability.proof_leaves_one_call",
         "AustrianLegalLean.BVergG2018.Suitability.bare_code_is_no_proof",
+        "AustrianLegalLean.BVergG2018.Suitability.sole_signature_binds",
+        "AustrianLegalLean.BVergG2018.Suitability.joint_alone_never_binds",
+        "AustrianLegalLean.BVergG2018.Suitability.power_in_time_binds",
+        "AustrianLegalLean.BVergG2018.Suitability.late_power_never_binds",
+        "AustrianLegalLean.BVergG2018.Suitability.attachment_irrelevant",
+        "AustrianLegalLean.BVergG2018.Suitability.clarify_iff",
+        "AustrianLegalLean.BVergG2018.Suitability.unasked_joint_needs_clarification",
+        "AustrianLegalLean.BVergG2018.Suitability.date_only_stays_open",
+        "AustrianLegalLean.BVergG2018.Suitability.before_signing_is_in_time",
+        "AustrianLegalLean.BVergG2018.Suitability.before_signing_is_stricter",
+        "AustrianLegalLean.BVergG2018.Suitability.not_binding_not_repairable",
+        "AustrianLegalLean.BVergG2018.Suitability.Granted.by_in_time",
+        "AustrianLegalLean.BVergG2018.Suitability.Granted.by_late",
         "AustrianLegalLean.BVergG2018.Suitability.assess_sound",
         "AustrianLegalLean.BVergG2018.Suitability.assess_open_witness",
         "AustrianLegalLean.BVergG2018.Suitability.not_certain_of_mem",
@@ -1245,6 +1258,9 @@ def questionLabel : Suitability.Question → String × String × String × Strin
   | .revision _ => ("revision", "Beschreibt das Datenblatt das angebotene Modell in der geltenden Fassung?", "aktuell", "nicht aktuell")
   | .route _ => ("route", "Genügt derzeit einer der gewählten Nachweiswege?", "genügt", "genügt nicht")
   | .lastCall _ => ("lastCall", "Ist die nächste Aufforderung schon die letzte?", "letzte Aufforderung", "noch keine Mängelbehebung")
+  | .signing _ => ("signing", "Ist das Angebot für den Bieter rechtsgültig unterfertigt?", "rechtsgültig", "nicht rechtsgültig")
+  | .clarify _ => ("clarify", "Muss die Vertretungsmacht vor dem Ausscheiden geklärt werden?", "Aufklärung nötig", "nichts mehr zu klären")
+  | .powerTime _ => ("powerTime", "Entspricht die Vollmacht der zeitlichen Vorgabe der Ausschreibung?", "entspricht", "zu spät")
 
 def tagDefect : Suitability.ReviewDefect → String
   | .contradictsScales => "contradictsScales"
@@ -1318,6 +1334,16 @@ def proofFacts (p : Suitability.ProofFile) : List (String × String) :=
   [("routes", arrayOf routeJson p.routes), ("othersSubmitted", flag p.othersSubmitted), ("asked", flag p.asked),
    ("beforeAward", flag p.beforeAward)]
 
+def grantedJson (g : Suitability.Granted) : String := obj [("earliest", toString g.earliest), ("span", toString g.span)]
+
+def signingFacts (s : Suitability.Signing) : List (String × String) :=
+  [("registered", str (match s.registered with | .sole => "sole" | .joint => "joint" | .none => "none")),
+   ("cosigned", str (tagEvidence s.cosigned)), ("attached", flag s.attached)] ++
+  match s.authority with
+  | .none => [("authority", str "none")]
+  | .unasked => [("authority", str "unasked")]
+  | .granted valid time => [("authority", str "granted"), ("valid", str (tagEvidence valid)), ("time", grantedJson time)]
+
 def tagTaxDemand : Suitability.TaxDemand → String
   | .nothing => "nothing"
   | .seatOnly => "seatOnly"
@@ -1385,9 +1411,11 @@ def questionFacts : Suitability.Question → String
   | .language german permitted => obj [("german", flag german), ("permitted", str (tagEvidence permitted))]
   | .revision r => obj (revisionFacts r)
   | .route p | .lastCall p => obj (proofFacts p)
+  | .signing s | .clarify s => obj (signingFacts s)
+  | .powerTime p => obj [("applies", str (tagEvidence p.applies)), ("signedAt", toString p.signedAt), ("time", grantedJson p.time)]
 
-def suitabilityScope := "Vierundzwanzig Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 2, 20, 78, 79, 80, 82, 85, 86, 87, " ++
-  "106, 109, 125, 135 und 141 sowie Anhänge X und XI BVergG 2018). Für „geringfügig“ nennt das Gesetz keine Grenze; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander. Wie hoch ein denkbarer Schaden ist, ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist " ++
+def suitabilityScope := "Siebenundzwanzig Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 2, 20, 78, 79, 80, 82, 85, 86, 87, " ++
+  "106, 109, 125, 127, 135, 138 und 141 sowie Anhänge X und XI BVergG 2018). Für „geringfügig“ nennt das Gesetz keine Grenze; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander. Wie hoch ein denkbarer Schaden ist, ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist " ++
   "und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach " ++
   "§ 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden, " ++
   "nur E-G-BVwG hat Zahlen aus einer veröffentlichten Entscheidung."
@@ -1437,6 +1465,7 @@ def suitabilityRulesJson : String :=
        ("offered", "Produktangabe in der Bieterlücke, Gleichwertigkeit und gesonderte Erklärung", "L36"),
        ("sheet", "Werte, Sprache, Fassung und Nachreichung von Datenblättern", "L37"),
        ("route", "Eigenerklärung, Datenbank und früheres Verfahren statt des Nachweises", "L38"),
+       ("signing", "Gemeinsame Vertretung: Unterschrift nur einer Person, Vollmacht und Aufklärung", "L39"),
        ("minimum", "Widersprüchliche Mindestsummen in der Ausschreibung", "L26")]),
     ("reviewDefects", arrayOf (fun d => obj [("id", str (tagDefect d)), ("text", str (defectLabel d))])
       [Suitability.ReviewDefect.contradictsScales, .reasonsMissing, .wrongConsequence, .unequalTreatment]),

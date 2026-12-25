@@ -1,12 +1,12 @@
 # Review-Bogen: Lesarten für die juristische Durchsicht
 
-Stand: 22. Dezember 2026. Dieser Bogen listet jede Stelle, an der das Modell den Gesetzestext auslegt oder eine Annahme trifft. Er ist die Vorlage für eine Durchsicht durch eine Juristin oder einen Juristen; eine solche Durchsicht hat bisher nicht stattgefunden.
+Stand: 25. Dezember 2026. Dieser Bogen listet jede Stelle, an der das Modell den Gesetzestext auslegt oder eine Annahme trifft. Er ist die Vorlage für eine Durchsicht durch eine Juristin oder einen Juristen; eine solche Durchsicht hat bisher nicht stattgefunden.
 
 **So ist der Bogen zu lesen:** Der Wortlaut ist wörtlich aus dem archivierten RIS-Dokument übernommen; ein Skript prüft bei jedem Gesamtlauf, dass er mit dem Quellenmanifest übereinstimmt. Unter jedem Punkt steht, was das Modell daraus macht, welche andere Lesart wir sehen, und was davon abhängt. Der Lean-Beweis sichert nur, dass das Modell unter der angegebenen Lesart richtig rechnet.
 
 **Was wir erbitten:** je Punkt ein Ergebnis (zutreffend, anders zu lesen, strittig), möglichst mit Beleg aus Kommentar oder Rechtsprechung. Rückmeldungen nimmt das [Issue-Verzeichnis](https://github.com/devskale/lean4austrianlaw/issues) entgegen.
 
-L1 bis L13 betreffen die Schwellenwerte: L2, L3, L5 und L6 entscheiden Fälle, L9 bis L11 betreffen nur die Beispiele zur Schätzung. L14 bis L16 betreffen die Mindestbefristung im Mietrecht, L17 bis L20 das Datum von Eignungsnachweisen im Vergaberecht, L21 und L22 Signatur und Unterschrift, L23 bis L35 strittige Punkte der Eignungsprüfung, L36 und L37 angebotene Produkte und Datenblätter, L38 andere Nachweiswege.
+L1 bis L13 betreffen die Schwellenwerte: L2, L3, L5 und L6 entscheiden Fälle, L9 bis L11 betreffen nur die Beispiele zur Schätzung. L14 bis L16 betreffen die Mindestbefristung im Mietrecht, L17 bis L20 das Datum von Eignungsnachweisen im Vergaberecht, L21 und L22 Signatur und Unterschrift, L23 bis L35 strittige Punkte der Eignungsprüfung, L36 und L37 angebotene Produkte und Datenblätter, L38 andere Nachweiswege, L39 die Unterschrift bei gemeinsamer Vertretung.
 
 ## L1. „mindestens“ und „nicht erreicht“
 
@@ -401,6 +401,7 @@ Wortlaut [bvergg2018.80.3.completion]: „Der öffentliche Auftraggeber kann die
 
 - **Unsere Lesart:** Es genügt, dass die Erklärung den Bieter zivilrechtlich bindet. Eine Eintragung im Firmenbuch ist nicht nötig, und der Bieter muss die Vollmacht nicht von sich aus vorlegen (VwGH 23.5.2007, 2005/04/0214, und 15.12.2006, 2005/04/0091, beide zum BVergG 1997 und im RIS gelesen). Wir wenden das auch auf elektronische Angebote und Teilnahmeanträge an. Verlangt die Ausschreibung den Nachweis, gilt sie: Fehlt er, ist das behebbar, außer die Ausschreibung droht das Ausscheiden an. So LVwG Vorarlberg 10.2.2025, LVwG-314-3/2024-S2, zum BVergGKonz 2018: Ein nur gemeinsam vertretungsbefugter Prokurist hatte allein signiert, die verlangte Vollmacht lag nicht bei.
 - **Eignungsnachweise:** § 48 Abs. 12 nennt sie nicht; eine Unterschrift ist nur nötig, wenn die Ausschreibung sie verlangt. Dass sie nach § 80 Abs. 3 nachgeholt werden kann, ist unsere Auslegung.
+- **Woraus sich die Bindung ergibt:** siehe L39.
 - **Auswirkung:** Fälle `S-A-Prokura` bis `S-A-Prokura?`, `S-N-ohne`, `S-N-verlangt`.
 - **In Lean:** `register_irrelevant`, `ProofRule`, `evidence_no_statutory_form`, `evidence_never_excluded`.
 - **Frage an die Durchsicht:** Gilt die Rechtsprechung zur Unterfertigung unverändert für die qualifizierte elektronische Signatur?
@@ -785,5 +786,36 @@ Die Erläuterungen zu § 80 (69 BlgNR XXVI. GP) sagen: Die Verwendung der Europ�
 - **Auswirkung:** Fälle `E-X-…` und `E-Y-…`.
 - **In Lean:** `routeAnswers`, `lastCallAnswers`, `anyOf_all_true`, `fitting_document_suffices`, `nothing_never_suffices`, `declaration_never_enough_before_award`, `declaration_beside_document_irrelevant`, `european_declaration_always_allowed`, `simple_declaration_needs_admission`, `earlier_proof_only_above`, `first_request_after_declaration`, `proof_leaves_one_call`, `bare_code_is_no_proof`.
 - **Frage an die Durchsicht:** Gilt BVwG W139 2338627-2 auch außerhalb des Sektorenbereichs und dann, wenn wirklich eine Eigenerklärung vorliegt?
+
+Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
+
+## L39. Gemeinsame Vertretung: nur eine Person hat unterschrieben
+
+§ 127 BVergG 2018 Abs. 1 Z 9, RIS-Dokument `NOR40206828`:
+
+Wortlaut [bvergg2018.127.1.z9.paper-offer]: „bei Angeboten in Papierform Datum und rechtsgültige Unterfertigung des Bieters“
+
+§ 138 BVergG 2018 Abs. 1, RIS-Dokument `NOR40276075`:
+
+Wortlaut [bvergg2018.138.1.clarification]: „werden Mängel festgestellt, so ist, sofern die Unklarheiten für die Beurteilung der Angebote von Bedeutung sind, vom Bieter eine verbindliche Aufklärung zu verlangen“
+
+§ 141 BVergG 2018 Abs. 1 Z 7, RIS-Dokument `NOR40206842`:
+
+Wortlaut [bvergg2018.141.1.z7.defects]: „fehlerhafte oder unvollständige Angebote, wenn deren Mängel nicht behoben wurden oder nicht behebbar sind“
+
+| Entscheidung | Was sie sagt |
+|---|---|
+| VwGH 15.12.2006, 2005/04/0091 (BVergG 1997) | Von zwei gemeinsam vertretungsbefugten Geschäftsführern hatte einer unterschrieben. Der andere kann ihn ermächtigen, allein zu vertreten. Es „reicht es aus, dass eine derartige Vollmacht bis zum Ende der Angebotsfrist erteilt wurde“; offengelegt werden muss sie mit dem Angebot nicht. Bei Unklarheiten „hat der Auftraggeber“ Aufklärung zu verlangen. |
+| VwGH 22.4.2010, 2008/04/0077 (BVergG 2006) | Das Fehlen einer rechtsgültigen Unterfertigung ist ein unbehebbarer Mangel. Das Erkenntnis von 2006 ist „auch hier maßgeblich“. |
+| VGW 9.7.2020, VGW-123/077/6406/2020 (BVergG 2018) | Die nachgereichte Vollmacht trug nur das Datum des Tages, an dem die Teilnahmefrist um 12 Uhr endete. Ob sie rechtzeitig erteilt war, blieb damit offen; die verlangte qualifizierte Signatur mit Zeitstempel fehlte. |
+| LVwG Vorarlberg 10.2.2025, LVwG-314-3/2024-S2 (BVergGKonz 2018) | Verlangt die Ausschreibung die Vollmacht mit dem Angebot und nennt sie ihr Fehlen einen unbehebbaren Mangel, ist auszuscheiden (siehe L22). |
+
+- **Unsere Lesart:** Diese Rechtsprechung gilt nach dem BVergG 2018 weiter, auch für elektronische Angebote. Wer nur gemeinsam vertritt und allein signiert, bindet den Bieter nur mit einer Vollmacht, die bis zum Ende der Angebotsfrist erteilt war. Eine spätere Vollmacht oder Genehmigung hilft nicht; das folgern wir aus den beiden Erkenntnissen, ausdrücklich gesagt ist es dort nicht.
+- **Aufklärung:** Liegt keine Vollmacht vor und wurde nicht gefragt, ist das Ergebnis offen und der Bieter zu fragen. Nachgereicht werden kann der Beleg für eine rechtzeitige Vollmacht, nicht die Vollmacht selbst.
+- **Vorgabe der Ausschreibung:** Manche Ausschreibungen verlangen eine Vollmacht, die vor der Unterfertigung des Angebots unterschrieben wurde. Das ist strenger als das Fristende (`before_signing_is_stricter`). Gilt die Vorgabe nur für Personen, die nicht als vertretungsbefugt im Firmenbuch stehen, ist offen, ob sie auch gemeinsam Vertretungsbefugte erfasst.
+- **Nicht modelliert:** die Folge, wenn eine Vollmacht den Bieter bindet, aber die strengere Vorgabe verfehlt; Anscheinsvollmacht; Abweichungen zwischen Firmenbuch und tatsächlicher Bestellung; Bietergemeinschaften (je Mitglied einzeln zu prüfen); Form der Vollmacht.
+- **Auswirkung:** Fälle `E-J-…`.
+- **In Lean:** `Signing.answers`, `Signing.clarify`, `PowerDemand.answers`, `sole_signature_binds`, `joint_alone_never_binds`, `power_in_time_binds`, `late_power_never_binds`, `attachment_irrelevant`, `clarify_iff`, `unasked_joint_needs_clarification`, `date_only_stays_open`, `before_signing_is_in_time`, `before_signing_is_stricter`, `not_binding_not_repairable`.
+- **Frage an die Durchsicht:** Gibt es eine Entscheidung zum BVergG 2018, die eine nach dem Fristende erteilte Genehmigung zulässt? Was gilt, wenn die Vollmacht zwischen Unterfertigung und Fristende erteilt wurde und die Ausschreibung sie vor der Unterfertigung verlangt?
 
 Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______

@@ -3,7 +3,7 @@
  "sourceId": "ris-brkons-bvergg2018-20261210",
  "fassungVom": "2026-12-10",
  "fassungAggregateSha256": "760c6bf9b93559b172119ae06d4596765c8ebd0bf15a7cd05ff61c340fffac29",
- "scope": "Vierundzwanzig Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 2, 20, 78, 79, 80, 82, 85, 86, 87, 106, 109, 125, 135 und 141 sowie Anhänge X und XI BVergG 2018). Für „geringfügig“ nennt das Gesetz keine Grenze; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander. Wie hoch ein denkbarer Schaden ist, ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden, nur E-G-BVwG hat Zahlen aus einer veröffentlichten Entscheidung.",
+ "scope": "Siebenundzwanzig Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 2, 20, 78, 79, 80, 82, 85, 86, 87, 106, 109, 125, 127, 135, 138 und 141 sowie Anhänge X und XI BVergG 2018). Für „geringfügig“ nennt das Gesetz keine Grenze; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander. Wie hoch ein denkbarer Schaden ist, ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden, nur E-G-BVwG hat Zahlen aus einer veröffentlichten Entscheidung.",
  "persons": [
   {
    "demand": "statutory",
@@ -251,6 +251,11 @@
    "id": "route",
    "text": "Eigenerklärung, Datenbank und früheres Verfahren statt des Nachweises",
    "review": "L38"
+  },
+  {
+   "id": "signing",
+   "text": "Gemeinsame Vertretung: Unterschrift nur einer Person, Vollmacht und Aufklärung",
+   "review": "L39"
   },
   {
    "id": "minimum",
@@ -5487,6 +5492,402 @@
     "reasons": [
      "ob die Eigenerklärung noch zählt, wenn andere Nachweise schon vorgelegt sind"
     ]
+   }
+  },
+  {
+   "id": "E-J-einzeln",
+   "description": "Die Geschäftsführerin mit Einzelvertretung hat allein signiert.",
+   "question": "signing",
+   "questionText": "Ist das Angebot für den Bieter rechtsgültig unterfertigt?",
+   "facts": {
+    "registered": "sole",
+    "cosigned": "no",
+    "attached": false,
+    "authority": "unasked"
+   },
+   "sources": [
+    "bvergg2018.127.1.z9.paper-offer",
+    "bvergg2018.141.1.z7.defects"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "rechtsgültig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-J-beide",
+   "description": "Zwei nur gemeinsam vertretungsbefugte Geschäftsführer haben beide signiert.",
+   "question": "signing",
+   "questionText": "Ist das Angebot für den Bieter rechtsgültig unterfertigt?",
+   "facts": {
+    "registered": "joint",
+    "cosigned": "yes",
+    "attached": false,
+    "authority": "unasked"
+   },
+   "sources": [
+    "bvergg2018.127.1.z9.paper-offer",
+    "bvergg2018.141.1.z7.defects"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "rechtsgültig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-J-ungeklärt",
+   "description": "Signiert hat nur einer von zwei gemeinsam vertretungsbefugten Geschäftsführern; eine Vollmacht liegt nicht bei, gefragt wurde nicht.",
+   "question": "signing",
+   "questionText": "Ist das Angebot für den Bieter rechtsgültig unterfertigt?",
+   "facts": {
+    "registered": "joint",
+    "cosigned": "no",
+    "attached": false,
+    "authority": "unasked"
+   },
+   "sources": [
+    "bvergg2018.127.1.z9.paper-offer",
+    "bvergg2018.141.1.z7.defects"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob bis zum Ende der Angebotsfrist eine Vollmacht erteilt war"
+    ]
+   }
+  },
+  {
+   "id": "E-J-ohne-Vollmacht",
+   "description": "Wie zuvor; auf Nachfrage steht fest, dass es keine Vollmacht gab.",
+   "question": "signing",
+   "questionText": "Ist das Angebot für den Bieter rechtsgültig unterfertigt?",
+   "facts": {
+    "registered": "joint",
+    "cosigned": "no",
+    "attached": false,
+    "authority": "none"
+   },
+   "sources": [
+    "bvergg2018.127.1.z9.paper-offer",
+    "bvergg2018.141.1.z7.defects"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht rechtsgültig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-J-rechtzeitig",
+   "description": "Wie zuvor; der andere Geschäftsführer hatte die Vollmacht nachweislich am Tag vor dem Fristende erteilt.",
+   "question": "signing",
+   "questionText": "Ist das Angebot für den Bieter rechtsgültig unterfertigt?",
+   "facts": {
+    "registered": "joint",
+    "cosigned": "no",
+    "attached": false,
+    "authority": "granted",
+    "valid": "yes",
+    "time": {
+     "earliest": -86400,
+     "span": 0
+    }
+   },
+   "sources": [
+    "bvergg2018.127.1.z9.paper-offer",
+    "bvergg2018.141.1.z7.defects"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "rechtsgültig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-J-zu-spät",
+   "description": "Wie zuvor; die Vollmacht wurde erst eine Stunde nach dem Fristende erteilt.",
+   "question": "signing",
+   "questionText": "Ist das Angebot für den Bieter rechtsgültig unterfertigt?",
+   "facts": {
+    "registered": "joint",
+    "cosigned": "no",
+    "attached": false,
+    "authority": "granted",
+    "valid": "yes",
+    "time": {
+     "earliest": 3600,
+     "span": 0
+    }
+   },
+   "sources": [
+    "bvergg2018.127.1.z9.paper-offer",
+    "bvergg2018.141.1.z7.defects"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht rechtsgültig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-J-nur-Datum",
+   "description": "Die Angebotsfrist endet um 10 Uhr; die nachgereichte Vollmacht trägt nur das Datum dieses Tages.",
+   "question": "signing",
+   "questionText": "Ist das Angebot für den Bieter rechtsgültig unterfertigt?",
+   "facts": {
+    "registered": "joint",
+    "cosigned": "no",
+    "attached": false,
+    "authority": "granted",
+    "valid": "yes",
+    "time": {
+     "earliest": -36000,
+     "span": 86399
+    }
+   },
+   "sources": [
+    "bvergg2018.127.1.z9.paper-offer",
+    "bvergg2018.141.1.z7.defects"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "zu welcher Uhrzeit die Vollmacht erteilt wurde"
+    ]
+   }
+  },
+  {
+   "id": "E-J-selbst",
+   "description": "Die Vollmacht hat nur der Geschäftsführer unterschrieben, der auch das Angebot signiert hat.",
+   "question": "signing",
+   "questionText": "Ist das Angebot für den Bieter rechtsgültig unterfertigt?",
+   "facts": {
+    "registered": "joint",
+    "cosigned": "no",
+    "attached": false,
+    "authority": "granted",
+    "valid": "no",
+    "time": {
+     "earliest": -86400,
+     "span": 0
+    }
+   },
+   "sources": [
+    "bvergg2018.127.1.z9.paper-offer",
+    "bvergg2018.141.1.z7.defects"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nicht rechtsgültig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-J-Angestellte",
+   "description": "Signiert hat eine Angestellte, die nicht im Firmenbuch steht; sie war rechtzeitig wirksam bevollmächtigt.",
+   "question": "signing",
+   "questionText": "Ist das Angebot für den Bieter rechtsgültig unterfertigt?",
+   "facts": {
+    "registered": "none",
+    "cosigned": "no",
+    "attached": false,
+    "authority": "granted",
+    "valid": "yes",
+    "time": {
+     "earliest": -86400,
+     "span": 0
+    }
+   },
+   "sources": [
+    "bvergg2018.127.1.z9.paper-offer",
+    "bvergg2018.141.1.z7.defects"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "rechtsgültig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-J-klären",
+   "description": "Einer von zwei gemeinsam vertretungsbefugten Geschäftsführern hat signiert, eine Vollmacht liegt nicht bei.",
+   "question": "clarify",
+   "questionText": "Muss die Vertretungsmacht vor dem Ausscheiden geklärt werden?",
+   "facts": {
+    "registered": "joint",
+    "cosigned": "no",
+    "attached": false,
+    "authority": "unasked"
+   },
+   "sources": [
+    "bvergg2018.138.1.clarification",
+    "bvergg2018.141.1.z7.defects"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "Aufklärung nötig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-J-klären-Datum",
+   "description": "Die nachgereichte Vollmacht trägt nur das Datum des Tages, an dem die Frist um 10 Uhr endete.",
+   "question": "clarify",
+   "questionText": "Muss die Vertretungsmacht vor dem Ausscheiden geklärt werden?",
+   "facts": {
+    "registered": "joint",
+    "cosigned": "no",
+    "attached": false,
+    "authority": "granted",
+    "valid": "yes",
+    "time": {
+     "earliest": -36000,
+     "span": 86399
+    }
+   },
+   "sources": [
+    "bvergg2018.138.1.clarification",
+    "bvergg2018.141.1.z7.defects"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "Aufklärung nötig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-J-klären-erledigt",
+   "description": "Der Bieter hat auf Nachfrage bestätigt, dass es keine Vollmacht gab.",
+   "question": "clarify",
+   "questionText": "Muss die Vertretungsmacht vor dem Ausscheiden geklärt werden?",
+   "facts": {
+    "registered": "joint",
+    "cosigned": "no",
+    "attached": false,
+    "authority": "none"
+   },
+   "sources": [
+    "bvergg2018.138.1.clarification",
+    "bvergg2018.141.1.z7.defects"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "nichts mehr zu klären",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-J-Vorgabe-davor",
+   "description": "Laut Ausschreibung muss die Vollmacht vor der Unterfertigung des Angebots unterschrieben sein; sie ist es.",
+   "question": "powerTime",
+   "questionText": "Entspricht die Vollmacht der zeitlichen Vorgabe der Ausschreibung?",
+   "facts": {
+    "applies": "yes",
+    "signedAt": -3600,
+    "time": {
+     "earliest": -7200,
+     "span": 0
+    }
+   },
+   "sources": [
+    "bvergg2018.127.1.z9.paper-offer",
+    "bvergg2018.138.1.clarification"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "entspricht",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-J-Vorgabe-dazwischen",
+   "description": "Dieselbe Vorgabe; die Vollmacht wurde nach der Unterfertigung, aber vor dem Fristende erteilt.",
+   "question": "powerTime",
+   "questionText": "Entspricht die Vollmacht der zeitlichen Vorgabe der Ausschreibung?",
+   "facts": {
+    "applies": "yes",
+    "signedAt": -3600,
+    "time": {
+     "earliest": -1800,
+     "span": 0
+    }
+   },
+   "sources": [
+    "bvergg2018.127.1.z9.paper-offer",
+    "bvergg2018.138.1.clarification"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "zu spät",
+    "reasons": []
+   }
+  },
+  {
+   "id": "E-J-Vorgabe-unklar",
+   "description": "Wie zuvor; die Vorgabe gilt nur für Personen, die nicht als vertretungsbefugt im Firmenbuch stehen, signiert hat ein gemeinsam vertretungsbefugter Geschäftsführer.",
+   "question": "powerTime",
+   "questionText": "Entspricht die Vollmacht der zeitlichen Vorgabe der Ausschreibung?",
+   "facts": {
+    "applies": "unknown",
+    "signedAt": -3600,
+    "time": {
+     "earliest": -1800,
+     "span": 0
+    }
+   },
+   "sources": [
+    "bvergg2018.127.1.z9.paper-offer",
+    "bvergg2018.138.1.clarification"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob die Vorgabe der Ausschreibung diese Person erfasst"
+    ]
+   }
+  },
+  {
+   "id": "E-J-Vorgabe-gleich",
+   "description": "Wie zuvor; die Vollmacht wurde aber schon vor der Unterfertigung erteilt.",
+   "question": "powerTime",
+   "questionText": "Entspricht die Vollmacht der zeitlichen Vorgabe der Ausschreibung?",
+   "facts": {
+    "applies": "unknown",
+    "signedAt": -3600,
+    "time": {
+     "earliest": -7200,
+     "span": 0
+    }
+   },
+   "sources": [
+    "bvergg2018.127.1.z9.paper-offer",
+    "bvergg2018.138.1.clarification"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "entspricht",
+    "reasons": []
    }
   }
  ]

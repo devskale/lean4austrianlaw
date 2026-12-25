@@ -11,9 +11,9 @@ Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach §§ 12 bis 1
 - 17 Mietfälle zur Mindestbefristung nach § 29 MRG, davon 5 offen. Geprüft wird, ob eine Befristung nach § 29 Abs. 1 Z 3 MRG durchsetzbar ist (Schriftform, Mindestdauer bei Wohnungen, Übergangsrecht des § 49k Abs. 4). Dass § 29 MRG gilt (§ 1 MRG), die Schriftform, die Eigenschaft als Wohnung und die Unternehmereigenschaft des Vermieters sind Fallfeststellungen. Nicht modelliert sind Vereinbarungen vor dem 1.4.2009, das Kündigungsrecht des Mieters, Mietzins und Wertsicherung.
 - 20 Fälle zum Datum von Eignungsnachweisen, davon 8 offen. Geprüft wird nur, ob ein Eignungsnachweis nach seinem Datum verwendbar ist (§§ 46, 47, 79, 81, 82 BVergG 2018, für öffentliche Auftraggeber nach dem 2. Teil). Das Gesetz nennt ein Höchstalter nur für Auskünfte, die der Auftraggeber selbst einholt; für Nachweise der Bieter kommt es aus der Ausschreibung und ist Angabe des Falls. Verfahrensart, Tage und Inhalt des Nachweises sind Fallfeststellungen. Nicht modelliert sind Rahmenvereinbarungen und dynamische Beschaffungssysteme, der spätere Verlust der Eignung, die Nachforderung fehlender Nachweise, Form und Unterschrift, Verfahren vor 2020.
 - 20 Fälle zu Signatur und Unterschrift, davon 7 offen. Geprüft wird, ob eine Unterlage die Signatur oder Unterschrift trägt, die das BVergG 2018 oder die Ausschreibung verlangt (§§ 48, 80, 126, 127, 141, 165, für öffentliche Auftraggeber nach dem 2. Teil). Ob eine Signatur technisch gültig ist, wer unterschrieben hat und ob er das Unternehmen zivilrechtlich binden kann, sind Fallfeststellungen. Nicht modelliert sind die Prüfung von Zertifikaten, Vertretungsregeln im Einzelnen, Bietergemeinschaften, Subunternehmer, Vorgaben der Ausschreibung zur Form der Vollmacht, Papierangebote im Oberschwellenbereich und Sektorenauftraggeber.
-- 180 Fälle zu strittigen Punkten der Eignungsprüfung, davon 44 offen. Vierundzwanzig Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 2, 20, 78, 79, 80, 82, 85, 86, 87, 106, 109, 125, 135 und 141 sowie Anhänge X und XI BVergG 2018). Für „geringfügig“ nennt das Gesetz keine Grenze; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander. Wie hoch ein denkbarer Schaden ist, ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden, nur E-G-BVwG hat Zahlen aus einer veröffentlichten Entscheidung.
+- 196 Fälle zu strittigen Punkten der Eignungsprüfung, davon 47 offen. Siebenundzwanzig Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 2, 20, 78, 79, 80, 82, 85, 86, 87, 106, 109, 125, 127, 135, 138 und 141 sowie Anhänge X und XI BVergG 2018). Für „geringfügig“ nennt das Gesetz keine Grenze; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander. Wie hoch ein denkbarer Schaden ist, ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden, nur E-G-BVwG hat Zahlen aus einer veröffentlichten Entscheidung.
 - 16 Einträge der Schwellenwert-Tabelle, jeder gestützt auf Fußnote, Betrag und Anwendungstag der Kundmachung.
-- 13 Regeln mit 338 geprüften Nachweisen.
+- 13 Regeln mit 351 geprüften Nachweisen.
 
 ## Offene Ergebnisse
 
@@ -86,6 +86,9 @@ Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach §§ 12 bis 1
 - **E-X-Kataster-ohne-Code**: ob der Eintrag eindeutig zu finden ist.
 - **E-X-früher-ohne-Angabe**: ob der Verweis ohne Angabe des früheren Verfahrens genügt.
 - **E-Y-andere-Nachweise**: ob die Eigenerklärung noch zählt, wenn andere Nachweise schon vorgelegt sind.
+- **E-J-ungeklärt**: ob bis zum Ende der Angebotsfrist eine Vollmacht erteilt war.
+- **E-J-nur-Datum**: zu welcher Uhrzeit die Vollmacht erteilt wurde.
+- **E-J-Vorgabe-unklar**: ob die Vorgabe der Ausschreibung diese Person erfasst.
 
 ## Schwellenwerte nach Stichtag
 
@@ -1333,6 +1336,70 @@ E-Y-schon-verlangt · Ist die nächste Aufforderung schon die letzte?
 E-Y-andere-Nachweise · Ist die nächste Aufforderung schon die letzte?
   Eigenerklärung und einige Nachweise liegen vor, der hier geprüfte Nachweis fehlt.
   → offen · ob die Eigenerklärung noch zählt, wenn andere Nachweise schon vorgelegt sind
+
+E-J-einzeln · Ist das Angebot für den Bieter rechtsgültig unterfertigt?
+  Die Geschäftsführerin mit Einzelvertretung hat allein signiert.
+  → rechtsgültig
+
+E-J-beide · Ist das Angebot für den Bieter rechtsgültig unterfertigt?
+  Zwei nur gemeinsam vertretungsbefugte Geschäftsführer haben beide signiert.
+  → rechtsgültig
+
+E-J-ungeklärt · Ist das Angebot für den Bieter rechtsgültig unterfertigt?
+  Signiert hat nur einer von zwei gemeinsam vertretungsbefugten Geschäftsführern; eine Vollmacht liegt nicht bei, gefragt wurde nicht.
+  → offen · ob bis zum Ende der Angebotsfrist eine Vollmacht erteilt war
+
+E-J-ohne-Vollmacht · Ist das Angebot für den Bieter rechtsgültig unterfertigt?
+  Wie zuvor; auf Nachfrage steht fest, dass es keine Vollmacht gab.
+  → nicht rechtsgültig
+
+E-J-rechtzeitig · Ist das Angebot für den Bieter rechtsgültig unterfertigt?
+  Wie zuvor; der andere Geschäftsführer hatte die Vollmacht nachweislich am Tag vor dem Fristende erteilt.
+  → rechtsgültig
+
+E-J-zu-spät · Ist das Angebot für den Bieter rechtsgültig unterfertigt?
+  Wie zuvor; die Vollmacht wurde erst eine Stunde nach dem Fristende erteilt.
+  → nicht rechtsgültig
+
+E-J-nur-Datum · Ist das Angebot für den Bieter rechtsgültig unterfertigt?
+  Die Angebotsfrist endet um 10 Uhr; die nachgereichte Vollmacht trägt nur das Datum dieses Tages.
+  → offen · zu welcher Uhrzeit die Vollmacht erteilt wurde
+
+E-J-selbst · Ist das Angebot für den Bieter rechtsgültig unterfertigt?
+  Die Vollmacht hat nur der Geschäftsführer unterschrieben, der auch das Angebot signiert hat.
+  → nicht rechtsgültig
+
+E-J-Angestellte · Ist das Angebot für den Bieter rechtsgültig unterfertigt?
+  Signiert hat eine Angestellte, die nicht im Firmenbuch steht; sie war rechtzeitig wirksam bevollmächtigt.
+  → rechtsgültig
+
+E-J-klären · Muss die Vertretungsmacht vor dem Ausscheiden geklärt werden?
+  Einer von zwei gemeinsam vertretungsbefugten Geschäftsführern hat signiert, eine Vollmacht liegt nicht bei.
+  → Aufklärung nötig
+
+E-J-klären-Datum · Muss die Vertretungsmacht vor dem Ausscheiden geklärt werden?
+  Die nachgereichte Vollmacht trägt nur das Datum des Tages, an dem die Frist um 10 Uhr endete.
+  → Aufklärung nötig
+
+E-J-klären-erledigt · Muss die Vertretungsmacht vor dem Ausscheiden geklärt werden?
+  Der Bieter hat auf Nachfrage bestätigt, dass es keine Vollmacht gab.
+  → nichts mehr zu klären
+
+E-J-Vorgabe-davor · Entspricht die Vollmacht der zeitlichen Vorgabe der Ausschreibung?
+  Laut Ausschreibung muss die Vollmacht vor der Unterfertigung des Angebots unterschrieben sein; sie ist es.
+  → entspricht
+
+E-J-Vorgabe-dazwischen · Entspricht die Vollmacht der zeitlichen Vorgabe der Ausschreibung?
+  Dieselbe Vorgabe; die Vollmacht wurde nach der Unterfertigung, aber vor dem Fristende erteilt.
+  → zu spät
+
+E-J-Vorgabe-unklar · Entspricht die Vollmacht der zeitlichen Vorgabe der Ausschreibung?
+  Wie zuvor; die Vorgabe gilt nur für Personen, die nicht als vertretungsbefugt im Firmenbuch stehen, signiert hat ein gemeinsam vertretungsbefugter Geschäftsführer.
+  → offen · ob die Vorgabe der Ausschreibung diese Person erfasst
+
+E-J-Vorgabe-gleich · Entspricht die Vollmacht der zeitlichen Vorgabe der Ausschreibung?
+  Wie zuvor; die Vollmacht wurde aber schon vor der Unterfertigung erteilt.
+  → entspricht
 
 Verwendung: lake exe legal-demo [--json | --rechner | --mietrechner | --case FALL-ID [--json] | --los LOSFALL-ID [--json] | --miete MIETFALL-ID [--json] | --nachweis NACHWEISFALL-ID [--json] | --nachweisregeln | --signatur SIGNATURFALL-ID [--json] | --signaturregeln | --eignung EIGNUNGSFALL-ID [--json] | --eignungsregeln | --inventory QUELL-ID DATEI]
 ```

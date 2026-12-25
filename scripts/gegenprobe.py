@@ -446,6 +446,25 @@ def expect_suitability(statutory, case):
             results = {any(chosen) for chosen in itertools.product(*map(outcomes, relevant))}
             if counts and declared and facts["othersSubmitted"]:
                 results.add(False)
+    elif kind in ("signing", "clarify", "powerTime"):
+        def reached(limit):
+            # Jede Sekunde des belegten Zeitraums gilt als möglicher Zeitpunkt; es genügen seine Enden.
+            start = facts["time"]["earliest"]
+            return {moment <= limit for moment in (start, start + facts["time"]["span"])}
+        if kind == "powerTime":
+            results = set()
+            if True in options("applies"):
+                results |= reached(facts["signedAt"] - 1)
+            if False in options("applies"):
+                results |= reached(0)
+        else:
+            power = {"none": {False}, "unasked": {True, False}}.get(facts["authority"])
+            if power is None:
+                power = {valid and there for valid in options("valid") for there in reached(0)}
+            second = options("cosigned") if facts["registered"] == "joint" else (facts["registered"] == "sole",)
+            results = {full or single for full in second for single in power}
+            if kind == "clarify":
+                results = {len(results) == 2}
     else:
         raise SystemExit(f"Unbekannte Eignungsfrage {kind}")
     return results.pop() if len(results) == 1 else None

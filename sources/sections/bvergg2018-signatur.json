@@ -110,9 +110,9 @@
           "satz": 1,
           "nummer": null,
           "excerpt": "werden Mängel festgestellt, so ist, sofern die Unklarheiten für die Beurteilung der Angebote von Bedeutung sind, vom Bieter eine verbindliche Aufklärung zu verlangen",
-          "status": "documented",
+          "status": "modeled",
           "premises": [
-            "Nicht modelliert: Ablauf der Aufklärung."
+            "Modelliert ist nur die Aufklärung über die Vertretungsmacht (Review-Bogen L39), nicht ihr Ablauf."
           ]
         }
       ]

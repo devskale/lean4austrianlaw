@@ -85,9 +85,9 @@ Das Ergebnis lautet „kein Mangel“, „behebbarer Mangel“ oder „nicht beh
 
 Offen ist, ob eine fehlende Form bei einem bindenden Angebot nachgeholt werden kann (Review-Bogen L21). Ob jemand das Unternehmen binden kann und ob eine Signatur technisch gültig ist, sind Angaben des Falls.
 
-## Strittige Punkte der Eignungsprüfung (§§ 2, 20, 78, 80, 85, 86, 87, 106, 109, 125, 135, 141, Anhänge X und XI BVergG 2018)
+## Strittige Punkte der Eignungsprüfung (§§ 2, 20, 78, 80, 85, 86, 87, 106, 109, 125, 127, 135, 138, 141, Anhänge X und XI BVergG 2018)
 
-Vierundzwanzig Fragen mit Ja oder Nein (`Question`). Zu jeder sammelt das Modell alle Antworten, die nach Beleglage und Lesart möglich sind (`answers`); sicher ist ein Ergebnis nur, wenn alle übereinstimmen (`assess_sound`).
+Siebenundzwanzig Fragen mit Ja oder Nein (`Question`). Zu jeder sammelt das Modell alle Antworten, die nach Beleglage und Lesart möglich sind (`answers`); sicher ist ein Ergebnis nur, wenn alle übereinstimmen (`assess_sound`).
 
 | Frage | Ergebnis |
 |---|---|
@@ -116,8 +116,9 @@ Vierundzwanzig Fragen mit Ja oder Nein (`Question`). Zu jeder sammelt das Modell
 | Fassung und Modell | andere Werte in neuerer Fassung: offen (`changed_revision_open`); das Blatt des Vorgängers belegt nur den Vorgänger (`predecessor_sheet_only_for_predecessor`) |
 | Andere Nachweiswege | keine eigene Anforderung (`fitting_document_suffices`); Europäische Eigenerklärung immer zulässig (`european_declaration_always_allowed`), einfache im Oberschwellenbereich nur mit Festlegung (`simple_declaration_needs_admission`); vor dem Zuschlag dort nie genug (`declaration_never_enough_before_award`) |
 | Erste oder letzte Aufforderung | nach bloßer Eigenerklärung noch keine Mängelbehebung (`first_request_after_declaration`); wer den Nachweis führt, hat nur eine (`proof_leaves_one_call`); der Firmencode allein führt ihn nicht (`bare_code_is_no_proof`) |
+| Unterschrift bei gemeinsamer Vertretung | einer allein ohne Vollmacht bindet nicht (`joint_alone_never_binds`); eine bis zum Fristende erteilte Vollmacht genügt (`power_in_time_binds`), eine spätere nie (`late_power_never_binds`); ob sie beilag, ist ohne Belang (`attachment_irrelevant`); bei unklarer Lage ist aufzuklären (`clarify_iff`) |
 
-Nicht modelliert: die übrigen Ausschlussgründe, § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer, Produktrecht. Lesarten: Review-Bogen L19 und L23 bis L38.
+Nicht modelliert: die übrigen Ausschlussgründe, § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer, Produktrecht. Lesarten: Review-Bogen L19 und L23 bis L39.
 
 ## Mindestbefristung (§ 29 Abs. 1 Z 3, Abs. 3 und 4, § 49k Abs. 4 MRG)
 

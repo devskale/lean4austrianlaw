@@ -2,16 +2,18 @@ import AustrianLegalLean.Statutes.BVergG2018.Capacity
 import AustrianLegalLean.Statutes.BVergG2018.MunicipalTax
 import AustrianLegalLean.Statutes.BVergG2018.Products
 import AustrianLegalLean.Statutes.BVergG2018.ProofRoutes
+import AustrianLegalLean.Statutes.BVergG2018.Representation
 
 /-!
-§§ 2, 20, 78, 80, 85, 86, 87, 106, 109, 125, 135 und 141 sowie Anhänge X und XI BVergG 2018 – strittige Punkte der
+§§ 2, 20, 78, 80, 85, 86, 87, 106, 109, 125, 127, 135, 138 und 141 sowie Anhänge X und XI BVergG 2018 – strittige Punkte der
 Eignungs- und Produktprüfung. Angemessenheit und Leistungsfähigkeit stehen in `Capacity.lean`,
-angebotene Produkte in `Products.lean`, andere Nachweiswege in `ProofRoutes.lean`.
+angebotene Produkte in `Products.lean`, andere Nachweiswege in `ProofRoutes.lean`,
+die Vertretung bei der Unterschrift in `Representation.lean`.
 
 Quelle: RIS, Bundesrecht konsolidiert, Fassung vom 10.12.2026. Die herangezogenen Stellen der
 §§ 78 und 80 lauteten bis 28.2.2026 gleich; die §§ 87 und 109 gelten seit 21.8.2018 unverändert.
 
-Vierundzwanzig Fragen, die bei der Prüfung von Angeboten strittig sind, jede mit Ja oder Nein zu
+Siebenundzwanzig Fragen, die bei der Prüfung von Angeboten strittig sind, jede mit Ja oder Nein zu
 beantworten. Zu jeder werden alle Antworten gesammelt, die nach Beleglage und Lesart möglich
 sind. Stimmen sie überein, ist das Ergebnis sicher, sonst offen.
 -/
@@ -588,6 +590,12 @@ inductive Question where
   | route (p : ProofFile)
   /-- Ist die nächste Aufforderung schon die Mängelbehebung und damit die letzte? -/
   | lastCall (p : ProofFile)
+  /-- Ist das Angebot für den Bieter rechtsgültig unterfertigt? -/
+  | signing (s : Signing)
+  /-- Muss der Auftraggeber die Vertretungsmacht klären, bevor er ausscheidet? -/
+  | clarify (s : Signing)
+  /-- Entspricht die Vollmacht der zeitlichen Vorgabe der Ausschreibung? -/
+  | powerTime (p : PowerDemand)
   deriving DecidableEq, Repr
 
 private def both : List Bool := [false, true]
@@ -622,6 +630,9 @@ def answers : Question → List Bool
   | .revision r => currentAnswers r
   | .route p => routeAnswers p
   | .lastCall p => lastCallAnswers p
+  | .signing s => s.answers
+  | .clarify s => s.clarify
+  | .powerTime p => p.answers
 
 private def doubt (e : Evidence) (text : String) : List String := if e.settled then [] else [text]
 
@@ -647,6 +658,16 @@ private def Route.doubts : Route → List String
     (if e.named then [] else ["ob der Verweis ohne Angabe des früheren Verfahrens genügt"]) ++
     doubt e.sameAuthority "ob der Nachweis demselben Auftraggeber vorgelegt wurde" ++
     doubt e.fitting "ob der frühere Nachweis nach Inhalt und Alter noch passt"
+
+private def timeDoubt (g : Granted) (limit : Int) : List String :=
+  if (g.by limit).length = 1 then [] else ["zu welcher Uhrzeit die Vollmacht erteilt wurde"]
+
+private def Signing.doubts (s : Signing) : List String :=
+  (if s.registered == .joint then doubt s.cosigned "ob eine zweite vertretungsbefugte Person bis zum Fristende unterschrieben hat" else []) ++
+  (match s.authority with
+    | .none => []
+    | .unasked => ["ob bis zum Ende der Angebotsfrist eine Vollmacht erteilt war"]
+    | .granted valid time => doubt valid "ob die Vollmacht von den richtigen Personen für dieses Angebot stammt" ++ timeDoubt time 0)
 
 /-- Worauf es bei einem offenen Ergebnis ankommt. -/
 def openPoints : Question → List String
@@ -720,6 +741,10 @@ def openPoints : Question → List String
   | .route p =>
     (if p.othersSubmitted && p.counted.any (·.declares) then [othersDoubt] else []) ++ p.counted.flatMap Route.doubts
   | .lastCall _ => [othersDoubt]
+  | .signing s | .clarify s => s.doubts
+  | .powerTime p =>
+    doubt p.applies "ob die Vorgabe der Ausschreibung diese Person erfasst" ++
+    (if p.applies == .no then timeDoubt p.time 0 else timeDoubt p.time (p.signedAt - 1))
 
 def assess (q : Question) : Finding Bool :=
   if (answers q).isEmpty then .open (String.intercalate "; " (openPoints q))
@@ -1275,7 +1300,39 @@ def suitabilityCases : List SuitabilityCase :=
     { id := "E-Y-schon-verlangt", description := "Nach der Eigenerklärung wurde der Nachweis verlangt; er kam unvollständig.",
       question := .lastCall { routes := [.declaration { aboveThreshold := false }], asked := true } },
     { id := "E-Y-andere-Nachweise", description := "Eigenerklärung und einige Nachweise liegen vor, der hier geprüfte Nachweis fehlt.",
-      question := .lastCall { routes := [.declaration { aboveThreshold := false }], othersSubmitted := true } } ]
+      question := .lastCall { routes := [.declaration { aboveThreshold := false }], othersSubmitted := true } },
+    { id := "E-J-einzeln", description := "Die Geschäftsführerin mit Einzelvertretung hat allein signiert.",
+      question := .signing { registered := .sole } },
+    { id := "E-J-beide", description := "Zwei nur gemeinsam vertretungsbefugte Geschäftsführer haben beide signiert.",
+      question := .signing { registered := .joint, cosigned := .yes } },
+    { id := "E-J-ungeklärt", description := "Signiert hat nur einer von zwei gemeinsam vertretungsbefugten Geschäftsführern; eine Vollmacht liegt nicht bei, gefragt wurde nicht.",
+      question := .signing { registered := .joint } },
+    { id := "E-J-ohne-Vollmacht", description := "Wie zuvor; auf Nachfrage steht fest, dass es keine Vollmacht gab.",
+      question := .signing { registered := .joint, authority := .none } },
+    { id := "E-J-rechtzeitig", description := "Wie zuvor; der andere Geschäftsführer hatte die Vollmacht nachweislich am Tag vor dem Fristende erteilt.",
+      question := .signing { registered := .joint, authority := .granted .yes { earliest := -86400 } } },
+    { id := "E-J-zu-spät", description := "Wie zuvor; die Vollmacht wurde erst eine Stunde nach dem Fristende erteilt.",
+      question := .signing { registered := .joint, authority := .granted .yes { earliest := 3600 } } },
+    { id := "E-J-nur-Datum", description := "Die Angebotsfrist endet um 10 Uhr; die nachgereichte Vollmacht trägt nur das Datum dieses Tages.",
+      question := .signing { registered := .joint, authority := .granted .yes { earliest := -36000, span := 86399 } } },
+    { id := "E-J-selbst", description := "Die Vollmacht hat nur der Geschäftsführer unterschrieben, der auch das Angebot signiert hat.",
+      question := .signing { registered := .joint, authority := .granted .no { earliest := -86400 } } },
+    { id := "E-J-Angestellte", description := "Signiert hat eine Angestellte, die nicht im Firmenbuch steht; sie war rechtzeitig wirksam bevollmächtigt.",
+      question := .signing { registered := .none, authority := .granted .yes { earliest := -86400 } } },
+    { id := "E-J-klären", description := "Einer von zwei gemeinsam vertretungsbefugten Geschäftsführern hat signiert, eine Vollmacht liegt nicht bei.",
+      question := .clarify { registered := .joint } },
+    { id := "E-J-klären-Datum", description := "Die nachgereichte Vollmacht trägt nur das Datum des Tages, an dem die Frist um 10 Uhr endete.",
+      question := .clarify { registered := .joint, authority := .granted .yes { earliest := -36000, span := 86399 } } },
+    { id := "E-J-klären-erledigt", description := "Der Bieter hat auf Nachfrage bestätigt, dass es keine Vollmacht gab.",
+      question := .clarify { registered := .joint, authority := .none } },
+    { id := "E-J-Vorgabe-davor", description := "Laut Ausschreibung muss die Vollmacht vor der Unterfertigung des Angebots unterschrieben sein; sie ist es.",
+      question := .powerTime { applies := .yes, signedAt := -3600, time := { earliest := -7200 } } },
+    { id := "E-J-Vorgabe-dazwischen", description := "Dieselbe Vorgabe; die Vollmacht wurde nach der Unterfertigung, aber vor dem Fristende erteilt.",
+      question := .powerTime { applies := .yes, signedAt := -3600, time := { earliest := -1800 } } },
+    { id := "E-J-Vorgabe-unklar", description := "Wie zuvor; die Vorgabe gilt nur für Personen, die nicht als vertretungsbefugt im Firmenbuch stehen, signiert hat ein gemeinsam vertretungsbefugter Geschäftsführer.",
+      question := .powerTime { applies := .unknown, signedAt := -3600, time := { earliest := -1800 } } },
+    { id := "E-J-Vorgabe-gleich", description := "Wie zuvor; die Vollmacht wurde aber schon vor der Unterfertigung erteilt.",
+      question := .powerTime { applies := .unknown, signedAt := -3600, time := { earliest := -7200 } } } ]
 
 namespace Statement
   def equalTreatment := "bvergg2018.20.1.equal-treatment"
@@ -1307,6 +1364,8 @@ namespace Statement
   def earlierProof := "bvergg2018.80.6.earlier"
   def completion := "bvergg2018.80.3.completion"
   def beforeAward := "bvergg2018.80.3.evidence-before-award"
+  def signature := "bvergg2018.127.1.z9.paper-offer"
+  def clarification := "bvergg2018.138.1.clarification"
   def criteria := "bvergg2018.2.z22.c.criteria"
   def insuranceProof := "bvergg2018.anl10.1.z2.insurance"
   def turnoverCap := "bvergg2018.anl10.2.cap"
@@ -1324,7 +1383,8 @@ namespace Statement
 end Statement
 
 def allStatements : List String :=
-  [Statement.european, Statement.declarationBelow, Statement.declarationAbove, Statement.licences, Statement.earlierProof,
+  [Statement.signature, Statement.clarification,
+   Statement.european, Statement.declarationBelow, Statement.declarationAbove, Statement.licences, Statement.earlierProof,
    Statement.completion, Statement.beforeAward, Statement.language, Statement.exampleOffered, Statement.equivalenceProof, Statement.equivalenceFallback, Statement.productDetails,
    Statement.equivalenceCriteria, Statement.examination, Statement.defects,
    Statement.equalTreatment, Statement.reasons, Statement.persons, Statement.arrears, Statement.refrain, Statement.settled, Statement.minor,
@@ -1356,6 +1416,9 @@ def Question.sources : Question → List String
   | .route _ => [Statement.european, Statement.declarationBelow, Statement.declarationAbove, Statement.licences, Statement.beforeAward,
       Statement.database, Statement.consent, Statement.earlierProof]
   | .lastCall _ => [Statement.completion, Statement.european, Statement.declarationBelow, Statement.database]
+  | .signing _ => [Statement.signature, Statement.defects]
+  | .clarify _ => [Statement.clarification, Statement.defects]
+  | .powerTime _ => [Statement.signature, Statement.clarification]
   | .municipal .. => [Statement.taxCertificate, Statement.arrears, Statement.justified]
   | .capacity _ => [Statement.othersCapacity, Statement.othersAvailable]
   | .references p => [Statement.referenceDetails, Statement.ownShare, Statement.othersExperience,
@@ -1394,7 +1457,9 @@ def suitabilityExpected : List (Finding Bool) :=
    .certain true, .certain false, .certain true, .certain true, .certain false, .certain true, .certain false, .open "",
    .certain false, .certain false, .certain false, .open "", .certain true, .certain false, .certain false, .open "",
    .certain false, .certain true, .open "", .certain false, .certain false, .certain false, .certain true, .certain true,
-   .certain false, .certain true, .certain true, .open ""]
+   .certain false, .certain true, .certain true, .open "",
+   .certain true, .certain true, .open "", .certain false, .certain true, .certain false, .open "", .certain false,
+   .certain true, .certain true, .certain true, .certain false, .certain true, .certain false, .open "", .certain true]
 
 set_option maxRecDepth 4096 in
 theorem suitability_cases_checked :
