@@ -128,6 +128,20 @@ Enthalten sind BVergG 2018, BVergGKonz 2018, BVergGVS 2012, SFBG und die fünf S
 
 Ist die Rechtslage strittig, meldet Lean „offen“. Dann soll auch die App den Prüfer fragen und nicht selbst entscheiden. Eine Übereinstimmung mit Lean heißt nur, dass der Prompt unserer Lesart folgt; die juristische Durchsicht dieser Lesart steht noch aus.
 
+## Schwesterprojekt RAXS
+
+[RAXS](https://github.com/devskale/RAXS) ist eine Suche mit Antworten zum österreichischen Vergaberecht. Man stellt eine Frage in Alltagssprache; RAXS sucht die passenden Paragraphen, Landesgesetze und Gerichtsentscheidungen, und ein Sprachmodell formuliert daraus eine Antwort mit Fundstellen. Dieses Projekt berechnet dagegen die Rechtsfolge für die wenigen Vorschriften, die in Lean codiert sind, und beweist Eigenschaften dieser Regeln.
+
+RAXS übernimmt von hier:
+
+- **Gesetzestext:** das BVergG 2018 mit allen Fassungen aus der [JSON-Ausgabe](#vergaberecht-zum-einbinden).
+- **Lesarten:** die Auslegungen offener Stellen aus dem [Review-Bogen](docs/review-bogen.md), dort als nicht juristisch geprüft gekennzeichnet.
+- **Testfragen:** Aussagen und Fälle, an denen RAXS seine Suche und seine Antworten misst.
+
+Ändern sich die Felder der JSON-Ausgabe oder der Aufbau des Review-Bogens, muss der Import in RAXS angepasst werden (`corpus_builder/lean_import.py` und `corpus_builder/readings_import.py`).
+
+Beim Antworten ruft RAXS Lean nicht auf; seine Regeln für Beträge sind eigener Python-Code. Stimmen beide Projekte überein, heißt das nur, dass sie das Gesetz gleich lesen, nicht dass die Lesart juristisch richtig ist.
+
 ## Aufbau
 
 - `AustrianLegalLean/Core.lean`: Belege, Kalenderdatum, Wertintervalle, Ergebnisse "sicher" oder "offen"
