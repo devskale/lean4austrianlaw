@@ -207,6 +207,30 @@ def expect_certificate(statutory, case):
     return results.pop() if len(results) == 1 else None
 
 
+def certificate_outcomes(statutory, case):
+    """Bei auswertbaren Fällen: jede Antwort auf jede offene Frage einzeln, mit ihrem Ergebnis."""
+    day = {key: datetime.date.fromisoformat(case[key]) if case[key] else None
+           for key in ("checkedOn", "awardOn", "issued", "limitOn", "decisiveDay")}
+    direct = case["procedure"].startswith("directAward")
+    obtained = not direct and case["kind"] in ("wageRecord", "penaltyRecord")
+    facts = [["yes", "no"] if case[key] not in ("yes", "no") else [case[key]] for key in ("covers", "newest", "accurate")]
+    names = ("counting", "ageDay", "lateEvidence", "latest", "covers", "newest", "accurate")
+    for values in itertools.product(["backward", "forward"], ["eligibility", "check", "award"], ["date", "content"], ["accurate", "newest"], *facts):
+        a = dict(zip(names, values))
+
+        def young(months, on):
+            return shift(on, -months) <= day["issued"] if a["counting"] == "backward" else on <= shift(day["issued"], months)
+        if obtained:
+            on = {"eligibility": day["decisiveDay"], "check": day["checkedOn"], "award": day["awardOn"]}[a["ageDay"]]
+            result = young(statutory, on) and day["issued"] <= day["awardOn"]
+        else:
+            result = case["limitMonths"] is None or young(case["limitMonths"], day["limitOn"] or day["decisiveDay"])
+            result = result and (day["issued"] <= day["decisiveDay"] or (a["lateEvidence"] == "content" and a["covers"] == "yes"))
+            if not direct and case["kind"] in ("socialInsurance", "taxArrears"):
+                result = result and a[a["latest"]] == "yes"
+        yield a, result
+
+
 def signature_rules():
     """Unterlagen und Formen des § 48 Abs. 12 und der §§ 126, 127, 165 BVergG 2018, aus dem Wortlaut gelesen."""
     excerpts = excerpt_index()

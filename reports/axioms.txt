@@ -396,3 +396,9 @@
 'AustrianLegalLean.Mietrechner.periodStart_usable' depends on axioms: [propext]
 'AustrianLegalLean.Mietrechner.all_effects' depends on axioms: [propext]
 'AustrianLegalLean.Mietrechner.assessLease_period' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.Eingabe.kindOfTag_tag' does not depend on any axioms
+'AustrianLegalLean.Eingabe.procedureOfTag_tag' does not depend on any axioms
+'AustrianLegalLean.Eingabe.evidenceOfTag_tag' does not depend on any axioms
+'AustrianLegalLean.Lesarten.questions_cover' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.Lesarten.alternatives_sound' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.Lesarten.alternatives_cover' depends on axioms: [propext, Quot.sound]

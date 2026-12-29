@@ -110,6 +110,12 @@ python3 scripts/gegenprobe.py "$scratch_dir/demo.json"
 }
 pruefe gegenprobe
 
+# Eingabe beliebiger Tatsachen: Zufallsfälle gegen die Gegenprobe, fehlerhafte Eingaben.
+eingabe() {
+python3 scripts/check_eingabe.py .lake/build/bin/legal-demo "$scratch_dir/demo.json"
+}
+pruefe eingabe
+
 # Inventare aller Normenstände in Lean.
 inventare() {
 bash scripts/check_normsets.sh "$staged"

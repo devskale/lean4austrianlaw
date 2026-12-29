@@ -1,6 +1,7 @@
 import AustrianLegalLean.Analysis.Report
 import AustrianLegalLean.Analysis.Rechner
 import AustrianLegalLean.Analysis.Mietrechner
+import AustrianLegalLean.Analysis.Eingabe
 import AustrianLegalLean.Statutes.Inventory
 import AustrianLegalLean.Statutes.BVergG2018.Wortlaut
 import AustrianLegalLean.Statutes.Generated.Dates
@@ -394,3 +395,11 @@ open AustrianLegalLean AustrianLegalLean.BVergG2018
 #print axioms AustrianLegalLean.Mietrechner.periodStart_usable
 #print axioms AustrianLegalLean.Mietrechner.all_effects
 #print axioms AustrianLegalLean.Mietrechner.assessLease_period
+-- Eingabe von Tatsachen.
+#print axioms AustrianLegalLean.Eingabe.kindOfTag_tag
+#print axioms AustrianLegalLean.Eingabe.procedureOfTag_tag
+#print axioms AustrianLegalLean.Eingabe.evidenceOfTag_tag
+-- Ergebnis je Lesart bei offenen Nachweisfällen.
+#print axioms AustrianLegalLean.Lesarten.questions_cover
+#print axioms AustrianLegalLean.Lesarten.alternatives_sound
+#print axioms AustrianLegalLean.Lesarten.alternatives_cover

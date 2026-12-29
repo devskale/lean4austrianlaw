@@ -1,12 +1,13 @@
 import AustrianLegalLean.Analysis.Report
 import AustrianLegalLean.Analysis.Rechner
 import AustrianLegalLean.Analysis.Mietrechner
+import AustrianLegalLean.Analysis.Eingabe
 import AustrianLegalLean.Statutes.Inventory
 
 open AustrianLegalLean AustrianLegalLean.Inventory
 
 private def usage : String :=
-  "Verwendung: lake exe legal-demo [--json | --rechner | --mietrechner | --case FALL-ID [--json] | --los LOSFALL-ID [--json] | --miete MIETFALL-ID [--json] | --nachweis NACHWEISFALL-ID [--json] | --nachweisregeln | --signatur SIGNATURFALL-ID [--json] | --signaturregeln | --eignung EIGNUNGSFALL-ID [--json] | --eignungsregeln | --inventory QUELL-ID DATEI]"
+  "Verwendung: lake exe legal-demo [--json | --rechner | --mietrechner | --case FALL-ID [--json] | --los LOSFALL-ID [--json] | --miete MIETFALL-ID [--json] | --nachweis NACHWEISFALL-ID [--json] | --nachweisregeln | --nachweispruefung DATEI | --signatur SIGNATURFALL-ID [--json] | --signaturregeln | --eignung EIGNUNGSFALL-ID [--json] | --eignungsregeln | --inventory QUELL-ID DATEI]"
 
 private def checkInventory (sourceId path : String) : IO UInt32 := do
   let data ← IO.FS.readFile path
@@ -18,9 +19,21 @@ private def checkInventory (sourceId path : String) : IO UInt32 := do
     IO.eprintln ("Inventar abgelehnt: " ++ message)
     return 2
 
+/-- Rückgabewert 0: alle Fälle gelesen; 2: Eingabe ganz oder teilweise abgelehnt. „-“ liest die Standardeingabe. -/
+private def checkCertificates (path : String) : IO UInt32 := do
+  let input ← IO.FS.readFile (if path == "-" then "/dev/stdin" else path)
+  match Eingabe.certificates input with
+  | .ok (output, complete) =>
+    IO.println output
+    return if complete then 0 else 2
+  | .error message =>
+    IO.eprintln ("Eingabe nicht lesbar: " ++ message)
+    return 2
+
 def main (args : List String) : IO UInt32 := do
   match args with
   | ["--inventory", sourceId, path] => return ← checkInventory sourceId path
+  | ["--nachweispruefung", path] => return ← checkCertificates path
   | ["--json"] =>
     IO.println Report.demoJson
     return 0

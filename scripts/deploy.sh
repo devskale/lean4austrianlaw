@@ -44,16 +44,18 @@ rsync -az --delete -e "ssh ${ssh_options[*]}" \
 
 schritt "Gesamtlauf auf $check_host"
 # Die Sperre hält zwei gleichzeitige Läufe auseinander; das Paket entsteht noch unter ihr.
+# legal-demo außerhalb des Repos ist immer der zuletzt bestandene Stand, für Programme, die es per SSH aufrufen (RAXS).
 if ! remote "$check_host" "cd $check_dir && exec 9>sperre && { flock -n 9 || { echo 'Dort läuft schon eine Prüfung.'; exit 1; }; } &&
     export PATH=\"\$HOME/.elan/bin:\$PATH\" && cd repo && nice bash scripts/verify.sh &&
     rm -rf ../paket && bash scripts/site_bundle.sh ../paket &&
+    cp .lake/build/bin/legal-demo ../legal-demo.neu && mv ../legal-demo.neu ../legal-demo &&
     printf '{\"release\": \"%s\"}\n' '$release' > ../paket/stand.json && tar -C ../paket -czf ../$release.tgz ." \
     > "$tmp/pruefung.log" 2>&1 < /dev/null; then
   tail -n 40 "$tmp/pruefung.log" >&2
   printf '%s\n' 'Prüfung nicht bestanden, nichts ausgeliefert.' >&2
   exit 1
 fi
-grep -E '^(Axiomprüfung|Wortlaut|Gegenprobe|[0-9]+ Aussagen)' "$tmp/pruefung.log" || true
+grep -E '^(Axiomprüfung|Wortlaut|Gegenprobe|Eingabe|[0-9]+ Aussagen)' "$tmp/pruefung.log" || true
 remote "$check_host" "cat $check_dir/$release.tgz && rm $check_dir/$release.tgz" > "$tmp/paket.tgz"
 
 # Der Lauf erzeugt Berichte und Website neu. Weichen sie von den hiesigen ab, sind die hiesigen veraltet.

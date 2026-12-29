@@ -67,6 +67,34 @@ Nachgewiesen ist außerdem: Ohne Höchstalter in Gesetz oder Ausschreibung ist k
 
 Nicht modelliert: Rahmenvereinbarungen und dynamische Beschaffungssysteme (mehrere Zeitpunkte), späterer Verlust der Eignung, Nachforderung fehlender Nachweise, Form und Unterschrift (nächster Abschnitt), Sektorenauftraggeber, Verfahren vor 2020.
 
+### Eigene Tatsachen eingeben
+
+`lake exe legal-demo --nachweispruefung fall.json` wendet die Regeln auf eigene Tatsachen an. Die Datei enthält einen Fall oder eine Liste von Fällen; `-` statt des Dateinamens liest die Standardeingabe.
+
+```json
+{"kind": "criminalRecord", "procedure": "open", "initiatedOn": "2026-09-01", "eventOn": "2026-10-15",
+ "laterOn": null, "issued": "2026-07-14", "limitMonths": 3, "limitOn": null}
+```
+
+| Feld | Bedeutung | Wenn unbekannt |
+|---|---|---|
+| `kind`, `procedure` | Nachweis und Verfahrensart, Kennungen in [`nachweisregeln.json`](../reports/nachweisregeln.json) | Pflicht |
+| `initiatedOn` | Einleitung des Verfahrens | Pflicht |
+| `eventOn` | Tag des maßgeblichen Ereignisses, im offenen Verfahren die Angebotsöffnung | Pflicht |
+| `laterOn` | Tag nach § 79 Abs. 2, etwa Ende der Nachreichfrist | Pflicht; `null`, wenn es keinen gibt |
+| `issued` | Ausstellungstag | Pflicht; `null`, wenn undatiert |
+| `limitMonths` | Höchstalter in Monaten laut Ausschreibung | Pflicht; `null`, wenn sie keines nennt |
+| `limitOn` | Bezugstag dieses Höchstalters | Pflicht neben einem Höchstalter; `null` heißt: der maßgebliche Tag |
+| `checkedOn`, `awardOn` | Tag der Prüfung, Tag des Zuschlags | weglassen; bei Auskünften, die der Auftraggeber einholt, ist das Ergebnis dann offen |
+| `covers` | Der Nachweis belegt den Zustand am maßgeblichen Tag: `yes`, `no`, `unknown`, `disputed` | weglassen, gilt als ungeklärt |
+| `newest` | Es ist die zuletzt ausgestellte Bescheinigung (Werte wie zuvor) | weglassen, gilt als ungeklärt |
+| `accurate` | Der Inhalt trifft am maßgeblichen Tag noch zu (Werte wie zuvor) | weglassen, gilt als ungeklärt |
+| `id`, `description` | Kennung und Beschreibung, werden nur wiederholt | weglassen |
+
+Die Antwort nennt je Fall unter `case.finding` das Ergebnis: `status` ist `certain` oder `open`, `fits` ist `true`, `false` oder `null`, `reasons` nennt die Gründe oder die offenen Punkte. `sentence` fasst das Ergebnis in einem fertigen Satz zusammen, zum unveränderten Übernehmen. Ist der Fall offen, nennt `alternatives` das Ergebnis für jede Lesart und jede ungeklärte Tatsache, auf die es ankommt; bewiesen ist, dass jede dieser Zeilen für alle Lagen gilt, die sie nennt, und dass keine Lage fehlt (`alternatives_sound`, `alternatives_cover`). Dazu kommen Fundstellen (`citations`) und Hinweise (`warnings`), etwa wenn das Verfahren nach dem archivierten Gesetzesstand eingeleitet wurde. Fehlende Pflichtfelder, unbekannte Felder und falsche Formate werden je Fall unter `errors` gemeldet; der Rückgabewert ist dann 2.
+
+Die Sätze oben gelten für jeden Fall, also auch für eingegebene. Nicht bewiesen ist das Einlesen: `scripts/check_eingabe.py` vergleicht es bei jedem Gesamtlauf an 5.000 Zufallsfällen mit der Gegenprobe. Ob die Tatsachen stimmen, kann das Programm nicht prüfen.
+
 ## Signatur und Unterschrift (§§ 48, 80, 126, 127, 141, 165 BVergG 2018)
 
 Fragen: Verlangt das Gesetz eine Signatur? Ist sie da? Welche Folge hat ein Mangel?

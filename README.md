@@ -55,6 +55,7 @@ lake exe legal-demo --case Z?-2026-150k   # ein Fall
 lake exe legal-demo --los L-L?-2026-mid   # ein Losfall
 lake exe legal-demo --miete M-U?-2026-48  # ein Mietfall
 lake exe legal-demo --nachweis N-SR-Monatsende  # Datum eines Eignungsnachweises
+lake exe legal-demo --nachweispruefung fall.json  # eigene Tatsachen zum Datum eines Nachweises, Felder in docs/modell.md
 lake exe legal-demo --nachweisregeln  # Regeln dazu als JSON, auch in reports/nachweisregeln.json
 lake exe legal-demo --signatur S-A-Scan   # Signatur einer Unterlage
 lake exe legal-demo --signaturregeln  # Regeln dazu als JSON, auch in reports/signaturregeln.json
@@ -83,7 +84,7 @@ python3 scripts/fetch_sources.py verify --demo reports/demo.json   # nur Quellen
 | Datum von Eignungsnachweisen | §§ 79, 81 und 82 BVergG 2018 mit Übergangsrecht: 20 Fälle (12 sicher, 8 offen). Ein gesetzliches Höchstalter gibt es nur für Auskünfte, die der Auftraggeber selbst einholt; vier offene Lesarten sind nebeneinander codiert |
 | Signatur | §§ 48, 126, 127 und 165 BVergG 2018: 20 Fälle (13 sicher, 7 offen). Angebote brauchen elektronisch eine qualifizierte Signatur oder Gleichwertiges, Eignungsnachweise nur, wenn die Ausschreibung es verlangt |
 | Streitfragen der Eignung | §§ 2, 20, 78, 80, 85, 86, 87, 106, 109, 125, 127, 135, 138 und 141 sowie Anhänge X und XI BVergG 2018: 196 Fälle (149 sicher, 47 offen) zu nachgereichten Nachweisen, Strafregisterauszügen für Prokuristen, kleinen Rückständen, Prüferentscheidungen darüber, widersprüchlichen Mindestsummen, Datenbankabfragen, Datenblättern, Zertifikaten, Haftpflichtversicherungen und deren Höhe, Mindestumsatz, Referenzen, Kommunalsteuer, angebotenen Produkten, anderen Nachweiswegen und der Unterschrift bei gemeinsamer Vertretung |
-| Nachweise | 375 Theoreme im Axiomaudit, nur `propext`, `Quot.sound` und `Classical.choice` |
+| Nachweise | 381 Theoreme im Axiomaudit, nur `propext`, `Quot.sound` und `Classical.choice` |
 | Gegenprobe | Schwellenwert-Tabelle in Lean aus dem Wortlaut von Fußnoten und Kundmachungen gelesen und mit der Tabelle verglichen; zweite Schwellenwert-Funktion mit Übereinstimmungssatz; 16 Tabellenzeilen, 36 Fälle, 33 Lose, 17 Mietfälle, 20 Nachweisfälle, 20 Signaturfälle und 196 Eignungsfälle in Python unabhängig nachgerechnet |
 | Querverweise | 4.518 innere Verweise in 15 Gesetzen geprüft; ohne geltendes Ziel sind sechs: im ABGB § 870 → § 55, § 904 → § 704, § 953 → § 952, im MRG § 37 → § 44 und § 59 → § 29a, in der K-BO 1996 § 7 → § 7b, bewiesen |
 | Absätze und Ziffern | 2.839 innere Verweise auf Absätze, Ziffern und Buchstaben geprüft (Vergabegesetze, ABGB, MRG; nicht die Bauordnungen); 17 ohne geltendes Ziel (6 im BVergG 2018, 11 im BVergGVS 2012), in Lean geprüft ([Bericht](reports/verweise-fein.json)) |
@@ -125,7 +126,7 @@ Enthalten sind BVergG 2018, BVergGKonz 2018, BVergGVS 2012, SFBG und die fünf S
 
 1. **Testfälle:** Die Fälle in [`eignungsregeln.json`](reports/eignungsregeln.json), [`nachweisregeln.json`](reports/nachweisregeln.json) und [`signaturregeln.json`](reports/signaturregeln.json) haben je eine Beschreibung und ein von Lean berechnetes Ergebnis. Das Sprachmodell beantwortet dieselben Fälle, ein Skript vergleicht.
 2. **Prompts abstimmen:** Bei Abweichungen schlägt ein Agent eine Änderung am Prompt vor. Übernommen wird sie nur, wenn kein vorher richtiger Fall schlechter wird und ein Mensch zustimmt. Die Regeln und Fälle in Lean darf der Agent nicht ändern.
-3. **Laufende Prüfung:** Das Sprachmodell liest nur noch die Tatsachen aus den Unterlagen, Lean berechnet die Rechtsfolge. Dafür muss das Programm beliebige Tatsachen annehmen; heute rechnet es nur die eingebauten Fälle.
+3. **Laufende Prüfung:** Das Sprachmodell liest nur noch die Tatsachen aus den Unterlagen, Lean berechnet die Rechtsfolge. Dafür muss das Programm beliebige Tatsachen annehmen. Für das Datum von Eignungsnachweisen geht das seit 29.12.2026 ([Eingabe](docs/modell.md#eigene-tatsachen-eingeben)); bei den anderen Regeln rechnet es nur die eingebauten Fälle.
 
 Ist die Rechtslage strittig, meldet Lean „offen“. Dann soll auch die App den Prüfer fragen und nicht selbst entscheiden. Eine Übereinstimmung mit Lean heißt nur, dass der Prompt unserer Lesart folgt; die juristische Durchsicht dieser Lesart steht noch aus.
 

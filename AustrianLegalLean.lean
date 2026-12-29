@@ -19,6 +19,8 @@ import AustrianLegalLean.Statutes.MRG.Lease
 import AustrianLegalLean.Analysis.Report
 import AustrianLegalLean.Analysis.Rechner
 import AustrianLegalLean.Analysis.Mietrechner
+import AustrianLegalLean.Analysis.Eingabe
+import AustrianLegalLean.Analysis.Lesarten
 import AustrianLegalLean.Verification.Trust
 import AustrianLegalLean.Statutes.References
 import AustrianLegalLean.Statutes.Generated.BVergG2018References
