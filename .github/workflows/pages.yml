@@ -28,14 +28,7 @@ jobs:
       - name: Gesamtlauf (Build, Axiome, Quellen, Inventare, Querverweise)
         run: bash scripts/verify.sh
       - name: Website und Berichte zusammenstellen
-        run: |
-          mkdir -p _site/docs/site _site/sources
-          cp -r docs/site/. _site/docs/site/
-          cp -r reports _site/reports
-          cp -r results _site/results
-          cp formalisation.json LICENSE NOTICE _site/
-          cp -r scripts _site/scripts
-          cp sources/manifest.json _site/sources/
+        run: bash scripts/site_bundle.sh _site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

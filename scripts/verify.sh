@@ -19,6 +19,28 @@ staged="$scratch_dir/reports"
 mkdir "$staged"
 trap 'rm -rf -- "$scratch_dir"' EXIT
 
+# Die Prüfungen hängen nur vom Build ab und laufen gleichzeitig. `pruefe` startet eine Funktion im
+# Hintergrund, `abwarten` gibt die Ausgaben der Reihe nach aus und bricht ab, wenn eine Prüfung scheitert.
+names=()
+pids=()
+mkdir "$scratch_dir/log"
+pruefe() {
+  ( set -e; "$1" ) > "$scratch_dir/log/$1" 2>&1 &
+  names+=("$1")
+  pids+=("$!")
+}
+abwarten() {
+  local i failed=""
+  for i in "${!pids[@]}"; do
+    wait "${pids[$i]}" || failed="$failed ${names[$i]}"
+    cat "$scratch_dir/log/${names[$i]}"
+  done
+  if [[ -n "$failed" ]]; then
+    printf 'Nicht bestanden:%s\n' "$failed" >&2
+    exit 1
+  fi
+}
+
 # Keine verbotenen Konstrukte: sie könnten den Kernel-Aussagen die Basis entziehen oder das
 # kompilierte Programm vom bewiesenen Term trennen.
 # Die Wörter sind überall gesperrt, auch in Kommentaren: So gibt es keine Lücke durch Modifizierer wie `private`.
@@ -30,8 +52,9 @@ fi
 printf '%s\n' 'Kein sorry, native_decide, axiom, implemented_by, extern, unsafe, partial oder #eval in den Lean-Dateien.'
 
 # Axiomprüfung: jeder im Regelkatalog verzeichnete Nachweis genau einmal, nur Standardaxiome.
-lake env lean AustrianLegalLean/Verification/Trust.lean > "$scratch_dir/axioms.txt" 2>&1
 lake exe legal-demo --json > "$scratch_dir/demo.json"
+axiome() {
+lake env lean AustrianLegalLean/Verification/Trust.lean > "$scratch_dir/axioms.txt" 2>&1 || { cat "$scratch_dir/axioms.txt"; exit 1; }
 python3 - "$scratch_dir/axioms.txt" "$scratch_dir/demo.json" <<'PY'
 from pathlib import Path
 import json, re, sys
@@ -66,20 +89,35 @@ for finding in demo.get("findings", []):
 print(f"Axiomprüfung: {len(names)} Theoreme, davon {len(expected)} im Regelkatalog")
 print(f"Befunde: {len(demo.get('findings', []))}, genannte Sätze stehen im Axiomaudit")
 PY
+}
+pruefe axiome
 
 # Quellen, Aussagen, Regel- und Fallbezüge sowie die Schwellenwert-Tabelle.
+quellen() {
 python3 scripts/fetch_sources.py verify --demo "$scratch_dir/demo.json"
+}
+pruefe quellen
 
 # Gesetzestext neben den Lean-Definitionen und im Review-Bogen stimmt mit dem Manifest überein.
+wortlaut() {
 python3 scripts/check_wortlaut.py
+}
+pruefe wortlaut
 
 # Gegenprobe: Tabelle, Fälle und Lose unabhängig von Lean aus dem Manifest nachgerechnet.
+gegenprobe() {
 python3 scripts/gegenprobe.py "$scratch_dir/demo.json"
+}
+pruefe gegenprobe
 
 # Inventare aller Normenstände in Lean.
+inventare() {
 bash scripts/check_normsets.sh "$staged"
+}
+pruefe inventare
 
 # Erzeugte Querverweis-Dateien stimmen mit dem Archiv überein (Skript läuft am Quellenarchiv).
+querverweise() {
 for generated in AustrianLegalLean/Statutes/Generated/*References.lean; do
     source_id="$(sed -n 's/^ERZEUGT durch scripts\/references.py aus \([^ ]*\) .*/\1/p' "$generated")"
     if [[ -z "$source_id" ]]; then
@@ -93,8 +131,11 @@ for generated in AustrianLegalLean/Statutes/Generated/*References.lean; do
     fi
 done
 printf '%s\n' "Querverweis-Dateien: mit dem Quellenarchiv im Einklang."
+}
+pruefe querverweise
 
 # Querverweise auf Absatz-, Ziffern- und Buchstabenebene, mit Gegenprobe an den fremden Befunden.
+feine_verweise() {
 mkdir "$scratch_dir/fine"
 python3 scripts/fine_references.py "$scratch_dir/fine" --reports "$staged"
 for generated in AustrianLegalLean/Statutes/Generated/*Fine.lean; do
@@ -103,15 +144,21 @@ for generated in AustrianLegalLean/Statutes/Generated/*Fine.lean; do
         exit 1
     fi
 done
+}
+pruefe feine_verweise
 
 # Kalenderdaten: erzeugte Lean-Datei stimmt mit dem Archiv überein.
+kalenderdaten() {
 python3 scripts/check_dates.py "$scratch_dir/Dates.lean" --reports "$staged"
 if ! cmp -s AustrianLegalLean/Statutes/Generated/Dates.lean "$scratch_dir/Dates.lean"; then
     printf '%s\n' 'Erzeugte Datei veraltet: python3 scripts/check_dates.py AustrianLegalLean/Statutes/Generated/Dates.lean' >&2
     exit 1
 fi
+}
+pruefe kalenderdaten
 
 # Rechner der Website: Beträge und Fristen aus Lean, Vergleich in JavaScript gegen Lean geprüft.
+rechner() {
 lake exe legal-demo --rechner > "$scratch_dir/rechner.json"
 node scripts/check_rechner.js "$scratch_dir/rechner.json"
 lake exe legal-demo --mietrechner > "$scratch_dir/mietrechner.json"
@@ -131,11 +178,17 @@ for path in map(Path, sys.argv[2:]):
     data = {**report["data"], "checkedProbes": len(report["probes"])}
     Path(sys.argv[1], path.name).write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
 PY
+}
+pruefe rechner
 
 # Verweisbefunde aus austrian-law-lean am eigenen RIS-Abruf nachgerechnet.
+fremdbefunde() {
 python3 scripts/fremdbefunde.py check --reports "$staged"
+}
+pruefe fremdbefunde
 
 # Berichte.
+abwarten
 lake exe legal-demo > "$scratch_dir/demo.md"
 python3 scripts/render_report.py "$scratch_dir/demo.json" "$scratch_dir/demo.md"
 mv "$scratch_dir"/{axioms.txt,demo.json,demo.md} "$staged"/

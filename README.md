@@ -62,6 +62,7 @@ lake exe legal-demo --eignung E-R-klein   # Streitfrage der Eignungsprüfung
 lake exe legal-demo --eignungsregeln  # Regeln dazu als JSON, auch in reports/eignungsregeln.json
 lake exe legal-demo --json                # Bericht als JSON
 bash scripts/verify.sh                    # Gesamtlauf: Build, verbotene Konstrukte, Axiome, Quellen, Inventare, Berichte, Website
+bash scripts/deploy.sh                    # denselben Gesamtlauf auf einem Rechner per SSH, bei Erfolg Website auf einem zweiten ausliefern
 bash scripts/check_normsets.sh            # nur Inventare
 python3 scripts/fetch_sources.py verify --demo reports/demo.json   # nur Quellen und Quellenbindung
 ```

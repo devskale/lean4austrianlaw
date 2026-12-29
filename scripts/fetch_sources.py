@@ -45,6 +45,7 @@ LAENDER = {"Burgenland": "Burgenland", "Kärnten": "Kaernten", "Niederösterreic
            "Tirol": "Tirol", "Vorarlberg": "Vorarlberg", "Wien": "Wien"}
 PAGE_SIZE = "OneHundred"
 PAUSE = 2.0  # Sekunden zwischen zwei Anfragen, Vorgabe des RIS
+CHANGED = 3  # Rückgabewert von refresh: Abgleich gelungen, Abweichungen gefunden (1 und 2 sind Fehler)
 SMALL = 50  # bis zu so vielen Dokumenten gilt ein Abruf als klein und ist jederzeit erlaubt (eigene Auslegung)
 NAMESPACE = "{http://www.bka.gv.at}"
 RETRY_STATUS = (429, 500, 502, 503, 504)
@@ -112,12 +113,18 @@ def query_url(path, **parameters):
 
 
 def in_force_on(document, day):
-    """Rechtliche Zeitgrenzen eines Dokuments (Inkrafttreten, Außerkrafttreten)."""
+    """Liegt der Tag in den Zeitgrenzen des Dokuments? Das Außerkrafttretensdatum des RIS ist der letzte Geltungstag."""
     if document["inKraftVon"] and document["inKraftVon"] > day:
         return False
-    if document["inKraftBis"] and document["inKraftBis"] <= day:
+    if document["inKraftBis"] and document["inKraftBis"] < day:
         return False
     return True
+
+
+# § 5 NÖ BO 2014: Das RIS führt ihn in der Fassung vom 31.12.2026, in der vom 1.1.2027 nicht mehr.
+if [in_force_on({"inKraftVon": "2026-03-01", "inKraftBis": "2026-12-31"}, day)
+        for day in ("2026-02-28", "2026-03-01", "2026-12-31", "2027-01-01")] != [False, True, True, False]:
+    raise ValueError("in_force_on rechnet die Grenztage falsch.")
 
 
 def capture_list(gesetzesnummer, fassung_vom, target, land=None):
@@ -577,7 +584,7 @@ def refresh(manifest, stichtag, only, report_path, holiday=False):
     if report_path is not None:
         Path(report_path).write_text(text + "\n", encoding="utf-8")
     print(text)
-    return 1 if changed_any else 0
+    return CHANGED if changed_any else 0
 
 
 def register_evidence(args):

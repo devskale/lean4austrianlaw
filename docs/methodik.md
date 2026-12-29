@@ -161,6 +161,7 @@ Die Regel für die nächsten Paragraphen ist dieselbe wie für Gesetze: zuerst s
 | Gesetz archivieren | `scripts/fetch_sources.py capture` | ja |
 | Archiv mit dem RIS abgleichen, neuere Fassung als Prüfkandidaten | `scripts/update_sources.sh` | ja |
 | Alles andere prüfen | `bash scripts/verify.sh` | nein |
+| Auf einem Rechner prüfen, bei Erfolg auf einem zweiten ausliefern | `bash scripts/deploy.sh` (nur prüfen: `--nur-pruefen`) | nein, nur SSH zu beiden Rechnern |
 
 Der Gesamtlauf baut, weist verbotene Konstrukte ab, prüft die Axiome, die Quellen und ihre Bindung, führt die Inventare und die Querverweisprüfung aus und erzeugt Berichte und Website. Ein sauberer Lauf dauert auf diesem Rechner wenige Minuten; die Querverweisprüfung des ABGB wird noch beschleunigt.
 
