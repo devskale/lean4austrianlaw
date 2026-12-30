@@ -5,7 +5,7 @@ Quelle: `ris-brkons-bvergg2018-20261210`, 400 Dokumente der Fassung, Fassungsver
 | Datensatzart | Einträge | mit Text | ohne Text | aufgehoben | frühere Fassung | höchste Stammnummer | Quelle | MVP | Abhängigkeit | Schnittstelle | Struktur |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | document | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
-| paragraph | 380 | 380 | 0 | 0 | 0 | 382 | 351 | 29 | 0 | 0 | 0 |
+| paragraph | 380 | 380 | 0 | 0 | 0 | 382 | 345 | 35 | 0 | 0 | 0 |
 | annex | 19 | 18 | 1 | 0 | 0 | 0 | 17 | 2 | 0 | 0 | 0 |
 | provision | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | lapsed | 2 | 0 | 0 | 2 | 0 | 182 | 0 | 0 | 0 | 0 | 2 |
@@ -26,7 +26,6 @@ Gebundene Paragraphen mit Quellausschnitten im Manifest:
 - § 109 (`NOR40206810`, mvp, 1 Aussagen)
 - § 46 (`NOR40276048`, mvp, 2 Aussagen)
 - § 47 (`NOR40276049`, mvp, 2 Aussagen)
-- § 67 (`NOR40206768`, mvp, 1 Aussagen)
 - § 79 (`NOR40276064`, mvp, 14 Aussagen)
 - § 79 (`NOR40206780`, mvp, 10 Aussagen)
 - § 80 (`NOR40276065`, mvp, 11 Aussagen)
@@ -45,3 +44,11 @@ Gebundene Paragraphen mit Quellausschnitten im Manifest:
 - § 86 (`NOR40206787`, mvp, 3 Aussagen)
 - Anl. 10 (`NOR40276165`, mvp, 5 Aussagen)
 - Anl. 11 (`NOR40207094`, mvp, 3 Aussagen)
+- § 67 (`NOR40206768`, mvp, 1 Aussagen)
+- § 143 (`NOR40276076`, mvp, 3 Aussagen)
+- § 144 (`NOR40276077`, mvp, 4 Aussagen)
+- § 333 (`NOR40207034`, mvp, 1 Aussagen)
+- § 343 (`NOR40207044`, mvp, 5 Aussagen)
+- § 344 (`NOR40276136`, mvp, 1 Aussagen)
+- § 354 (`NOR40276144`, mvp, 1 Aussagen)
+- § 143 (`NOR40206844`, mvp, 1 Aussagen)

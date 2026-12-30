@@ -7,7 +7,7 @@ import AustrianLegalLean.Statutes.Inventory
 open AustrianLegalLean AustrianLegalLean.Inventory
 
 private def usage : String :=
-  "Verwendung: lake exe legal-demo [--json | --rechner | --mietrechner | --case FALL-ID [--json] | --los LOSFALL-ID [--json] | --miete MIETFALL-ID [--json] | --nachweis NACHWEISFALL-ID [--json] | --nachweisregeln | --nachweispruefung DATEI | --signatur SIGNATURFALL-ID [--json] | --signaturregeln | --eignung EIGNUNGSFALL-ID [--json] | --eignungsregeln | --inventory QUELL-ID DATEI]"
+  "Verwendung: lake exe legal-demo [--json | --rechner | --mietrechner | --case FALL-ID [--json] | --los LOSFALL-ID [--json] | --miete MIETFALL-ID [--json] | --nachweis NACHWEISFALL-ID [--json] | --nachweisregeln | --nachweispruefung DATEI | --signatur SIGNATURFALL-ID [--json] | --signaturregeln | --frist FRISTFALL-ID [--json] | --fristregeln | --fristentabelle | --eignung EIGNUNGSFALL-ID [--json] | --eignungsregeln | --inventory QUELL-ID DATEI]"
 
 private def checkInventory (sourceId path : String) : IO UInt32 := do
   let data ← IO.FS.readFile path
@@ -48,6 +48,12 @@ def main (args : List String) : IO UInt32 := do
     return 0
   | ["--signaturregeln"] =>
     IO.println Report.signatureRulesJson
+    return 0
+  | ["--fristregeln"] =>
+    IO.println Report.deadlineRulesJson
+    return 0
+  | ["--fristentabelle"] =>
+    IO.println Report.deadlineTable
     return 0
   | ["--eignungsregeln"] =>
     IO.println Report.suitabilityRulesJson
@@ -107,6 +113,17 @@ def main (args : List String) : IO UInt32 := do
     | none =>
       IO.eprintln ("Unbekannte Signaturfall-ID: " ++ id)
       return 2
+  | ["--frist", id] | ["--frist", id, "--json"] =>
+    match BVergG2018.Deadlines.deadlineCases.find? (·.id == id) with
+    | some c =>
+      if args.contains "--json" then
+        IO.println (Report.deadlineCaseJson c)
+      else
+        IO.println (Report.deadlineCaseText c)
+      return 0
+    | none =>
+      IO.eprintln ("Unbekannte Fristfall-ID: " ++ id)
+      return 2
   | ["--eignung", id] | ["--eignung", id, "--json"] =>
     match BVergG2018.Suitability.suitabilityCases.find? (·.id == id) with
     | some c =>
@@ -126,6 +143,7 @@ def main (args : List String) : IO UInt32 := do
     MRG.leaseCases.forM (fun c => do IO.println (Report.leaseCaseText c); IO.println "")
     BVergG2018.Certificates.certificateCases.forM (fun c => do IO.println (Report.certificateCaseText c); IO.println "")
     BVergG2018.Signatures.signatureCases.forM (fun c => do IO.println (Report.signatureCaseText c); IO.println "")
+    BVergG2018.Deadlines.deadlineCases.forM (fun c => do IO.println (Report.deadlineCaseText c); IO.println "")
     BVergG2018.Suitability.suitabilityCases.forM (fun c => do IO.println (Report.suitabilityCaseText c); IO.println "")
     IO.println usage
     return 0

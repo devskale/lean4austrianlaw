@@ -506,6 +506,17 @@ def render(demo, manifest, inventories, axioms, as_of):
                        + "".join(f'<div class="reason">{e(reason)}</div>' for reason in case["finding"]["reasons"]))
                       for case in signatures]
 
+    deadlines = demo["deadlineCases"]
+    deadline_open = sum(case["finding"]["status"] == "open" for case in deadlines)
+    deadline_decided = [case for case in deadlines if case["decided"]]
+    deadline_badge = {True: "unter", False: "ober", None: "open"}
+    deadline_rows = [(f'<code>{e(case["id"])}</code>', e(case["description"])
+                      + (f'<div class="reason">{e(case["decided"]["source"])}</div>' if case["decided"] else ""),
+                      e(" oder ".join(day(last) for last in case["lastDays"]) or "–"),
+                      f'<span class="badge {deadline_badge[case["finding"]["answer"]]}">{e(case["finding"]["text"])}</span>'
+                      + "".join(f'<div class="reason">{e(reason)}</div>' for reason in case["finding"]["reasons"]))
+                     for case in deadlines]
+
     suitability = demo["suitabilityCases"]
     suitability_open = sum(case["finding"]["status"] == "open" for case in suitability)
     # Ein Ja ist je nach Frage günstig (erreicht) oder ungünstig (auszuschließen).
@@ -608,6 +619,7 @@ Wie wir prüfen: <a href="#querverweise">Querverweise</a>.</p>
  ("Mindestbefristung nach § 29 MRG je Zeitraum", '<a href="../../reports/mietrechner.json">JSON</a>', "eigene Werkzeuge; mit Kennung der Quellen"),
  ("Datum von Eignungsnachweisen: Regeln, offene Lesarten, Fälle", '<a href="../../reports/nachweisregeln.json">JSON</a>', "Prüfprogramme für Angebote; jede Regel mit Kennung der Quelle"),
  ("Signatur und Unterschrift: gesetzliche Form je Unterlage, Fälle", '<a href="../../reports/signaturregeln.json">JSON</a>', "Prüfprogramme für Angebote; jede Regel mit Kennung der Quelle"),
+ ("Stillhaltefrist, Zuschlag und Antragsfristen: Regeln, offene Lesarten, Fälle", '<a href="../../reports/fristregeln.json">JSON</a>', "Fristen berechnen und prüfen; jede Regel mit Kennung der Quelle"),
  ("Streitfragen der Eignungsprüfung: Personenkreis, offene Lesarten, Fälle", '<a href="../../reports/eignungsregeln.json">JSON</a>', "Prüfprogramme für Angebote; jede Regel mit Kennung der Quelle"),
  (f"{len(cases)} Fälle und {len(lots)} Lose mit Ergebnis", '<a href="../../reports/demo.json">JSON</a>', "Vergleich mit eigenen Ergebnissen, auch von KI-Systemen"),
  (f"{len(finding_rows)} Befunde", '<a href="../../results/faults.csv">CSV</a>, <a href="../../results/faults.jsonl">JSONL</a>', "gemeinsames Format von awesome-formal-law"),
@@ -695,6 +707,19 @@ Offen ist, ob eine fehlende Signatur nachgeholt werden kann, wenn das Angebot de
 {table(["Fall", "Unterlage", "Sachverhalt", "Ergebnis"], signature_rows)}
 <p class="reason">{e(demo["signatureScope"])} Keine Rechtsberatung. Die Lesarten stehen im <a href="review-bogen.html">Review-Bogen</a> (L21, L22); Regeln und Fälle maschinenlesbar in {link("reports/signaturregeln.json")}.</p>
 
+<h2 id="fristen">Vergaberecht: Stillhaltefrist, Zuschlag und Antragsfristen</h2>
+{table(["Vorgang", "Frist", "verlängert sich über"], [
+ ("Zuschlag nach der Mitteilung der Zuschlagsentscheidung (§ 144)", "erst nach 10 Tagen, bei Versand per Post nach 15", "Samstag, Sonntag, Feiertag; strittig: Karfreitag und 24. Dezember"),
+ ("Nachprüfungsantrag (§ 343 Abs. 1 und 2)", "10 Tage, bei Versand per Post 15; bei Direktvergaben 10 Tage ab möglicher Kenntnis", "Samstag, Sonntag, Feiertag, Karfreitag, 24. Dezember"),
+ ("Antrag gegen die Ausschreibung (§ 343 Abs. 3)", "bei einer Angebotsfrist über 17 Tagen bis 7 Tage vor deren Ende", "strittig, auch wie zurückzurechnen ist"),
+ ("Feststellungsantrag (§ 354 Abs. 2)", "6 Monate ab möglicher Kenntnis vom Zuschlag", "Samstag, Sonntag, Feiertag, Karfreitag, 24. Dezember"),
+])}
+<p>Der Tag der Mitteilung zählt nicht mit. Ein Zuschlag vor Ablauf der Stillhaltefrist ist nichtig. Bei Abrufen aus Rahmenvereinbarungen und bei nur einem Bieter läuft keine Stillhaltefrist.</p>
+<p>Fällt der letzte Tag auf den Karfreitag oder den 24. Dezember, kann die Stillhaltefrist vor der Antragsfrist enden. Wer sicher gehen will, wartet mit dem Zuschlag auch das Ende der Antragsfrist ab.</p>
+<p>{len(deadlines)} Fälle, davon {deadline_open} offen. {len(deadline_decided)} stammen aus Entscheidungen des Bundesverwaltungsgerichts; in allen stimmt das Ergebnis überein, auch der letzte Tag, wo das Gericht ihn nennt.</p>
+{table(["Fall", "Sachverhalt", "letzter Tag", "Ergebnis"], deadline_rows)}
+<p class="reason">{e(demo["deadlineScope"])} Keine Rechtsberatung. Die Lesarten stehen im <a href="review-bogen.html">Review-Bogen</a> (L40 bis L42); Regeln und Fälle maschinenlesbar in {link("reports/fristregeln.json")}.</p>
+
 <h2 id="streitfragen">Vergaberecht: strittige Punkte der Eignungsprüfung</h2>
 <p>{len(suitability)} Fälle zu Fragen, bei denen Prüfer in der Praxis verschieden entscheiden; {suitability_open} bleiben offen. Die Beispiele sind bis auf eines erfunden.</p>
 <ul>
@@ -780,7 +805,7 @@ Bei Ehrlichkeit und Nachvollziehbarkeit sind wir gleichauf oder besser, bei Umfa
  ("Inventare", "Alle Gesetze in Lean geprüft: eindeutige Schlüssel, aufsteigende und lückenlose Paragraphennummern, Status."),
  ("Aussagen", f"{len(statements)} Aussagen in §§ {', '.join(paragraphs[:-1])} und {paragraphs[-1] if len(paragraphs) > 1 else paragraphs[0]} BVergG 2018 und seinen Anhängen X und XI, in den Schwellenwert-Kundmachungen und in §§ 29 und 49k MRG mit Fundstelle und Quellausschnitt; {len(modeled)} an Regeln gebunden, {len(statements) - len(modeled)} nur dokumentiert."),
  ("Schwellenwerte", f"§ 12 Abs. 1 mit den Fußnoten Anm. 1 bis 3: {checked_facts} Einträge, jeder Betrag im Wortlaut nachgewiesen; Stichtagsabhängigkeit bewiesen. Lean liest Stichtag und Betrag selbst aus dem Wortlaut der Fußnoten und der Kundmachungen; ein Satz zeigt, dass die Tabelle dem Gelesenen gleicht."),
- ("Gegenprobe", f"Zweite Schwellenwert-Funktion in Lean, für jeden gültigen Tag gleich der ersten (bewiesen). Ein Python-Skript liest die Beträge aus dem Quellenmanifest und rechnet {len(demo['thresholds'])} Tabellenzeilen, {len(cases)} Fälle, {len(lots)} Lose, {len(leases)} Mietfälle, {len(certificates)} Nachweisfälle, {len(signatures)} Signaturfälle und {len(suitability)} Eignungsfälle unabhängig von Lean nach; alle Ergebnisse stimmen überein. Beide Fassungen stammen von derselben Hand."),
+ ("Gegenprobe", f"Zweite Schwellenwert-Funktion in Lean, für jeden gültigen Tag gleich der ersten (bewiesen). Ein Python-Skript liest die Beträge aus dem Quellenmanifest und rechnet {len(demo['thresholds'])} Tabellenzeilen, {len(cases)} Fälle, {len(lots)} Lose, {len(leases)} Mietfälle, {len(certificates)} Nachweisfälle, {len(signatures)} Signaturfälle, {len(deadlines)} Fristfälle und {len(suitability)} Eignungsfälle unabhängig von Lean nach; alle Ergebnisse stimmen überein. Beide Fassungen stammen von derselben Hand."),
  ("Bereich", "§ 12 Abs. 1 und 3: Ober- und Unterschwellenbereich, erschöpfend und gegenseitig ausschließend, Grenzfälle „mindestens“ und „nicht erreicht“."),
  ("Schätzung", "§ 13 Abs. 1 und 3, § 15 Abs. 1, § 16 Abs. 2: Wert ohne Umsatzsteuer, Stichtag der Schätzung, 12- und 48-Monats-Grenzen."),
  ("Lose", "§ 14 Abs. 3 und 4, § 15 Abs. 4 und 5, § 16 Abs. 5 und 6: Kumulierung, Losgrenzen, 20-%-Grenze ohne Rundung."),
@@ -865,7 +890,7 @@ Die Tabellen zeigen die gebundenen Paragraphen, die durch die Novelle BGBl. I Nr
         f"<p>{group}</p><ul>" + "".join(f'<li><a href="#{mark}">{e(label)}</a></li>' for mark, label in entries) + "</ul>"
         for group, entries in [
             ("Ergebnisse", [("stand", "Stand"), ("methodik-kurz", "Methodik in Kürze"), ("schwellenwerte", "Schwellenwerte"), ("faelle", "Fälle"),
-                            ("lose", "Lose"), ("nachweisalter", "Alter von Nachweisen"), ("signatur", "Signatur"), ("streitfragen", "Streitfragen der Eignung"), ("befristung", "Mietrecht"), ("fremde-befunde", "Fremde Befunde"), ("grenzen", "Grenzen"),
+                            ("lose", "Lose"), ("nachweisalter", "Alter von Nachweisen"), ("signatur", "Signatur"), ("fristen", "Fristen"), ("streitfragen", "Streitfragen der Eignung"), ("befristung", "Mietrecht"), ("fremde-befunde", "Fremde Befunde"), ("grenzen", "Grenzen"),
                             ("vergleich", "Vergleich"), ("ausblick", "Ausblick")]),
             ("Nachweise", [("pruefung", "Was geprüft ist"), ("schaetzung", "Schätzung"), ("quellen", "Quellen"),
                            ("querverweise", "Querverweise"), ("aussagen", "Aussagen"), ("nachweise", "Sätze"),

@@ -55,7 +55,7 @@ if ! remote "$check_host" "cd $check_dir && exec 9>sperre && { flock -n 9 || { e
   printf '%s\n' 'Prüfung nicht bestanden, nichts ausgeliefert.' >&2
   exit 1
 fi
-grep -E '^(Axiomprüfung|Wortlaut|Gegenprobe|Eingabe|[0-9]+ Aussagen)' "$tmp/pruefung.log" || true
+grep -E '^(Axiomprüfung|Wortlaut|Gegenprobe|Eingabe|Fristen|[0-9]+ Aussagen)' "$tmp/pruefung.log" || true
 remote "$check_host" "cat $check_dir/$release.tgz && rm $check_dir/$release.tgz" > "$tmp/paket.tgz"
 
 # Der Lauf erzeugt Berichte und Website neu. Weichen sie von den hiesigen ab, sind die hiesigen veraltet.

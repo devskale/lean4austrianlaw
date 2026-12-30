@@ -65,6 +65,8 @@ Für die Lesarten zum Datum von Eignungsnachweisen, archiviert am 22.12.2026 mit
 | `erlrv-69-xxvi-gp` | Erläuterungen zur Regierungsvorlage 69 BlgNR 26. GP (Vergaberechtsreformgesetz 2018) |
 | `erlrv-302-xxviii-gp` | Erläuterungen zur Regierungsvorlage 302 BlgNR 28. GP (Novelle BGBl. I Nr. 8/2026) |
 | `vo-1182-71-de` | Verordnung (EWG, Euratom) Nr. 1182/71 über Fristen, deutsche Fassung |
+| `avg-32`, `avg-33` | §§ 32 und 33 AVG über die Berechnung von Fristen (RIS `NOR12063019`, `NOR40254631`) |
+| `feiertagsruhegesetz-1` | Art. I § 1 Feiertagsruhegesetz 1957, gesetzliche Feiertage (RIS `NOR40213432`) |
 
 Sie stützen Lesarten, nicht Aussagen des Modells. Gerichtsentscheidungen sind im Review-Bogen zitiert und nicht archiviert.
 

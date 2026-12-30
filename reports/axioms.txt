@@ -260,6 +260,45 @@
 'AustrianLegalLean.BVergG2018.Certificates.certificate_cases_checked' does not depend on any axioms
 'AustrianLegalLean.BVergG2018.Certificates.certificate_cases_ids_unique' does not depend on any axioms
 'AustrianLegalLean.BVergG2018.Certificates.counting_differs' does not depend on any axioms
+'AustrianLegalLean.Date.next_calendar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AustrianLegalLean.Date.le_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AustrianLegalLean.Date.daysInMonth_fixed' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.Date.serial_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AustrianLegalLean.Date.addDays_calendar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AustrianLegalLean.Date.serial_addDays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AustrianLegalLean.Date.prev_calendar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AustrianLegalLean.Date.next_prev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AustrianLegalLean.Date.subDays_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AustrianLegalLean.Date.shift_calendar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AustrianLegalLean.Date.le_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AustrianLegalLean.Date.nextOpen_of_open' depends on axioms: [propext]
+'AustrianLegalLean.Date.shift_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AustrianLegalLean.Date.closedAvg_of_closedEu' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.Deadlines.readings_complete' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.Deadlines.standstill_never_after_review' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AustrianLegalLean.BVergG2018.Deadlines.same_end_on_open_day' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.Deadlines.avg_same_end' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.Deadlines.award_while_review_open' does not depend on any axioms
+'AustrianLegalLean.BVergG2018.Deadlines.event_day_not_counted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AustrianLegalLean.BVergG2018.Deadlines.last_day_counts' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.Deadlines.exempt_never_void' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.Deadlines.extension_never_shortens' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.Deadlines.full_days_one_earlier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AustrianLegalLean.BVergG2018.Deadlines.seventeen_days' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AustrianLegalLean.BVergG2018.Deadlines.vwgh_2007_example' does not depend on any axioms
+'AustrianLegalLean.BVergG2018.Deadlines.mem_situations' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.Deadlines.assess_sound' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.BVergG2018.Deadlines.assess_usable' depends on axioms: [propext]
+'AustrianLegalLean.BVergG2018.Deadlines.assess_open_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AustrianLegalLean.BVergG2018.Deadlines.deadline_cases_checked' does not depend on any axioms
+'AustrianLegalLean.BVergG2018.Deadlines.decided_cases_agree' does not depend on any axioms
+'AustrianLegalLean.BVergG2018.Deadlines.deadline_cases_ids_unique' does not depend on any axioms
 'AustrianLegalLean.BVergG2018.Signatures.evidence_no_statutory_form' depends on axioms: [propext]
 'AustrianLegalLean.BVergG2018.Signatures.direct_award_no_statutory_form' depends on axioms: [propext]
 'AustrianLegalLean.BVergG2018.Signatures.electronic_offer_qualified' depends on axioms: [propext]

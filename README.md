@@ -59,6 +59,8 @@ lake exe legal-demo --nachweispruefung fall.json  # eigene Tatsachen zum Datum e
 lake exe legal-demo --nachweisregeln  # Regeln dazu als JSON, auch in reports/nachweisregeln.json
 lake exe legal-demo --signatur S-A-Scan   # Signatur einer Unterlage
 lake exe legal-demo --signaturregeln  # Regeln dazu als JSON, auch in reports/signaturregeln.json
+lake exe legal-demo --frist F-Z-Weihnachten  # Stillhaltefrist, Zuschlag oder Antragsfrist
+lake exe legal-demo --fristregeln     # Regeln dazu als JSON, auch in reports/fristregeln.json
 lake exe legal-demo --eignung E-R-klein   # Streitfrage der Eignungsprüfung
 lake exe legal-demo --eignungsregeln  # Regeln dazu als JSON, auch in reports/eignungsregeln.json
 lake exe legal-demo --json                # Bericht als JSON
@@ -74,7 +76,7 @@ python3 scripts/fetch_sources.py verify --demo reports/demo.json   # nur Quellen
 |---|---|
 | Quellen | ABGB, BVergG 2018, BVergGKonz 2018, BVergGVS 2012, SFBG, MRG, zehn Baugesetze der neun Länder und die fünf Schwellenwert-Kundmachungen: Fassung vom 10.12.2026 und Fassungsverlauf, 6.744 RIS-XML-Dokumente, Sammelhash je Normenstand |
 | Inventare | Alle 16 Gesetze in Lean geprüft: Schlüssel, Reihenfolge, lückenlose Paragraphennummern, Status |
-| Aussagen | 180 Aussagen in §§ 2, 12–16, 20, 46–48, 67, 78–82, 85–87, 106, 109, 125–127, 135, 138, 141, 165 und 376 sowie Anhängen X und XI BVergG 2018, in den Schwellenwert-Kundmachungen und in §§ 29 und 49k MRG, davon 148 modelliert und 32 nur dokumentiert; jeder Quellausschnitt am XML geprüft |
+| Aussagen | 196 Aussagen in §§ 2, 12–16, 20, 46–48, 67, 78–82, 85–87, 106, 109, 125–127, 135, 138, 141, 143, 144, 165, 333, 343, 344, 354 und 376 sowie Anhängen X und XI BVergG 2018, in den Schwellenwert-Kundmachungen und in §§ 29 und 49k MRG, davon 165 modelliert und 31 nur dokumentiert; jeder Quellausschnitt am XML geprüft |
 | Schwellenwerte | § 12 Abs. 1 mit den Fußnoten Anm. 1 bis 3: 16 Einträge, jeder gestützt auf Fußnote, Betrag und Anwendungstag der Kundmachung, Stichtagsabhängigkeit bewiesen |
 | Bereich | § 12 Abs. 1 und 3: Ober- und Unterschwellenbereich, erschöpfend und ausschließend, Grenzfälle "mindestens" und "nicht erreicht" |
 | Schätzung | § 13 Abs. 1 und 3, § 15 Abs. 1, § 16 Abs. 2: Wert ohne Umsatzsteuer, Stichtag der Schätzung, 12- und 48-Monats-Grenzen |
@@ -83,9 +85,10 @@ python3 scripts/fetch_sources.py verify --demo reports/demo.json   # nur Quellen
 | Mindestbefristung | § 29 MRG mit Übergangsrecht: 17 Fälle (12 sicher, 5 offen); bewiesen ist unter anderem, wann es darauf ankommt, ob der Vermieter Unternehmer ist |
 | Datum von Eignungsnachweisen | §§ 79, 81 und 82 BVergG 2018 mit Übergangsrecht: 20 Fälle (12 sicher, 8 offen). Ein gesetzliches Höchstalter gibt es nur für Auskünfte, die der Auftraggeber selbst einholt; vier offene Lesarten sind nebeneinander codiert |
 | Signatur | §§ 48, 126, 127 und 165 BVergG 2018: 20 Fälle (13 sicher, 7 offen). Angebote brauchen elektronisch eine qualifizierte Signatur oder Gleichwertiges, Eignungsnachweise nur, wenn die Ausschreibung es verlangt |
+| Stillhaltefrist, Zuschlag und Antragsfristen | §§ 143, 144, 343, 344 und 354 BVergG 2018: 28 Fälle (22 sicher, 6 offen), sieben davon aus Entscheidungen des Bundesverwaltungsgerichts, alle übereinstimmend. Fristenden für jeden Tag von 2018 bis 2040 in Python nachgerechnet |
 | Streitfragen der Eignung | §§ 2, 20, 78, 80, 85, 86, 87, 106, 109, 125, 127, 135, 138 und 141 sowie Anhänge X und XI BVergG 2018: 196 Fälle (149 sicher, 47 offen) zu nachgereichten Nachweisen, Strafregisterauszügen für Prokuristen, kleinen Rückständen, Prüferentscheidungen darüber, widersprüchlichen Mindestsummen, Datenbankabfragen, Datenblättern, Zertifikaten, Haftpflichtversicherungen und deren Höhe, Mindestumsatz, Referenzen, Kommunalsteuer, angebotenen Produkten, anderen Nachweiswegen und der Unterschrift bei gemeinsamer Vertretung |
-| Nachweise | 381 Theoreme im Axiomaudit, nur `propext`, `Quot.sound` und `Classical.choice` |
-| Gegenprobe | Schwellenwert-Tabelle in Lean aus dem Wortlaut von Fußnoten und Kundmachungen gelesen und mit der Tabelle verglichen; zweite Schwellenwert-Funktion mit Übereinstimmungssatz; 16 Tabellenzeilen, 36 Fälle, 33 Lose, 17 Mietfälle, 20 Nachweisfälle, 20 Signaturfälle und 196 Eignungsfälle in Python unabhängig nachgerechnet |
+| Nachweise | 414 Theoreme im Axiomaudit, nur `propext`, `Quot.sound` und `Classical.choice` |
+| Gegenprobe | Schwellenwert-Tabelle in Lean aus dem Wortlaut von Fußnoten und Kundmachungen gelesen und mit der Tabelle verglichen; zweite Schwellenwert-Funktion mit Übereinstimmungssatz; 16 Tabellenzeilen, 36 Fälle, 33 Lose, 17 Mietfälle, 20 Nachweisfälle, 20 Signaturfälle, 28 Fristfälle und 196 Eignungsfälle in Python unabhängig nachgerechnet |
 | Querverweise | 4.518 innere Verweise in 15 Gesetzen geprüft; ohne geltendes Ziel sind sechs: im ABGB § 870 → § 55, § 904 → § 704, § 953 → § 952, im MRG § 37 → § 44 und § 59 → § 29a, in der K-BO 1996 § 7 → § 7b, bewiesen |
 | Absätze und Ziffern | 2.839 innere Verweise auf Absätze, Ziffern und Buchstaben geprüft (Vergabegesetze, ABGB, MRG; nicht die Bauordnungen); 17 ohne geltendes Ziel (6 im BVergG 2018, 11 im BVergGVS 2012), in Lean geprüft ([Bericht](reports/verweise-fein.json)) |
 | Kalenderdaten | 1.479 Nennungen in den geltenden Fassungen und 6.321 im Fassungsverlauf geprüft, kein unmöglicher Tag; die 485 verschiedenen geltenden Daten prüft Lean |
@@ -124,7 +127,7 @@ Enthalten sind BVergG 2018, BVergGKonz 2018, BVergGVS 2012, SFBG und die fünf S
 
 [klark.one](https://klark.one) ist unsere Web-App für die Prüfung von Angeboten in Vergabeverfahren. Dort lesen Sprachmodelle die Unterlagen und schlagen je Anforderung ein Ergebnis vor; entscheiden muss ein Mensch. Die Regeln aus diesem Projekt sollen die rechtliche Seite dieser Vorschläge überprüfbar machen. Eine technische Verbindung gibt es noch nicht. Geplant sind drei Schritte:
 
-1. **Testfälle:** Die Fälle in [`eignungsregeln.json`](reports/eignungsregeln.json), [`nachweisregeln.json`](reports/nachweisregeln.json) und [`signaturregeln.json`](reports/signaturregeln.json) haben je eine Beschreibung und ein von Lean berechnetes Ergebnis. Das Sprachmodell beantwortet dieselben Fälle, ein Skript vergleicht.
+1. **Testfälle:** Die Fälle in [`eignungsregeln.json`](reports/eignungsregeln.json), [`nachweisregeln.json`](reports/nachweisregeln.json), [`signaturregeln.json`](reports/signaturregeln.json) und [`fristregeln.json`](reports/fristregeln.json) haben je eine Beschreibung und ein von Lean berechnetes Ergebnis. Das Sprachmodell beantwortet dieselben Fälle, ein Skript vergleicht.
 2. **Prompts abstimmen:** Bei Abweichungen schlägt ein Agent eine Änderung am Prompt vor. Übernommen wird sie nur, wenn kein vorher richtiger Fall schlechter wird und ein Mensch zustimmt. Die Regeln und Fälle in Lean darf der Agent nicht ändern.
 3. **Laufende Prüfung:** Das Sprachmodell liest nur noch die Tatsachen aus den Unterlagen, Lean berechnet die Rechtsfolge. Dafür muss das Programm beliebige Tatsachen annehmen. Für das Datum von Eignungsnachweisen geht das seit 29.12.2026 ([Eingabe](docs/modell.md#eigene-tatsachen-eingeben)); bei den anderen Regeln rechnet es nur die eingebauten Fälle.
 

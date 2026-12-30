@@ -292,6 +292,98 @@ def expect_signature(rules, case):
     return results.pop() if len(results) == 1 else None
 
 
+def holidays(year):
+    """Gesetzliche Feiertage, aus dem archivierten § 1 Feiertagsruhegesetz gelesen; Ostern nach Gauß."""
+    if not HOLIDAY_NAMES:
+        text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", (ROOT / "sources/originals/fristen/NOR40213432.xml").read_text(encoding="utf-8")))
+        HOLIDAY_NAMES.extend(re.split(r", | und ", re.search(r"gelten folgende Tage: (.*?)\. \(2\)", text)[1]))
+        if len(HOLIDAY_NAMES) != 13:
+            raise SystemExit(f"Feiertagsruhegesetz: {len(HOLIDAY_NAMES)} Feiertage gelesen")
+    k = year // 100
+    m = (15 + k - k // 4 - (8 * k + 13) // 25) % 30
+    n = (4 + k - k // 4) % 7
+    d = (19 * (year % 19) + m) % 30
+    f = (2 * (year % 4) + 4 * (year % 7) + 6 * d + n) % 7
+    offset = 22 + d + f
+    if f == 6 and (d == 29 or (d == 28 and (11 * m + 11) % 30 < 19)):
+        offset -= 7
+    easter = datetime.date(year, 3, 1) + datetime.timedelta(offset - 1)
+    movable = {"Ostermontag": 1, "Christi Himmelfahrt": 39, "Pfingstmontag": 50, "Fronleichnam": 60}
+    months = {name: i for i, name in enumerate(("Jänner", "Februar", "März", "April", "Mai", "Juni", "Juli", "August",
+                                                "September", "Oktober", "November", "Dezember"), 1)}
+    days = set()
+    for name in HOLIDAY_NAMES:
+        fixed = re.match(r"(\d+)\. (\w+)", name)
+        days.add(datetime.date(year, months[fixed[2]], int(fixed[1])) if fixed else easter + datetime.timedelta(movable[name]))
+    return days, easter - datetime.timedelta(2)
+
+
+HOLIDAY_NAMES = []
+
+
+def period_end(day, avg):
+    """Ende auf den nächsten Tag verschieben, an dem eine Frist enden kann."""
+    while True:
+        days, good_friday = holidays(day.year)
+        if not (day.weekday() >= 5 or day in days or (avg and (day == good_friday or (day.month, day.day) == (12, 24)))):
+            return day
+        day += datetime.timedelta(1)
+
+
+def deadline_rules():
+    """Fristlängen der §§ 144, 343 und 354 BVergG 2018 und die geschlossenen Tage, aus dem Wortlaut gelesen."""
+    excerpts = excerpt_index()
+    lengths = [tuple(int(n) for n in re.findall(r"(\d+) Tage", excerpts[i])) for i in
+               ("bvergg2018.144.1.length", "bvergg2018.343.1.period")]
+    if lengths[0] != lengths[1]:
+        raise SystemExit("§§ 144 und 343 nennen verschiedene Fristen")
+    before, minimum = (int(n) for n in re.findall(r"(\d+) Tage", excerpts["bvergg2018.343.3.extension"]))
+    paper = int(re.search(r"mehr als (\d+) Tage", excerpts["bvergg2018.343.3.not-electronic"])[1])
+    if "binnen sechs Monaten" not in excerpts["bvergg2018.354.2.six-months"]:
+        raise SystemExit("§ 354 Abs. 2 nennt keine sechs Monate")
+    avg = " ".join(re.sub(r"<[^>]+>", " ", (ROOT / "sources/originals/fristen/NOR40254631.xml").read_text(encoding="utf-8")).split())
+    if "auf einen Samstag, Sonntag, gesetzlichen Feiertag, Karfreitag oder 24. Dezember" not in avg:
+        raise SystemExit("§ 33 Abs. 2 AVG nennt andere Tage")
+    direct = int(re.search(r"(\d+) Tage", excerpts["bvergg2018.343.2.direct-award"])[1])
+    return {"electronic": lengths[0][0], "post": lengths[0][1], "direct": direct, "before": before,
+            "minimum": {True: minimum, False: paper}, "months": 6}
+
+
+def expect_deadline(rules, case):
+    """Mögliche letzte Tage und das Ergebnis, wenn es in jeder Lesart gleich ist."""
+    try:
+        event, act = (datetime.date.fromisoformat(case[key]) for key in ("event", "act"))
+        limit = datetime.date.fromisoformat(case["deadline"]) if case["deadline"] else None
+    except ValueError:
+        return set(), None
+    question = case["question"]
+    if event < datetime.date(2018, 8, 21) or act < event or (question == "tender" and not limit) or (limit and limit < event):
+        return set(), None
+    if question == "award" and (case["exemption"] != "none" or not case["noticed"]):
+        return set(), True
+    lasts = set()
+    for electronic in {"yes": [True], "no": [False]}.get(case["electronic"], [True, False]):
+        counted = event + datetime.timedelta(rules["electronic" if electronic else "post"])
+        if question == "award":
+            lasts |= {period_end(counted, False), period_end(counted, True)}
+        elif question == "review":
+            lasts.add(period_end(counted, True))
+        elif question == "directAward":
+            lasts.add(period_end(event + datetime.timedelta(rules["direct"]), True))
+        elif question == "declaration":
+            lasts.add(period_end(shift(event, rules["months"]), True))
+        else:
+            first = period_end(counted, True)
+            if (limit - event).days <= rules["minimum"][electronic]:
+                lasts.add(first)
+                continue
+            full = limit - datetime.timedelta(rules["before"] + 1)
+            for last in (limit - datetime.timedelta(rules["before"]), full, period_end(full, True)):
+                lasts.add(max(first, last))
+    results = {act > last if question == "award" else act <= last for last in lasts}
+    return lasts, results.pop() if len(results) == 1 else None
+
+
 def small_arrears(review):
     """Mögliche Urteile über die Geringfügigkeit; Anteile als Brüche, ein Jahr sind zwölf Monate."""
     owed, month = review["cents"], review["monthlyDueCents"]
@@ -555,6 +647,13 @@ def main():
         if result != case["finding"]["outcome"]:
             errors.append(f"Signaturfall {case['id']}: {result} erwartet, Lean meldet {case['finding']['outcome']}")
 
+    periods = deadline_rules()
+    for case in demo["deadlineCases"]:
+        lasts, result = expect_deadline(periods, case)
+        if result != case["finding"]["answer"] or {day.isoformat() for day in lasts} != set(case["lastDays"]):
+            errors.append(f"Fristfall {case['id']}: {result}, {sorted(map(str, lasts))} erwartet, "
+                          f"Lean meldet {case['finding']['answer']}, {case['lastDays']}")
+
     for case in demo["suitabilityCases"]:
         result = expect_suitability(statutory, case)
         if result != case["finding"]["answer"]:
@@ -563,7 +662,7 @@ def main():
     if errors:
         print("\n".join(errors), file=sys.stderr)
         raise SystemExit(1)
-    print(f"Gegenprobe: {len(expected)} Tabellenzeilen, {len(demo['cases'])} Fälle, {lots_checked} Lose, {len(demo['leaseCases'])} Mietfälle, {len(demo['certificateCases'])} Nachweisfälle, {len(demo['signatureCases'])} Signaturfälle und {len(demo['suitabilityCases'])} Eignungsfälle "
+    print(f"Gegenprobe: {len(expected)} Tabellenzeilen, {len(demo['cases'])} Fälle, {lots_checked} Lose, {len(demo['leaseCases'])} Mietfälle, {len(demo['certificateCases'])} Nachweisfälle, {len(demo['signatureCases'])} Signaturfälle, {len(demo['deadlineCases'])} Fristfälle und {len(demo['suitabilityCases'])} Eignungsfälle "
           "unabhängig nachgerechnet, alle Ergebnisse stimmen mit Lean überein.")
 
 

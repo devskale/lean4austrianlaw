@@ -113,6 +113,25 @@ Das Ergebnis lautet „kein Mangel“, „behebbarer Mangel“ oder „nicht beh
 
 Offen ist, ob eine fehlende Form bei einem bindenden Angebot nachgeholt werden kann (Review-Bogen L21). Ob jemand das Unternehmen binden kann und ob eine Signatur technisch gültig ist, sind Angaben des Falls.
 
+## Stillhaltefrist, Zuschlag und Antragsfristen (§§ 143, 144, 343, 344, 354 BVergG 2018)
+
+Fragen: Kam der Zuschlag nach Ablauf der Stillhaltefrist? Ist ein Antrag rechtzeitig?
+
+| Vorgang | Frist | Tage, an denen sie nicht endet |
+|---|---|---|
+| Zuschlag nach der Mitteilung der Zuschlagsentscheidung | erst nach 10 Tagen, bei Versand per Post nach 15 (§ 144 Abs. 1) | Samstag, Sonntag, Feiertag; in der anderen Lesart auch Karfreitag und 24. Dezember |
+| Nachprüfungsantrag | 10 oder 15 Tage; bei Direktvergaben 10 Tage ab möglicher Kenntnis (§ 343 Abs. 1 und 2) | Samstag, Sonntag, Feiertag, Karfreitag, 24. Dezember (§ 33 Abs. 2 AVG) |
+| Antrag gegen die Ausschreibung | bei einer Angebotsfrist von mehr als 17 Tagen, bei nicht elektronischen Unterlagen mehr als 22, bis 7 Tage vor deren Ablauf (§ 343 Abs. 3) | offen |
+| Feststellungsantrag | 6 Monate ab möglicher Kenntnis vom Zuschlag oder Widerruf (§ 354 Abs. 2) | wie beim Nachprüfungsantrag |
+
+Der Tag der Mitteilung zählt nicht mit (`event_day_not_counted`); am letzten Tag ist ein Zuschlag noch nichtig und ein Antrag noch rechtzeitig (`last_day_counts`). Bei Abrufen aus Rahmenvereinbarungen oder dynamischen Beschaffungssystemen, bei einem einzigen Bieter und in den genannten Verhandlungsverfahren läuft keine Stillhaltefrist (`exempt_never_void`).
+
+Nachgewiesen ist auch, wie die beiden Fristen zusammenhängen: Die Stillhaltefrist endet nie nach der Antragsfrist (`standstill_never_after_review`), und an gewöhnlichen Arbeitstagen enden beide gemeinsam (`same_end_on_open_day`). Nach der Verordnung 1182/71 gerechnet, können sie um Karfreitag und den 24. Dezember auseinanderfallen: Bei einer Mitteilung am 14.12.2026 endet die Stillhaltefrist am 24.12., die Antragsfrist am 28.12. (`award_while_review_open`).
+
+Die Tagesrechnung (`Calendar.lean`) zählt über Monats-, Jahres- und Schalttage richtig weiter (`serial_next`); dass Wochentage, Ostern und Feiertage stimmen, ist nicht allgemein bewiesen, sondern für jeden Tag von 2018 bis 2040 mit Python abgeglichen (`scripts/check_fristen.py`). Sieben Fälle (`F-G-…`) stammen aus Entscheidungen des Bundesverwaltungsgerichts; das Ergebnis und, wo genannt, der letzte Tag stimmen überein (`decided_cases_agree`).
+
+Offene Lesarten stehen im Review-Bogen (L40 bis L42). Wann etwas zuging, bekannt sein konnte oder einlangte, sind Angaben des Falls; Uhrzeit und Amtsstunden rechnet das Modell nicht.
+
 ## Strittige Punkte der Eignungsprüfung (§§ 2, 20, 78, 80, 85, 86, 87, 106, 109, 125, 127, 135, 138, 141, Anhänge X und XI BVergG 2018)
 
 Siebenundzwanzig Fragen mit Ja oder Nein (`Question`). Zu jeder sammelt das Modell alle Antworten, die nach Beleglage und Lesart möglich sind (`answers`); sicher ist ein Ergebnis nur, wenn alle übereinstimmen (`assess_sound`).
@@ -176,7 +195,7 @@ Nicht modelliert: ob § 29 MRG gilt (§ 1 MRG; Fallfeststellung), wer Unternehme
 
 ## Nachweise
 
-Die Ergebnisse aller Fälle und Lose sind durch `decide` geprüft (`cases_checked`, `lot_cases_checked`, `lease_cases_checked`, `certificate_cases_checked`, `signature_cases_checked`, `suitability_cases_checked`). Die allgemeinen Sätze über Schwellenwerte, Bereich, Auswertung, Lose und Schätzung sind bewiesen; das Axiomprotokoll weist nur `propext`, `Quot.sound` und `Classical.choice` aus. Die Quellenbindung prüft ein Skript: Fundstelle jeder Aussage im XML, Betrag und Stichtag jedes Tabelleneintrags im Wortlaut, Regel- und Fallbezug jeder Aussagen gegen den Bericht.
+Die Ergebnisse aller Fälle und Lose sind durch `decide` geprüft (`cases_checked`, `lot_cases_checked`, `lease_cases_checked`, `certificate_cases_checked`, `signature_cases_checked`, `deadline_cases_checked`, `suitability_cases_checked`). Die allgemeinen Sätze über Schwellenwerte, Bereich, Auswertung, Lose und Schätzung sind bewiesen; das Axiomprotokoll weist nur `propext`, `Quot.sound` und `Classical.choice` aus. Die Quellenbindung prüft ein Skript: Fundstelle jeder Aussage im XML, Betrag und Stichtag jedes Tabelleneintrags im Wortlaut, Regel- und Fallbezug jeder Aussagen gegen den Bericht.
 
 Die Schwellenwert-Tabelle ist zusätzlich in Lean selbst an den Wortlaut gebunden (`Wortlaut.lean`): Der Text der zwölf Fußnoten, der vier Kundmachungen und der vier Ziffern steht dort als Zeichenkette; Lean liest Stichtag und Betrag daraus, und die Sätze `kundmachungen_from_footnotes`, `kundmachungen_from_notices` und `statutory_from_text` zeigen, dass die gelesenen Zeilen der Tabelle gleichen. Ein Skript prüft, dass die Zeichenketten dem Manifest gleichen. Welche Fußnote zu welcher Ziffer gehört, steht nicht im Zitat und bleibt Lesart.
 

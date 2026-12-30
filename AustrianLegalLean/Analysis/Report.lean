@@ -2,6 +2,7 @@ import AustrianLegalLean.Statutes.BVergG2018.LotCases
 import AustrianLegalLean.Statutes.MRG.Lease
 import AustrianLegalLean.Statutes.BVergG2018.Certificates
 import AustrianLegalLean.Statutes.BVergG2018.Signatures
+import AustrianLegalLean.Statutes.BVergG2018.Deadlines
 import AustrianLegalLean.Statutes.BVergG2018.Suitability
 import AustrianLegalLean.Statutes.Generated.BVergG2018References
 import AustrianLegalLean.Statutes.Generated.BVergGKonz2018References
@@ -44,7 +45,8 @@ def documents : List (String × String) :=
     ("16", "NOR40276040"), ("46", "NOR40276048"), ("47", "NOR40276049"), ("48", "NOR40276050"),
     ("78", "NOR40276063"), ("79", "NOR40276064"), ("80", "NOR40276065"), ("81", "NOR40215340"), ("82", "NOR40276066"),
     ("85", "NOR40206786"), ("86", "NOR40206787"), ("87", "NOR40206788"), ("106", "NOR40206807"), ("109", "NOR40206810"), ("125", "NOR40206826"), ("126", "NOR40207190"),
-    ("127", "NOR40206828"), ("135", "NOR40206836"), ("141", "NOR40206842"), ("165", "NOR40206866"), ("376", "NOR40276156"),
+    ("127", "NOR40206828"), ("135", "NOR40206836"), ("141", "NOR40206842"), ("165", "NOR40206866"), ("143", "NOR40276076"), ("144", "NOR40276077"), ("333", "NOR40207034"), ("343", "NOR40207044"), ("344", "NOR40276136"),
+    ("354", "NOR40276144"), ("376", "NOR40276156"),
     ("Anl. 10", "NOR40276165"), ("Anl. 11", "NOR40207094")]
 
 namespace Json
@@ -385,6 +387,40 @@ def rules : List Rule :=
         "AustrianLegalLean.Date.plusMonths_mono",
         "AustrianLegalLean.Date.minusMonths_le_of_le_plusMonths",
         "AustrianLegalLean.Date.le_plusMonths_iff"] },
+    { ruleId := "deadlines", sources := Deadlines.allStatements,
+      theorems := ["AustrianLegalLean.Date.next_calendar",
+        "AustrianLegalLean.Date.le_next",
+        "AustrianLegalLean.Date.daysInMonth_fixed",
+        "AustrianLegalLean.Date.serial_next",
+        "AustrianLegalLean.Date.addDays_calendar",
+        "AustrianLegalLean.Date.serial_addDays",
+        "AustrianLegalLean.Date.prev_calendar",
+        "AustrianLegalLean.Date.next_prev",
+        "AustrianLegalLean.Date.subDays_facts",
+        "AustrianLegalLean.Date.shift_calendar",
+        "AustrianLegalLean.Date.le_shift",
+        "AustrianLegalLean.Date.nextOpen_of_open",
+        "AustrianLegalLean.Date.shift_mono",
+        "AustrianLegalLean.Date.closedAvg_of_closedEu",
+        "AustrianLegalLean.BVergG2018.Deadlines.readings_complete",
+        "AustrianLegalLean.BVergG2018.Deadlines.standstill_never_after_review",
+        "AustrianLegalLean.BVergG2018.Deadlines.same_end_on_open_day",
+        "AustrianLegalLean.BVergG2018.Deadlines.avg_same_end",
+        "AustrianLegalLean.BVergG2018.Deadlines.award_while_review_open",
+        "AustrianLegalLean.BVergG2018.Deadlines.event_day_not_counted",
+        "AustrianLegalLean.BVergG2018.Deadlines.last_day_counts",
+        "AustrianLegalLean.BVergG2018.Deadlines.exempt_never_void",
+        "AustrianLegalLean.BVergG2018.Deadlines.extension_never_shortens",
+        "AustrianLegalLean.BVergG2018.Deadlines.full_days_one_earlier",
+        "AustrianLegalLean.BVergG2018.Deadlines.seventeen_days",
+        "AustrianLegalLean.BVergG2018.Deadlines.vwgh_2007_example",
+        "AustrianLegalLean.BVergG2018.Deadlines.mem_situations",
+        "AustrianLegalLean.BVergG2018.Deadlines.assess_sound",
+        "AustrianLegalLean.BVergG2018.Deadlines.assess_usable",
+        "AustrianLegalLean.BVergG2018.Deadlines.assess_open_witness",
+        "AustrianLegalLean.BVergG2018.Deadlines.deadline_cases_checked",
+        "AustrianLegalLean.BVergG2018.Deadlines.decided_cases_agree",
+        "AustrianLegalLean.BVergG2018.Deadlines.deadline_cases_ids_unique"] },
     { ruleId := "signatureForm", sources := Signatures.allStatements,
       theorems := ["AustrianLegalLean.BVergG2018.Signatures.evidence_no_statutory_form",
         "AustrianLegalLean.BVergG2018.Signatures.direct_award_no_statutory_form",
@@ -1475,6 +1511,100 @@ def suitabilityRulesJson : String :=
        ("decided", "unter 9,1 % des im Jahr Geschuldeten", "LVwG Niederösterreich 25.7.2020, LVwG-VG-6/001-2020")]),
     ("cases", arrayOf suitabilityCaseJson Suitability.suitabilityCases)]
 
+def tagQuestionOfDeadline : Deadlines.Question → String
+  | .award => "award"
+  | .review => "review"
+  | .directAward => "directAward"
+  | .tender => "tender"
+  | .declaration => "declaration"
+
+def deadlineLabel : Deadlines.Question → String
+  | .award => "Zuschlag nach Ablauf der Stillhaltefrist?"
+  | .review => "Nachprüfungsantrag rechtzeitig?"
+  | .directAward => "Nachprüfungsantrag bei Direktvergabe rechtzeitig?"
+  | .tender => "Antrag gegen die Ausschreibung rechtzeitig?"
+  | .declaration => "Feststellungsantrag rechtzeitig?"
+
+def tagExemption : Deadlines.Exemption → String
+  | .none => "none"
+  | .singleBidder => "singleBidder"
+  | .negotiated => "negotiated"
+  | .callOff => "callOff"
+
+def deadlineText (c : Deadlines.DeadlineCase) (yes : Bool) : String :=
+  match c.question, yes with
+  | .award, true =>
+    if c.exemption != .none then "keine Stillhaltefrist"
+    else if !c.noticed then "nicht schon nach § 144 nichtig, aber § 143 verletzt"
+    else "nach Ablauf der Stillhaltefrist erteilt"
+  | .award, false => "vor Ablauf der Stillhaltefrist erteilt, absolut nichtig"
+  | _, true => "rechtzeitig"
+  | _, false => "verspätet"
+
+def deadlineScope := "Geprüft werden Stillhaltefrist und Zuschlag (§§ 143, 144) und die Fristen für Nachprüfungs- und " ++
+  "Feststellungsanträge (§§ 343, 344, 354 BVergG 2018), für öffentliche Auftraggeber nach dem 2. Teil. Gerechnet wird in " ++
+  "ganzen Tagen. Wann eine Mitteilung zuging, wann Kenntnis möglich war und wann ein Antrag einlangte, sind " ++
+  "Fallfeststellungen. Nicht modelliert sind Uhrzeit und Amtsstunden, der Postlauf, die gemeinsame Anfechtung nach § 342 " ++
+  "Abs. 2, die Fristen der §§ 353 und 356, eine verlängerte Angebotsfrist, die übrigen Voraussetzungen eines Antrags, " ++
+  "Sektorenauftraggeber und die Nachprüfungsgesetze der Länder."
+
+def deadlineCaseJson (c : Deadlines.DeadlineCase) : String :=
+  obj [
+    ("id", str c.id), ("description", str c.description), ("question", str (tagQuestionOfDeadline c.question)),
+    ("questionText", str (deadlineLabel c.question)), ("exemption", str (tagExemption c.exemption)),
+    ("noticed", flag c.noticed), ("electronic", str (tagEvidence c.electronic)), ("event", str c.event.render),
+    ("deadline", dateJson c.deadline), ("act", str c.act.render),
+    ("lastDays", strings ((if c.usable then Deadlines.lastDays c else []).map Date.render)),
+    ("decided", optional (fun d => obj [("lastDay", dateJson d.lastDay), ("answer", flag d.answer),
+      ("source", str d.source)]) c.decided),
+    ("sources", strings (Deadlines.deadlineSources c.question c.exemption)),
+    ("finding", match Deadlines.assess c with
+      | .certain b => obj [("status", str "certain"), ("answer", flag b), ("text", str (deadlineText c b)), ("reasons", array [])]
+      | .open reason => obj [("status", str "open"), ("answer", "null"), ("text", str "offen"),
+          ("reasons", strings (reason.splitOn "; "))])]
+
+def deadlineCaseText (c : Deadlines.DeadlineCase) : String :=
+  let days := if c.usable then Deadlines.lastDays c else []
+  s!"{c.id} · {deadlineLabel c.question}\n  {c.description}" ++
+    (if days.isEmpty then "" else "\n  letzter Tag der Frist: " ++ String.intercalate " oder " (days.map Date.short)) ++
+    (match c.decided with | some d => "\n  entschieden: " ++ d.source | none => "") ++ "\n  → " ++
+    match Deadlines.assess c with
+    | .certain b => deadlineText c b
+    | .open reason => "offen · " ++ reason
+
+/-- Regeltabelle für andere Programme: Fristen, geschlossene Tage, offene Lesarten, Fälle. -/
+def deadlineRulesJson : String :=
+  obj [
+    ("schemaVersion", num 1), ("sourceId", str pinnedNormSet), ("fassungVom", str pinnedFassungVom),
+    ("fassungAggregateSha256", str pinnedAggregate), ("scope", str deadlineScope),
+    ("periods", arrayOf (fun (id, text, closed, sources) => obj [("id", str id), ("text", str text), ("closedDays", str closed),
+        ("sources", strings sources)])
+      [("award", "10 Tage ab elektronischer Mitteilung, sonst 15 Tage; Zuschlag erst danach", "regulation oder avg",
+          Deadlines.deadlineSources .award .none),
+       ("review", "10 Tage ab elektronischer Übermittlung oder Bekanntmachung, sonst 15 Tage", "avg",
+          Deadlines.deadlineSources .review .none),
+       ("directAward", "10 Tage ab möglicher Kenntnis", "avg", Deadlines.deadlineSources .directAward .none),
+       ("tender", "wie bei anderen Entscheidungen; bei einer Angebotsfrist von mehr als 17 Tagen (nicht elektronisch: 22) bis 7 Tage vor deren Ablauf",
+          "avg oder keine", Deadlines.deadlineSources .tender .none),
+       ("declaration", "6 Monate ab möglicher Kenntnis vom Zuschlag oder Widerruf", "avg",
+          Deadlines.deadlineSources .declaration .none)]),
+    ("closedDays", obj [("regulation", str "Samstag, Sonntag, gesetzlicher Feiertag"),
+      ("avg", str "Samstag, Sonntag, gesetzlicher Feiertag, Karfreitag, 24. Dezember")]),
+    ("openReadings", arrayOf (fun (id, text, sheet) => obj [("id", str id), ("text", str text), ("review", str sheet)])
+      [("standstillAvg", "Ende der Stillhaltefrist nach der Verordnung 1182/71 oder nach dem AVG", "L40"),
+       ("backward", "„bis spätestens 7 Tage vor Ablauf“: Endzeitpunkt oder sieben volle Tage", "L41")]),
+    ("cases", arrayOf deadlineCaseJson Deadlines.deadlineCases)]
+
+/-- Fristenden für jeden Tag von 2018 bis 2040, eine Zeile je Tag; `scripts/check_fristen.py` rechnet sie nach. -/
+def deadlineTable : String :=
+  let row := fun (day : Date) => String.intercalate "\t" <| [day,
+    Deadlines.standstillEnd ⟨false, .endpoint⟩ true day, Deadlines.standstillEnd ⟨false, .endpoint⟩ false day,
+    Deadlines.reviewEnd true day, Deadlines.reviewEnd false day, Deadlines.declarationEnd day,
+    Deadlines.backwardEnd .endpoint 7 day, Deadlines.backwardEnd .fullDays 7 day,
+    Deadlines.backwardEnd .fullDaysShifted 7 day].map Date.render
+  let days := (List.range 8401).foldl (fun (list, day) _ => (row day :: list, day.next)) (([] : List String), (⟨2018, 1, 1⟩ : Date))
+  String.intercalate "\n" days.1.reverse
+
 def demoJson : String :=
   obj [
     ("schemaVersion", num 1),
@@ -1489,6 +1619,8 @@ def demoJson : String :=
     ("certificateCases", arrayOf certificateCaseJson Certificates.certificateCases),
     ("signatureScope", str signatureScope),
     ("signatureCases", arrayOf signatureCaseJson Signatures.signatureCases),
+    ("deadlineScope", str deadlineScope),
+    ("deadlineCases", arrayOf deadlineCaseJson Deadlines.deadlineCases),
     ("suitabilityScope", str suitabilityScope),
     ("suitabilityCases", arrayOf suitabilityCaseJson Suitability.suitabilityCases),
     ("estimations", arrayOf estimationJson estimations),

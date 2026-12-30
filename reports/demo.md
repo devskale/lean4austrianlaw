@@ -1,4 +1,4 @@
-# Schwellenwerte nach §§ 12 bis 16 BVergG 2018, Datum von Eignungsnachweisen, Signatur, Streitfragen der Eignung und Mindestbefristung nach § 29 MRG
+# Schwellenwerte nach §§ 12 bis 16 BVergG 2018, Datum von Eignungsnachweisen, Signatur, Stillhalte- und Antragsfristen, Streitfragen der Eignung und Mindestbefristung nach § 29 MRG
 
 Quelle: `ris-brkons-bvergg2018-20261210`, Fassung vom 2026-12-10, Sammelhash `760c6bf9b93559b172119ae06d4596765c8ebd0bf15a7cd05ff61c340fffac29`.
 
@@ -11,9 +11,10 @@ Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach §§ 12 bis 1
 - 17 Mietfälle zur Mindestbefristung nach § 29 MRG, davon 5 offen. Geprüft wird, ob eine Befristung nach § 29 Abs. 1 Z 3 MRG durchsetzbar ist (Schriftform, Mindestdauer bei Wohnungen, Übergangsrecht des § 49k Abs. 4). Dass § 29 MRG gilt (§ 1 MRG), die Schriftform, die Eigenschaft als Wohnung und die Unternehmereigenschaft des Vermieters sind Fallfeststellungen. Nicht modelliert sind Vereinbarungen vor dem 1.4.2009, das Kündigungsrecht des Mieters, Mietzins und Wertsicherung.
 - 20 Fälle zum Datum von Eignungsnachweisen, davon 8 offen. Geprüft wird nur, ob ein Eignungsnachweis nach seinem Datum verwendbar ist (§§ 46, 47, 79, 81, 82 BVergG 2018, für öffentliche Auftraggeber nach dem 2. Teil). Das Gesetz nennt ein Höchstalter nur für Auskünfte, die der Auftraggeber selbst einholt; für Nachweise der Bieter kommt es aus der Ausschreibung und ist Angabe des Falls. Verfahrensart, Tage und Inhalt des Nachweises sind Fallfeststellungen. Nicht modelliert sind Rahmenvereinbarungen und dynamische Beschaffungssysteme, der spätere Verlust der Eignung, die Nachforderung fehlender Nachweise, Form und Unterschrift, Verfahren vor 2020.
 - 20 Fälle zu Signatur und Unterschrift, davon 7 offen. Geprüft wird, ob eine Unterlage die Signatur oder Unterschrift trägt, die das BVergG 2018 oder die Ausschreibung verlangt (§§ 48, 80, 126, 127, 141, 165, für öffentliche Auftraggeber nach dem 2. Teil). Ob eine Signatur technisch gültig ist, wer unterschrieben hat und ob er das Unternehmen zivilrechtlich binden kann, sind Fallfeststellungen. Nicht modelliert sind die Prüfung von Zertifikaten, Vertretungsregeln im Einzelnen, Bietergemeinschaften, Subunternehmer, Vorgaben der Ausschreibung zur Form der Vollmacht, Papierangebote im Oberschwellenbereich und Sektorenauftraggeber.
+- 28 Fälle zu Stillhaltefrist, Zuschlag und Antragsfristen, davon 6 offen und 7 aus Entscheidungen. Geprüft werden Stillhaltefrist und Zuschlag (§§ 143, 144) und die Fristen für Nachprüfungs- und Feststellungsanträge (§§ 343, 344, 354 BVergG 2018), für öffentliche Auftraggeber nach dem 2. Teil. Gerechnet wird in ganzen Tagen. Wann eine Mitteilung zuging, wann Kenntnis möglich war und wann ein Antrag einlangte, sind Fallfeststellungen. Nicht modelliert sind Uhrzeit und Amtsstunden, der Postlauf, die gemeinsame Anfechtung nach § 342 Abs. 2, die Fristen der §§ 353 und 356, eine verlängerte Angebotsfrist, die übrigen Voraussetzungen eines Antrags, Sektorenauftraggeber und die Nachprüfungsgesetze der Länder.
 - 196 Fälle zu strittigen Punkten der Eignungsprüfung, davon 47 offen. Siebenundzwanzig Streitfragen aus der Prüfung von Angeboten, jede mit Ja oder Nein zu beantworten (§§ 2, 20, 78, 79, 80, 82, 85, 86, 87, 106, 109, 125, 127, 135, 138 und 141 sowie Anhänge X und XI BVergG 2018). Für „geringfügig“ nennt das Gesetz keine Grenze; drei Maßstäbe aus Rechtsprechung und ASVG stehen nebeneinander. Wie hoch ein denkbarer Schaden ist, ob ein Datenblatt das angebotene Modell beschreibt, ob ein Zugriff kostenlos ist und ob ein Versicherer leistungsfrei ist, sind Fallfeststellungen. Nicht modelliert sind die übrigen Ausschlussgründe, die Ausnahme nach § 78 Abs. 5, Selbstreinigung (§ 83), Subunternehmer und produktrechtliche Vorgaben außerhalb des Vergaberechts. Die Beispiele sind erfunden, nur E-G-BVwG hat Zahlen aus einer veröffentlichten Entscheidung.
 - 16 Einträge der Schwellenwert-Tabelle, jeder gestützt auf Fußnote, Betrag und Anwendungstag der Kundmachung.
-- 13 Regeln mit 351 geprüften Nachweisen.
+- 14 Regeln mit 384 geprüften Nachweisen.
 
 ## Offene Ergebnisse
 
@@ -42,6 +43,12 @@ Geprüft werden die Schwellenwerte und die Bereichsbestimmung nach §§ 12 bis 1
 - **S-A-Papier-oben**: Papierform ist im Oberschwellenbereich nur ausnahmsweise zulässig (§ 48 Abs. 6, § 126 Abs. 2).
 - **S-T-ohne**: ob die fehlende Form nachgeholt werden kann.
 - **S-A-ungeprüft**: Unterlage ist noch nicht auf Signaturen geprüft.
+- **F-Z-Weg?**: ob elektronisch übermittelt wurde.
+- **F-Z-Weihnachten**: ob die Stillhaltefrist nach der Verordnung 1182/71 oder nach dem AVG endet.
+- **F-Z-Karfreitag**: ob die Stillhaltefrist nach der Verordnung 1182/71 oder nach dem AVG endet.
+- **F-A-siebter-Tag**: ob zwischen Antrag und Ablauf der Angebotsfrist sieben volle Tage liegen müssen.
+- **F-A-Sonntag**: ob zwischen Antrag und Ablauf der Angebotsfrist sieben volle Tage liegen müssen; ob sich ein zurückgerechnetes Fristende am Wochenende verschiebt.
+- **F-Z-vorher**: Zuschlag oder Antrag liegt vor dem Beginn der Frist.
 - **E-N-spät**: ob ein nach dem maßgeblichen Tag ausgestellter Nachweis genügt, der diesen Tag inhaltlich abdeckt; ob der Nachweis den Zustand am maßgeblichen Tag belegt.
 - **E-N-spät-Inhalt**: ob ein nach dem maßgeblichen Tag ausgestellter Nachweis genügt, der diesen Tag inhaltlich abdeckt.
 - **E-N-Signatur-nach**: ob das Datum der Ausstellung oder der Signatur zählt; ob ein nach dem maßgeblichen Tag ausgestellter Nachweis genügt, der diesen Tag inhaltlich abdeckt.
@@ -616,6 +623,149 @@ S-D-Mail · Angebot · keine Signatur im Gesetz verlangt
 S-A-ungeprüft · Angebot · qualifizierte Signatur, qualifiziertes Siegel, Amtssignatur oder gleichwertig gesicherte Übermittlung
   Elektronisches Angebot, dessen Signatur noch nicht geprüft wurde.
   → offen · Unterlage ist noch nicht auf Signaturen geprüft
+
+F-G-Sonntag · Nachprüfungsantrag rechtzeitig?
+  Zuschlagsentscheidung am Donnerstag, 14.1.2021, elektronisch mitgeteilt; der zehnte Tag ist ein Sonntag.
+  letzter Tag der Frist: 25.1.2021
+  entschieden: BVwG 29.1.2021, W273 2238848-1
+  → rechtzeitig
+
+F-G-August · Nachprüfungsantrag rechtzeitig?
+  Zuschlagsentscheidung vom 13.8.2020; Antrag am Montag nach dem zehnten Tag, nach Ende der Amtsstunden.
+  letzter Tag der Frist: 24.8.2020
+  entschieden: BVwG 3.9.2020, W120 2234339-1
+  → rechtzeitig
+
+F-G-Ostermontag · Nachprüfungsantrag rechtzeitig?
+  Zuschlagsentscheidung vom 8.4.2022; der zehnte Tag ist der Ostermontag.
+  letzter Tag der Frist: 19.4.2022
+  entschieden: BVwG 28.4.2022, W187 2254118-1 (zur gleich lautenden Frist des § 87 BVergGKonz 2018)
+  → rechtzeitig
+
+F-G-zehnter-Tag · Nachprüfungsantrag rechtzeitig?
+  Zuschlagsentscheidung vom 15.11.2024, Antrag am zehnten Tag danach.
+  letzter Tag der Frist: 25.11.2024
+  entschieden: BVwG 7.1.2025, W606 2303254-2
+  → rechtzeitig
+
+F-G-Präsentation · Nachprüfungsantrag rechtzeitig?
+  Einladung zur Präsentation vom 2.9.2024, erst mit der Zuschlagsentscheidung im November angefochten.
+  letzter Tag der Frist: 12.9.2024
+  entschieden: BVwG 7.1.2025, W606 2303254-2
+  → verspätet
+
+F-G-Samstag-Feiertag · Nachprüfungsantrag rechtzeitig?
+  Ausscheidensentscheidung vom 27.11.2024; der zehnte Tag ist ein Samstag, danach folgt der 8. Dezember. Der Auftraggeber hielt den Antrag für verspätet.
+  letzter Tag der Frist: 9.12.2024
+  entschieden: BVwG 19.12.2024, W131 2304008-1
+  → rechtzeitig
+
+F-G-verspätet · Nachprüfungsantrag rechtzeitig?
+  Zuschlagsentscheidung vom 12.8.2025, Antrag am 25.8.; der Auftraggeber hatte das Ende der Stillhaltefrist irrtümlich mit 25.8. angegeben.
+  letzter Tag der Frist: 22.8.2025
+  entschieden: BVwG 31.10.2025, W139 2318108-2
+  → verspätet
+
+F-Z-gewöhnlich · Zuschlag nach Ablauf der Stillhaltefrist?
+  Zuschlagsentscheidung am Montag, 2.11.2026, elektronisch mitgeteilt; Zuschlag am elften Tag danach.
+  letzter Tag der Frist: 12.11.2026
+  → nach Ablauf der Stillhaltefrist erteilt
+
+F-Z-letzter-Tag · Zuschlag nach Ablauf der Stillhaltefrist?
+  Wie zuvor, Zuschlag am zehnten Tag, dem letzten der Stillhaltefrist.
+  letzter Tag der Frist: 12.11.2026
+  → vor Ablauf der Stillhaltefrist erteilt, absolut nichtig
+
+F-Z-Post · Zuschlag nach Ablauf der Stillhaltefrist?
+  Wie der erste Zuschlagsfall, die Mitteilung ging nur per Post hinaus.
+  letzter Tag der Frist: 17.11.2026
+  → vor Ablauf der Stillhaltefrist erteilt, absolut nichtig
+
+F-Z-Weg? · Zuschlag nach Ablauf der Stillhaltefrist?
+  Wie zuvor, der Übermittlungsweg ist nicht dokumentiert.
+  letzter Tag der Frist: 12.11.2026 oder 17.11.2026
+  → offen · ob elektronisch übermittelt wurde
+
+F-Z-Weihnachten · Zuschlag nach Ablauf der Stillhaltefrist?
+  Mitteilung am 14.12.2026; der zehnte Tag ist der 24. Dezember. Zuschlag am 28.12.
+  letzter Tag der Frist: 24.12.2026 oder 28.12.2026
+  → offen · ob die Stillhaltefrist nach der Verordnung 1182/71 oder nach dem AVG endet
+
+F-Z-Karfreitag · Zuschlag nach Ablauf der Stillhaltefrist?
+  Mitteilung am 16.3.2027; der zehnte Tag ist der Karfreitag. Zuschlag am Dienstag nach Ostern.
+  letzter Tag der Frist: 26.3.2027 oder 30.3.2027
+  → offen · ob die Stillhaltefrist nach der Verordnung 1182/71 oder nach dem AVG endet
+
+F-Z-Karfreitag-später · Zuschlag nach Ablauf der Stillhaltefrist?
+  Wie zuvor, Zuschlag einen Tag später.
+  letzter Tag der Frist: 26.3.2027 oder 30.3.2027
+  → nach Ablauf der Stillhaltefrist erteilt
+
+F-Z-Abruf · Zuschlag nach Ablauf der Stillhaltefrist?
+  Abruf aus einer Rahmenvereinbarung, beauftragt am Tag nach der Mitteilung.
+  → keine Stillhaltefrist
+
+F-Z-einziger-Bieter · Zuschlag nach Ablauf der Stillhaltefrist?
+  Nur ein Bieter ist verblieben; er erhält den Zuschlag ohne vorherige Mitteilung.
+  → keine Stillhaltefrist
+
+F-Z-ohne-Mitteilung · Zuschlag nach Ablauf der Stillhaltefrist?
+  Mehrere Bieter, der Zuschlag wird ohne die vorgeschriebene Mitteilung erteilt.
+  → nicht schon nach § 144 nichtig, aber § 143 verletzt
+
+F-N-Weihnachten · Nachprüfungsantrag rechtzeitig?
+  Mitteilung am 14.12.2026, Nachprüfungsantrag am 28.12.
+  letzter Tag der Frist: 28.12.2026
+  → rechtzeitig
+
+F-N-Post · Nachprüfungsantrag rechtzeitig?
+  Entscheidung am 2.11.2026 per Post abgesendet, Antrag am 15. Tag.
+  letzter Tag der Frist: 17.11.2026
+  → rechtzeitig
+
+F-D-Kenntnis · Nachprüfungsantrag bei Direktvergabe rechtzeitig?
+  Direktvergabe; der Antragsteller konnte ab 2.11.2026 davon wissen und beantragt die Nachprüfung am elften Tag.
+  letzter Tag der Frist: 12.11.2026
+  → verspätet
+
+F-A-früh · Antrag gegen die Ausschreibung rechtzeitig?
+  Ausschreibung vom 1.10.2026, Angebotsfrist bis Freitag, 13.11.; Antrag am neunten Tag davor.
+  letzter Tag der Frist: 6.11.2026 oder 5.11.2026
+  → rechtzeitig
+
+F-A-siebter-Tag · Antrag gegen die Ausschreibung rechtzeitig?
+  Wie zuvor, Antrag am siebten Tag vor dem Ende der Angebotsfrist.
+  letzter Tag der Frist: 6.11.2026 oder 5.11.2026
+  → offen · ob zwischen Antrag und Ablauf der Angebotsfrist sieben volle Tage liegen müssen
+
+F-A-Sonntag · Antrag gegen die Ausschreibung rechtzeitig?
+  Angebotsfrist bis Montag, 16.11.; Antrag am Montag davor. Der achte Tag vor dem Ende ist ein Sonntag.
+  letzter Tag der Frist: 9.11.2026 oder 8.11.2026
+  → offen · ob zwischen Antrag und Ablauf der Angebotsfrist sieben volle Tage liegen müssen; ob sich ein zurückgerechnetes Fristende am Wochenende verschiebt
+
+F-A-spät · Antrag gegen die Ausschreibung rechtzeitig?
+  Angebotsfrist bis 13.11.2026, Antrag am vierten Tag davor.
+  letzter Tag der Frist: 6.11.2026 oder 5.11.2026
+  → verspätet
+
+F-A-kurz · Antrag gegen die Ausschreibung rechtzeitig?
+  Angebotsfrist von genau 17 Tagen; Antrag am zehnten Tag nach der Bekanntmachung.
+  letzter Tag der Frist: 12.11.2026
+  → rechtzeitig
+
+F-F-Monatsende · Feststellungsantrag rechtzeitig?
+  Vom Zuschlag ab 31.3.2026 zu wissen; Feststellungsantrag am 30.9.2026.
+  letzter Tag der Frist: 30.9.2026
+  → rechtzeitig
+
+F-F-spät · Feststellungsantrag rechtzeitig?
+  Wie zuvor, Antrag einen Tag später.
+  letzter Tag der Frist: 30.9.2026
+  → verspätet
+
+F-Z-vorher · Zuschlag nach Ablauf der Stillhaltefrist?
+  Der dokumentierte Zuschlag liegt vor der Mitteilung der Zuschlagsentscheidung.
+  → offen · Zuschlag oder Antrag liegt vor dem Beginn der Frist
 
 E-N-spät · Ist der Nachweis nach seinem Datum verwendbar?
   Verfahren aus 2025. Strafregisterbescheinigung sechs Tage nach der Angebotsöffnung ausgestellt und fristgerecht nachgereicht; was sie über den Tag der Öffnung aussagt, ist ungeklärt.
@@ -1401,5 +1551,5 @@ E-J-Vorgabe-gleich · Entspricht die Vollmacht der zeitlichen Vorgabe der Aussch
   Wie zuvor; die Vollmacht wurde aber schon vor der Unterfertigung erteilt.
   → entspricht
 
-Verwendung: lake exe legal-demo [--json | --rechner | --mietrechner | --case FALL-ID [--json] | --los LOSFALL-ID [--json] | --miete MIETFALL-ID [--json] | --nachweis NACHWEISFALL-ID [--json] | --nachweisregeln | --nachweispruefung DATEI | --signatur SIGNATURFALL-ID [--json] | --signaturregeln | --eignung EIGNUNGSFALL-ID [--json] | --eignungsregeln | --inventory QUELL-ID DATEI]
+Verwendung: lake exe legal-demo [--json | --rechner | --mietrechner | --case FALL-ID [--json] | --los LOSFALL-ID [--json] | --miete MIETFALL-ID [--json] | --nachweis NACHWEISFALL-ID [--json] | --nachweisregeln | --nachweispruefung DATEI | --signatur SIGNATURFALL-ID [--json] | --signaturregeln | --frist FRISTFALL-ID [--json] | --fristregeln | --fristentabelle | --eignung EIGNUNGSFALL-ID [--json] | --eignungsregeln | --inventory QUELL-ID DATEI]
 ```

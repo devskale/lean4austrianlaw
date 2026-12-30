@@ -116,6 +116,12 @@ python3 scripts/check_eingabe.py .lake/build/bin/legal-demo "$scratch_dir/demo.j
 }
 pruefe eingabe
 
+# Fristenden für jeden Tag von 2018 bis 2040 und die Fristfälle, in Python nachgerechnet.
+fristen() {
+python3 scripts/check_fristen.py .lake/build/bin/legal-demo "$scratch_dir/demo.json"
+}
+pruefe fristen
+
 # Inventare aller Normenstände in Lean.
 inventare() {
 bash scripts/check_normsets.sh "$staged"
@@ -171,6 +177,9 @@ lake exe legal-demo --mietrechner > "$scratch_dir/mietrechner.json"
 node scripts/check_mietrechner.js "$scratch_dir/mietrechner.json"
 # Regeltabelle zum Datum von Eignungsnachweisen für andere Programme.
 lake exe legal-demo --nachweisregeln | python3 -m json.tool --no-ensure-ascii --indent 1 > "$staged/nachweisregeln.json"
+# Regeltabelle zu Stillhaltefrist, Zuschlag und Antragsfristen.
+lake exe legal-demo --fristregeln | python3 -m json.tool --no-ensure-ascii --indent 1 > "$staged/fristregeln.json"
+
 # Regeltabelle zu Signatur und Unterschrift.
 lake exe legal-demo --signaturregeln | python3 -m json.tool --no-ensure-ascii --indent 1 > "$staged/signaturregeln.json"
 # Strittige Punkte der Eignungsprüfung.

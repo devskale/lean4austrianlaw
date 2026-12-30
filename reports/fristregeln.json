@@ -1,0 +1,916 @@
+{
+ "schemaVersion": 1,
+ "sourceId": "ris-brkons-bvergg2018-20261210",
+ "fassungVom": "2026-12-10",
+ "fassungAggregateSha256": "760c6bf9b93559b172119ae06d4596765c8ebd0bf15a7cd05ff61c340fffac29",
+ "scope": "Geprüft werden Stillhaltefrist und Zuschlag (§§ 143, 144) und die Fristen für Nachprüfungs- und Feststellungsanträge (§§ 343, 344, 354 BVergG 2018), für öffentliche Auftraggeber nach dem 2. Teil. Gerechnet wird in ganzen Tagen. Wann eine Mitteilung zuging, wann Kenntnis möglich war und wann ein Antrag einlangte, sind Fallfeststellungen. Nicht modelliert sind Uhrzeit und Amtsstunden, der Postlauf, die gemeinsame Anfechtung nach § 342 Abs. 2, die Fristen der §§ 353 und 356, eine verlängerte Angebotsfrist, die übrigen Voraussetzungen eines Antrags, Sektorenauftraggeber und die Nachprüfungsgesetze der Länder.",
+ "periods": [
+  {
+   "id": "award",
+   "text": "10 Tage ab elektronischer Mitteilung, sonst 15 Tage; Zuschlag erst danach",
+   "closedDays": "regulation oder avg",
+   "sources": [
+    "bvergg2018.143.1.notice",
+    "bvergg2018.144.1.void",
+    "bvergg2018.144.1.start",
+    "bvergg2018.144.1.length",
+    "bvergg2018.67.regulation-1182-71"
+   ]
+  },
+  {
+   "id": "review",
+   "text": "10 Tage ab elektronischer Übermittlung oder Bekanntmachung, sonst 15 Tage",
+   "closedDays": "avg",
+   "sources": [
+    "bvergg2018.343.1.period",
+    "bvergg2018.343.1.start",
+    "bvergg2018.344.2.z2.late",
+    "bvergg2018.333.avg"
+   ]
+  },
+  {
+   "id": "directAward",
+   "text": "10 Tage ab möglicher Kenntnis",
+   "closedDays": "avg",
+   "sources": [
+    "bvergg2018.343.2.direct-award",
+    "bvergg2018.344.2.z2.late",
+    "bvergg2018.333.avg"
+   ]
+  },
+  {
+   "id": "tender",
+   "text": "wie bei anderen Entscheidungen; bei einer Angebotsfrist von mehr als 17 Tagen (nicht elektronisch: 22) bis 7 Tage vor deren Ablauf",
+   "closedDays": "avg oder keine",
+   "sources": [
+    "bvergg2018.343.1.period",
+    "bvergg2018.343.1.start",
+    "bvergg2018.343.3.extension",
+    "bvergg2018.343.3.not-electronic",
+    "bvergg2018.344.2.z2.late",
+    "bvergg2018.333.avg"
+   ]
+  },
+  {
+   "id": "declaration",
+   "text": "6 Monate ab möglicher Kenntnis vom Zuschlag oder Widerruf",
+   "closedDays": "avg",
+   "sources": [
+    "bvergg2018.354.2.six-months",
+    "bvergg2018.333.avg"
+   ]
+  }
+ ],
+ "closedDays": {
+  "regulation": "Samstag, Sonntag, gesetzlicher Feiertag",
+  "avg": "Samstag, Sonntag, gesetzlicher Feiertag, Karfreitag, 24. Dezember"
+ },
+ "openReadings": [
+  {
+   "id": "standstillAvg",
+   "text": "Ende der Stillhaltefrist nach der Verordnung 1182/71 oder nach dem AVG",
+   "review": "L40"
+  },
+  {
+   "id": "backward",
+   "text": "„bis spätestens 7 Tage vor Ablauf“: Endzeitpunkt oder sieben volle Tage",
+   "review": "L41"
+  }
+ ],
+ "cases": [
+  {
+   "id": "F-G-Sonntag",
+   "description": "Zuschlagsentscheidung am Donnerstag, 14.1.2021, elektronisch mitgeteilt; der zehnte Tag ist ein Sonntag.",
+   "question": "review",
+   "questionText": "Nachprüfungsantrag rechtzeitig?",
+   "exemption": "none",
+   "noticed": true,
+   "electronic": "yes",
+   "event": "2021-01-14",
+   "deadline": null,
+   "act": "2021-01-21",
+   "lastDays": [
+    "2021-01-25"
+   ],
+   "decided": {
+    "lastDay": "2021-01-25",
+    "answer": true,
+    "source": "BVwG 29.1.2021, W273 2238848-1"
+   },
+   "sources": [
+    "bvergg2018.343.1.period",
+    "bvergg2018.343.1.start",
+    "bvergg2018.344.2.z2.late",
+    "bvergg2018.333.avg"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "rechtzeitig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "F-G-August",
+   "description": "Zuschlagsentscheidung vom 13.8.2020; Antrag am Montag nach dem zehnten Tag, nach Ende der Amtsstunden.",
+   "question": "review",
+   "questionText": "Nachprüfungsantrag rechtzeitig?",
+   "exemption": "none",
+   "noticed": true,
+   "electronic": "yes",
+   "event": "2020-08-13",
+   "deadline": null,
+   "act": "2020-08-24",
+   "lastDays": [
+    "2020-08-24"
+   ],
+   "decided": {
+    "lastDay": "2020-08-24",
+    "answer": true,
+    "source": "BVwG 3.9.2020, W120 2234339-1"
+   },
+   "sources": [
+    "bvergg2018.343.1.period",
+    "bvergg2018.343.1.start",
+    "bvergg2018.344.2.z2.late",
+    "bvergg2018.333.avg"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "rechtzeitig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "F-G-Ostermontag",
+   "description": "Zuschlagsentscheidung vom 8.4.2022; der zehnte Tag ist der Ostermontag.",
+   "question": "review",
+   "questionText": "Nachprüfungsantrag rechtzeitig?",
+   "exemption": "none",
+   "noticed": true,
+   "electronic": "yes",
+   "event": "2022-04-08",
+   "deadline": null,
+   "act": "2022-04-19",
+   "lastDays": [
+    "2022-04-19"
+   ],
+   "decided": {
+    "lastDay": "2022-04-19",
+    "answer": true,
+    "source": "BVwG 28.4.2022, W187 2254118-1 (zur gleich lautenden Frist des § 87 BVergGKonz 2018)"
+   },
+   "sources": [
+    "bvergg2018.343.1.period",
+    "bvergg2018.343.1.start",
+    "bvergg2018.344.2.z2.late",
+    "bvergg2018.333.avg"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "rechtzeitig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "F-G-zehnter-Tag",
+   "description": "Zuschlagsentscheidung vom 15.11.2024, Antrag am zehnten Tag danach.",
+   "question": "review",
+   "questionText": "Nachprüfungsantrag rechtzeitig?",
+   "exemption": "none",
+   "noticed": true,
+   "electronic": "yes",
+   "event": "2024-11-15",
+   "deadline": null,
+   "act": "2024-11-25",
+   "lastDays": [
+    "2024-11-25"
+   ],
+   "decided": {
+    "lastDay": null,
+    "answer": true,
+    "source": "BVwG 7.1.2025, W606 2303254-2"
+   },
+   "sources": [
+    "bvergg2018.343.1.period",
+    "bvergg2018.343.1.start",
+    "bvergg2018.344.2.z2.late",
+    "bvergg2018.333.avg"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "rechtzeitig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "F-G-Präsentation",
+   "description": "Einladung zur Präsentation vom 2.9.2024, erst mit der Zuschlagsentscheidung im November angefochten.",
+   "question": "review",
+   "questionText": "Nachprüfungsantrag rechtzeitig?",
+   "exemption": "none",
+   "noticed": true,
+   "electronic": "yes",
+   "event": "2024-09-02",
+   "deadline": null,
+   "act": "2024-11-25",
+   "lastDays": [
+    "2024-09-12"
+   ],
+   "decided": {
+    "lastDay": null,
+    "answer": false,
+    "source": "BVwG 7.1.2025, W606 2303254-2"
+   },
+   "sources": [
+    "bvergg2018.343.1.period",
+    "bvergg2018.343.1.start",
+    "bvergg2018.344.2.z2.late",
+    "bvergg2018.333.avg"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "verspätet",
+    "reasons": []
+   }
+  },
+  {
+   "id": "F-G-Samstag-Feiertag",
+   "description": "Ausscheidensentscheidung vom 27.11.2024; der zehnte Tag ist ein Samstag, danach folgt der 8. Dezember. Der Auftraggeber hielt den Antrag für verspätet.",
+   "question": "review",
+   "questionText": "Nachprüfungsantrag rechtzeitig?",
+   "exemption": "none",
+   "noticed": true,
+   "electronic": "yes",
+   "event": "2024-11-27",
+   "deadline": null,
+   "act": "2024-12-09",
+   "lastDays": [
+    "2024-12-09"
+   ],
+   "decided": {
+    "lastDay": "2024-12-09",
+    "answer": true,
+    "source": "BVwG 19.12.2024, W131 2304008-1"
+   },
+   "sources": [
+    "bvergg2018.343.1.period",
+    "bvergg2018.343.1.start",
+    "bvergg2018.344.2.z2.late",
+    "bvergg2018.333.avg"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "rechtzeitig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "F-G-verspätet",
+   "description": "Zuschlagsentscheidung vom 12.8.2025, Antrag am 25.8.; der Auftraggeber hatte das Ende der Stillhaltefrist irrtümlich mit 25.8. angegeben.",
+   "question": "review",
+   "questionText": "Nachprüfungsantrag rechtzeitig?",
+   "exemption": "none",
+   "noticed": true,
+   "electronic": "yes",
+   "event": "2025-08-12",
+   "deadline": null,
+   "act": "2025-08-25",
+   "lastDays": [
+    "2025-08-22"
+   ],
+   "decided": {
+    "lastDay": "2025-08-22",
+    "answer": false,
+    "source": "BVwG 31.10.2025, W139 2318108-2"
+   },
+   "sources": [
+    "bvergg2018.343.1.period",
+    "bvergg2018.343.1.start",
+    "bvergg2018.344.2.z2.late",
+    "bvergg2018.333.avg"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "verspätet",
+    "reasons": []
+   }
+  },
+  {
+   "id": "F-Z-gewöhnlich",
+   "description": "Zuschlagsentscheidung am Montag, 2.11.2026, elektronisch mitgeteilt; Zuschlag am elften Tag danach.",
+   "question": "award",
+   "questionText": "Zuschlag nach Ablauf der Stillhaltefrist?",
+   "exemption": "none",
+   "noticed": true,
+   "electronic": "yes",
+   "event": "2026-11-02",
+   "deadline": null,
+   "act": "2026-11-13",
+   "lastDays": [
+    "2026-11-12"
+   ],
+   "decided": null,
+   "sources": [
+    "bvergg2018.143.1.notice",
+    "bvergg2018.144.1.void",
+    "bvergg2018.144.1.start",
+    "bvergg2018.144.1.length",
+    "bvergg2018.67.regulation-1182-71"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "nach Ablauf der Stillhaltefrist erteilt",
+    "reasons": []
+   }
+  },
+  {
+   "id": "F-Z-letzter-Tag",
+   "description": "Wie zuvor, Zuschlag am zehnten Tag, dem letzten der Stillhaltefrist.",
+   "question": "award",
+   "questionText": "Zuschlag nach Ablauf der Stillhaltefrist?",
+   "exemption": "none",
+   "noticed": true,
+   "electronic": "yes",
+   "event": "2026-11-02",
+   "deadline": null,
+   "act": "2026-11-12",
+   "lastDays": [
+    "2026-11-12"
+   ],
+   "decided": null,
+   "sources": [
+    "bvergg2018.143.1.notice",
+    "bvergg2018.144.1.void",
+    "bvergg2018.144.1.start",
+    "bvergg2018.144.1.length",
+    "bvergg2018.67.regulation-1182-71"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "vor Ablauf der Stillhaltefrist erteilt, absolut nichtig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "F-Z-Post",
+   "description": "Wie der erste Zuschlagsfall, die Mitteilung ging nur per Post hinaus.",
+   "question": "award",
+   "questionText": "Zuschlag nach Ablauf der Stillhaltefrist?",
+   "exemption": "none",
+   "noticed": true,
+   "electronic": "no",
+   "event": "2026-11-02",
+   "deadline": null,
+   "act": "2026-11-13",
+   "lastDays": [
+    "2026-11-17"
+   ],
+   "decided": null,
+   "sources": [
+    "bvergg2018.143.1.notice",
+    "bvergg2018.144.1.void",
+    "bvergg2018.144.1.start",
+    "bvergg2018.144.1.length",
+    "bvergg2018.67.regulation-1182-71"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "vor Ablauf der Stillhaltefrist erteilt, absolut nichtig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "F-Z-Weg?",
+   "description": "Wie zuvor, der Übermittlungsweg ist nicht dokumentiert.",
+   "question": "award",
+   "questionText": "Zuschlag nach Ablauf der Stillhaltefrist?",
+   "exemption": "none",
+   "noticed": true,
+   "electronic": "unknown",
+   "event": "2026-11-02",
+   "deadline": null,
+   "act": "2026-11-13",
+   "lastDays": [
+    "2026-11-12",
+    "2026-11-17"
+   ],
+   "decided": null,
+   "sources": [
+    "bvergg2018.143.1.notice",
+    "bvergg2018.144.1.void",
+    "bvergg2018.144.1.start",
+    "bvergg2018.144.1.length",
+    "bvergg2018.67.regulation-1182-71"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob elektronisch übermittelt wurde"
+    ]
+   }
+  },
+  {
+   "id": "F-Z-Weihnachten",
+   "description": "Mitteilung am 14.12.2026; der zehnte Tag ist der 24. Dezember. Zuschlag am 28.12.",
+   "question": "award",
+   "questionText": "Zuschlag nach Ablauf der Stillhaltefrist?",
+   "exemption": "none",
+   "noticed": true,
+   "electronic": "yes",
+   "event": "2026-12-14",
+   "deadline": null,
+   "act": "2026-12-28",
+   "lastDays": [
+    "2026-12-24",
+    "2026-12-28"
+   ],
+   "decided": null,
+   "sources": [
+    "bvergg2018.143.1.notice",
+    "bvergg2018.144.1.void",
+    "bvergg2018.144.1.start",
+    "bvergg2018.144.1.length",
+    "bvergg2018.67.regulation-1182-71"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob die Stillhaltefrist nach der Verordnung 1182/71 oder nach dem AVG endet"
+    ]
+   }
+  },
+  {
+   "id": "F-Z-Karfreitag",
+   "description": "Mitteilung am 16.3.2027; der zehnte Tag ist der Karfreitag. Zuschlag am Dienstag nach Ostern.",
+   "question": "award",
+   "questionText": "Zuschlag nach Ablauf der Stillhaltefrist?",
+   "exemption": "none",
+   "noticed": true,
+   "electronic": "yes",
+   "event": "2027-03-16",
+   "deadline": null,
+   "act": "2027-03-30",
+   "lastDays": [
+    "2027-03-26",
+    "2027-03-30"
+   ],
+   "decided": null,
+   "sources": [
+    "bvergg2018.143.1.notice",
+    "bvergg2018.144.1.void",
+    "bvergg2018.144.1.start",
+    "bvergg2018.144.1.length",
+    "bvergg2018.67.regulation-1182-71"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob die Stillhaltefrist nach der Verordnung 1182/71 oder nach dem AVG endet"
+    ]
+   }
+  },
+  {
+   "id": "F-Z-Karfreitag-später",
+   "description": "Wie zuvor, Zuschlag einen Tag später.",
+   "question": "award",
+   "questionText": "Zuschlag nach Ablauf der Stillhaltefrist?",
+   "exemption": "none",
+   "noticed": true,
+   "electronic": "yes",
+   "event": "2027-03-16",
+   "deadline": null,
+   "act": "2027-03-31",
+   "lastDays": [
+    "2027-03-26",
+    "2027-03-30"
+   ],
+   "decided": null,
+   "sources": [
+    "bvergg2018.143.1.notice",
+    "bvergg2018.144.1.void",
+    "bvergg2018.144.1.start",
+    "bvergg2018.144.1.length",
+    "bvergg2018.67.regulation-1182-71"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "nach Ablauf der Stillhaltefrist erteilt",
+    "reasons": []
+   }
+  },
+  {
+   "id": "F-Z-Abruf",
+   "description": "Abruf aus einer Rahmenvereinbarung, beauftragt am Tag nach der Mitteilung.",
+   "question": "award",
+   "questionText": "Zuschlag nach Ablauf der Stillhaltefrist?",
+   "exemption": "callOff",
+   "noticed": true,
+   "electronic": "yes",
+   "event": "2026-11-02",
+   "deadline": null,
+   "act": "2026-11-03",
+   "lastDays": [],
+   "decided": null,
+   "sources": [
+    "bvergg2018.144.1.no-standstill",
+    "bvergg2018alt.143.2.z3.call-off"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "keine Stillhaltefrist",
+    "reasons": []
+   }
+  },
+  {
+   "id": "F-Z-einziger-Bieter",
+   "description": "Nur ein Bieter ist verblieben; er erhält den Zuschlag ohne vorherige Mitteilung.",
+   "question": "award",
+   "questionText": "Zuschlag nach Ablauf der Stillhaltefrist?",
+   "exemption": "singleBidder",
+   "noticed": false,
+   "electronic": "yes",
+   "event": "2026-11-02",
+   "deadline": null,
+   "act": "2026-11-02",
+   "lastDays": [],
+   "decided": null,
+   "sources": [
+    "bvergg2018.143.2.z1.single-bidder"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "keine Stillhaltefrist",
+    "reasons": []
+   }
+  },
+  {
+   "id": "F-Z-ohne-Mitteilung",
+   "description": "Mehrere Bieter, der Zuschlag wird ohne die vorgeschriebene Mitteilung erteilt.",
+   "question": "award",
+   "questionText": "Zuschlag nach Ablauf der Stillhaltefrist?",
+   "exemption": "none",
+   "noticed": false,
+   "electronic": "yes",
+   "event": "2026-11-02",
+   "deadline": null,
+   "act": "2026-11-02",
+   "lastDays": [],
+   "decided": null,
+   "sources": [
+    "bvergg2018.143.1.notice",
+    "bvergg2018.144.1.void",
+    "bvergg2018.144.1.start",
+    "bvergg2018.144.1.length",
+    "bvergg2018.67.regulation-1182-71"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "nicht schon nach § 144 nichtig, aber § 143 verletzt",
+    "reasons": []
+   }
+  },
+  {
+   "id": "F-N-Weihnachten",
+   "description": "Mitteilung am 14.12.2026, Nachprüfungsantrag am 28.12.",
+   "question": "review",
+   "questionText": "Nachprüfungsantrag rechtzeitig?",
+   "exemption": "none",
+   "noticed": true,
+   "electronic": "yes",
+   "event": "2026-12-14",
+   "deadline": null,
+   "act": "2026-12-28",
+   "lastDays": [
+    "2026-12-28"
+   ],
+   "decided": null,
+   "sources": [
+    "bvergg2018.343.1.period",
+    "bvergg2018.343.1.start",
+    "bvergg2018.344.2.z2.late",
+    "bvergg2018.333.avg"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "rechtzeitig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "F-N-Post",
+   "description": "Entscheidung am 2.11.2026 per Post abgesendet, Antrag am 15. Tag.",
+   "question": "review",
+   "questionText": "Nachprüfungsantrag rechtzeitig?",
+   "exemption": "none",
+   "noticed": true,
+   "electronic": "no",
+   "event": "2026-11-02",
+   "deadline": null,
+   "act": "2026-11-17",
+   "lastDays": [
+    "2026-11-17"
+   ],
+   "decided": null,
+   "sources": [
+    "bvergg2018.343.1.period",
+    "bvergg2018.343.1.start",
+    "bvergg2018.344.2.z2.late",
+    "bvergg2018.333.avg"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "rechtzeitig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "F-D-Kenntnis",
+   "description": "Direktvergabe; der Antragsteller konnte ab 2.11.2026 davon wissen und beantragt die Nachprüfung am elften Tag.",
+   "question": "directAward",
+   "questionText": "Nachprüfungsantrag bei Direktvergabe rechtzeitig?",
+   "exemption": "none",
+   "noticed": true,
+   "electronic": "yes",
+   "event": "2026-11-02",
+   "deadline": null,
+   "act": "2026-11-13",
+   "lastDays": [
+    "2026-11-12"
+   ],
+   "decided": null,
+   "sources": [
+    "bvergg2018.343.2.direct-award",
+    "bvergg2018.344.2.z2.late",
+    "bvergg2018.333.avg"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "verspätet",
+    "reasons": []
+   }
+  },
+  {
+   "id": "F-A-früh",
+   "description": "Ausschreibung vom 1.10.2026, Angebotsfrist bis Freitag, 13.11.; Antrag am neunten Tag davor.",
+   "question": "tender",
+   "questionText": "Antrag gegen die Ausschreibung rechtzeitig?",
+   "exemption": "none",
+   "noticed": true,
+   "electronic": "yes",
+   "event": "2026-10-01",
+   "deadline": "2026-11-13",
+   "act": "2026-11-04",
+   "lastDays": [
+    "2026-11-06",
+    "2026-11-05"
+   ],
+   "decided": null,
+   "sources": [
+    "bvergg2018.343.1.period",
+    "bvergg2018.343.1.start",
+    "bvergg2018.343.3.extension",
+    "bvergg2018.343.3.not-electronic",
+    "bvergg2018.344.2.z2.late",
+    "bvergg2018.333.avg"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "rechtzeitig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "F-A-siebter-Tag",
+   "description": "Wie zuvor, Antrag am siebten Tag vor dem Ende der Angebotsfrist.",
+   "question": "tender",
+   "questionText": "Antrag gegen die Ausschreibung rechtzeitig?",
+   "exemption": "none",
+   "noticed": true,
+   "electronic": "yes",
+   "event": "2026-10-01",
+   "deadline": "2026-11-13",
+   "act": "2026-11-06",
+   "lastDays": [
+    "2026-11-06",
+    "2026-11-05"
+   ],
+   "decided": null,
+   "sources": [
+    "bvergg2018.343.1.period",
+    "bvergg2018.343.1.start",
+    "bvergg2018.343.3.extension",
+    "bvergg2018.343.3.not-electronic",
+    "bvergg2018.344.2.z2.late",
+    "bvergg2018.333.avg"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob zwischen Antrag und Ablauf der Angebotsfrist sieben volle Tage liegen müssen"
+    ]
+   }
+  },
+  {
+   "id": "F-A-Sonntag",
+   "description": "Angebotsfrist bis Montag, 16.11.; Antrag am Montag davor. Der achte Tag vor dem Ende ist ein Sonntag.",
+   "question": "tender",
+   "questionText": "Antrag gegen die Ausschreibung rechtzeitig?",
+   "exemption": "none",
+   "noticed": true,
+   "electronic": "yes",
+   "event": "2026-10-01",
+   "deadline": "2026-11-16",
+   "act": "2026-11-09",
+   "lastDays": [
+    "2026-11-09",
+    "2026-11-08"
+   ],
+   "decided": null,
+   "sources": [
+    "bvergg2018.343.1.period",
+    "bvergg2018.343.1.start",
+    "bvergg2018.343.3.extension",
+    "bvergg2018.343.3.not-electronic",
+    "bvergg2018.344.2.z2.late",
+    "bvergg2018.333.avg"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "ob zwischen Antrag und Ablauf der Angebotsfrist sieben volle Tage liegen müssen",
+     "ob sich ein zurückgerechnetes Fristende am Wochenende verschiebt"
+    ]
+   }
+  },
+  {
+   "id": "F-A-spät",
+   "description": "Angebotsfrist bis 13.11.2026, Antrag am vierten Tag davor.",
+   "question": "tender",
+   "questionText": "Antrag gegen die Ausschreibung rechtzeitig?",
+   "exemption": "none",
+   "noticed": true,
+   "electronic": "yes",
+   "event": "2026-10-01",
+   "deadline": "2026-11-13",
+   "act": "2026-11-09",
+   "lastDays": [
+    "2026-11-06",
+    "2026-11-05"
+   ],
+   "decided": null,
+   "sources": [
+    "bvergg2018.343.1.period",
+    "bvergg2018.343.1.start",
+    "bvergg2018.343.3.extension",
+    "bvergg2018.343.3.not-electronic",
+    "bvergg2018.344.2.z2.late",
+    "bvergg2018.333.avg"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "verspätet",
+    "reasons": []
+   }
+  },
+  {
+   "id": "F-A-kurz",
+   "description": "Angebotsfrist von genau 17 Tagen; Antrag am zehnten Tag nach der Bekanntmachung.",
+   "question": "tender",
+   "questionText": "Antrag gegen die Ausschreibung rechtzeitig?",
+   "exemption": "none",
+   "noticed": true,
+   "electronic": "yes",
+   "event": "2026-11-02",
+   "deadline": "2026-11-19",
+   "act": "2026-11-12",
+   "lastDays": [
+    "2026-11-12"
+   ],
+   "decided": null,
+   "sources": [
+    "bvergg2018.343.1.period",
+    "bvergg2018.343.1.start",
+    "bvergg2018.343.3.extension",
+    "bvergg2018.343.3.not-electronic",
+    "bvergg2018.344.2.z2.late",
+    "bvergg2018.333.avg"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "rechtzeitig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "F-F-Monatsende",
+   "description": "Vom Zuschlag ab 31.3.2026 zu wissen; Feststellungsantrag am 30.9.2026.",
+   "question": "declaration",
+   "questionText": "Feststellungsantrag rechtzeitig?",
+   "exemption": "none",
+   "noticed": true,
+   "electronic": "yes",
+   "event": "2026-03-31",
+   "deadline": null,
+   "act": "2026-09-30",
+   "lastDays": [
+    "2026-09-30"
+   ],
+   "decided": null,
+   "sources": [
+    "bvergg2018.354.2.six-months",
+    "bvergg2018.333.avg"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": true,
+    "text": "rechtzeitig",
+    "reasons": []
+   }
+  },
+  {
+   "id": "F-F-spät",
+   "description": "Wie zuvor, Antrag einen Tag später.",
+   "question": "declaration",
+   "questionText": "Feststellungsantrag rechtzeitig?",
+   "exemption": "none",
+   "noticed": true,
+   "electronic": "yes",
+   "event": "2026-03-31",
+   "deadline": null,
+   "act": "2026-10-01",
+   "lastDays": [
+    "2026-09-30"
+   ],
+   "decided": null,
+   "sources": [
+    "bvergg2018.354.2.six-months",
+    "bvergg2018.333.avg"
+   ],
+   "finding": {
+    "status": "certain",
+    "answer": false,
+    "text": "verspätet",
+    "reasons": []
+   }
+  },
+  {
+   "id": "F-Z-vorher",
+   "description": "Der dokumentierte Zuschlag liegt vor der Mitteilung der Zuschlagsentscheidung.",
+   "question": "award",
+   "questionText": "Zuschlag nach Ablauf der Stillhaltefrist?",
+   "exemption": "none",
+   "noticed": true,
+   "electronic": "yes",
+   "event": "2026-11-02",
+   "deadline": null,
+   "act": "2026-10-30",
+   "lastDays": [],
+   "decided": null,
+   "sources": [
+    "bvergg2018.143.1.notice",
+    "bvergg2018.144.1.void",
+    "bvergg2018.144.1.start",
+    "bvergg2018.144.1.length",
+    "bvergg2018.67.regulation-1182-71"
+   ],
+   "finding": {
+    "status": "open",
+    "answer": null,
+    "text": "offen",
+    "reasons": [
+     "Zuschlag oder Antrag liegt vor dem Beginn der Frist"
+    ]
+   }
+  }
+ ]
+}

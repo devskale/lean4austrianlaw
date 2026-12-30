@@ -1,12 +1,12 @@
 # Review-Bogen: Lesarten für die juristische Durchsicht
 
-Stand: 25. Dezember 2026. Dieser Bogen listet jede Stelle, an der das Modell den Gesetzestext auslegt oder eine Annahme trifft. Er ist die Vorlage für eine Durchsicht durch eine Juristin oder einen Juristen; eine solche Durchsicht hat bisher nicht stattgefunden.
+Stand: 30. Dezember 2026. Dieser Bogen listet jede Stelle, an der das Modell den Gesetzestext auslegt oder eine Annahme trifft. Er ist die Vorlage für eine Durchsicht durch eine Juristin oder einen Juristen; eine solche Durchsicht hat bisher nicht stattgefunden.
 
 **So ist der Bogen zu lesen:** Der Wortlaut ist wörtlich aus dem archivierten RIS-Dokument übernommen; ein Skript prüft bei jedem Gesamtlauf, dass er mit dem Quellenmanifest übereinstimmt. Unter jedem Punkt steht, was das Modell daraus macht, welche andere Lesart wir sehen, und was davon abhängt. Der Lean-Beweis sichert nur, dass das Modell unter der angegebenen Lesart richtig rechnet.
 
 **Was wir erbitten:** je Punkt ein Ergebnis (zutreffend, anders zu lesen, strittig), möglichst mit Beleg aus Kommentar oder Rechtsprechung. Rückmeldungen nimmt das [Issue-Verzeichnis](https://github.com/devskale/lean4austrianlaw/issues) entgegen.
 
-L1 bis L13 betreffen die Schwellenwerte: L2, L3, L5 und L6 entscheiden Fälle, L9 bis L11 betreffen nur die Beispiele zur Schätzung. L14 bis L16 betreffen die Mindestbefristung im Mietrecht, L17 bis L20 das Datum von Eignungsnachweisen im Vergaberecht, L21 und L22 Signatur und Unterschrift, L23 bis L35 strittige Punkte der Eignungsprüfung, L36 und L37 angebotene Produkte und Datenblätter, L38 andere Nachweiswege, L39 die Unterschrift bei gemeinsamer Vertretung.
+L1 bis L13 betreffen die Schwellenwerte: L2, L3, L5 und L6 entscheiden Fälle, L9 bis L11 betreffen nur die Beispiele zur Schätzung. L14 bis L16 betreffen die Mindestbefristung im Mietrecht, L17 bis L20 das Datum von Eignungsnachweisen im Vergaberecht, L21 und L22 Signatur und Unterschrift, L23 bis L35 strittige Punkte der Eignungsprüfung, L36 und L37 angebotene Produkte und Datenblätter, L38 andere Nachweiswege, L39 die Unterschrift bei gemeinsamer Vertretung, L40 bis L42 Stillhaltefrist, Zuschlag und Antragsfristen.
 
 ## L1. „mindestens“ und „nicht erreicht“
 
@@ -817,5 +817,83 @@ Wortlaut [bvergg2018.141.1.z7.defects]: „fehlerhafte oder unvollständige Ange
 - **Auswirkung:** Fälle `E-J-…`.
 - **In Lean:** `Signing.answers`, `Signing.clarify`, `PowerDemand.answers`, `sole_signature_binds`, `joint_alone_never_binds`, `power_in_time_binds`, `late_power_never_binds`, `attachment_irrelevant`, `clarify_iff`, `unasked_joint_needs_clarification`, `date_only_stays_open`, `before_signing_is_in_time`, `before_signing_is_stricter`, `not_binding_not_repairable`.
 - **Frage an die Durchsicht:** Gibt es eine Entscheidung zum BVergG 2018, die eine nach dem Fristende erteilte Genehmigung zulässt? Was gilt, wenn die Vollmacht zwischen Unterfertigung und Fristende erteilt wurde und die Ausschreibung sie vor der Unterfertigung verlangt?
+
+Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
+
+## L40. Ende der Stillhaltefrist: Verordnung 1182/71 oder AVG
+
+§ 67 BVergG 2018, RIS-Dokument `NOR40206768`:
+
+Wortlaut [bvergg2018.67.regulation-1182-71]: „findet auf Fristen die Verordnung (EWG, EURATOM) Nr. 1182/71 zur Festlegung der Regeln für die Fristen, Daten und Termine, ABl. Nr. L 124 vom 08.06.1971 S. 1, Anwendung“
+
+§ 144 BVergG 2018 Abs. 1, RIS-Dokument `NOR40276077`:
+
+Wortlaut [bvergg2018.144.1.length]: „Sie beträgt bei einer Übermittlung bzw. Bereitstellung auf elektronischem Weg 10 Tage, bei einer Übermittlung über den Postweg oder einen anderen geeigneten Weg 15 Tage.“
+
+§ 333 BVergG 2018, RIS-Dokument `NOR40207034`:
+
+Wortlaut [bvergg2018.333.avg]: „sind die Bestimmungen des AVG mit Ausnahme der §§ 1 bis 5 sowie des IV. Teiles in den Verfahren vor dem Bundesverwaltungsgericht nach diesem Bundesgesetz sinngemäß anzuwenden“
+
+| Quelle | Was sie sagt |
+|---|---|
+| Verordnung (EWG, Euratom) Nr. 1182/71, Art. 3 Abs. 4 | Eine Frist, die an einem Feiertag, Sonntag oder Sonnabend enden würde, endet mit dem folgenden Arbeitstag. Karfreitag und 24. Dezember sind nicht genannt. |
+| § 33 Abs. 2 AVG | Nennt neben Samstag, Sonntag und gesetzlichem Feiertag auch Karfreitag und 24. Dezember. |
+| Erläuterungen 69 BlgNR XXVI. GP zu § 144 und zu § 343 | Zur Stillhaltefrist wird auf § 67 verwiesen, für die Antragsfristen auf die §§ 32 f. AVG. |
+| BVwG 31.10.2025, W139 2318108-2 | Die Stillhaltefrist ist materiellrechtlich, richtet sich an den Auftraggeber und läuft unabhängig von der Antragsfrist. |
+| BVwG 29.1.2021, W273 2238848-1 | Berechnet auch die „Stillhaltefrist“ nach den §§ 32 und 33 AVG. |
+
+- **Unsere Lesart:** Nach § 67 gilt die Verordnung. Das Modell rechnet beide Wege und nennt ein Ergebnis nur sicher, wenn sie übereinstimmen.
+- **Folge:** Fällt der letzte Tag auf den Karfreitag oder den 24. Dezember, endet die Stillhaltefrist nach der Verordnung vor der Antragsfrist. Ein Zuschlag dazwischen wäre wirksam, obwohl ein Antrag noch rechtzeitig wäre. Das widerspricht dem Zweck, den das Bundesverwaltungsgericht der Stillhaltefrist zuschreibt. Der Karfreitag und der 24. Dezember sind keine gesetzlichen Feiertage nach dem Feiertagsruhegesetz; ob sie nach Art. 2 der Verordnung als Feiertage mitgeteilt wurden, haben wir nicht geprüft.
+- **Auswirkung:** `F-Z-Weihnachten`, `F-Z-Karfreitag`.
+- **In Lean:** `Reading.standstillAvg`, `standstillEnd`, `standstill_never_after_review`, `same_end_on_open_day`, `avg_same_end`, `award_while_review_open`.
+- **Frage an die Durchsicht:** Endet die Stillhaltefrist am Karfreitag oder am 24. Dezember? Hat ein Gericht über einen Zuschlag zwischen den beiden Enden entschieden?
+
+Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
+
+## L41. „bis spätestens 7 Tage vor Ablauf“ der Angebotsfrist
+
+§ 343 BVergG 2018 Abs. 3, RIS-Dokument `NOR40207044`:
+
+Wortlaut [bvergg2018.343.3.extension]: „können über den in Abs. 1 genannten Zeitraum hinaus bis spätestens 7 Tage vor Ablauf der Angebotsfrist, der Frist zur Vorlage der Wettbewerbsarbeiten oder der Teilnahmeantragsfrist eingebracht werden, sofern diese Frist mehr als 17 Tage beträgt“
+
+| Quelle | Was sie sagt |
+|---|---|
+| Erläuterungen 69 BlgNR XXVI. GP zu § 343 Abs. 3 | Keine Frist im Sinn des AVG, sondern ein Endzeitpunkt; § 33 AVG ist nicht anzuwenden. |
+| VwGH 26.9.2012, 2008/04/0161, und VwSlg. 17.299 A/2007 (BVergG 2006) | Verfahrensrechtliche Frist. Bei drei Tagen und Fristende am 19.5.2006 war der 15.5. der letzte Tag; der Antrag vom 16.5. war verspätet. |
+| BVwG 11.7.2025, W606 2315308-2, und 29.8.2025, W606 2314800-2 | Folgt der Rechtsprechung des Verwaltungsgerichtshofs auch zum BVergG 2018. |
+
+- **Unsere Lesart:** Keine. Codiert sind drei Wege: der siebte Tag vor dem Ablauf; sieben volle Tage dazwischen, also der achte Tag davor; und dieser verschoben, wenn er geschlossen ist. Wer sicher gehen will, bringt den Antrag spätestens am achten Tag davor ein, bei einem geschlossenen Tag am offenen Tag davor.
+- **Zum Wortlaut:** Bei einer Angebotsfrist von genau 17 Tagen fällt der siebte Tag vor dem Ablauf auf den zehnten Tag nach der Bekanntmachung (`seventeen_days`). Als Endzeitpunkt gelesen bringt Abs. 3 also gerade ab „mehr als 17 Tagen“ etwas, bei sieben vollen Tagen erst ab 19. Das spricht für die Erläuterungen, die Rechtsprechung dagegen.
+- **Annahme:** Die Dauer der Angebotsfrist zählt ab dem Tag nach der Bekanntmachung. Wird die Angebotsfrist verlängert, gilt das neue Ende nur, solange die Antragsfrist noch läuft (VwGH 4.7.2016, Ra 2016/04/0023); das ist nicht modelliert.
+- **Auswirkung:** `F-A-siebter-Tag`, `F-A-Sonntag`.
+- **In Lean:** `Backward`, `backwardEnd`, `tenderEnd`, `full_days_one_earlier`, `seventeen_days`, `extension_never_shortens`, `vwgh_2007_example`.
+- **Frage an die Durchsicht:** Gilt die Zählweise von 2007 für das BVergG 2018 trotz der Erläuterungen? Verschiebt sich ein zurückgerechnetes Fristende, das auf ein Wochenende fällt, und wohin?
+
+Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
+
+## L42. Zuschlag ohne Mitteilung und Ausnahmen von der Stillhaltefrist
+
+§ 143 BVergG 2018 Abs. 1, RIS-Dokument `NOR40276076`:
+
+Wortlaut [bvergg2018.143.1.notice]: „Der öffentliche Auftraggeber hat den im Vergabeverfahren verbliebenen Bietern mitzuteilen, welchem Bieter der Zuschlag erteilt werden soll.“
+
+§ 144 BVergG 2018 Abs. 1, RIS-Dokument `NOR40276077`:
+
+Wortlaut [bvergg2018.144.1.void]: „Der öffentliche Auftraggeber darf den Zuschlag bei sonstiger absoluter Nichtigkeit nicht vor Ablauf der Stillhaltefrist erteilen.“
+
+§ 144 BVergG 2018 Abs. 1, RIS-Dokument `NOR40276077`:
+
+Wortlaut [bvergg2018.144.1.no-standstill]: „Keine Stillhaltefrist besteht, wenn eine Leistung aufgrund einer Rahmenvereinbarung oder eines dynamischen Beschaffungssystems vergeben werden soll.“
+
+§ 143 BVergG 2018 Abs. 2 Z 3, RIS-Dokument `NOR40206844`:
+
+Wortlaut [bvergg2018alt.143.2.z3.call-off]: „eine Leistung aufgrund einer Rahmenvereinbarung oder eines dynamischen Beschaffungssystems vergeben werden soll“
+
+- **Unsere Lesart:** Ohne Mitteilung beginnt keine Stillhaltefrist, also ist der Zuschlag nicht schon nach § 144 nichtig. Das Unterlassen kann in einem Feststellungsverfahren zur Nichtigerklärung führen (VwGH 3.7.2025, Ro 2023/04/0039).
+- **Abrufe:** In Verfahren, die vor dem 1.3.2026 eingeleitet wurden, war bei Abrufen aus Rahmenvereinbarungen schon die Mitteilung nicht nötig. Seither ist sie es bei mehreren Teilnehmern, eine Stillhaltefrist gibt es weiterhin nicht. Für die Frage nach der Nichtigkeit macht das keinen Unterschied.
+- **Freiwillige Mitteilung:** Bei einem einzigen Bieter und in den genannten Verhandlungsverfahren nimmt das Modell auch dann keine Stillhaltefrist an, wenn der Auftraggeber freiwillig mitteilt. Das Gesetz sagt das nicht ausdrücklich.
+- **Auswirkung:** `F-Z-Abruf`, `F-Z-einziger-Bieter`, `F-Z-ohne-Mitteilung`.
+- **In Lean:** `Exemption`, `runs`, `exempt_never_void`.
+- **Frage an die Durchsicht:** Löst eine freiwillige Mitteilung die Stillhaltefrist aus?
 
 Ergebnis: ☐ zutreffend · ☐ anders zu lesen · ☐ strittig — Beleg (Kommentar, Entscheidung): ______  Anmerkung: ______
