@@ -438,6 +438,14 @@
 'AustrianLegalLean.Eingabe.kindOfTag_tag' does not depend on any axioms
 'AustrianLegalLean.Eingabe.procedureOfTag_tag' does not depend on any axioms
 'AustrianLegalLean.Eingabe.evidenceOfTag_tag' does not depend on any axioms
+'AustrianLegalLean.Eingabe.questionOfTag_tag' does not depend on any axioms
+'AustrianLegalLean.Eingabe.exemptionOfTag_tag' does not depend on any axioms
 'AustrianLegalLean.Lesarten.questions_cover' depends on axioms: [propext, Quot.sound]
 'AustrianLegalLean.Lesarten.alternatives_sound' depends on axioms: [propext, Quot.sound]
 'AustrianLegalLean.Lesarten.alternatives_cover' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.Fristlesarten.questions_cover' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.Fristlesarten.alternatives_sound' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.Fristlesarten.alternatives_cover' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.Fristlesarten.safeDay_sound' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.Varianten.sound' depends on axioms: [propext, Quot.sound]
+'AustrianLegalLean.Varianten.cover' depends on axioms: [propext, Quot.sound]

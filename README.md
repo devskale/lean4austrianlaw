@@ -60,6 +60,7 @@ lake exe legal-demo --nachweisregeln  # Regeln dazu als JSON, auch in reports/na
 lake exe legal-demo --signatur S-A-Scan   # Signatur einer Unterlage
 lake exe legal-demo --signaturregeln  # Regeln dazu als JSON, auch in reports/signaturregeln.json
 lake exe legal-demo --frist F-Z-Weihnachten  # Stillhaltefrist, Zuschlag oder Antragsfrist
+lake exe legal-demo --fristpruefung fall.json  # eigene Tatsachen zu Fristen, Felder in docs/modell.md
 lake exe legal-demo --fristregeln     # Regeln dazu als JSON, auch in reports/fristregeln.json
 lake exe legal-demo --eignung E-R-klein   # Streitfrage der Eignungsprüfung
 lake exe legal-demo --eignungsregeln  # Regeln dazu als JSON, auch in reports/eignungsregeln.json
@@ -87,7 +88,7 @@ python3 scripts/fetch_sources.py verify --demo reports/demo.json   # nur Quellen
 | Signatur | §§ 48, 126, 127 und 165 BVergG 2018: 20 Fälle (13 sicher, 7 offen). Angebote brauchen elektronisch eine qualifizierte Signatur oder Gleichwertiges, Eignungsnachweise nur, wenn die Ausschreibung es verlangt |
 | Stillhaltefrist, Zuschlag und Antragsfristen | §§ 143, 144, 343, 344 und 354 BVergG 2018: 28 Fälle (22 sicher, 6 offen), sieben davon aus Entscheidungen des Bundesverwaltungsgerichts, alle übereinstimmend. Fristenden für jeden Tag von 2018 bis 2040 in Python nachgerechnet |
 | Streitfragen der Eignung | §§ 2, 20, 78, 80, 85, 86, 87, 106, 109, 125, 127, 135, 138 und 141 sowie Anhänge X und XI BVergG 2018: 196 Fälle (149 sicher, 47 offen) zu nachgereichten Nachweisen, Strafregisterauszügen für Prokuristen, kleinen Rückständen, Prüferentscheidungen darüber, widersprüchlichen Mindestsummen, Datenbankabfragen, Datenblättern, Zertifikaten, Haftpflichtversicherungen und deren Höhe, Mindestumsatz, Referenzen, Kommunalsteuer, angebotenen Produkten, anderen Nachweiswegen und der Unterschrift bei gemeinsamer Vertretung |
-| Nachweise | 414 Theoreme im Axiomaudit, nur `propext`, `Quot.sound` und `Classical.choice` |
+| Nachweise | 422 Theoreme im Axiomaudit, nur `propext`, `Quot.sound` und `Classical.choice` |
 | Gegenprobe | Schwellenwert-Tabelle in Lean aus dem Wortlaut von Fußnoten und Kundmachungen gelesen und mit der Tabelle verglichen; zweite Schwellenwert-Funktion mit Übereinstimmungssatz; 16 Tabellenzeilen, 36 Fälle, 33 Lose, 17 Mietfälle, 20 Nachweisfälle, 20 Signaturfälle, 28 Fristfälle und 196 Eignungsfälle in Python unabhängig nachgerechnet |
 | Querverweise | 4.518 innere Verweise in 15 Gesetzen geprüft; ohne geltendes Ziel sind sechs: im ABGB § 870 → § 55, § 904 → § 704, § 953 → § 952, im MRG § 37 → § 44 und § 59 → § 29a, in der K-BO 1996 § 7 → § 7b, bewiesen |
 | Absätze und Ziffern | 2.839 innere Verweise auf Absätze, Ziffern und Buchstaben geprüft (Vergabegesetze, ABGB, MRG; nicht die Bauordnungen); 17 ohne geltendes Ziel (6 im BVergG 2018, 11 im BVergGVS 2012), in Lean geprüft ([Bericht](reports/verweise-fein.json)) |
@@ -129,7 +130,7 @@ Enthalten sind BVergG 2018, BVergGKonz 2018, BVergGVS 2012, SFBG und die fünf S
 
 1. **Testfälle:** Die Fälle in [`eignungsregeln.json`](reports/eignungsregeln.json), [`nachweisregeln.json`](reports/nachweisregeln.json), [`signaturregeln.json`](reports/signaturregeln.json) und [`fristregeln.json`](reports/fristregeln.json) haben je eine Beschreibung und ein von Lean berechnetes Ergebnis. Das Sprachmodell beantwortet dieselben Fälle, ein Skript vergleicht.
 2. **Prompts abstimmen:** Bei Abweichungen schlägt ein Agent eine Änderung am Prompt vor. Übernommen wird sie nur, wenn kein vorher richtiger Fall schlechter wird und ein Mensch zustimmt. Die Regeln und Fälle in Lean darf der Agent nicht ändern.
-3. **Laufende Prüfung:** Das Sprachmodell liest nur noch die Tatsachen aus den Unterlagen, Lean berechnet die Rechtsfolge. Dafür muss das Programm beliebige Tatsachen annehmen. Für das Datum von Eignungsnachweisen geht das seit 29.12.2026 ([Eingabe](docs/modell.md#eigene-tatsachen-eingeben)); bei den anderen Regeln rechnet es nur die eingebauten Fälle.
+3. **Laufende Prüfung:** Das Sprachmodell liest nur noch die Tatsachen aus den Unterlagen, Lean berechnet die Rechtsfolge. Dafür muss das Programm beliebige Tatsachen annehmen. Für das Datum von Eignungsnachweisen geht das seit 29.12.2026 ([Eingabe](docs/modell.md#eigene-tatsachen-eingeben)), für Stillhaltefrist, Zuschlag und Antragsfristen seit 30.12.2026 ([Eingabe](docs/modell.md#eigene-fristen-prüfen)); bei den anderen Regeln rechnet es nur die eingebauten Fälle.
 
 Ist die Rechtslage strittig, meldet Lean „offen“. Dann soll auch die App den Prüfer fragen und nicht selbst entscheiden. Eine Übereinstimmung mit Lean heißt nur, dass der Prompt unserer Lesart folgt; die juristische Durchsicht dieser Lesart steht noch aus.
 

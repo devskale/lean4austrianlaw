@@ -433,7 +433,15 @@ open AustrianLegalLean AustrianLegalLean.BVergG2018
 #print axioms AustrianLegalLean.Eingabe.kindOfTag_tag
 #print axioms AustrianLegalLean.Eingabe.procedureOfTag_tag
 #print axioms AustrianLegalLean.Eingabe.evidenceOfTag_tag
--- Ergebnis je Lesart bei offenen Nachweisfällen.
+#print axioms AustrianLegalLean.Eingabe.questionOfTag_tag
+#print axioms AustrianLegalLean.Eingabe.exemptionOfTag_tag
+-- Ergebnis je Lesart bei offenen Nachweis- und Fristfällen.
 #print axioms AustrianLegalLean.Lesarten.questions_cover
 #print axioms AustrianLegalLean.Lesarten.alternatives_sound
 #print axioms AustrianLegalLean.Lesarten.alternatives_cover
+#print axioms AustrianLegalLean.Fristlesarten.questions_cover
+#print axioms AustrianLegalLean.Fristlesarten.alternatives_sound
+#print axioms AustrianLegalLean.Fristlesarten.alternatives_cover
+#print axioms AustrianLegalLean.Fristlesarten.safeDay_sound
+#print axioms AustrianLegalLean.Varianten.sound
+#print axioms AustrianLegalLean.Varianten.cover

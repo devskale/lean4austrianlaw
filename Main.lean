@@ -7,7 +7,7 @@ import AustrianLegalLean.Statutes.Inventory
 open AustrianLegalLean AustrianLegalLean.Inventory
 
 private def usage : String :=
-  "Verwendung: lake exe legal-demo [--json | --rechner | --mietrechner | --case FALL-ID [--json] | --los LOSFALL-ID [--json] | --miete MIETFALL-ID [--json] | --nachweis NACHWEISFALL-ID [--json] | --nachweisregeln | --nachweispruefung DATEI | --signatur SIGNATURFALL-ID [--json] | --signaturregeln | --frist FRISTFALL-ID [--json] | --fristregeln | --fristentabelle | --eignung EIGNUNGSFALL-ID [--json] | --eignungsregeln | --inventory QUELL-ID DATEI]"
+  "Verwendung: lake exe legal-demo [--json | --rechner | --mietrechner | --case FALL-ID [--json] | --los LOSFALL-ID [--json] | --miete MIETFALL-ID [--json] | --nachweis NACHWEISFALL-ID [--json] | --nachweisregeln | --nachweispruefung DATEI | --signatur SIGNATURFALL-ID [--json] | --signaturregeln | --frist FRISTFALL-ID [--json] | --fristregeln | --fristentabelle | --fristpruefung DATEI | --eignung EIGNUNGSFALL-ID [--json] | --eignungsregeln | --inventory QUELL-ID DATEI]"
 
 private def checkInventory (sourceId path : String) : IO UInt32 := do
   let data ← IO.FS.readFile path
@@ -20,9 +20,9 @@ private def checkInventory (sourceId path : String) : IO UInt32 := do
     return 2
 
 /-- Rückgabewert 0: alle Fälle gelesen; 2: Eingabe ganz oder teilweise abgelehnt. „-“ liest die Standardeingabe. -/
-private def checkCertificates (path : String) : IO UInt32 := do
+private def checkInput (read : String → Except String (String × Bool)) (path : String) : IO UInt32 := do
   let input ← IO.FS.readFile (if path == "-" then "/dev/stdin" else path)
-  match Eingabe.certificates input with
+  match read input with
   | .ok (output, complete) =>
     IO.println output
     return if complete then 0 else 2
@@ -33,7 +33,8 @@ private def checkCertificates (path : String) : IO UInt32 := do
 def main (args : List String) : IO UInt32 := do
   match args with
   | ["--inventory", sourceId, path] => return ← checkInventory sourceId path
-  | ["--nachweispruefung", path] => return ← checkCertificates path
+  | ["--nachweispruefung", path] => return ← checkInput Eingabe.certificates path
+  | ["--fristpruefung", path] => return ← checkInput Eingabe.deadlines path
   | ["--json"] =>
     IO.println Report.demoJson
     return 0

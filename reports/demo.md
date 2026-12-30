@@ -1551,5 +1551,5 @@ E-J-Vorgabe-gleich · Entspricht die Vollmacht der zeitlichen Vorgabe der Aussch
   Wie zuvor; die Vollmacht wurde aber schon vor der Unterfertigung erteilt.
   → entspricht
 
-Verwendung: lake exe legal-demo [--json | --rechner | --mietrechner | --case FALL-ID [--json] | --los LOSFALL-ID [--json] | --miete MIETFALL-ID [--json] | --nachweis NACHWEISFALL-ID [--json] | --nachweisregeln | --nachweispruefung DATEI | --signatur SIGNATURFALL-ID [--json] | --signaturregeln | --frist FRISTFALL-ID [--json] | --fristregeln | --fristentabelle | --eignung EIGNUNGSFALL-ID [--json] | --eignungsregeln | --inventory QUELL-ID DATEI]
+Verwendung: lake exe legal-demo [--json | --rechner | --mietrechner | --case FALL-ID [--json] | --los LOSFALL-ID [--json] | --miete MIETFALL-ID [--json] | --nachweis NACHWEISFALL-ID [--json] | --nachweisregeln | --nachweispruefung DATEI | --signatur SIGNATURFALL-ID [--json] | --signaturregeln | --frist FRISTFALL-ID [--json] | --fristregeln | --fristentabelle | --fristpruefung DATEI | --eignung EIGNUNGSFALL-ID [--json] | --eignungsregeln | --inventory QUELL-ID DATEI]
 ```

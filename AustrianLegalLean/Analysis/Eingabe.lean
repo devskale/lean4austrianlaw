@@ -1,12 +1,13 @@
 import Lean.Data.Json
-import AustrianLegalLean.Analysis.Lesarten
+import AustrianLegalLean.Analysis.Fristlesarten
 
 /-!
-Eingabe beliebiger Tatsachen zum Datum eines Eignungsnachweises als JSON.
+Eingabe beliebiger Tatsachen als JSON: zum Datum eines Eignungsnachweises und zu Stillhaltefrist,
+Zuschlag und Antragsfristen.
 
-Die Rechtsfolge kommt aus `Certificates.assess`; `assess_sound` und `assess_open_witness` gelten
+Die Rechtsfolge kommt aus `Certificates.assess` und `Deadlines.assess`; `assess_sound` und `assess_open_witness` gelten
 für jeden Fall, also auch für eingelesene. Nicht bewiesen, sondern getestet ist das Einlesen
-(`scripts/check_eingabe.py`).
+(`scripts/check_eingabe.py`, `scripts/check_fristeingabe.py`).
 
 Fehlendes wird nie ergänzt: Tage, Verfahren und Höchstalter müssen genannt sein, notfalls als
 `null`. Fehlt eine Beleglage, gilt sie als ungeklärt. Unbekannte Felder werden abgelehnt, damit
@@ -184,17 +185,118 @@ def hasExponent (input : String) : Bool :=
     else (found || (digit && (c == 'e' || c == 'E')), c == '"', false, c.isDigit)
   (input.foldl step (false, false, false, false)).1
 
+def questionOfTag (tag : String) : Option Deadlines.Question :=
+  [Deadlines.Question.award, .review, .directAward, .tender, .declaration].find? (Report.tagQuestionOfDeadline · == tag)
+
+def exemptionOfTag (tag : String) : Option Deadlines.Exemption :=
+  [Deadlines.Exemption.none, .singleBidder, .negotiated, .callOff].find? (Report.tagExemption · == tag)
+
+theorem questionOfTag_tag (question : Deadlines.Question) :
+    questionOfTag (Report.tagQuestionOfDeadline question) = some question := by
+  cases question <;> decide
+
+theorem exemptionOfTag_tag (exemption : Deadlines.Exemption) :
+    exemptionOfTag (Report.tagExemption exemption) = some exemption := by
+  cases exemption <;> decide
+
+def deadlineFieldNames : List String :=
+  ["id", "description", "question", "event", "electronic", "deadline", "exemption", "noticed", "act"]
+
+private def bool (key : String) : Json → Except String Bool
+  | .bool value => .ok value
+  | _ => .error s!"{key} muss true oder false sein"
+
+/-- Gelesener Fall; fehlende Tage sind im Fall durch einen anderen Tag vertreten und hier vermerkt. -/
+structure DeadlineInput where
+  case : Deadlines.DeadlineCase
+  pending : Bool
+  undated : Bool
+
+/-- Einen Fristfall lesen. `act` ist `null`, solange kein Zuschlag erteilt oder Antrag gestellt ist;
+    `event` nur, wenn es keine Mitteilung der Zuschlagsentscheidung gibt. -/
+def readDeadline (position : Nat) (json : Json) : Except (List String) DeadlineInput :=
+  match json with
+  | .obj _ =>
+    let id := optionalText json "id" (toString position)
+    let description := optionalText json "description" ""
+    let question := required json "question" >>= tagged "question" questionOfTag
+      ["award", "review", "directAward", "tender", "declaration"]
+    let award := question.toOption == some Deadlines.Question.award
+    let tender := question.toOption == some Deadlines.Question.tender
+    let event := required json "event" >>= nullable (date "event")
+    let act := required json "act" >>= nullable (date "act")
+    let electronic := evidence json "electronic"
+    let deadline := if tender then some <$> (required json "deadline" >>= date "deadline") else do
+      match ← optionalDate json "deadline" with
+      | some _ => throw "deadline: nur bei der Frage tender"
+      | none => return none
+    let readExemption := tagged "exemption" exemptionOfTag ["none", "singleBidder", "negotiated", "callOff"]
+    let exemption := if award then required json "exemption" >>= readExemption else do
+      match field json "exemption" with
+      | some value => if (← readExemption value) == .none then return .none else throw "exemption: nur bei der Frage award"
+      | none => return .none
+    let noticed := if award then required json "noticed" >>= bool "noticed" else do
+      match field json "noticed" with
+      | some value => if ← bool "noticed" value then return true else throw "noticed: nur bei der Frage award"
+      | none => return true
+    let days : Except String (Date × Date) := do
+      match ← event, ← act with
+      | some event, some act => return (event, act)
+      | some event, none => return (event, event)
+      | none, some act => if ← noticed then throw "event fehlt (null nur, wenn noticed false ist)" else return (act, act)
+      | none, none => throw "event und act dürfen nicht beide null sein"
+    let named := [errorOf id, errorOf description, errorOf question, errorOf event, errorOf act, errorOf electronic,
+      errorOf deadline, errorOf exemption, errorOf noticed].flatten
+    let errors := ((keys json).filter (!deadlineFieldNames.contains ·)).map (s!"unbekanntes Feld {·}") ++
+      if named.isEmpty then errorOf days else named
+    let result : Except String DeadlineInput := do
+      let (event', act') ← days
+      return { case := { id := ← id, description := ← description, question := ← question, exemption := ← exemption,
+                         noticed := ← noticed, electronic := ← electronic, event := event', deadline := ← deadline,
+                         act := act' },
+               pending := (← act).isNone, undated := (← event).isNone }
+    match errors, result with
+    | [], .ok c => .ok c
+    | _, _ => .error errors
+  | _ => .error ["Fall muss ein JSON-Objekt sein"]
+
+def deadlineWarnings (input : DeadlineInput) : List String :=
+  let c := input.case
+  (if Report.pinnedFassungVom < c.event.render then
+    [s!"Vorgang nach dem {Report.pinnedFassungVom}: Spätere Gesetzesänderungen kennt das Modell nicht."] else []) ++
+  (if c.question == .tender then
+    ["Wurde die Angebotsfrist verlängert, zählt das neue Ende nur, wenn die Antragsfrist bei der Verlängerung noch lief."] else []) ++
+  (if c.question != .award && !input.pending && c.usable && (Deadlines.lastDays c).contains c.act then
+    ["Antrag an einem möglichen letzten Tag: Uhrzeit und Amtsstunden prüft das Modell nicht."] else [])
+
+def deadlineResultJson (position : Nat) (json : Json) : String × Bool :=
+  match readDeadline position json with
+  | .ok input =>
+    let c := input.case
+    (Report.Json.obj [("ok", Report.Json.flag true), ("sentence", Report.Json.str (Fristlesarten.sentence c input.pending)),
+      ("case", Report.deadlineCaseJson c input.pending input.undated),
+      ("safeDay", Report.dateJson (if c.usable then Fristlesarten.safeDay c else none)),
+      ("alternatives", if input.pending then "[]" else Fristlesarten.alternativesJson c),
+      ("citations", Report.Json.strings ((Deadlines.deadlineSources c.question c.exemption).map citation).eraseDups),
+      ("warnings", Report.Json.strings (deadlineWarnings input))], true)
+  | .error errors => (Report.Json.obj [("ok", Report.Json.flag false), ("position", Report.Json.num position),
+      ("errors", Report.Json.strings errors)], false)
+
 /-- Ein Fall oder eine Liste von Fällen. Der zweite Wert sagt, ob alle gelesen werden konnten. -/
-def certificates (input : String) : Except String (String × Bool) := do
+private def batch (scope : String) (single : Nat → Json → String × Bool) (input : String) : Except String (String × Bool) := do
   if hasExponent input then throw "Zahlen mit Exponent sind nicht zugelassen"
   let json ← Json.parse input
   let cases := match json with
     | .arr values => values.toList
-    | single => [single]
-  let results := cases.zipIdx.map fun (single, index) => resultJson (index + 1) single
+    | value => [value]
+  let results := cases.zipIdx.map fun (value, index) => single (index + 1) value
   return (Report.Json.obj [
     ("schemaVersion", Report.Json.num 1), ("sourceId", Report.Json.str Report.pinnedNormSet),
-    ("fassungVom", Report.Json.str Report.pinnedFassungVom), ("scope", Report.Json.str Report.certificateScope),
+    ("fassungVom", Report.Json.str Report.pinnedFassungVom), ("scope", Report.Json.str scope),
     ("results", Report.Json.array (results.map (·.1)))], results.all (·.2))
+
+def certificates : String → Except String (String × Bool) := batch Report.certificateScope resultJson
+
+def deadlines : String → Except String (String × Bool) := batch Report.deadlineScope deadlineResultJson
 
 end AustrianLegalLean.Eingabe

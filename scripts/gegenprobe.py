@@ -349,38 +349,46 @@ def deadline_rules():
             "minimum": {True: minimum, False: paper}, "months": 6}
 
 
-def expect_deadline(rules, case):
-    """Mögliche letzte Tage und das Ergebnis, wenn es in jeder Lesart gleich ist."""
+def deadline_outcomes(rules, case):
+    """Je Sachverhalt und Lesart: die Antworten, der letzte Tag (oder keiner) und das Ergebnis; leer, wenn unbrauchbar."""
     try:
         event, act = (datetime.date.fromisoformat(case[key]) for key in ("event", "act"))
         limit = datetime.date.fromisoformat(case["deadline"]) if case["deadline"] else None
     except ValueError:
-        return set(), None
+        return
     question = case["question"]
     if event < datetime.date(2018, 8, 21) or act < event or (question == "tender" and not limit) or (limit and limit < event):
-        return set(), None
-    if question == "award" and (case["exemption"] != "none" or not case["noticed"]):
-        return set(), True
-    lasts = set()
+        return
     for electronic in {"yes": [True], "no": [False]}.get(case["electronic"], [True, False]):
         counted = event + datetime.timedelta(rules["electronic" if electronic else "post"])
-        if question == "award":
-            lasts |= {period_end(counted, False), period_end(counted, True)}
-        elif question == "review":
-            lasts.add(period_end(counted, True))
-        elif question == "directAward":
-            lasts.add(period_end(event + datetime.timedelta(rules["direct"]), True))
-        elif question == "declaration":
-            lasts.add(period_end(shift(event, rules["months"]), True))
-        else:
-            first = period_end(counted, True)
-            if (limit - event).days <= rules["minimum"][electronic]:
-                lasts.add(first)
-                continue
-            full = limit - datetime.timedelta(rules["before"] + 1)
-            for last in (limit - datetime.timedelta(rules["before"]), full, period_end(full, True)):
-                lasts.add(max(first, last))
-    results = {act > last if question == "award" else act <= last for last in lasts}
+        for avg in (False, True):
+            for backward in ("endpoint", "fullDays", "fullDaysShifted"):
+                if question == "award":
+                    last = period_end(counted, avg)
+                elif question == "review":
+                    last = period_end(counted, True)
+                elif question == "directAward":
+                    last = period_end(event + datetime.timedelta(rules["direct"]), True)
+                elif question == "declaration":
+                    last = period_end(shift(event, rules["months"]), True)
+                else:
+                    last = period_end(counted, True)
+                    if (limit - event).days > rules["minimum"][electronic]:
+                        full = limit - datetime.timedelta(rules["before"] + 1)
+                        last = max(last, {"endpoint": full + datetime.timedelta(1), "fullDays": full,
+                                          "fullDaysShifted": period_end(full, True)}[backward])
+                if question == "award" and (case["exemption"] != "none" or not case["noticed"]):
+                    last = None
+                result = last is None or (act > last if question == "award" else act <= last)
+                yield ({"standstill": "avg" if avg else "regulation", "backward": backward,
+                        "electronic": "yes" if electronic else "no"}, last, result)
+
+
+def expect_deadline(rules, case):
+    """Mögliche letzte Tage und das Ergebnis, wenn es in jeder Lesart gleich ist."""
+    outcomes = list(deadline_outcomes(rules, case))
+    lasts = {last for _, last, _ in outcomes if last}
+    results = {result for _, _, result in outcomes}
     return lasts, results.pop() if len(results) == 1 else None
 
 

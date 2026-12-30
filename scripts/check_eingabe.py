@@ -24,9 +24,9 @@ FIELDS = ["id", "description", "kind", "procedure", "initiatedOn", "eventOn", "l
 OPTIONAL = ["id", "description", "checkedOn", "awardOn", "covers", "newest", "accurate"]
 
 
-def run(program, data):
+def run(program, data, option="--nachweispruefung"):
     text = data if isinstance(data, str) else json.dumps(data, ensure_ascii=False)
-    done = subprocess.run([program, "--nachweispruefung", "-"], input=text, capture_output=True, text=True, timeout=300)
+    done = subprocess.run([program, option, "-"], input=text, capture_output=True, text=True, timeout=300)
     return done.returncode, json.loads(done.stdout) if done.stdout else None
 
 

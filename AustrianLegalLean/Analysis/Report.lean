@@ -1548,17 +1548,20 @@ def deadlineScope := "Geprüft werden Stillhaltefrist und Zuschlag (§§ 143, 14
   "Abs. 2, die Fristen der §§ 353 und 356, eine verlängerte Angebotsfrist, die übrigen Voraussetzungen eines Antrags, " ++
   "Sektorenauftraggeber und die Nachprüfungsgesetze der Länder."
 
-def deadlineCaseJson (c : Deadlines.DeadlineCase) : String :=
+/-- `pending`: Der Tag des Zuschlags oder Antrags steht noch aus. `undated`: Es gibt keine Mitteilung. -/
+def deadlineCaseJson (c : Deadlines.DeadlineCase) (pending : Bool := false) (undated : Bool := false) : String :=
   obj [
     ("id", str c.id), ("description", str c.description), ("question", str (tagQuestionOfDeadline c.question)),
     ("questionText", str (deadlineLabel c.question)), ("exemption", str (tagExemption c.exemption)),
-    ("noticed", flag c.noticed), ("electronic", str (tagEvidence c.electronic)), ("event", str c.event.render),
-    ("deadline", dateJson c.deadline), ("act", str c.act.render),
+    ("noticed", flag c.noticed), ("electronic", str (tagEvidence c.electronic)), ("event", if undated then "null" else str c.event.render),
+    ("deadline", dateJson c.deadline), ("act", if pending then "null" else str c.act.render),
     ("lastDays", strings ((if c.usable then Deadlines.lastDays c else []).map Date.render)),
     ("decided", optional (fun d => obj [("lastDay", dateJson d.lastDay), ("answer", flag d.answer),
       ("source", str d.source)]) c.decided),
     ("sources", strings (Deadlines.deadlineSources c.question c.exemption)),
-    ("finding", match Deadlines.assess c with
+    ("finding", if pending && c.usable then
+        obj [("status", str "pending"), ("answer", "null"), ("text", str "nur Frist berechnet"), ("reasons", array [])]
+      else match Deadlines.assess c with
       | .certain b => obj [("status", str "certain"), ("answer", flag b), ("text", str (deadlineText c b)), ("reasons", array [])]
       | .open reason => obj [("status", str "open"), ("answer", "null"), ("text", str "offen"),
           ("reasons", strings (reason.splitOn "; "))])]
@@ -1593,7 +1596,7 @@ def deadlineRulesJson : String :=
     ("openReadings", arrayOf (fun (id, text, sheet) => obj [("id", str id), ("text", str text), ("review", str sheet)])
       [("standstillAvg", "Ende der Stillhaltefrist nach der Verordnung 1182/71 oder nach dem AVG", "L40"),
        ("backward", "„bis spätestens 7 Tage vor Ablauf“: Endzeitpunkt oder sieben volle Tage", "L41")]),
-    ("cases", arrayOf deadlineCaseJson Deadlines.deadlineCases)]
+    ("cases", arrayOf (deadlineCaseJson ·) Deadlines.deadlineCases)]
 
 /-- Fristenden für jeden Tag von 2018 bis 2040, eine Zeile je Tag; `scripts/check_fristen.py` rechnet sie nach. -/
 def deadlineTable : String :=
@@ -1620,7 +1623,7 @@ def demoJson : String :=
     ("signatureScope", str signatureScope),
     ("signatureCases", arrayOf signatureCaseJson Signatures.signatureCases),
     ("deadlineScope", str deadlineScope),
-    ("deadlineCases", arrayOf deadlineCaseJson Deadlines.deadlineCases),
+    ("deadlineCases", arrayOf (deadlineCaseJson ·) Deadlines.deadlineCases),
     ("suitabilityScope", str suitabilityScope),
     ("suitabilityCases", arrayOf suitabilityCaseJson Suitability.suitabilityCases),
     ("estimations", arrayOf estimationJson estimations),

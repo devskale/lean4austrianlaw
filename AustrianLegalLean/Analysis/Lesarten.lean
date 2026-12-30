@@ -1,4 +1,5 @@
 import AustrianLegalLean.Analysis.Report
+import AustrianLegalLean.Analysis.Varianten
 
 /-!
 Ergebnis je Lesart, wenn das Datum eines Eignungsnachweises offen bleibt, und das Ergebnis als
@@ -15,13 +16,9 @@ open AustrianLegalLean.BVergG2018 AustrianLegalLean.BVergG2018.Certificates
 
 abbrev Situation := Facts × Reading
 
-/-- Eine Antwort auf eine offene Rechts- oder Tatfrage. -/
-structure Choice where
-  key : String
-  value : String
-  /-- Bedingung, in einen Satz mit „wenn“ einsetzbar. -/
-  text : String
-  holds : Situation → Bool
+abbrev Choice := Varianten.Choice Situation
+
+def outcome (s : Situation) : Bool := fits s.1 s.2
 
 /-- Tag in der üblichen Schreibweise. -/
 def dayText (day : Date) : String := s!"{day.day}.{day.month}.{day.year}"
@@ -63,62 +60,19 @@ theorem questions_cover (c : CertificateCase) (s : Situation) :
   · cases h : f.newest <;> simp [h]
   · cases h : f.accurate <;> simp [h]
 
-/-- Antworten, die nach der Beleglage noch möglich sind. -/
-def possible (c : CertificateCase) (q : List Choice) : List Choice :=
-  q.filter fun choice => (situations c).any choice.holds
+def verdict (c : CertificateCase) (row : List Choice) : Option Bool := Varianten.verdict (situations c) outcome row
 
-/-- Hängt das Ergebnis von der Frage ab? Die Listen haben je Antwort dieselbe Reihenfolge. -/
-def matters (c : CertificateCase) (q : List Choice) : Bool :=
-  let outcomes := (possible c q).map fun choice => ((situations c).filter choice.holds).map fun s => fits s.1 s.2
-  outcomes.any (some · != outcomes.head?)
-
-def combine : List (List Choice) → List (List Choice)
-  | [] => [[]]
-  | q :: rest => q.flatMap fun choice => (combine rest).map (choice :: ·)
-
-theorem combine_cover (qs : List (List Choice)) (s : Situation)
-    (h : ∀ q ∈ qs, ∃ choice ∈ q, choice.holds s = true) : ∃ row ∈ combine qs, row.all (·.holds s) = true := by
-  induction qs with
-  | nil => exact ⟨[], by simp [combine], rfl⟩
-  | cons q rest ih =>
-    obtain ⟨choice, mem, holds⟩ := h q (by simp)
-    obtain ⟨row, memRow, all⟩ := ih fun q hq => h q (by simp [hq])
-    exact ⟨choice :: row, List.mem_flatMap.mpr ⟨choice, mem, List.mem_map.mpr ⟨row, memRow, rfl⟩⟩, by simp [holds, all]⟩
-
-/-- Ergebnis unter den genannten Antworten, falls es unter ihnen einheitlich ist. -/
-def verdict (c : CertificateCase) (row : List Choice) : Option Bool :=
-  let hit := (situations c).filter fun s => row.all (·.holds s)
-  if hit.all fun s => fits s.1 s.2 then some true
-  else if hit.all fun s => !fits s.1 s.2 then some false
-  else none
-
-/-- Alle Verbindungen der Antworten, von denen das Ergebnis abhängt. -/
-def alternatives (c : CertificateCase) : List (List Choice) :=
-  combine (((questions c).map (possible c)).filter (matters c))
+def alternatives (c : CertificateCase) : List (List Choice) := Varianten.alternatives (situations c) outcome (questions c)
 
 /-- Das Ergebnis einer Zeile gilt in jeder Lage, auf die ihre Bedingungen zutreffen. -/
 theorem alternatives_sound (c : CertificateCase) (row : List Choice) {b : Bool} (h : verdict c row = some b)
-    (s : Situation) (mem : s ∈ situations c) (holds : row.all (·.holds s) = true) : fits s.1 s.2 = b := by
-  have hit : s ∈ (situations c).filter fun s => row.all (·.holds s) := List.mem_filter.mpr ⟨mem, holds⟩
-  simp only [verdict] at h
-  split at h
-  · rename_i all
-    cases h
-    exact (List.all_eq_true.mp all) s hit
-  split at h
-  · rename_i all
-    cases h
-    simpa using (List.all_eq_true.mp all) s hit
-  · simp at h
+    (s : Situation) (mem : s ∈ situations c) (holds : row.all (·.holds s) = true) : fits s.1 s.2 = b :=
+  Varianten.sound _ outcome row h s mem holds
 
 /-- Keine mögliche Lage bleibt ohne Zeile. -/
 theorem alternatives_cover (c : CertificateCase) (s : Situation) (mem : s ∈ situations c) :
-    ∃ row ∈ alternatives c, row.all (·.holds s) = true := by
-  apply combine_cover
-  intro q hq
-  obtain ⟨q', memQ, rfl⟩ := List.mem_map.mp (List.mem_filter.mp hq).1
-  obtain ⟨choice, memC, holds⟩ := questions_cover c s q' memQ
-  exact ⟨choice, List.mem_filter.mpr ⟨memC, List.any_eq_true.mpr ⟨s, mem, holds⟩⟩, holds⟩
+    ∃ row ∈ alternatives c, row.all (·.holds s) = true :=
+  Varianten.cover _ outcome (questions c) s mem (questions_cover c s)
 
 /-- Nur ein auswertbarer, offener Fall hat Lesarten zu zeigen. -/
 def openRows (c : CertificateCase) : List (List Choice) :=

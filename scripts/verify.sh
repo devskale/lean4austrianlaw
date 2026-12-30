@@ -115,6 +115,10 @@ eingabe() {
 python3 scripts/check_eingabe.py .lake/build/bin/legal-demo "$scratch_dir/demo.json"
 }
 pruefe eingabe
+fristeingabe() {
+python3 scripts/check_fristeingabe.py .lake/build/bin/legal-demo "$scratch_dir/demo.json"
+}
+pruefe fristeingabe
 
 # Fristenden für jeden Tag von 2018 bis 2040 und die Fristfälle, in Python nachgerechnet.
 fristen() {

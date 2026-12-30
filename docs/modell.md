@@ -132,6 +132,29 @@ Die Tagesrechnung (`Calendar.lean`) zählt über Monats-, Jahres- und Schalttage
 
 Offene Lesarten stehen im Review-Bogen (L40 bis L42). Wann etwas zuging, bekannt sein konnte oder einlangte, sind Angaben des Falls; Uhrzeit und Amtsstunden rechnet das Modell nicht.
 
+### Eigene Fristen prüfen
+
+`lake exe legal-demo --fristpruefung fall.json` rechnet mit eigenen Tatsachen; Aufbau der Datei und Fehlermeldungen wie bei [Nachweisen](#eigene-tatsachen-eingeben).
+
+```json
+{"question": "award", "event": "2026-12-14", "electronic": "yes", "exemption": "none", "noticed": true, "act": null}
+```
+
+| Feld | Bedeutung | Wenn unbekannt |
+|---|---|---|
+| `question` | `award`: Zuschlag nach der Stillhaltefrist; `review`: Nachprüfungsantrag; `directAward`: Antrag bei einer Direktvergabe; `tender`: Antrag gegen die Ausschreibung; `declaration`: Feststellungsantrag | Pflicht |
+| `event` | Tag der Mitteilung, Entscheidung oder Bekanntmachung; bei `directAward` und `declaration` der Tag, an dem man davon wissen konnte | Pflicht; `null` nur, wenn `noticed` `false` ist |
+| `act` | Tag des Zuschlags oder des Einlangens des Antrags | Pflicht; `null`, solange er aussteht, dann wird nur die Frist berechnet |
+| `deadline` | Ende der Angebots- oder Teilnahmefrist | Pflicht bei `tender`, sonst nicht zulässig |
+| `exemption` | Ausnahme von der Stillhaltefrist: `none`, `singleBidder` (einziger Bieter), `negotiated` (genannte Verhandlungsverfahren), `callOff` (Abruf) | Pflicht bei `award` |
+| `noticed` | Die Zuschlagsentscheidung wurde mitgeteilt: `true` oder `false` | Pflicht bei `award` |
+| `electronic` | Elektronisch übermittelt, bereitgestellt oder bekanntgemacht: `yes`, `no`, `unknown`, `disputed` | weglassen, gilt als ungeklärt |
+| `id`, `description` | Kennung und Beschreibung, werden nur wiederholt | weglassen |
+
+Die Antwort enthält je Fall `sentence`, `case.lastDays` (mögliche letzte Tage), `case.finding` (`status` ist `certain`, `open` oder, solange `act` aussteht, `pending`), `alternatives`, `citations` und `warnings`. `safeDay` ist der sichere Tag: Ab ihm ist die Stillhaltefrist in jeder Lesart abgelaufen, oder bis zu ihm ist ein Antrag in jeder Lesart rechtzeitig (`safeDay_sound`). Ob dem Zuschlag etwas anderes entgegensteht, etwa eine einstweilige Verfügung, prüft das Programm nicht. Dass die Zeilen in `alternatives` stimmen und keine Lage fehlt, ist auch hier bewiesen.
+
+Nicht bewiesen ist das Einlesen: `scripts/check_fristeingabe.py` vergleicht es bei jedem Gesamtlauf an 5.000 Zufallsfällen, gehäuft an Feiertagen und Fristenden, mit der Gegenprobe.
+
 ## Strittige Punkte der Eignungsprüfung (§§ 2, 20, 78, 80, 85, 86, 87, 106, 109, 125, 127, 135, 138, 141, Anhänge X und XI BVergG 2018)
 
 Siebenundzwanzig Fragen mit Ja oder Nein (`Question`). Zu jeder sammelt das Modell alle Antworten, die nach Beleglage und Lesart möglich sind (`answers`); sicher ist ein Ergebnis nur, wenn alle übereinstimmen (`assess_sound`).
